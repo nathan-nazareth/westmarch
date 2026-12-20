@@ -1,391 +1,281 @@
-/* ── Westmarch · the arena ── */
 :root {
-  color-scheme: dark;
-  /* --bg rides the shared theme.css charcoal stack instead of a local frozen
-     hex, so a palette refresh reaches the arena's floor the same way it reaches
-     the rest of the app — the body washes above layer their panel tokens on top. */
-  --panel: #171310;
-  --panel-edge: color-mix(in srgb, var(--border) 60%, var(--surface-3)); /* derived from the shared --border → --surface-3 steps instead of a frozen hex, so a palette refresh reaches the arena's panel stroke the way the --gold-wash wash already follows; the mix lands within a step of the hex it replaces */
-  /* --gold and --gold-bright both ride the shared theme.css accents — no local
-     re-declaration, so a palette refresh reaches the arena's gold the same way
-     it reaches the washes, focus rings and every other surface already on the
-     shared token. */
-  --parchment: #f0e6d2;
-  --quiet: #8a7d6a;
-  --blood: #a03325;
-  --win: #7fb069;
-  --bar-track: #241d16;
-  --panel-raised: #1d1813;
-  --panel-soft: #211b16;
-  --gold-wash: color-mix(in srgb, var(--gold) 12%, transparent); /* derived from --gold instead of a frozen hex, so a palette refresh reaches the wash too */
-  --gold-soft: color-mix(in srgb, var(--gold-bright) 50%, white); /* rides the shared --gold-bright accent instead of a frozen hex, so a gold refresh reaches the arena's soft gold the same way the --gold-wash above already follows; the 50/50 mix lands within a step of the hex it replaces */
-  --page-width: 1200px;
+color-scheme: dark;
+--panel: #171310;
+--panel-edge: color-mix(in srgb, var(--border) 60%, var(--surface-3));
+--parchment: #f0e6d2;
+--quiet: #8a7d6a;
+--blood: #a03325;
+--win: #7fb069;
+--bar-track: #241d16;
+--panel-raised: #1d1813;
+--panel-soft: #211b16;
+--gold-wash: color-mix(in srgb, var(--gold) 12%, transparent);
+--gold-soft: color-mix(in srgb, var(--gold-bright) 50%, white);
+--page-width: 1200px;
 }
-
 body {
-  font-family: var(--font-serif-plain);
-  /* The two ambient washes ride the local panel tokens instead of frozen hexes, so a palette refresh reaches the arena's room-glow the way it already reaches the --gold-wash and arena shadow in this sheet; the mixes land within a step of the hexes they replace. */
-  background:
-    radial-gradient(1200px 600px at 50% -100px, var(--panel-raised) 0%, transparent 60%),
-    radial-gradient(800px 400px at 90% 110%, color-mix(in srgb, var(--panel) 70%, var(--bg)) 0%, transparent 50%),
-    var(--bg);
-  color: var(--parchment);
-  /* The arena's prose leading rides the shared --leading-base token instead of a
-     free 1.6, so a type refresh re-tunes the arena's body rhythm beside the
-     guide's; the two sheets hold one leading source with the shared floor. */
-  line-height: var(--leading-base);
+font-family: var(--font-serif-plain);
+background:
+radial-gradient(1200px 600px at 50% -100px, var(--panel-raised) 0%, transparent 60%),
+radial-gradient(800px 400px at 90% 110%, color-mix(in srgb, var(--panel) 70%, var(--bg)) 0%, transparent 50%),
+var(--bg);
+color: var(--parchment);
+line-height: var(--leading-base);
 }
-
-/* Selection washes in the arena's own gold instead of frozen hexes — the
-   same single-source rule the rest of this sheet already follows. */
 ::selection { color: var(--gold-soft); background: color-mix(in srgb, var(--gold) 30%, transparent); }
-
 .page { max-width: var(--page-width); margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-7); }
-
 header { text-align: center; margin: var(--space-5) 0 var(--space-6); }
 h1 {
-  margin: 0;
-  font-size: clamp(1.6rem, 5vw, 2.8rem);
-  letter-spacing: clamp(0.06em, 1.5vw, 0.12em);
-  color: var(--gold-bright);
-  /* Balanced line breaks keep a two-line title from running one long orphan to the right — the same treatment .tagline already holds. */
-  text-wrap: balance;
-  text-shadow: 0 var(--sp-0) var(--sp-4) color-mix(in srgb, var(--gold-bright) 20%, transparent); /* halo rides the shared spacing scale (2px y-offset = --sp-0, 16px blur = --sp-4) and the gold-bright accent through color-mix — no free literals */
+margin: 0;
+font-size: clamp(1.6rem, 5vw, 2.8rem);
+letter-spacing: clamp(0.06em, 1.5vw, 0.12em);
+color: var(--gold-bright);
+text-wrap: balance;
+text-shadow: 0 var(--sp-0) var(--sp-4) color-mix(in srgb, var(--gold-bright) 20%, transparent);
 }
 .tagline { margin: var(--space-2) auto 0; max-width: var(--measure); color: var(--quiet); font-style: italic; text-wrap: balance; }
 .guide-cta { margin: var(--space-3) 0 0; }
-.guide-cta a { transition: color var(--duration-fast) var(--ease); touch-action: manipulation; /* the CTA link answers to a thumb immediately — the same 300ms double-tap-zoom suppression the arena's touch buttons and the guide's own CTA already ride, so both sheets hold one touch source */ }
-.guide-cta a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: var(--sp-1); text-decoration-thickness: var(--hairline); } /* hover underline makes the CTA read as a link, not just a color shift; its stroke rides the shared --hairline token */
-.guide-cta a:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); } /* the keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .floater:focus-visible already follow */
-
-/* ── Arena ── */
+.guide-cta a { transition: color var(--duration-fast) var(--ease); touch-action: manipulation;  }
+.guide-cta a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: var(--sp-1); text-decoration-thickness: var(--hairline); }
+.guide-cta a:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 .arena {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr minmax(250px, 300px) 1fr;
-  gap: var(--space-5);
-  align-items: start;
-  padding: var(--space-5);
-  /* The arena body fill rides the --panel → --bg tokens instead of two frozen
-      hexes, so a palette refresh reaches the panel the way it already reaches
-      the --gold-wash above — the same single-source rule this sheet follows. */
-  background: linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
-  border: var(--hairline) solid var(--panel-edge); /* the arena's stroke rides the shared --hairline token instead of a free 1px, the same single-source rule the --gold-wash and every other hairline border in this sheet already follow */
-  border-radius: var(--radius-xl);
-  /* The drop shadow rides the sheet's --bg token through color-mix instead of a
-     frozen rgba, so a palette refresh reaches the arena's shadow too — the
-     same single-source rule the --gold-wash wash above already follows. */
-  box-shadow: 0 var(--sp-4) var(--sp-7) color-mix(in srgb, var(--bg) 45%, transparent); /* the drop shadow's y-offset and blur now ride the shared spacing scale (16px = --sp-4, 48px = --sp-7) instead of free 18px/44px literals, the same single-source rule the h1 halo above already holds */
+position: relative;
+display: grid;
+grid-template-columns: 1fr minmax(250px, 300px) 1fr;
+gap: var(--space-5);
+align-items: start;
+padding: var(--space-5);
+background: linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
+border: var(--hairline) solid var(--panel-edge);
+border-radius: var(--radius-xl);
+box-shadow: 0 var(--sp-4) var(--sp-7) color-mix(in srgb, var(--bg) 45%, transparent);
 }
-
-/* ── Fighter column ── */
 .fighter { min-width: 0; }
-
 .searchbox { position: relative; }
 .searchbox input {
-  width: 100%;
-  /* Left rides the shared scale (--space-4 = 16px) instead of a free 14px;
-     right 44px is clear-button geometry (28px button + 8px inset + 8px
-     breathing room), not a scale step — the .has-text rule below keeps it. */
-  padding: var(--space-3) 44px var(--space-3) var(--space-4);
-  font: inherit;
-  font-size: 1.05rem;
-  color: var(--parchment);
-  background: var(--panel);
-  /* The filter's stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the arena's search field beside every other hairline border in theme.css — one source. */
-  border: var(--hairline) solid var(--panel-edge);
-  border-radius: var(--radius-lg);
-  outline: none;
-  min-height: var(--control-height); /* match the shared foundation so the focus ring wraps the control itself */
-  box-sizing: border-box; /* so padding does not break the 100% width constraint when the clear button appears */
-  touch-action: manipulation; /* the arena's filter answers to a thumb immediately — the same 300ms double-tap-zoom suppression the guide's search leaf and the mobile button overrides already ride */
-  transition:
-    border-color var(--duration-fast) var(--ease),
-    background-color var(--duration-fast) var(--ease),
-    box-shadow var(--duration-fast) var(--ease);
+width: 100%;
+padding: var(--space-3) 44px var(--space-3) var(--space-4);
+font: inherit;
+font-size: 1.05rem;
+color: var(--parchment);
+background: var(--panel);
+border: var(--hairline) solid var(--panel-edge);
+border-radius: var(--radius-lg);
+outline: none;
+min-height: var(--control-height);
+box-sizing: border-box;
+touch-action: manipulation;
+transition:
+border-color var(--duration-fast) var(--ease),
+background-color var(--duration-fast) var(--ease),
+box-shadow var(--duration-fast) var(--ease);
 }
 .searchbox input:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
-/* Ring both inputs simultaneously during tab navigation so the reader never
-   loses track of which slot is waiting for input — the other stays quietly
-   still. A single ring on one box is easy to miss at the edge of vision. */
-.searchbox.is-ambient input { box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--gold) 22%, transparent); /* ambient ring rides the shared --focus-width token, the same source the guide's focus glow already holds */ border-color: var(--gold); }
+.searchbox.is-ambient input { box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--gold) 22%, transparent);  border-color: var(--gold); }
 .searchbox input:focus {
-  border-color: var(--gold);
-  background: var(--panel-raised);
-  box-shadow: 0 0 0 var(--focus-width) var(--gold-wash); /* ring spread rides the shared --focus-width token instead of a free 3px */
-  caret-color: var(--gold-bright); /* the blinking caret rides the shared gold-bright accent, so a cursor inside the filter reads inside the palette instead of the engine's default */
+border-color: var(--gold);
+background: var(--panel-raised);
+box-shadow: 0 0 0 var(--focus-width) var(--gold-wash);
+caret-color: var(--gold-bright);
 }
 .searchbox input::placeholder { color: var(--quiet); transition: opacity var(--duration) var(--ease); }
-/* The placeholder's settle mirrors the guide's search leaf — the same medium motion its focus wash already rides — and fades to the guide's one quiet step when the box is hovered or focused, so both sheets hold to one motion source. */
 .searchbox:hover input::placeholder, .searchbox input:focus::placeholder { opacity: 0.5; }
-/* Keep autofilled values readable on the dark arena panel */
 .searchbox input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 40px var(--panel) inset;
-  -webkit-text-fill-color: var(--parchment);
-  caret-color: var(--parchment);
+-webkit-box-shadow: 0 0 0 40px var(--panel) inset;
+-webkit-text-fill-color: var(--parchment);
+caret-color: var(--parchment);
 }
-/* When the autofilled field is focused, the focus rule lifts the box to
-   --panel-raised; lift the autofill wash one step with it so the text block
-   sits flush with its own raised box instead of a step darker. The wash
-   rides the same shared panel tokens the unfocused autofill already holds,
-   so a palette refresh reaches both steps the same way. */
 .searchbox input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 40px var(--panel-raised) inset;
-  /* The autofill rule above outranks the plain :focus rule on equal specificity, so an autofilled field that is then focused would keep the parchment caret; lift it to the gold-bright accent the :focus rule already sets, so every focused filter shows one caret colour — the same single-source rule the focus ring already follows. */
-  caret-color: var(--gold-bright);
+-webkit-box-shadow: 0 0 0 40px var(--panel-raised) inset;
+caret-color: var(--gold-bright);
 }
-
-/* The clear-search affordance: a small × tucked inside the right end of the
-   filter. It is a real button (not a CSS pseudo) so it is reachable from
-   keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
 .search-clear {
-  position: absolute;
-  top: 50%;
-  /* The right inset rides the shared second step of the spacing scale instead
-     of a free 8px, so the clear-search affordance stays single-sourced with
-     the input padding above when the scale is refreshed. */
-  right: var(--space-2);
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
-  min-height: 0;
-  border-radius: var(--radius-pill);
-  font: inherit;
-  font-size: .9rem;
-  line-height: 1;
-  font-weight: 700;
-  color: var(--quiet);
-  cursor: pointer;
-  touch-action: manipulation; /* the × answers to a thumb immediately — the same 300ms double-tap-zoom suppression the inputs and the mobile button overrides above already ride */
-  background: color-mix(in srgb, var(--parchment) 15%, transparent);
-  /* The clear button's stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the affordance beside every other hairline border in theme.css — one source. */
-  border: var(--hairline) solid var(--panel-edge);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  /* A drag across the filter skips the × the way the shared floor's kbd does —
-     the affordance is interface chrome, not copyable content, so the selection
-     track reads input-only. One source, no new accent. */
-  user-select: none;
-  transition:
-    background var(--duration) var(--ease),
-    color var(--duration) var(--ease),
-    border-color var(--duration) var(--ease),
-    opacity var(--duration-fast) var(--ease);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+position: absolute;
+top: 50%;
+right: var(--space-2);
+transform: translateY(-50%);
+width: 28px;
+height: 28px;
+min-height: 0;
+border-radius: var(--radius-pill);
+font: inherit;
+font-size: .9rem;
+line-height: 1;
+font-weight: 700;
+color: var(--quiet);
+cursor: pointer;
+touch-action: manipulation;
+background: color-mix(in srgb, var(--parchment) 15%, transparent);
+border: var(--hairline) solid var(--panel-edge);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 0;
+user-select: none;
+transition:
+background var(--duration) var(--ease),
+color var(--duration) var(--ease),
+border-color var(--duration) var(--ease),
+opacity var(--duration-fast) var(--ease);
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
 }
-.search-clear::after { content: ""; position: absolute; inset: calc(var(--space-2) * -1); /* the hit-area expansion rides the shared spacing scale instead of a free 8px, the same single-source rule the button's own right inset above already holds */ }
+.search-clear::after { content: ""; position: absolute; inset: calc(var(--space-2) * -1);  }
 .searchbox.has-text .search-clear { opacity: 1; visibility: visible; pointer-events: auto; }
-.search-clear { touch-action: manipulation; /* the clear button answers to a thumb immediately, the same 300ms double-tap-zoom suppression the floater and guide CTA already ride */ }
-/* The button's parchment and gold washes now follow the shared palette
-   tokens instead of duplicated hexes, so a palette refresh reaches the
-   clear-search affordance too. */
+.search-clear { touch-action: manipulation;  }
 .search-clear:hover { color: var(--gold-bright); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, transparent); transform: translateY(-50%); box-shadow: none; outline: none; }
 .search-clear:active { transform: translateY(-50%); background: color-mix(in srgb, var(--gold) 28%, transparent); box-shadow: none; }
 .search-clear:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 .search-clear[hidden] { display: none; }
-
 .dropdown {
-  /* The panel's lift gap off the input rides the shared first step of the
-     spacing scale instead of a free 4px, so a scale refresh reaches the
-     match list the same way it reaches every other gap in the arena. */
-  position: absolute; top: calc(100% + var(--space-1)); left: 0; right: 0;
-  background: var(--panel-raised); /* follow the shared panel-raised token instead of a frozen hex, so a palette refresh reaches the match list too */
-  /* The match list's stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the dropdown beside every other hairline border in theme.css — one source. */
-  border: var(--hairline) solid var(--panel-edge);
-  border-radius: var(--radius-lg);
-  z-index: 40;
-  max-height: 60vh;
-  overflow: auto;
-  overscroll-behavior: contain; /* scrolling a long match list shouldn't chain to the page — mirrors the guide's #search-drop treatment, so both match lists hold their own scroll track */
-  box-shadow: 0 var(--sp-2) var(--sp-5) color-mix(in srgb, var(--bg) 50%, transparent); /* the lift wash rides the sheet's --bg token through color-mix instead of a frozen rgba, and the y-offset and blur now ride the shared spacing scale (--sp-2/--sp-5, the 8px/24px the free 10px/30px once held) instead of free literals — the same lift-and-glow language the .floater above already holds, so both lift shadows stay single-sourced on the scale */
-  backdrop-filter: blur(6px); /* softens the arena bg beneath the list so each row stays legible without a solid wall */
-  scrollbar-gutter: stable; /* prevent layout shift when the scrollbar appears */
-  animation: dropdownIn var(--duration-fast) var(--ease); /* --ease-emphasized is a pure alias of --ease; using the base token directly keeps the animation shorthand on the canonical source */
-  scroll-behavior: smooth; /* long match lists scroll gracefully instead of snapping */
+position: absolute; top: calc(100% + var(--space-1)); left: 0; right: 0;
+background: var(--panel-raised);
+border: var(--hairline) solid var(--panel-edge);
+border-radius: var(--radius-lg);
+z-index: 40;
+max-height: 60vh;
+overflow: auto;
+overscroll-behavior: contain;
+box-shadow: 0 var(--sp-2) var(--sp-5) color-mix(in srgb, var(--bg) 50%, transparent);
+backdrop-filter: blur(6px);
+scrollbar-gutter: stable;
+animation: dropdownIn var(--duration-fast) var(--ease);
+scroll-behavior: smooth;
 }
-/* A thin dark ruler instead of the browser's default bar — the same
-   treatment the guide's search dropdown already has, so both lists
-   scroll on a quiet, theme-matched scrollbar. */
 .dropdown { scrollbar-width: thin; scrollbar-color: var(--panel-edge) transparent; }
 .dropdown::-webkit-scrollbar { width: 6px; }
 .dropdown::-webkit-scrollbar-track { background: transparent; }
 .dropdown::-webkit-scrollbar-thumb {
-  background: var(--panel-edge);
-  border-radius: var(--radius-pill);
-  transition: background var(--duration-fast) var(--ease);
+background: var(--panel-edge);
+border-radius: var(--radius-pill);
+transition: background var(--duration-fast) var(--ease);
 }
 .dropdown::-webkit-scrollbar-thumb:hover { background: var(--gold); }
-/* An active drag on the list lifts the thumb one more step to the muted tone — the same base/hover/active signal the themed document scrollbar already holds, so grabbing the match list reads as the same quiet three-stage lift everywhere. */
 .dropdown::-webkit-scrollbar-thumb:active { background: var(--text-mute); }
 @keyframes dropdownIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
+from { opacity: 0; transform: translateY(-4px); }
+to   { opacity: 1; transform: translateY(0); }
 }
 .dropdown:empty { display: none; }
 .dropdown .opt {
-  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2);
-  padding: var(--space-3); cursor: pointer; /* option row padding rides the shared 12px step instead of a free 10/14px pair, so the match-list rhythm holds to one source with every other control */
-  min-height: var(--control-height); /* a row you can hit with a thumb, in step with the guide's options */
-  /* The gold ruler and row wash now glide in on the shared fast curve instead of snapping on, matching the easing every other arena control already uses. */
-  transition: background var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2);
+padding: var(--space-3); cursor: pointer;
+min-height: var(--control-height);
+transition: background var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
 }
 .dropdown .opt:hover, .dropdown .opt.active {
-  background: var(--panel-soft); /* one step above the dropdown's own fill, so the hover lift reads against the panel instead of disappearing into it */
-  box-shadow: inset 3px 0 0 var(--gold);
+background: var(--panel-soft);
+box-shadow: inset 3px 0 0 var(--gold);
 }
 .dropdown .opt.active .who { color: var(--gold-bright); }
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
-/* The faction tag rides the shared radius and spacing tokens instead of free
-    values — the hairline tier the scrollbar thumbs already draw and the first
-    spacing step the clear-search affordance already spaces on, so the match
-    list's chrome stays single-sourced with the rest of the sheet. */
-.dropdown .faction-tag { background: var(--gold-soft); color: var(--bg); border-radius: var(--radius-hair); padding: 0 var(--space-1); margin-left: var(--space-1); font-size: .68rem; letter-spacing: .02em; } /* the tag's text rides the --bg token instead of a frozen brown hex, so the deepest arena surface carries the faction label on the gold-soft chip — same single-source rule the selection wash and floater rim already follow */
-.dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: calc(-1 * var(--focus-width)); /* the inner ring's offset rides the shared focus-width token instead of a free -2px, the same single-source rule the guide's match list already holds */ }
-
+.dropdown .faction-tag { background: var(--gold-soft); color: var(--bg); border-radius: var(--radius-hair); padding: 0 var(--space-1); margin-left: var(--space-1); font-size: .68rem; letter-spacing: .02em; }
+.dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: calc(-1 * var(--focus-width));  }
 .empty-hint {
-  margin-top: 110px; text-align: center; color: var(--quiet);
-  font-size: 1.1rem; font-style: italic;
+margin-top: 110px; text-align: center; color: var(--quiet);
+font-size: 1.1rem; font-style: italic;
 }
 .empty-hint .shortcut-hint {
-  display: block; font-size: 0.78rem; font-style: normal; color: var(--gold-soft); margin-top: var(--space-1); letter-spacing: 0.02em; /* the gap rides the shared spacing scale instead of a free 4px — identical value, single source */
+display: block; font-size: 0.78rem; font-style: normal; color: var(--gold-soft); margin-top: var(--space-1); letter-spacing: 0.02em;
 }
-
-/* ── Fighter card ── */
 .card {
-  /* The card's gap below the search box rides the shared spacing scale
-     instead of a free 14px, keeping one source with the rest of the sheet. */
-  margin-top: var(--space-4);
-  background: var(--panel);
-  border: var(--hairline) solid var(--panel-edge); /* the card's stroke rides the shared --hairline token instead of a free 1px literal, the same single-source rule the .searchbox, .dropdown and .search-clear rules above already follow */
-  border-radius: var(--radius-xl);
-  padding: var(--space-4);
-  text-align: center;
-  /* A faint warm inner rim keeps the card from flattening into the arena,
-     giving it a shallow inset presence even before it is hovered or selected. */
-  box-shadow: inset 0 0 0 1px rgba(201,162,39,.18), 0 4px 16px rgba(0,0,0,.35);
-  transition: border-color var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease), filter var(--duration-slow) var(--ease), transform var(--duration) var(--ease), border-radius var(--duration) var(--ease);
-  animation: cardIn var(--duration-slow) var(--ease-emphasized); /* matches the tape-fill settle so the card lands in the same curve the stat bars do */
-  cursor: pointer;
-  touch-action: manipulation; /* the fighter card answers to a thumb immediately — the same 300ms double-tap-zoom suppression the guide CTA, clear button and floater already ride, so the arena holds one touch source */
+margin-top: var(--space-4);
+background: var(--panel);
+border: var(--hairline) solid var(--panel-edge);
+border-radius: var(--radius-xl);
+padding: var(--space-4);
+text-align: center;
+box-shadow: inset 0 0 0 1px rgba(201,162,39,.18), 0 4px 16px rgba(0,0,0,.35);
+transition: border-color var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease), filter var(--duration-slow) var(--ease), transform var(--duration) var(--ease), border-radius var(--duration) var(--ease);
+animation: cardIn var(--duration-slow) var(--ease-emphasized);
+cursor: pointer;
+touch-action: manipulation;
 }
 .card:active { transform: translateY(0); }
 .card:hover {
-  border-color: var(--gold);
-  box-shadow: inset 0 0 0 1px rgba(201,162,39,.3), inset 0 0 22px 2px rgba(201,162,39,.08), 0 6px 24px rgba(201,162,39,.18);
-  transform: translateY(-2px) scale(1.015);
+border-color: var(--gold);
+box-shadow: inset 0 0 0 1px rgba(201,162,39,.3), inset 0 0 22px 2px rgba(201,162,39,.08), 0 6px 24px rgba(201,162,39,.18);
+transform: translateY(-2px) scale(1.015);
 }
-/* A faint warm rim marks the warrior already standing in the ring — visible
-   across all states except victory/defeat, which carry their own treatment */
 .card.selected:not(.victorious):not(.defeated) {
-  border-color: rgba(201,162,39,.55);
-  box-shadow: inset 0 0 0 1px rgba(201,162,39,.25), inset 0 0 18px 2px rgba(201,162,39,.1), 0 4px 14px rgba(201,162,39,.12);
-  transform: none;
+border-color: rgba(201,162,39,.55);
+box-shadow: inset 0 0 0 1px rgba(201,162,39,.25), inset 0 0 18px 2px rgba(201,162,39,.1), 0 4px 14px rgba(201,162,39,.12);
+transform: none;
 }
 @keyframes cardIn { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes selectPulse { 0% { box-shadow: inset 0 0 0 2px rgba(201,162,39,.6), inset 0 0 18px 2px rgba(201,162,39,.25), 0 4px 14px rgba(201,162,39,.2); } 100% { box-shadow: inset 0 0 0 1px rgba(201,162,39,.25), inset 0 0 18px 2px rgba(201,162,39,.1), 0 4px 14px rgba(201,162,39,.12); } }
-/* Keyboard users land on a card before clicking — a warm gold ring makes
-   their position obvious even while mouse-hover still dominates on pointer devices. */
 .card:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
-
 .portrait-wrap { position: relative; display: block; overflow: hidden; border-radius: var(--radius-xl); }
 .portrait {
-  width: auto;
-  max-width: min(100%, 400px);
-  margin: 0 auto;
-  height: auto;
-  max-height: 82vh;
-  object-fit: contain; /* show the whole picture, never crop */
-  border-radius: var(--radius-xl);
-  border: 2px solid var(--panel-edge);
-  background: radial-gradient(circle at 50% 38%, #241d16 0%, #171310 75%);
-  display: block;
-  padding: 5px;
-  transition: filter var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease);
-  pointer-events: none;
+width: auto;
+max-width: min(100%, 400px);
+margin: 0 auto;
+height: auto;
+max-height: 82vh;
+object-fit: contain;
+border-radius: var(--radius-xl);
+border: 2px solid var(--panel-edge);
+background: radial-gradient(circle at 50% 38%, #241d16 0%, #171310 75%);
+display: block;
+padding: 5px;
+transition: filter var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease);
+pointer-events: none;
 }
 .badge {
-  position: absolute; top: 8px; left: 50%;
-  transform: translateX(-50%) scale(1);
-  font-size: .72rem; letter-spacing: .12em;
-  /* The badge's horizontal pad rides the shared 12px spacing step instead of a
-     free 12px, so a scale refresh reaches the verdict badges like every other
-     arena control. */
-  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
-  transition: transform var(--duration-slow) var(--ease-emphasized), opacity var(--duration-slow) var(--ease);
+position: absolute; top: 8px; left: 50%;
+transform: translateX(-50%) scale(1);
+font-size: .72rem; letter-spacing: .12em;
+padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+transition: transform var(--duration-slow) var(--ease-emphasized), opacity var(--duration-slow) var(--ease);
 }
-.badge.win { background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep)); color: var(--bg); /* the gradient's lower stop and the badge text now ride the shared --gold-deep and --bg tokens instead of the two frozen hexes, the same single-source rule the glow above already holds */ box-shadow: 0 2px 10px color-mix(in srgb, var(--gold) 50%, transparent); /* the win badge's gold glow rides the shared --gold token through color-mix instead of a frozen off-palette rgba, the same single-source rule the floater rim and selection wash already hold */ }
-.badge.loss { background: color-mix(in srgb, var(--ember) 30%, var(--bg)); color: #d9a08d; border: 1px solid color-mix(in srgb, var(--ember) 45%, var(--bg)); /* the loss badge's wine fill and rim ride the shared --ember alert token through color-mix instead of two frozen hexes, the same single-source rule the win badge already holds */ }
-
+.badge.win { background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep)); color: var(--bg);  box-shadow: 0 2px 10px color-mix(in srgb, var(--gold) 50%, transparent);  }
+.badge.loss { background: color-mix(in srgb, var(--ember) 30%, var(--bg)); color: #d9a08d; border: 1px solid color-mix(in srgb, var(--ember) 45%, var(--bg));  }
 .fname { margin: var(--space-3) 0 2px; font-size: 1.3rem; color: var(--gold-bright); letter-spacing: .06em; text-wrap: balance; }
-/* The card's inner gaps ride the shared spacing scale instead of free
-   literals, so a scale refresh reaches the fighter card like every other
-   arena control — one source for the card's internal rhythm. */
 .fmeta { margin: 0 0 var(--space-2); color: var(--quiet); font-size: .85rem; font-style: italic; }
 .akas {
-  margin: 0;
-  font-size: .75rem;
-  color: var(--quiet);
-  /* The lift above the hairline rule rides the shared first spacing step
-     instead of a free 4px, so the alias line's rhythm stays single-sourced
-     with the .fmeta and powerline gaps above — one scale for the card. */
-  padding-top: var(--space-1);
-  /* A hairline rule sets the aliases apart from the species/faction meta —
-     the same visual language as the powerline below, keeping the card
-     internally structured without needing an extra wrapper element. */
-  border-top: 1px solid var(--panel-edge);
+margin: 0;
+font-size: .75rem;
+color: var(--quiet);
+padding-top: var(--space-1);
+border-top: 1px solid var(--panel-edge);
 }
 .akas::first-letter { text-transform: uppercase; }
-.blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic; /* The blurb's leading rides the shared --leading-tight step instead of a free 1.5, so a type refresh re-tunes the fighter-card captions beside the body and mono leading — one source. */ line-height: var(--leading-tight); min-height: 2.4em; }
-
+.blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic;  line-height: var(--leading-tight); min-height: 2.4em; }
 .powerline {
-  margin: 0; padding-top: var(--space-3); border-top: var(--hairline) solid color-mix(in srgb, currentColor 30%, transparent); /* the rule's stroke and inset now ride the shared --hairline / --space-3 tokens instead of a free 1px/10px, the same single-source rule the .searchbox input and .matchlist strokes above already hold */
-  display: flex; justify-content: space-between; align-items: baseline;
-  font-size: .8rem;
+margin: 0; padding-top: var(--space-3); border-top: var(--hairline) solid color-mix(in srgb, currentColor 30%, transparent);
+display: flex; justify-content: space-between; align-items: baseline;
+font-size: .8rem;
 }
 .powerline .powerlabel { color: var(--quiet); font-style: italic; }
-.powerline .powernum { color: var(--gold-bright); font-size: 1.05rem; /* The power figure sits in tabular numerals like the tape figures above, so a number that changes after a duel (the ⚡ re-tune) keeps identical digit widths and never nudges the card's right edge sideways. */ font-variant-numeric: tabular-nums; }
-
-/* ── Card verdict states ── */
-.card.defeated { filter: saturate(.3) brightness(.62); transform: scale(.985); /* the defeated card's dimmed stroke mixes the arena's own --blood token into its panel edge instead of a frozen #5a2a22 hex, so a blood or border refresh re-tints the verdict border the same way the .arena frame's --panel-edge already does */ border-color: color-mix(in srgb, var(--blood) 50%, var(--panel-edge)); }
+.powerline .powernum { color: var(--gold-bright); font-size: 1.05rem;  font-variant-numeric: tabular-nums; }
+.card.defeated { filter: saturate(.3) brightness(.62); transform: scale(.985);  border-color: color-mix(in srgb, var(--blood) 50%, var(--panel-edge)); }
 .card.defeated .fname { color: #b06a5a; }
-.card.victorious { /* the champion's glow rides the shared --gold accent through color-mix instead of the frozen rgba(201,162,39,.35) that duplicates it, so a gold refresh reaches the victorious card's halo beside the --gold-wash and every other derived wash the sheet already holds */ border-color: var(--gold); box-shadow: 0 0 42px color-mix(in srgb, var(--gold) 35%, transparent); }
+.card.victorious {  border-color: var(--gold); box-shadow: 0 0 42px color-mix(in srgb, var(--gold) 35%, transparent); }
 .card.victorious .portrait { transform: scale(1.03); }
-
-/* ── Center column: the tale of the tape ── */
 .center {
-  display: flex; flex-direction: column; align-items: stretch;
-  /* The center column's gap and top offset ride the shared spacing scale
-     instead of free 14/46px literals, keeping one source with the rest of
-     the sheet when the scale is refreshed. */
-  gap: var(--space-4);
-  padding-top: var(--space-7);
+display: flex; flex-direction: column; align-items: stretch;
+gap: var(--space-4);
+padding-top: var(--space-7);
 }
 .tape-label {
-  margin: 0; text-align: center;
-  color: var(--quiet); font-style: italic; font-size: .92rem;
+margin: 0; text-align: center;
+color: var(--quiet); font-style: italic; font-size: .92rem;
 }
 .tape-label::after {
-  content: ""; display: block; margin: var(--space-2) auto 0; width: 46px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+content: ""; display: block; margin: var(--space-2) auto 0; width: 46px; height: 1px;
+background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
-
 .tape { display: grid; gap: var(--space-2); transition: max-height var(--duration-slow) var(--ease), opacity var(--duration-slow) var(--ease); overflow: hidden; }
 .tape.collapsed { max-height: 0 !important; opacity: 0; pointer-events: none; }
 .tape-row {
-  display: grid;
-  grid-template-columns: 42px 1fr 92px 1fr 42px;
-  align-items: center; gap: var(--space-2);
-  font-size: .82rem;
-  /* the hover/focus washes on stat rows already exist but snap in — giving the
-     background its own short fade makes them read as the rest of the arena,
-     which eases every state change on the shared fast curve. */
-  transition: background-color var(--duration-fast) var(--ease), border-radius var(--duration-fast) var(--ease);
-  border-radius: var(--radius-sm);
+display: grid;
+grid-template-columns: 42px 1fr 92px 1fr 42px;
+align-items: center; gap: var(--space-2);
+font-size: .82rem;
+transition: background-color var(--duration-fast) var(--ease), border-radius var(--duration-fast) var(--ease);
+border-radius: var(--radius-sm);
 }
 .tape-row .tv { color: var(--parchment); font-variant-numeric: tabular-nums; transition: color var(--duration-slow) var(--ease); }
 .tape-row .tv.left { text-align: left; }
@@ -393,12 +283,9 @@ h1 {
 .tape-row .tbar { height: 6px; background: var(--bar-track); border-radius: var(--radius-md); overflow: hidden; display: flex; }
 .tape-row .tbar.left { justify-content: flex-end; }
 .tape-row .tfill { display: block; height: 100%; width: 0; border-radius: var(--radius-md);
-  background: linear-gradient(90deg, #8a6d1f, var(--gold-bright));
-  /* The tape fill's inner glow rides the --gold-bright token through color-mix
-     instead of a frozen hex that duplicates it, so a gold refresh re-tints the
-     glow beside the gradient above the same way the shared floor's washes already do. */
-  box-shadow: inset 0 1px 4px color-mix(in srgb, var(--gold-bright) 35%, transparent);
-  transition: width var(--duration-slow) var(--ease-emphasized), background var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease);
+background: linear-gradient(90deg, #8a6d1f, var(--gold-bright));
+box-shadow: inset 0 1px 4px color-mix(in srgb, var(--gold-bright) 35%, transparent);
+transition: width var(--duration-slow) var(--ease-emphasized), background var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease);
 }
 .tape-row .tbar.left .tfill { background: linear-gradient(270deg, #8a6d1f, var(--gold-bright)); }
 .tape-row .tlabel { text-align: center; color: var(--quiet); font-size: .78rem; line-height: 1.25; text-wrap: pretty; }
@@ -409,17 +296,15 @@ h1 {
 .tape-row.lead-a .tbar.left .tfill, .tape-row.lead-b .tbar.right .tfill { background: linear-gradient(270deg, #a5811a, var(--gold-bright)); }
 .tape-row.is-power .tlabel { color: var(--gold); font-style: italic; }
 .tape-row.is-power .tv { font-size: .95rem; }
-/* A tip that appears when a tape row is focused, so keyboard users can read
-   which side of the row leads — complementing the colour-only visual cue. */
 .tape-tip {
-  display: none;
-  grid-column: 1 / -1;
-  padding: 6px 8px;
-  margin-top: 2px;
-  border-radius: var(--radius-md);
-  background: var(--panel-soft);
-  font-size: .78rem;
-  color: var(--quiet);
+display: none;
+grid-column: 1 / -1;
+padding: 6px 8px;
+margin-top: 2px;
+border-radius: var(--radius-md);
+background: var(--panel-soft);
+font-size: .78rem;
+color: var(--quiet);
 }
 .tape-tip.lead-a { border-left: 3px solid var(--gold-bright); color: var(--parchment); }
 .tape-tip.lead-b { border-right: 3px solid var(--gold-bright); color: var(--parchment); }
@@ -428,240 +313,183 @@ h1 {
 .tape-tip .tl { text-align: right; }
 .tape-tip .thint { display: block; margin-top: 4px; font-size: 0.72em; opacity: 0.65; letter-spacing: 0.02em; }
 .tape-row:focus-within > .tape-tip, .tape-row:focus > .tape-tip { display: block; }
-/* Subtle hover lift on focusable tape rows signals interactivity — the row
-   brightens slightly and gains a hairline highlight so keyboard users know
-   each stat line is reachable by Tab before they reach for Enter. */
-/* The tape-row hover and focus washes ride the shared --gold accent through
-   color-mix instead of the frozen rgba(201,162,39,…) hex that duplicates the
-   token, so a gold refresh reaches the tape's pointer wash the same way the
-   victorious card's halo and every other derived wash in this sheet already
-   follow — the one remaining frozen-gold spot in the tape section. */
 .tape-row:not(.is-power):hover { background: color-mix(in srgb, var(--gold) 4%, transparent); }
 .tape-row:focus-within { background: color-mix(in srgb, var(--gold) 7%, transparent); }
-
-/* ── Resolve button & tools ── */
 .fight-btn {
-  font: inherit;
-  font-size: 1.12rem;
-  font-weight: bold;
-  letter-spacing: .05em;
-  color: #1a1206;
-  background: linear-gradient(180deg, var(--gold-bright), #a5811a);
-  border: none;
-  border-radius: var(--radius-xl);
-  padding: 14px 22px;
-  min-height: var(--control-height);
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 4px 18px rgba(201, 162, 39, .3);
-  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), opacity var(--duration) var(--ease);
+font: inherit;
+font-size: 1.12rem;
+font-weight: bold;
+letter-spacing: .05em;
+color: #1a1206;
+background: linear-gradient(180deg, var(--gold-bright), #a5811a);
+border: none;
+border-radius: var(--radius-xl);
+padding: 14px 22px;
+min-height: var(--control-height);
+cursor: pointer;
+position: relative;
+overflow: hidden;
+box-shadow: 0 4px 18px rgba(201, 162, 39, .3);
+transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), opacity var(--duration) var(--ease);
 }
-/* A shimmer sweeps left→right on hover so the resolve button feels alive. */
 .fight-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%);
-  background-size: 220% 100%; background-position: 110% 0; transition: background-position var(--duration-slow) var(--ease-emphasized); pointer-events: none; }
+background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%);
+background-size: 220% 100%; background-position: 110% 0; transition: background-position var(--duration-slow) var(--ease-emphasized); pointer-events: none; }
 .fight-btn:hover::after { background-position: -10% 0; }
 .fight-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(201, 162, 39, .45); }
 .fight-btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; transition: opacity var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
 .fight-btn.is-resolving { animation: resolvePulse 1.1s ease-in-out infinite; }
-/* When both warriors are picked and the button flips from disabled to ready,
-   a single golden pulse says "Resolve is waiting" — keyboard users who have
-   just completed their picks get a visual nudge toward the next action.
-   The pulse runs only once so it does not compete with the hover shimmer. */
 @keyframes readyPulse {
-  0%, 100% { box-shadow: 0 4px 18px rgba(201, 162, 39, .3); }
-  50% { box-shadow: 0 4px 32px rgba(201, 162, 39, .75), 0 0 0 4px rgba(201, 162, 39, .18); }
+0%, 100% { box-shadow: 0 4px 18px rgba(201, 162, 39, .3); }
+50% { box-shadow: 0 4px 32px rgba(201, 162, 39, .75), 0 0 0 4px rgba(201, 162, 39, .18); }
 }
 .fight-btn.is-ready { animation: readyPulse 1.6s var(--ease-emphasized) 1; }
-/* The always-visible hint under the Resolve button: a quiet, centred line
-   that says what the duel is waiting for for readers who never hover. */
 .fight-hint {
-  margin: var(--sp-2) 0 0;
-  text-align: center;
-  font-size: .82rem;
-  color: var(--quiet); /* the hint's tone rides the arena's own --quiet muted token instead of the frozen rgba fallback it once carried, so a palette refresh reaches the waiting-for-pick line the way it reaches every other muted line in this sheet — the same single-source rule this sheet already holds */
+margin: var(--sp-2) 0 0;
+text-align: center;
+font-size: .82rem;
+color: var(--quiet);
 }
-
 @keyframes resolvePulse {
-  0%, 100% { box-shadow: 0 4px 18px rgba(201, 162, 39, .3); }
-  50% { box-shadow: 0 4px 32px rgba(201, 162, 39, .75); }
+0%, 100% { box-shadow: 0 4px 18px rgba(201, 162, 39, .3); }
+50% { box-shadow: 0 4px 32px rgba(201, 162, 39, .75); }
 }
-
-/* "Duel settled" confirmation banner — gives immediate visual feedback that the
-   resolve completed before the reader's eyes reach the detailed verdict below. */
 .verdict-settled {
-  margin: 0;
-  text-align: center;
-  font-size: .78rem;
-  letter-spacing: .1em;
-  color: var(--win);
-  text-transform: uppercase;
-  padding: var(--space-1) 0 6px;
+margin: 0;
+text-align: center;
+font-size: .78rem;
+letter-spacing: .1em;
+color: var(--win);
+text-transform: uppercase;
+padding: var(--space-1) 0 6px;
 }
 .verdict-settled[hidden] { display: none; }
-
 .tools { display: flex; gap: var(--space-2); justify-content: center; }
 .ghost-btn {
-  font: inherit; font-size: .85rem;
-  color: var(--parchment);
-  background: transparent;
-  border: var(--hairline) solid var(--panel-edge); /* the ghost button's stroke rides the shared --hairline token instead of a free 1px, the same single-source rule the .searchbox, .dropdown, .card and .search-clear borders above already follow */
-  border-radius: var(--radius-lg);
-  padding: var(--space-2) 13px;
-  min-height: var(--control-height);
-  cursor: pointer;
-  transition:
-    border-color var(--duration) var(--ease),
-    color var(--duration) var(--ease),
-    background-color var(--duration) var(--ease);
+font: inherit; font-size: .85rem;
+color: var(--parchment);
+background: transparent;
+border: var(--hairline) solid var(--panel-edge);
+border-radius: var(--radius-lg);
+padding: var(--space-2) 13px;
+min-height: var(--control-height);
+cursor: pointer;
+transition:
+border-color var(--duration) var(--ease),
+color var(--duration) var(--ease),
+background-color var(--duration) var(--ease);
 }
 .ghost-btn:hover {
-  color: var(--gold-bright);
-  border-color: var(--gold);
-  background-color: var(--gold-wash);
+color: var(--gold-bright);
+border-color: var(--gold);
+background-color: var(--gold-wash);
 }
-/* A ghost button settles one step on press — the grab reads as a deeper gold
-   wash (one step up the wash strength from hover) plus the same micro-press
-   the resolve button already carries, so the press step holds to the shared
-   motion and accent sources instead of a free value. */
 .ghost-btn:active:not(:disabled) {
-  color: var(--gold-bright);
-  border-color: var(--gold-bright);
-  background-color: color-mix(in srgb, var(--gold) 18%, transparent);
-  transform: translateY(var(--sp-0));
+color: var(--gold-bright);
+border-color: var(--gold-bright);
+background-color: color-mix(in srgb, var(--gold) 18%, transparent);
+transform: translateY(var(--sp-0));
 }
-
-/* The copy-link button: a chain drawn with two slanted bars, so it reads
-   as "share this" without needing an icon asset. */
 #copy-btn::before {
-  content: "";
-  display: inline-block;
-  width: 10px; height: 10px;
-  margin-right: var(--space-2);
-  border: 2px solid currentColor;
-  border-radius: var(--radius-sm);
-  transform: rotate(45deg);
-  opacity: .85;
+content: "";
+display: inline-block;
+width: 10px; height: 10px;
+margin-right: var(--space-2);
+border: 2px solid currentColor;
+border-radius: var(--radius-sm);
+transform: rotate(45deg);
+opacity: .85;
 }
 #copy-btn[aria-label="Copied!"] { border-color: var(--win); color: var(--win); }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset);
+outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset);
 }
-/* In forced-colors mode the gold ring would flatten: fall back to the OS Highlight color. */
 @media (forced-colors: active) {
-  .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible { outline-color: Highlight; }
+.ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible { outline-color: Highlight; }
 }
-
 .arena-error {
-  /* The alert panel rides the shared ember accent instead of frozen hex
-     literals, so a palette refresh re-tints the error state alongside every
-     other damage treatment in one source; the stroke and padding steps hold
-     to the hairline and spacing tokens the theme floor already carries. */
-  margin: 0; text-align: center; font-size: .85rem; color: var(--ember);
-  background: color-mix(in srgb, var(--ember) 12%, var(--bg));
-  border: var(--hairline) solid color-mix(in srgb, var(--ember) 35%, var(--border));
-  border-radius: var(--radius-lg);
-  padding: var(--sp-2) var(--sp-3);
+margin: 0; text-align: center; font-size: .85rem; color: var(--ember);
+background: color-mix(in srgb, var(--ember) 12%, var(--bg));
+border: var(--hairline) solid color-mix(in srgb, var(--ember) 35%, var(--border));
+border-radius: var(--radius-lg);
+padding: var(--sp-2) var(--sp-3);
 }
-
-/* ── Verdict ── */
 .verdict {
-  position: sticky;
-  top: var(--space-4);
-  text-align: center;
-  animation: verdictIn .5s ease-out;
+position: sticky;
+top: var(--space-4);
+text-align: center;
+animation: verdictIn .5s ease-out;
 }
 @keyframes verdictIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .verdict h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); line-height: 1.35; }
-
-/* The 10px-tall bar reads as a capsule: pill ends, not the panel corner. */
 .verdict-bar {
-  display: flex; height: 10px; border-radius: var(--radius-pill); overflow: hidden;
-  background: var(--bar-track); border: 1px solid var(--panel-edge);
+display: flex; height: 10px; border-radius: var(--radius-pill); overflow: hidden;
+background: var(--bar-track); border: 1px solid var(--panel-edge);
 }
 .verdict-bar .vfill { display: block; height: 100%; width: 50%; transition: width var(--duration-slow) var(--ease-emphasized); }
 .verdict-bar .vfill.winner { background: linear-gradient(90deg, #8a6d1f, var(--gold-bright)); }
 .verdict-bar .vfill.loser { background: linear-gradient(270deg, #7a2d1f, #a03325); }
-
 .verdict-scores {
-  display: flex; justify-content: space-between; gap: var(--space-2);
-  margin-top: 6px; font-size: .85rem; font-variant-numeric: tabular-nums;
-  color: var(--quiet);
+display: flex; justify-content: space-between; gap: var(--space-2);
+margin-top: 6px; font-size: .85rem; font-variant-numeric: tabular-nums;
+color: var(--quiet);
 }
 .verdict-scores .sw { color: var(--gold-bright); font-weight: 600; }
 .verdict-scores .sl { color: #b06a5a; }
-
 .verdict-margin { margin: var(--space-3) 0 0; font-size: .82rem; font-style: italic; color: var(--quiet); }
 .verdict-why { margin: var(--space-2) 0 0; font-size: .92rem; color: #e0d5bd; font-style: italic; line-height: 1.5; }
-
 .buttons { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
-
-/* Copy-link toast — slides in from the centre, fades away on its own. */
 .copy-toast {
-  position: fixed; left: 50%; bottom: 24px;
-  transform: translateX(-50%) translateY(20px);
-  background: var(--gold-bright); color: #1a1206;
-  font: inherit; font-size: .92rem; font-weight: 700;
-  padding: 10px 18px; border-radius: var(--radius-pill);
-  box-shadow: 0 6px 24px rgba(0,0,0,.5);
-  opacity: 0; pointer-events: none;
-  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
-  z-index: 60;
+position: fixed; left: 50%; bottom: 24px;
+transform: translateX(-50%) translateY(20px);
+background: var(--gold-bright); color: #1a1206;
+font: inherit; font-size: .92rem; font-weight: 700;
+padding: 10px 18px; border-radius: var(--radius-pill);
+box-shadow: 0 6px 24px rgba(0,0,0,.5);
+opacity: 0; pointer-events: none;
+transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
+z-index: 60;
 }
 .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* Arena toast — general transient messages. */
 .arena-toast {
-  position: fixed; left: 50%; bottom: 24px;
-  transform: translateX(-50%) translateY(20px);
-  background: var(--gold-bright); color: #1a1206;
-  font: inherit; font-size: .92rem; font-weight: 700;
-  padding: 10px 18px; border-radius: var(--radius-pill);
-  box-shadow: 0 6px 24px rgba(0,0,0,.5);
-  opacity: 0; pointer-events: none;
-  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
-  z-index: 60;
+position: fixed; left: 50%; bottom: 24px;
+transform: translateX(-50%) translateY(20px);
+background: var(--gold-bright); color: #1a1206;
+font: inherit; font-size: .92rem; font-weight: 700;
+padding: 10px 18px; border-radius: var(--radius-pill);
+box-shadow: 0 6px 24px rgba(0,0,0,.5);
+opacity: 0; pointer-events: none;
+transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
+z-index: 60;
 }
 .arena-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* ── History ── */
 .history { margin-top: 26px; }
 .history h3 { color: var(--quiet); font-size: 1rem; letter-spacing: .08em; border-bottom: 1px solid var(--panel-edge); padding-bottom: 8px; }
-/* The two chronicle controls sit side by side so the toggle never competes
-   with the infinite-scroll button for the same line of sight. */
 .history-controls { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
 .history ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .history li { font-size: .9rem; color: #cbbfa8; padding: var(--space-2) 12px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); display: flex; justify-content: space-between; gap: 10px; }
 .history .w { color: var(--win); }
 .history li.win:hover { border-color: var(--gold); background: var(--panel-raised); }
 .history .when { color: var(--quiet); font-size: .78rem; white-space: nowrap; }
-
 footer { text-align: center; margin-top: 34px; color: var(--quiet); font-size: .85rem; }
-footer code { color: var(--gold); background: var(--panel-raised); /* The footer token's breathing room rides the shared sub-scale step instead of a free 1px, and its corner lands on the shared xs tier the shared floor already gives inline code — one radius source. */ padding: var(--sp-0) var(--sp-3); border-radius: var(--radius-xs); }
+footer code { color: var(--gold); background: var(--panel-raised);  padding: var(--sp-0) var(--sp-3); border-radius: var(--radius-xs); }
 .quiet { color: var(--quiet); }
 .disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #5d5344; line-height: 1.5; }
-
-/* ── Responsive ── */
 @media (max-width: 900px) {
-  .arena { grid-template-columns: 1fr; }
-  .center { order: 3; padding-top: 0; }
-  .verdict { position: static; }
-  .fighter:first-child { order: 1; }
-  .fighter:last-of-type { order: 2; }
-  .empty-hint { margin-top: 20px; }
-  .portrait { max-width: min(100%, 420px); max-height: min(44vh, 300px); }
-  .tape-row { grid-template-columns: 38px 1fr 78px 1fr 38px; }
+.arena { grid-template-columns: 1fr; }
+.center { order: 3; padding-top: 0; }
+.verdict { position: static; }
+.fighter:first-child { order: 1; }
+.fighter:last-of-type { order: 2; }
+.empty-hint { margin-top: 20px; }
+.portrait { max-width: min(100%, 420px); max-height: min(44vh, 300px); }
+.tape-row { grid-template-columns: 38px 1fr 78px 1fr 38px; }
 }
-
-/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+* { animation: none !important; transition: none !important; }
 }
-
-/* ── Canon-duel notes, famous duels, panels (appended) ── */
 .famous { margin: 0; text-align: center; font-size: .76rem; color: #5d5344; line-height: 1.9; }
-.famous a { color: var(--quiet); text-decoration: none; border-bottom: var(--hairline) dotted var(--panel-edge); } /* the note link's dotted stroke rides the shared --hairline and --panel-edge tokens instead of a free 1px and a frozen hex, the same single-source rule the arena's CTA border already follows */
+.famous a { color: var(--quiet); text-decoration: none; border-bottom: var(--hairline) dotted var(--panel-edge); }
 .famous a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 .verdict-canon-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid #241d16; }
 .verdict-canon { margin: 0; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.55; }
@@ -672,7 +500,6 @@ details.block summary::marker { color: var(--gold); }
 details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }
 details.block summary:hover { color: var(--gold-bright); }
 details.block[open] summary { margin-bottom: 8px; }
-/* A disclosure's small print re-rides the sheet's own tokens instead of a frozen hex and a free leading: the tone is the parchment pulled 80% toward the panel (the mix lands within a step of the hex it replaces) and the leading is the shared --leading-base the arena body already rides, so a palette or type refresh reaches this note the way it reaches the rest of the sheet — one source, no new token. */
 details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 80%, var(--panel)); line-height: var(--leading-base); margin: var(--space-2) 0; }
 .rank-list { list-style: none; margin: var(--space-2) 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 3px 22px; counter-reset: rank; }
 .rank-list li { font-size: .88rem; counter-increment: rank; }
@@ -683,454 +510,365 @@ details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 
 .rank-cap { margin: 10px 0 0; }
 .history li { padding: 0; display: flex; align-items: stretch; gap: 6px; }
 .history button.hist-row { flex: 1 1 auto; }
-.history button.hist-copy { all: unset; box-sizing: border-box; flex: 0 0 auto; cursor: pointer; padding: 0 10px; display: flex; align-items: center; border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); background: var(--panel); color: var(--quiet); font-size: .85rem; } /* the row's share door: copy a permalink for THIS past matchup without replaying it first — rides the same token-based treatment the other arena controls hold */
+.history button.hist-copy { all: unset; box-sizing: border-box; flex: 0 0 auto; cursor: pointer; padding: 0 10px; display: flex; align-items: center; border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); background: var(--panel); color: var(--quiet); font-size: .85rem; }
 .history button.hist-copy:hover { border-color: var(--gold); background: var(--panel-raised); color: #cbbfa8; }
 .history button.hist-copy:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 .history button.hist-copy:disabled { opacity: .55; cursor: default; }
-.history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3); /* the row's horizontal pad rides the shared 12px step instead of a free literal — one source down to the sub-scale, the same rule the card paddings already hold */ border-radius: var(--radius-lg); font: inherit; }
+.history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3);  border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: var(--panel-raised); }
-.history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); } /* the keyboard ring rides the shared gold-bright / --space-1 step every other arena control already holds — the same single-source rule the .floater:focus-visible and .search-clear:focus-visible treatments follow */
-
-/* ── House rules panel ────────────────────────────────────────────────────── */
+.history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 .house-rules {
-  margin: var(--space-4) auto 8px;
-  max-width: 860px;
-  background: linear-gradient(180deg, #14100c 0%, #100d0a 100%);
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-xl);
-  padding: 14px 18px 10px;
+margin: var(--space-4) auto 8px;
+max-width: 860px;
+background: linear-gradient(180deg, #14100c 0%, #100d0a 100%);
+border: 1px solid var(--panel-edge);
+border-radius: var(--radius-xl);
+padding: 14px 18px 10px;
 }
 .house-rules h2 {
-  margin: 0 0 10px;
-  font-size: 1rem;
-  color: var(--gold-bright);
-  letter-spacing: .04em;
+margin: 0 0 10px;
+font-size: 1rem;
+color: var(--gold-bright);
+letter-spacing: .04em;
 }
 .house-rules .rules {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-3);
+list-style: none;
+margin: 0;
+padding: 0;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: var(--space-3);
 }
 .house-rules .rules li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  background: var(--panel);
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-lg);
+display: flex;
+gap: 10px;
+align-items: flex-start;
+padding: 10px 12px;
+background: var(--panel);
+border: 1px solid var(--panel-edge);
+border-radius: var(--radius-lg);
 }
 .house-rules .rule-n {
-  flex: 0 0 28px;
-  font-size: .75rem;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: .06em;
-  margin-top: 2px;
+flex: 0 0 28px;
+font-size: .75rem;
+font-weight: 700;
+color: var(--gold);
+letter-spacing: .06em;
+margin-top: 2px;
 }
 .house-rules h3 {
-  margin: 0 0 4px;
-  font-size: .85rem;
-  color: var(--parchment);
+margin: 0 0 4px;
+font-size: .85rem;
+color: var(--parchment);
 }
 .house-rules p {
-  margin: 0;
-  font-size: .78rem;
-  color: #cbbfa8;
-  line-height: 1.5;
+margin: 0;
+font-size: .78rem;
+color: #cbbfa8;
+line-height: 1.5;
 }
-
-/* ── Worked example panel ─────────────────────────────────────────────────── */
 .worked-example {
-  margin: var(--space-4) auto 8px;
-  max-width: 860px;
-  background: linear-gradient(180deg, #18120d 0%, #100d0a 100%);
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-xl);
-  padding: 14px 18px 12px;
+margin: var(--space-4) auto 8px;
+max-width: 860px;
+background: linear-gradient(180deg, #18120d 0%, #100d0a 100%);
+border: 1px solid var(--panel-edge);
+border-radius: var(--radius-xl);
+padding: 14px 18px 12px;
 }
 .worked-example h2 {
-  margin: 0 0 10px;
-  font-size: 1rem;
-  color: var(--gold-bright);
-  letter-spacing: .04em;
+margin: 0 0 10px;
+font-size: 1rem;
+color: var(--gold-bright);
+letter-spacing: .04em;
 }
 .example-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
-  margin-bottom: 10px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 14px;
+margin-bottom: 10px;
 }
 .example-col {
-  background: var(--panel);
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3) 14px;
-  min-height: var(--control-height);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: var(--control-height);
+background: var(--panel);
+border: 1px solid var(--panel-edge);
+border-radius: var(--radius-lg);
+padding: var(--space-3) 14px;
+min-height: var(--control-height);
+display: flex;
+flex-direction: column;
+justify-content: center;
+min-height: var(--control-height);
 }
 .example-col h3 {
-  margin: 0 0 6px;
-  font-size: .85rem;
-  color: var(--gold);
-  letter-spacing: .02em;
+margin: 0 0 6px;
+font-size: .85rem;
+color: var(--gold);
+letter-spacing: .02em;
 }
 .example-col p {
-  margin: 0;
-  font-size: .8rem;
-  color: #cbbfa8;
-  line-height: 1.55;
+margin: 0;
+font-size: .8rem;
+color: #cbbfa8;
+line-height: 1.55;
 }
 .example-note {
-  margin: 6px 0 10px;
-  font-size: .82rem;
-  color: var(--quiet);
-  font-style: italic;
-  text-align: center;
+margin: 6px 0 10px;
+font-size: .82rem;
+color: var(--quiet);
+font-style: italic;
+text-align: center;
 }
 .example-note em { color: var(--parchment); }
 .example-cta {
-  text-align: center;
-  margin: var(--space-1) 0 0;
+text-align: center;
+margin: var(--space-1) 0 0;
 }
 .example-cta .famous-link {
-  font-size: .85rem;
-  color: var(--gold);
-  text-decoration: none;
-  border-bottom: 1px dotted #6d5a2a;
-  padding-bottom: 1px;
+font-size: .85rem;
+color: var(--gold);
+text-decoration: none;
+border-bottom: 1px dotted #6d5a2a;
+padding-bottom: 1px;
 }
 .example-cta .famous-link:hover {
-  color: var(--gold-bright);
-  border-bottom-color: var(--gold-bright);
+color: var(--gold-bright);
+border-bottom-color: var(--gold-bright);
 }
-
-/* ============================================================================
-   ARENA — Mobile improvements
-   ============================================================================ */
-
 @media (max-width: 560px) {
-  .page {
-    padding: var(--space-4) var(--space-3) var(--space-6);
-    max-width: 100%;
-  }
-  header {
-    text-align: center;
-    padding-bottom: var(--space-4);
-    margin: var(--space-3) 0 var(--space-4);
-    border-bottom: 1px solid var(--panel-edge);
-  }
-  h1 { font-size: 1.55rem; margin-bottom: 6px; }
-  .tagline { font-size: .92rem; max-width: none; }
-  .guide-cta { margin-top: var(--space-4); }
-  .guide-cta a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: var(--space-2) var(--space-4);
-    font-size: .9rem;
-    background: var(--panel);
-    border: 1px solid var(--panel-edge);
-    border-radius: var(--radius-lg);
-    color: var(--gold);
-  }
-  .guide-cta a:hover { background: var(--panel-raised); color: var(--gold-bright); }
-
-  .house-rules,
-  .worked-example {
-    margin: var(--space-3) 0;
-    padding: var(--space-3) var(--space-3) 10px;
-    border-radius: var(--radius-lg);
-  }
-  .house-rules h2,
-  .worked-example h2 { font-size: .95rem; }
-  .house-rules .rules { grid-template-columns: 1fr; gap: var(--space-2); }
-  .house-rules .rules li { padding: var(--space-2) 10px; }
-  .house-rules .rule-n { flex: 0 0 24px; font-size: .7rem; }
-  .house-rules h3 { font-size: .82rem; }
-  .house-rules p { font-size: .78rem; }
-  .example-grid { grid-template-columns: 1fr; gap: 10px; }
-  .example-col { padding: 10px 12px; }
-  .example-col h3 { font-size: .82rem; }
-  .example-col p { font-size: .8rem; }
-  .example-note { font-size: .8rem; }
-  .example-cta .famous-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
-
-  .arena {
-    padding: var(--space-3);
-    gap: var(--space-3);
-    border-radius: var(--radius-lg);
-  }
-
-  .fighter { padding: 0; }
-  .searchbox input {
-    font-size: 16px; /* prevent iOS zoom */
-    padding: var(--space-3) 44px var(--space-3) var(--space-3);
-  }
-  .search-clear { right: 8px; }
-  .card { padding: var(--space-3); margin-top: var(--space-3); }
-  .portrait { max-width: 100%; max-height: min(38vh, 250px); }
-  .fname { font-size: 1.15rem; }
-  .fmeta { font-size: .82rem; }
-  .blurb { min-height: 0; font-size: .86rem; }
-  .badge { font-size: .7rem; padding: 3px 8px; }
-  .center {
-    order: 3;
-    padding-top: 0;
-    gap: var(--space-3);
-  }
-  .fight-btn { width: 100%; min-height: 48px; }
-  .tools, .buttons { flex-wrap: wrap; }
-  .tools .ghost-btn, .buttons .ghost-btn { flex: 1 1 120px; min-height: 44px; text-align: center; }
-
-  .history { margin-top: var(--space-4); }
-  .history li { font-size: .86rem; }
-  .history button.hist-row { flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: var(--space-2) 10px; }
-  .history .when { margin-left: auto; }
-  .history-controls { flex-wrap: wrap; justify-content: stretch; }
-  .history-controls .ghost-btn { flex: 1 1 auto; min-height: 44px; }
-  .history-clear { min-height: 44px; }
-
-  details.block { padding: var(--space-2) var(--space-3) var(--space-3); }
-  details.block summary { padding: var(--space-2) 0; min-height: 44px; }
-  .rank-list { grid-template-columns: 1fr; gap: 6px; }
-  .rank-list a { display: inline-block; padding: var(--space-1) 0; }
-
-  .tape-row {
-    grid-template-columns: 30px minmax(28px, 1fr) 74px minmax(28px, 1fr) 30px;
-    gap: var(--space-1);
-    font-size: .8rem;
-  }
-  .tape-tip .tw, .tape-tip .tl { display: block; width: 100%; text-align: left; white-space: normal; }
-  .famous { font-size: .8rem; line-height: 2; }
-  .famous a { display: inline-block; padding: 2px 0; }
-  .copy-toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - var(--space-6)); text-align: center; }
-  .disclaimer { font-size: .72rem; padding: 0 var(--space-1); }
+.page {
+padding: var(--space-4) var(--space-3) var(--space-6);
+max-width: 100%;
 }
-
-/* Tablet */
+header {
+text-align: center;
+padding-bottom: var(--space-4);
+margin: var(--space-3) 0 var(--space-4);
+border-bottom: 1px solid var(--panel-edge);
+}
+h1 { font-size: 1.55rem; margin-bottom: 6px; }
+.tagline { font-size: .92rem; max-width: none; }
+.guide-cta { margin-top: var(--space-4); }
+.guide-cta a {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 44px;
+padding: var(--space-2) var(--space-4);
+font-size: .9rem;
+background: var(--panel);
+border: 1px solid var(--panel-edge);
+border-radius: var(--radius-lg);
+color: var(--gold);
+}
+.guide-cta a:hover { background: var(--panel-raised); color: var(--gold-bright); }
+.house-rules,
+.worked-example {
+margin: var(--space-3) 0;
+padding: var(--space-3) var(--space-3) 10px;
+border-radius: var(--radius-lg);
+}
+.house-rules h2,
+.worked-example h2 { font-size: .95rem; }
+.house-rules .rules { grid-template-columns: 1fr; gap: var(--space-2); }
+.house-rules .rules li { padding: var(--space-2) 10px; }
+.house-rules .rule-n { flex: 0 0 24px; font-size: .7rem; }
+.house-rules h3 { font-size: .82rem; }
+.house-rules p { font-size: .78rem; }
+.example-grid { grid-template-columns: 1fr; gap: 10px; }
+.example-col { padding: 10px 12px; }
+.example-col h3 { font-size: .82rem; }
+.example-col p { font-size: .8rem; }
+.example-note { font-size: .8rem; }
+.example-cta .famous-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
+.arena {
+padding: var(--space-3);
+gap: var(--space-3);
+border-radius: var(--radius-lg);
+}
+.fighter { padding: 0; }
+.searchbox input {
+font-size: 16px;
+padding: var(--space-3) 44px var(--space-3) var(--space-3);
+}
+.search-clear { right: 8px; }
+.card { padding: var(--space-3); margin-top: var(--space-3); }
+.portrait { max-width: 100%; max-height: min(38vh, 250px); }
+.fname { font-size: 1.15rem; }
+.fmeta { font-size: .82rem; }
+.blurb { min-height: 0; font-size: .86rem; }
+.badge { font-size: .7rem; padding: 3px 8px; }
+.center {
+order: 3;
+padding-top: 0;
+gap: var(--space-3);
+}
+.fight-btn { width: 100%; min-height: 48px; }
+.tools, .buttons { flex-wrap: wrap; }
+.tools .ghost-btn, .buttons .ghost-btn { flex: 1 1 120px; min-height: 44px; text-align: center; }
+.history { margin-top: var(--space-4); }
+.history li { font-size: .86rem; }
+.history button.hist-row { flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: var(--space-2) 10px; }
+.history .when { margin-left: auto; }
+.history-controls { flex-wrap: wrap; justify-content: stretch; }
+.history-controls .ghost-btn { flex: 1 1 auto; min-height: 44px; }
+.history-clear { min-height: 44px; }
+details.block { padding: var(--space-2) var(--space-3) var(--space-3); }
+details.block summary { padding: var(--space-2) 0; min-height: 44px; }
+.rank-list { grid-template-columns: 1fr; gap: 6px; }
+.rank-list a { display: inline-block; padding: var(--space-1) 0; }
+.tape-row {
+grid-template-columns: 30px minmax(28px, 1fr) 74px minmax(28px, 1fr) 30px;
+gap: var(--space-1);
+font-size: .8rem;
+}
+.tape-tip .tw, .tape-tip .tl { display: block; width: 100%; text-align: left; white-space: normal; }
+.famous { font-size: .8rem; line-height: 2; }
+.famous a { display: inline-block; padding: 2px 0; }
+.copy-toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - var(--space-6)); text-align: center; }
+.disclaimer { font-size: .72rem; padding: 0 var(--space-1); }
+}
 @media (min-width: 561px) and (max-width: 900px) {
-  .page { padding: 20px 16px 40px; }
-  .portrait { max-width: min(100%, 420px); max-height: min(44vh, 300px); }
+.page { padding: 20px 16px 40px; }
+.portrait { max-width: min(100%, 420px); max-height: min(44vh, 300px); }
 }
-
-/* Search dropdown in arena */
 .dropdown {
-  max-height: 50vh;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--panel-edge) transparent;
+max-height: 50vh;
+overflow: auto;
+scrollbar-width: thin;
+scrollbar-color: var(--panel-edge) transparent;
 }
 @media (max-width: 480px) {
-  .dropdown { left: 0; right: 0; max-height: 45vh; }
+.dropdown { left: 0; right: 0; max-height: 45vh; }
 }
-
-/* Focus visible for accessibility — the ring width comes from the shared
-   foundation so the arena and the guide stay in step; the ring's gap rides
-   the shared first spacing step the global ring already uses instead of a
-   free 2px, so every focused element keeps one source. */
-*:focus-visible { 
-  outline: var(--focus-width) solid var(--gold-bright); 
-  outline-offset: var(--focus-offset); 
+*:focus-visible {
+outline: var(--focus-width) solid var(--gold-bright);
+outline-offset: var(--focus-offset);
 }
-
-/* Visually hidden picker announcements for assistive technology. */
 .search-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0 0 0 0);
+white-space: nowrap;
+border: 0;
 }
-
-/* The off-screen textarea the clipboard fallback writes into: invisible and
-   unreachable, but still a real element — no inline style attributes. */
 .copy-ghost {
-  position: fixed;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  pointer-events: none;
+position: fixed;
+left: 0;
+top: 0;
+opacity: 0;
+pointer-events: none;
 }
-
-/* Honour prefers-reduced-motion: skip the card entrance and slow transitions. */
 @media (prefers-reduced-motion: reduce) {
-  .card { animation: none; transition: none; }
-  .card.defeated, .card.victorious { transform: none; }
-  .card.victorious .portrait { transform: none; transition: none; }
-  .portrait, .badge { transition: none; }
-  .tape-row .tv, .tape-row .tfill { transition: none; }
-  .verdict { animation: none; }
-  .verdict-bar .vfill { transition: none; }
-  .copy-toast { transition: none; }
-  .fight-btn.is-resolving { animation: none; }
-  /* The match-list dropdown holds the same entrance animation and smooth
-     scroll the guide's #search-drop already quietens under reduced motion,
-     so both sheets share one motion floor. */
-  .dropdown { animation: none; scroll-behavior: auto; }
+.card { animation: none; transition: none; }
+.card.defeated, .card.victorious { transform: none; }
+.card.victorious .portrait { transform: none; transition: none; }
+.portrait, .badge { transition: none; }
+.tape-row .tv, .tape-row .tfill { transition: none; }
+.verdict { animation: none; }
+.verdict-bar .vfill { transition: none; }
+.copy-toast { transition: none; }
+.fight-btn.is-resolving { animation: none; }
+.dropdown { animation: none; scroll-behavior: auto; }
 }
-
-/* Forced-colours (Windows High Contrast): keep panel edges and focus rings
-   visible without relying on colour alone — the arena's gold glow does not
-   survive a flattened palette. */
 @media (forced-colors: active) {
-  .card { border-width: 2px; box-shadow: none; }
-  .arena { border-width: 2px; box-shadow: none; }
-  .searchbox input { border-width: 2px; background: Canvas; }
-  .tape-row .tbar { background: ButtonBorder; }
-  .badge.win { color: HighlightText; background: Highlight; }
-  .badge.loss { color: LinkText; background: Canvas; border-color: LinkText; }
-  .card.victorious { border-color: Highlight; box-shadow: none; }
-  .card.defeated { opacity: .65; border-color: ButtonText; box-shadow: none; }
+.card { border-width: 2px; box-shadow: none; }
+.arena { border-width: 2px; box-shadow: none; }
+.searchbox input { border-width: 2px; background: Canvas; }
+.tape-row .tbar { background: ButtonBorder; }
+.badge.win { color: HighlightText; background: Highlight; }
+.badge.loss { color: LinkText; background: Canvas; border-color: LinkText; }
+.card.victorious { border-color: Highlight; box-shadow: none; }
+.card.defeated { opacity: .65; border-color: ButtonText; box-shadow: none; }
 }
-
-/* Search-match highlighting: paint the typed fragment so the user sees
-   exactly which part of each dropdown name answered their query — names like
-   "Luthien Tinuviel" light up the matching segment as you type. */
 .dropdown mark {
-  background: color-mix(in srgb, var(--gold) 28%, transparent);
-  color: inherit;
-  /* The match highlight rides the shared mark treatment in the theme floor
-     (xs radius, sub-scale padding) instead of its own free 2px/1px
-     literals, so a highlighted name keeps one chrome across every page. */
-  border-radius: var(--r-xs);
-  padding: 0 var(--sp-1);
+background: color-mix(in srgb, var(--gold) 28%, transparent);
+color: inherit;
+border-radius: var(--r-xs);
+padding: 0 var(--sp-1);
 }
-
-/* Honour prefers-contrast: more. The arena's quiet borders and soft glows
-   can wash out under a high-contrast setting, so strengthen the panel edges
-   and focus rings the way the shared foundation and the guide do. */
 @media (prefers-contrast: more) {
-  :root { --panel-edge: #5a4a3a; --quiet: #b0a48c; }
-  .card, .arena, .searchbox input { border-color: var(--panel-edge); }
-  .tape-row .tbar { background: var(--panel-edge); }
-  .guide-cta a, .famous-link { border-bottom-color: currentColor; }
-  *:focus-visible { outline-width: 3px; }
-  .card.victorious { box-shadow: none; border-width: 2px; }
+:root { --panel-edge: #5a4a3a; --quiet: #b0a48c; }
+.card, .arena, .searchbox input { border-color: var(--panel-edge); }
+.tape-row .tbar { background: var(--panel-edge); }
+.guide-cta a, .famous-link { border-bottom-color: currentColor; }
+*:focus-visible { outline-width: 3px; }
+.card.victorious { box-shadow: none; border-width: 2px; }
 }
-
-/* Empty-state shimmer — the arena waits in anticipation, not silence. */
 .empty-hint { animation: promptGlow 3s var(--ease) infinite; }
 @keyframes promptGlow {
-  0%, 100% { color: var(--quiet); text-shadow: none; }
-  50%      { color: var(--gold-bright); text-shadow: 0 0 18px color-mix(in srgb, var(--gold) 25%, transparent); } /* the waiting pulse now rides the arena's own gold tokens, so a palette refresh reaches the shimmer too */
+0%, 100% { color: var(--quiet); text-shadow: none; }
+50%      { color: var(--gold-bright); text-shadow: 0 0 18px color-mix(in srgb, var(--gold) 25%, transparent); }
 }
-
-/* Keyboard-shortcut hint bar at the bottom of the arena. The bottom padding
-   answers to the same safe-area inset the floating next-action button already
-   does, so on notched devices the hint never lands under the home indicator. */
-.kb-hint { text-align: center; margin: var(--space-4) 0; padding-bottom: calc(var(--space-1) + env(safe-area-inset-bottom, 0px)); color: var(--quiet); font-size: calc(var(--base-font-size) * .875); line-height: 1.8; } /* on the shared secondary text scale theme.css uses for code and captions, instead of a hardcoded step off the scale */
-.kb-hint kbd { background: var(--panel); /* The key-cap's strokes ride the shared hairline and focus-width tokens, the same two sources the shared floor's kbd already holds, instead of free 1px/2px literals */ border: var(--hairline) solid var(--panel-edge); border-bottom-width: var(--focus-width); /* keep the shared kbd key-press look the border shorthand would otherwise flatten */ border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); font-family: var(--font-mono); color: var(--parchment); font-size: 0.8rem; }
-
-/* Hide keyboard-only hints on touch devices so they don't clutter mobile screens */
+.kb-hint { text-align: center; margin: var(--space-4) 0; padding-bottom: calc(var(--space-1) + env(safe-area-inset-bottom, 0px)); color: var(--quiet); font-size: calc(var(--base-font-size) * .875); line-height: 1.8; }
+.kb-hint kbd { background: var(--panel);  border: var(--hairline) solid var(--panel-edge); border-bottom-width: var(--focus-width);  border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); font-family: var(--font-mono); color: var(--parchment); font-size: 0.8rem; }
 @media (hover: none) and (pointer: coarse), (max-width: 560px) {
-  .kb-hint, .empty-hint .shortcut-hint { display: none; }
+.kb-hint, .empty-hint .shortcut-hint { display: none; }
 }
-
-/* Floating next-action button — pinned bottom-left so it never overlaps the bottom-right feedback launcher. */
 .floater {
-  position: fixed;
-  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
-  left: var(--space-4);
-  right: auto;
-  z-index: 60;
-  /* The pill's breathing room rides the shared spacing scale (--sp-3/--sp-4)
-     instead of free rem literals, the same single-source rule the position
-     insets above already follow — a scale refresh reaches the button too. */
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--panel);
-  border: var(--hairline) solid var(--panel-edge); /* the pill's stroke rides the shared --hairline token its hover/active steps already follow, instead of a free 1px — one source */
-  border-radius: var(--radius-pill);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) var(--gold-wash); /* the drop shadow rides the sheet's --bg token through color-mix instead of a frozen rgba, like the arena panel above — a palette refresh reaches the floater's shadow too; the gold rim now rides the shared --hairline token beside the gold-wash, the same single-source rule the hover/active press steps already hold */
-  color: var(--parchment);
-  font-size: 0.9rem;
-  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+position: fixed;
+bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+left: var(--space-4);
+right: auto;
+z-index: 60;
+padding: var(--sp-3) var(--sp-4);
+background: var(--panel);
+border: var(--hairline) solid var(--panel-edge);
+border-radius: var(--radius-pill);
+box-shadow: 0 6px 20px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) var(--gold-wash);
+color: var(--parchment);
+font-size: 0.9rem;
+transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
-/* The floater speaks the same lift-and-glow language every other arena button already does — it just lacked the hover side of it. */
-.floater:hover { transform: translateY(-2px); box-shadow: 0 var(--sp-2) 26px color-mix(in srgb, var(--bg) 45%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 28%, transparent); } /* the lifted rim's 1px stroke now rides the shared --hairline token instead of a free literal, the same single-source rule the .floater:active press step below already follows */
-.floater:active { transform: translateY(0); box-shadow: 0 var(--sp-1) 14px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 18%, transparent); } /* lifted and pressed rims ride the gold token through color-mix, the same single-source rule the selection wash and clear button already follow */
-/* The keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .searchbox input:focus-visible already follow. */
+.floater:hover { transform: translateY(-2px); box-shadow: 0 var(--sp-2) 26px color-mix(in srgb, var(--bg) 45%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 28%, transparent); }
+.floater:active { transform: translateY(0); box-shadow: 0 var(--sp-1) 14px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 18%, transparent); }
 .floater:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 @media (max-width: 768px) {
-  .floater {
-    bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
-    left: var(--space-3);
-    max-width: calc(100vw - 165px);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    /* The compact mobile fill rides one step down the shared scale
-       (--sp-2/--sp-3) instead of free rem literals. */
-    padding: var(--sp-2) var(--sp-3);
-    /* The floater answers to a thumb immediately — the same 300ms
-       double-tap-zoom suppression the 600px button group already rides,
-       so the floating action's touch signal holds to the sheet's source. */
-    touch-action: manipulation;
-  }
+.floater {
+bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+left: var(--space-3);
+max-width: calc(100vw - 165px);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+padding: var(--sp-2) var(--sp-3);
+touch-action: manipulation;
 }
-
-/* ---- Touch targets ----
-   A thumb needs more room than a cursor. On a phone the arena's buttons grow
-   to 44px so they can be hit without aiming; the little × in the search box
-   keeps its looks but reaches further. */
+}
 @media (max-width: 600px) {
-  /* The thumb target rides the shared 44px control step single-sourced in
-     theme.css instead of a free 44px, so a control-height refresh reaches
-     the touch overrides the same way it reaches the desktop rules above. */
-  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn, #rematch-btn, #tape-toggle { min-height: var(--control-height); touch-action: manipulation; /* suppress the 300ms double-tap-zoom delay so the fight/swap/copy buttons answer to a thumb immediately */ }
-  .history button.hist-row { min-height: var(--control-height); }
-  .dropdown .opt { min-height: var(--control-height); } /* search rows answer to a thumb too */
-  .search-clear::after { content: ""; position: absolute; inset: calc(var(--space-3) * -1); /* the thumb's hit-area expansion rides the shared spacing scale instead of a free 9px literal, the same single-source rule the desktop hit-area expansion above already follows */ }
+#fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn, #rematch-btn, #tape-toggle { min-height: var(--control-height); touch-action: manipulation;  }
+.history button.hist-row { min-height: var(--control-height); }
+.dropdown .opt { min-height: var(--control-height); }
+.search-clear::after { content: ""; position: absolute; inset: calc(var(--space-3) * -1);  }
 }
-
-/* A text field on a tablet still answers to a thumb, so the inputs grow
-   earlier than the buttons do. */
 @media (max-width: 900px) {
-  .searchbox input {
-    min-height: var(--control-height); /* the shared 44px control step, single-sourced in theme.css */
-    /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
-    font-size: 1rem;
-  }
+.searchbox input {
+min-height: var(--control-height);
+font-size: 1rem;
 }
-
-/* The Eldest cannot be weighed — when Tom Bombadil is drawn, the screen
-   glitches for a breath before his song takes the verdict's place. */
+}
 html.is-glitching body {
-  /* The glitch loop's period rides the shared slow motion step (1.5x its
-     token) instead of a free 0.6s, so a motion re-tune reaches the
-     Tom-Bombadil glitch beside fast/med/slow, one source. */
-  animation: arena-glitch calc(var(--t-slow) * 1.5) steps(1, end) infinite;
+animation: arena-glitch calc(var(--t-slow) * 1.5) steps(1, end) infinite;
 }
 @keyframes arena-glitch {
-  0%   { filter: none; transform: none; }
-  12%  { filter: hue-rotate(120deg) saturate(3); transform: translate(-4px, 2px) skewX(-1.2deg); }
-  24%  { filter: invert(1) hue-rotate(60deg); transform: translate(3px, -2px); }
-  36%  { filter: contrast(2.5) saturate(0.2); transform: translate(-2px, 1px) skewX(0.8deg); }
-  48%  { filter: hue-rotate(-90deg) brightness(1.6); transform: translate(4px, 0); }
-  60%  { filter: invert(0.85); transform: translate(-3px, -1px) skewX(1deg); }
-  72%  { filter: saturate(4) hue-rotate(200deg); transform: translate(2px, 2px); }
-  84%  { filter: contrast(0.6) brightness(1.4); transform: translate(-1px, -2px); }
-  100% { filter: none; transform: none; }
+0%   { filter: none; transform: none; }
+12%  { filter: hue-rotate(120deg) saturate(3); transform: translate(-4px, 2px) skewX(-1.2deg); }
+24%  { filter: invert(1) hue-rotate(60deg); transform: translate(3px, -2px); }
+36%  { filter: contrast(2.5) saturate(0.2); transform: translate(-2px, 1px) skewX(0.8deg); }
+48%  { filter: hue-rotate(-90deg) brightness(1.6); transform: translate(4px, 0); }
+60%  { filter: invert(0.85); transform: translate(-3px, -1px) skewX(1deg); }
+72%  { filter: saturate(4) hue-rotate(200deg); transform: translate(2px, 2px); }
+84%  { filter: contrast(0.6) brightness(1.4); transform: translate(-1px, -2px); }
+100% { filter: none; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.is-glitching body { animation: none; }
-  .empty-hint { animation: none; } /* the waiting shimmer is decorative; reduced-motion users get a static hint */
-  .dropdown, .card { animation: none; } /* entrance settles are decorative too; reduced-motion users see them appear instantly */
-  .dropdown { scroll-behavior: auto; } /* the smooth scroll the match list rides is decorative; reduced-motion users get instant jumps instead */
+html.is-glitching body { animation: none; }
+.empty-hint { animation: none; }
+.dropdown, .card { animation: none; }
+.dropdown { scroll-behavior: auto; }
 }
-
-/* A row in the fight tape takes a low-strength gold wash under the pointer, so the line under the cursor reads as one entry of the tape instead of blurring into its neighbours - the same quiet gold wash the shared floor already uses for highlighted passages. */
 .tape-row:hover {
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
+background: color-mix(in srgb, var(--gold) 8%, transparent);
 }

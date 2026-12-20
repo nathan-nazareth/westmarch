@@ -1,236 +1,137 @@
-/* Westmarch shared foundations — one palette, one type stack, one radius scale.
-   Import this from every stylesheet; page css extends, never fights it. */
-
-/* Text selection picks up the Westmarch gold at low strength, so highlighted
-   passages read as part of the palette rather than the browser default. The
-   wash rides the shared --gold accent through color-mix instead of a frozen
-   hex, so a gold refresh reaches the selection wash the same way the ::cue
-   panel and every other derived wash in this sheet already follows. */
 ::selection,
 ::-moz-selection {
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
-  color: var(--text);
-  /* A selected passage drops any inherited text-shadow, so a glowing headline's shadow never smears under the gold wash. */
-  text-shadow: none;
+background: color-mix(in srgb, var(--gold) 22%, transparent);
+color: var(--text);
+text-shadow: none;
 }
-
-/* Highlighted passages (<mark>) take the same low-strength gold as selection, so search hits sit inside the palette. */
 mark {
-  background: color-mix(in srgb, var(--gold) 18%, transparent);
-  color: inherit;
-  padding: 0 0.1em;
-  border-radius: var(--r-xs);
-  /* A highlighted passage that wraps across lines slices its own box at the break, so only the first and last fragments keep the rounded padding; cloning the box gives every fragment the same gold chip. */
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  /* A highlighted passage drops any inherited text-shadow exactly as a selected or jumped-to one does, so a glowing headline's shadow never smears under the gold wash. */
-  text-shadow: none;
+background: color-mix(in srgb, var(--gold) 18%, transparent);
+color: inherit;
+padding: 0 0.1em;
+border-radius: var(--r-xs);
+-webkit-box-decoration-break: clone;
+box-decoration-break: clone;
+text-shadow: none;
 }
-
-/* In forced-colours mode the gold wash flattens to the high-contrast canvas and
-   a highlighted search hit would lose its signal entirely, so the chip falls
-   back to the OS Highlight pair — the same fallback the :focus-visible ring
-   already takes in the forced-colours block below, declared once on the shared
-   floor so no page has to re-derive it. A highlight over a jumped-to or
-   searched passage still reads as one mark. An engine that does not know the
-   system colour drops the declaration and keeps the flattened wash. */
 @media (forced-colors: active) {
-  mark {
-    background: Highlight;
-    color: HighlightText;
-  }
-
-  /* In forced-colours mode the caption band's soft charcoal wash flattens to the high-contrast canvas and a captioned video's subtitles would lose their signal beside the mark chip's own fallback, so the cues fall back to the same OS Highlight pair the mark chip above already takes, declared once on the shared floor so no page has to re-derive it. An engine without the cue pseudo-element drops the declaration and keeps its own band. */
-  ::cue {
-    background: Highlight;
-    color: HighlightText;
-  }
+mark {
+background: Highlight;
+color: HighlightText;
 }
-
-/* A passage a text-fragment link jumps to (:target-text) takes the same low-strength gold as selection, so a shared link's highlight sits inside the palette instead of the browser's default yellow. */
-::target-text {
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
-  color: var(--text);
-  /* A jumped-to passage drops any inherited text-shadow exactly as a selected one does, so a glowing headline's shadow never smears under the gold wash. */
-  text-shadow: none;
-}
-
-/* The passages a find-in-page search lights up (:search-text) take the same low-strength gold as a selection and a jumped-to passage, so a search hit reads inside the palette instead of the browser's default yellow. It sits one step under the arrival marker's wash, so a search hit over a jumped-to passage stays distinguishable. An engine without the pseudo-element drops the rule and keeps its own highlight. */
-::search-text {
-  background: color-mix(in srgb, var(--gold) 16%, transparent);
-  color: var(--text);
-  /* A searched passage drops any inherited text-shadow exactly as a selected or jumped-to one does, so a glowing headline's shadow never smears under the gold wash. */
-  text-shadow: none;
-}
-
-/* A misspelled word in a spell-checked field takes the ember alert tone for its
-   squiggle, so a typo flagged in the request box reads in the palette instead of
-   the browser's default red. Each engine gets its own rule: an engine that does
-   not know one of the two pseudo-elements drops only that rule. */
-::spelling-error {
-  text-decoration-color: var(--ember);
-}
-
-::-moz-spelling-error {
-  text-decoration-color: var(--ember);
-}
-
-/* A grammar slip takes the same ember squiggle as a misspelling, so the two
-   proofing marks read as one palette signal rather than the browser's green
-   sitting beside our red in the same field. Declared on its own: an engine
-   that does not know the pseudo-element simply drops the rule. */
-::grammar-error {
-  text-decoration-color: var(--ember);
-}
-
-/* Firefox spells a grammar slip under the WebKit engine's ::grammar-error plus its own -moz- variant, so the second rule reaches that engine — the same two-engine split the spelling-error block above already carries for its squiggle, keeping both proofing marks symmetric across engines. */
-/* The flash a touch tap paints over a tapped element (-webkit-tap-highlight-color)
-   takes the same low-strength gold wash as a highlighted passage, so a tap on a
-   phone or tablet reads inside the palette instead of the engine's default
-   grey-blue box. It is declared on the root so every tappable control inherits
-   one wash; an engine that does not know the property keeps its own highlight. */
-:root {
-  -webkit-tap-highlight-color: color-mix(in srgb, var(--gold) 18%, transparent);
-  /* The root pins text inflation to 100%, so a phone held in landscape never scales the shared type stack up behind the measure and line-height the page already set; every size on this floor is declared in rem, so nothing on desktop or Android moves. An engine that does not know the property keeps its own inflation. */
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-::-moz-grammar-error {
-  text-decoration-color: var(--ember);
-}
-
-/* Media captions (<track> cues) take the bone text tone on a soft charcoal wash, so a captioned video's subtitles read in the palette instead of the browser's default white on black. The caption text keeps a little inner breathing room on the shared sub-scale spacing step and rounds its corners on the xs radius the mark chip already rides, so a caption band reads as a quiet chip in the palette rather than a flat engine-default slab. An engine without the cue pseudo-element drops the rule. */
 ::cue {
-  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
-  color: var(--text);
-  padding: 0.2em 0.5em;
-  border-radius: var(--r-xs);
+background: Highlight;
+color: HighlightText;
 }
-
-/* The caption box the cues live in (::cue-region) takes the same soft charcoal wash, so a captioned player's backdrop sits inside the palette beside its own cues rather than the engine's black band behind them. An engine without the pseudo-element drops the rule and keeps its own box. */
+}
+::target-text {
+background: color-mix(in srgb, var(--gold) 22%, transparent);
+color: var(--text);
+text-shadow: none;
+}
+::search-text {
+background: color-mix(in srgb, var(--gold) 16%, transparent);
+color: var(--text);
+text-shadow: none;
+}
+::spelling-error {
+text-decoration-color: var(--ember);
+}
+::-moz-spelling-error {
+text-decoration-color: var(--ember);
+}
+::grammar-error {
+text-decoration-color: var(--ember);
+}
+:root {
+-webkit-tap-highlight-color: color-mix(in srgb, var(--gold) 18%, transparent);
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+}
+::-moz-grammar-error {
+text-decoration-color: var(--ember);
+}
+::cue {
+background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+color: var(--text);
+padding: 0.2em 0.5em;
+border-radius: var(--r-xs);
+}
 ::cue-region {
-  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+background: color-mix(in srgb, var(--surface-1) 82%, transparent);
 }
-
-/* The scrim a native <dialog> draws behind itself (dialog::backdrop), and the one a top-layer popover draws ([popover]::backdrop), take the shared charcoal floor through color-mix instead of the engine's default black, so an opened panel's backdrop sits inside the palette beside the cue region's wash. A page that paints its own dialog scrim still wins on specificity. An engine without the pseudo-element drops the rule and keeps its own scrim. */
 dialog::backdrop,
 [popover]::backdrop {
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+background: color-mix(in srgb, var(--bg) 80%, transparent);
 }
-
-/* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
 ::placeholder {
-  color: var(--text-mute);
-  opacity: 1;
+color: var(--text-mute);
+opacity: 1;
 }
-
- /* An autofilled field keeps the shared surface wash and the reading tone instead of the engine's yellow fill, so a browser-filled name or address box still sits inside the dark palette beside its sibling fields. The long transition freezes the engine's yellow repaint so only the wash shows; a field the user has not autofilled keeps the plain surface the page rules already hold. */
- input:-webkit-autofill,
- input:-webkit-autofill:hover,
- input:-webkit-autofill:focus {
-   -webkit-text-fill-color: var(--text);
-   -webkit-box-shadow: 0 0 0 1000px var(--surface-1) inset;
-   transition: background-color 999999s ease-in-out 0s;
- }
-
-/* List markers take the muted tone, so bullets and numerals recede behind the text they introduce. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+-webkit-text-fill-color: var(--text);
+-webkit-box-shadow: 0 0 0 1000px var(--surface-1) inset;
+transition: background-color 999999s ease-in-out 0s;
+}
 ::marker {
-  color: var(--text-mute);
-  /* A marker drops any inherited text-shadow exactly as a selected, highlighted or jumped-to passage already does, so the shadow of a glowing heading never smears across the bullet or numeral it introduces. An engine that ignores the declaration on the marker keeps the muted colour above. */
-  text-shadow: none;
+color: var(--text-mute);
+text-shadow: none;
 }
-
-/* A keyboard shortcut (kbd) keeps its own box so the key-cap chip style the page rules draw never bleeds across a line break; the arena's hint chips carry their own surface and border, so the shared floor claims only the box, never the paint. */
 kbd {
-  display: inline-block;
-  /* The chip also holds its own words on one line, so a key cap like "Ctrl + Shift" never splits mid-token and leaves half a cap on each side of a break. */
-  white-space: nowrap;
-  /* A key-cap chip holds its own box on the surrounding line's baseline instead of inflating the line a taller cap would otherwise stretch — a box-metric claim beside the display and white-space above, so the page's own chip surface and border still own the paint. */
-  line-height: 1;
+display: inline-block;
+white-space: nowrap;
+line-height: 1;
 }
-
-/* A details' disclosure triangle sits in the muted tone like the other list markers, so the open/close affordance recedes behind the summary text it introduces. Each engine gets its own rule: an engine without the WebKit marker drops only that rule. */
 summary::marker,
 summary::-webkit-details-marker {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A select's dropdown arrow (::picker-icon) takes the same muted tone as the
-   disclosure triangle and the list markers, so a dropdown's affordance recedes
-   behind the value it opens. An engine without the customizable-select
-   pseudo-element drops the rule and keeps its own arrow. */
 select::picker-icon {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* Headings break into balanced lines, so a wrapped title never leaves a single orphaned word. The smaller headings carry the same step, so a section heading wrapped in a narrow column keeps the even two-line shape the main titles already have. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  text-wrap: balance;
+text-wrap: balance;
 }
-
-/* Body paragraphs avoid a single short last line, so long analysis passages end on a fuller line. */
 p,
 li,
 blockquote,
 figcaption {
-  text-wrap: pretty;
-  /* An opening quotation mark or bracket hangs into the margin at the start of a paragraph, so the reading column keeps its left edge on the text instead of the mark. An engine without the property drops the declaration and keeps the plain edge. */
-  hanging-punctuation: first last;
-  /* Long analysis passages hyphenate at line ends, so the reading column keeps an even texture instead of wide gaps. */
-  hyphens: auto;
-  /* Hyphenation only breaks words of six letters or more, and never leaves fewer than three letters on either side of the break, so a short word stays whole and a fragment like "re-" never dangles at the end of a line. An engine without the property drops the declaration and keeps the plain hyphenation above. */
-  hyphenate-limit-chars: 6 3 3;
-  /* A long unbroken token that no dictionary can split — a web address, a compound name — wraps at the column edge instead of pushing the reading width sideways. Hyphenation still takes precedence wherever it can break cleanly, and an engine without the property keeps the plain flow above. */
-  overflow-wrap: break-word;
+text-wrap: pretty;
+hanging-punctuation: first last;
+hyphens: auto;
+hyphenate-limit-chars: 6 3 3;
+overflow-wrap: break-word;
 }
-
-/* Links underline a little below the baseline, so descenders in serif headings never collide with the line. */
 a {
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: auto;
-  /* The underline rides just below the baseline on every engine
-  (text-underline-position: auto) and never creeps up into the letters when
-  a link turns bold or italic, so a styled link keeps the same quiet line
-  its siblings already hold. An engine without the property drops the
-  declaration and keeps its own placement. */
-  text-underline-position: auto;
+text-underline-offset: 0.2em;
+text-decoration-thickness: 1px;
+text-decoration-skip-ink: auto;
+text-underline-position: auto;
 }
-
-/* An abbreviation that carries a gloss (abbr[title]) takes a dotted underline in
-   the muted tone and the help cursor, so a shortened term reads as explainable
-   without shouting louder than the links beside it. The mark sits at the same
-   offset and thickness as a link's underline, so the two marks line up on a
-   shared line; an abbreviation with no title stays plain text. */
 abbr[title] {
-  text-decoration: underline dotted var(--text-mute);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  cursor: help;
-}/* An intentional underline (u) rides the same underline geometry a link already carries — the shared 0.2em offset, the thin 1px stroke and ink-skipping — so an underlined word sits one step clear of the baseline instead of the engine's thick, baseline-hugging default mark. */
+text-decoration: underline dotted var(--text-mute);
+text-underline-offset: 0.2em;
+text-decoration-thickness: 1px;
+cursor: help;
+}
 u {
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: auto;
+text-underline-offset: 0.2em;
+text-decoration-thickness: 1px;
+text-decoration-skip-ink: auto;
 }
-
-/* The page reserves its scrollbar gutter, so opening a panel that adds or removes scrolling never shifts the layout sideways. */
 html {
-  scrollbar-gutter: stable;
-  /* Native scrollbars take the charcoal stack instead of the browser's default grey, so the thumb sits inside the palette. */
-  scrollbar-color: var(--border) var(--surface-1);
-  text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+scrollbar-gutter: stable;
+scrollbar-color: var(--border) var(--surface-1);
+text-size-adjust: 100%;
+text-rendering: optimizeLegibility;
+-webkit-font-smoothing: antialiased;
 }
-
-/* Touch controls skip the double-tap zoom wait (touch-action: manipulation), so a tap on a button or link fires without the 300ms pause and without pinching the page in the process; the same rule keeps text inputs zoomable for caret work. The pairing with the pointer-cursor rule below gives every tappable control one shared touch story: it shows the pointer, it registers the tap immediately, and it paints in the gold tap wash declared at the root. An engine without the property drops the rule and keeps its own tap timing. */
 button,
 summary,
 [role="button"],
@@ -239,2619 +140,1354 @@ input[type="radio"],
 input[type="range"],
 a,
 select {
-  touch-action: manipulation;
+touch-action: manipulation;
 }
-
-/* Interactive controls show the pointer cursor, so buttons and summaries read as clickable. */
 button,
 summary,
 [role="button"] {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* Firefox adds an inner focus padding to buttons that throws off the control's height, so the inner box is removed and focus rings draw on the control itself. */
 button::-moz-focus-inner {
-  border: 0;
-  padding: 0;
+border: 0;
+padding: 0;
 }
-
-/* Checkboxes, radios and sliders show the pointer cursor too, so every toggle and control reads as clickable like a button. */
 input[type="checkbox"],
 input[type="radio"],
 input[type="range"] {
-  cursor: pointer;
-  /* Checked boxes, radios and a dragged slider take the deep gold accent, so toggles match the palette instead of the browser's default blue. */
-  accent-color: var(--gold-deep);
-  /* Toggles and sliders skip the double-tap zoom delay like the other touch controls in the shared touch-action rule, so a tap or drag on a box, radio or slider responds at once on touch screens. */
-  touch-action: manipulation;
+cursor: pointer;
+accent-color: var(--gold-deep);
+touch-action: manipulation;
 }
-
-/* A checkbox in its indeterminate state carries the muted tone instead of the checked accent, so a half-set toggle reads as "undecided" beside its fully committed siblings — the same quiet step the disabled and read-only floors already give the inert tiers. An engine that drops accent-color here keeps the native indeterminate paint, which never clashes with the palette. */
 input[type="checkbox"]:indeterminate {
-  accent-color: var(--text-mute);
+accent-color: var(--text-mute);
 }
-
-/* An inert slider shows the muted tone instead of the live gold accent, exactly the step its indeterminate checkbox sibling already takes, so a disabled scrubber reads quiet beside its live controls. An engine that drops accent-color here keeps the native dim paint, which never clashes with the palette. */
 input[type="range"]:disabled {
-  accent-color: var(--text-mute);
+accent-color: var(--text-mute);
 }
-
-/* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. Disabled form fields join the rule too, so the pointer cursor the live toggle and slider rules grant above is withdrawn the moment the control is inert — a disabled checkbox or slider reads quiet, not clickable. */
 button:disabled,
 input:disabled,
 [aria-disabled="true"] {
-  cursor: not-allowed;
+cursor: not-allowed;
 }
-
-/* ARIA-disabled controls (custom buttons that are not native form fields) dim like their native counterparts, so every inert control reads the same. */
 [aria-disabled="true"] {
-  opacity: 0.55;
+opacity: 0.55;
 }
-
-/* Inert subtrees (the inert attribute, or an open <dialog> that is not in focus order) dim one step like their disabled siblings, so an unfocusable region reads as unavailable instead of a full-strength panel the cursor can pass over — the same quiet step the disabled value rule already gives the inert tiers. An engine that drops the :inert pseudo-class keeps the attribute rule above, which still covers the explicit attribute. */
 [inert] {
-  opacity: 0.55;
+opacity: 0.55;
 }
-
 :inert {
-  opacity: 0.55;
+opacity: 0.55;
 }
-
-/* Select menus show the pointer cursor like buttons, so a dropdown reads as clickable within the same control family. */
 select {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* A disabled option in a select listbox dims to the muted tone like the other inert fields, so an unselectable entry recedes beside the live choices instead of sitting in the engine's own default grey — the same quiet signal the disabled control already carries in the shared floor. */
 option:disabled {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A disabled select withdraws the pointer cursor its live sibling keeps, so an inert dropdown reads as unavailable the moment it is locked — the same withdrawal the disabled button and input fields already take in the shared inert tier, and the quiet step the disabled checkbox and slider accent rules above already give the inert value controls, so a locked dropdown and a live one differ by one muted step instead of only by opacity. */
 select:disabled {
-  cursor: not-allowed;
-  accent-color: var(--text-mute);
+cursor: not-allowed;
+accent-color: var(--text-mute);
 }
-
-/* Range slider thumbs show the pointer cursor like the other interactive controls, so the value control reads as pressable within the same family. */
 input[type="range"] {
-  cursor: pointer;
-  accent-color: var(--gold-deep);
-  /* The range track skips the double-tap zoom delay like the other touch controls in the shared touch-action rule, so a tap-and-drag on the track responds at once on touch screens. */
-  touch-action: manipulation;
-  /* Dragging the thumb paints the track's own fill instead of a rubber-band text selection creeping across the control, so a value control's gesture never leaves a selection smear beside it. */
-  user-select: none;
-  -webkit-user-select: none;
+cursor: pointer;
+accent-color: var(--gold-deep);
+touch-action: manipulation;
+user-select: none;
+-webkit-user-select: none;
 }
-
-/* Media players' native controls ride the same deep gold accent, so a video or audio scrubber and play badge read inside the palette beside the other value controls; progress and meter gauges join the same accent step, so a loading or load-average bar reads in the palette beside the value bars rather than in the engine's default blue. The value bars themselves ride the lifted gold their own fills carry, one source further down, so no stale accent declaration competes with them. An engine that does not apply accent-color to these controls keeps its own native chrome. */
 video,
 audio,
 progress,
 meter,
 output {
-  accent-color: var(--gold-deep);
+accent-color: var(--gold-deep);
 }
-
-
-/* Form controls inherit the page type stack, so inputs, selects, buttons and live output values never fall back to the browser's system font. */
 input,
 textarea,
 select,
 button,
 output {
-  font: inherit;
+font: inherit;
 }
-
-/* Text areas resize only vertically, so a longer note grows downward without ever pushing the reading column sideways. */
 textarea {
-  resize: vertical;
-  max-width: 100%;
+resize: vertical;
+max-width: 100%;
 }
-
-/* Busy controls show the progress cursor, so a pending action reads as working rather than stalled. */
 [aria-busy="true"] {
-  cursor: progress;
+cursor: progress;
 }
-
-/* Buttons, summaries, role="button" controls and links skip the double-tap
-   zoom delay on touch screens, so a tap on a control or link responds at once. */
 button,
 summary,
 [role="button"],
 a {
-  touch-action: manipulation;
+touch-action: manipulation;
 }
-
-/* Disabled form fields, buttons and range sliders recede to a dimmed opacity and drop the text cursor, so an inert control reads as unavailable rather than editable or pressable. */
 input:disabled,
 textarea:disabled,
 select:disabled,
 button:disabled,
 input[type="range"]:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+opacity: 0.55;
+cursor: not-allowed;
 }
-
-/* Read-only fields recede to a lighter dim than their disabled siblings and keep the text cursor, so a locked-but-consultable field reads as viewable rather than inert — the signal that sits between the fully dimmed disabled control and an editable one. */
 input:read-only,
 textarea:read-only,
 select:read-only {
-  opacity: 0.7;
-  cursor: text;
+opacity: 0.7;
+cursor: text;
 }
-
-/* The first hr rule that carried only the border reset now lives with the divider rule further down, so the one source for the hairline stroke and the section-break margins sits in one place. The earlier sup/sub line-box rule has moved the same way: the fuller sup, sub rule near the foot of the file carries both the line box and the smaller step, so the two no longer sit in two places. */
-
-/* Images, portraits and inline SVG never overflow their column, so narrow screens keep the reading width intact. */
 img,
 svg,
 video {
-  max-width: 100%;
-  height: auto;
+max-width: 100%;
+height: auto;
 }
-
-/* Embedded frames, canvases, audio players and value meters scale down with their column too, so an iframe, canvas, audio control or meter never pushes the reading width sideways on narrow screens. */
 iframe,
 canvas,
 audio,
 meter {
-  max-width: 100%;
+max-width: 100%;
 }
-
-/* The hidden attribute always hides its element, even when a page sheet sets an explicit display value, so toggled panels never leak back into view. */
 [hidden] {
-  display: none !important;
+display: none !important;
 }
-
-/* The <search> element is block-level in the spec, but an engine that predates it renders it inline like a plain span, so a group of fields the author wrapped in a search landmark keeps the same block flow a field group gets. An engine with the element's UA rule already agrees with the value. */
 search {
-  display: block;
+display: block;
 }
-
-/* Dialogs take the bone text tone, so a modal's copy reads in the palette rather than the browser's default canvas colour. */
 dialog {
-  color: var(--text);
+color: var(--text);
 }
-
-/* The modal scrim behind an open dialog is set once, with the shared base token, in the dialog panel rule further down the file. */
-
-/* Jumped-to anchors (headings reached by a contents link) keep a breathing gap above them, so the target never sits flush against the top edge of the viewport. */
 :target {
-  /* Jumped-to anchors keep the same breathing gap the page's scroll-padding step already holds for contents links, so a target with its own id lands beside that gap instead of flush under the viewport's top edge — one shared step, no new literal. */
-  scroll-margin: var(--sp-5);
-  /* The jumped-to section carries the same low-strength gold wash as ::target-text, so the arrival target reads inside the palette instead of the page simply stopping there. The wash rides color-mix beside the mark and selection floors — one accent source, no new token — and settles on the shared fast timing and easing step so the marker eases in rather than snapping. */
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  transition: background var(--t-fast) var(--ease);
-  /* The wash's dim-out holds for a beat after arrival, then eases back to the page, so the marker reads as a pointer that acknowledges the landing and recedes rather than a stain that stays lit under the heading. It rides the same gold-mix floor the wash above already declares — one accent source, no new token. */
-  animation: target-wash-dim 1.2s var(--ease) 0.3s both;
+scroll-margin: var(--sp-5);
+background: color-mix(in srgb, var(--gold) 10%, transparent);
+transition: background var(--t-fast) var(--ease);
+animation: target-wash-dim 1.2s var(--ease) 0.3s both;
 }
-
-/* Keyboard focus shows the lifted gold ring, so it reads as part of the palette. */
 :focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--focus-offset);
+outline: var(--focus-width) solid var(--gold-bright);
+outline-offset: var(--focus-offset);
 }
-
-/* In forced-colours mode the lifted-gold ring would flatten to a system colour and disappear against the high-contrast canvas, so the ring falls back to the OS Highlight tone — the same fallback the arena's control rings already ride in style.css, now declared once on the shared floor so every ring on every page survives forced colours without each sheet re-declaring it. */
 @media (forced-colors: active) {
-  :focus-visible {
-    outline-color: Highlight;
-  }
+:focus-visible {
+outline-color: Highlight;
 }
-
-/* Pointer focus draws no ring, so a mouse click on a control never leaves a stray gold outline behind. */
+}
 :focus:not(:focus-visible) {
-  outline: none;
+outline: none;
 }
-
-/* A native button answers with the shared Westmarch gold through accent-color, so the engine's default blue chrome on a default-styled control sits inside the palette beside the checkbox, range and media accents already declared in this sheet; an engine that does not apply accent-color to button chrome keeps its own native paint, and a page that skins its button's border or background with its own rules still wins, so this floor only reaches a control that never got one. */
 button {
-  accent-color: var(--gold);
+accent-color: var(--gold);
 }
-
-/* A native progress bar and meter ride the same accent-color floor as the button above, so the engine's default blue track and bar on those two engine-painted controls sit inside the palette beside the checkbox, range and media accents the floor already holds; an engine that does not apply accent-color to them keeps its own native paint, and a page that paints its own track or bar still wins, so this floor only reaches a control that never got one. */
 progress,
 meter {
-  accent-color: var(--gold);
+accent-color: var(--gold);
 }
-
 :root {
-  color-scheme: dark;
-
-  /* Surfaces — charcoal stack, lifted one step per level */
-  --bg:          #0b0a09;
-  --surface-1:   #131210;
-  --surface-2:   #1a1815;
-  --surface-3:   #23201c;
-  --border:      #2c2822;
-  --border-soft: #241f1a;
-
-  /* Text — bone on charcoal, warm dimmed secondaries */
-  --text:     #d8cfc2;
-  --text-dim: #9c938a;
-  --text-mute:#6e665e;
-
-  /* Accents */
-  --gold:      #c9a961;  /* Westmarch gold — headlines, highlights */
-  --gold-bright: #e6c75a; /* lifted gold — focus rings, badges, power readouts */
-  --gold-deep: #a08141;
-  --rune:      #8fae8b;  /* secondary accent */
-  --ember:     #d07a5a;  /* alerts, damage */
-  --arcane:    #7a93c2;  /* info */
-
-  /* Type — serif for headings, sans for the chrome */
-  --font-display: Georgia, 'Times New Roman', serif;
-  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono:  'Consolas', 'Menlo', monospace;
-
-  /* Radii — 4 tiers, nothing else */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
-
-  /* Spacing scale */
-  /* A half step below the first scale value: sub-scale padding (the inline
-     code's breathing room) rides this step instead of a free literal, so the
-     spacing scale stays single-sourced down to 2px. */
-  --sp-0: 2px;
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 24px;
-  --sp-6: 32px;
-  /* A final step for the page's bottom breathing room — the literal 4rem
-     the .wrap once carried now rides the same scale instead of a free value. */
-  --sp-7: 48px;
-
-  /* Motion — one easing curve, one shared fast-timing token */
-  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* ease-out curve — hover and entrance steps settle instead of linearly snapping */
-  --t-fast: 0.15s;
-  /* A medium-pace token for entrance animations: .fade-in already ran on a literal 0.25s, so both now ride the same value instead of two sources. */
-  --t-med: 0.25s;
-  /* The slowest step — set-in-motion tokens now all live in this block so a
-     motion refresh re-tunes fast/med/slow beside one easing, one source. */
-  --t-slow: 0.4s;
-
-  /* Focus width — the 2px the :focus-visible ring draws, lifted to a token so
-     every page ring reads one width; the arena and guide both ride this
-     instead of a free 2px. */
-  --focus-width: 2px;
-
-  /* Focus offset — the ring's set-off step and the 4px a kbd hint lifts by
-     ride this token instead of free --sp-1 refs, so a ring refresh re-tunes
-     every focus offset in one source, the same single-source rule the
-     focus-width token above already holds. */
-  --focus-offset: var(--sp-1);
-
-  /* Hairline — the 1px stroke hr's rule rides instead of a free literal, so a
-     stroke refresh re-tunes hairline rules in one source. */
-  --hairline: 1px;
-
-  /* Spacing aliases — the --sp-* scale under the --space-* names the arena
-     and guide sheets reference; alias, not a new source, so the spacing
-     scale stays single-sourced on --sp-* above. */
-  --space-0: var(--sp-0);
-  --space-1: var(--sp-1);
-  --space-2: var(--sp-2);
-  --space-3: var(--sp-3);
-  --space-4: var(--sp-4);
-  --space-5: var(--sp-5);
-  --space-6: var(--sp-6);
-  --space-7: var(--sp-7);
-
-  /* Radius aliases — the --r-* scale under the --radius-* names the page
-     sheets reference, same alias-not-second-source rule as --space-*.
-     NOT plain arithmetic: pages once wrote `rowCount >> 4`-style guesses
-     at this scale, so every name a sheet uses must land here. */
-  --r-hair: 3px;
-  --r-pill: 999px;
-  --r-xl: 20px;
-  /* The smallest scale step under its alias name too — the alias list was
-     once missing the xs tier the page sheets read --r-xs for, so every name
-     a sheet uses on the radius scale lands here, one source as the comment
-     above promises. */
-  --radius-xs: var(--r-xs);
-  --radius-hair: var(--r-hair);
-  /* The sm tier — every radius alias a page sheet reads lands in this single
-     block, aliased to --r-* above, never a second literal. */
-  --radius-sm: var(--r-sm);
-  --radius-md: var(--r-md);
-  --radius-lg: var(--r-lg);
-  --radius-xl: var(--r-xl);
-  --radius-pill: var(--r-pill);
-
-  /* Type and motion aliases — the serif the parchment sheets read in is the
-     display serif; durations ride --t-*; the measure caps prose line length
-     and the control height keeps inputs at a 44px touch target. */
-  --font-serif: var(--font-display);
-  /* Plain-serif alias: the same display stack under a second name, aliased
-     to --font-display instead of a duplicated literal, so the two serifs
-     hold one source when the type stack is refreshed. */
-  --font-serif-plain: var(--font-display);
-  --duration: var(--t-med);
-  --duration-fast: var(--t-fast);
-  --duration-med: var(--t-med); /* the named mid-pace step beside its siblings — alias, not a second literal, same rule as --duration-fast */
-  --duration-slow: var(--t-slow); /* alias, not a second literal — same rule as --duration and --duration-fast above */
-  --ease-emphasized: var(--ease);
-  --measure: 68ch;
-  --control-height: 44px;
-  /* Page track cap — the .wrap once carried a free 960px literal; the cap
-     now rides this token so a layout refresh re-tunes the page width in
-     one source, the same rule the spacing and radius scales already hold. */
-  --wrap-max: 960px;
-  /* The code panel's vertical cap — an overflowing block scrolls inside
-     itself instead of stretching the page; the cap rides the shared floor
-     beside --control-height so the panel's scroll track holds to one source. */
-  --code-panel-h: 24rem;
-  /* The body floor the whole app inherits — the single source for the base
-     text step; secondary text scales off it (code, captions) rather than
-     off a second literal. */
-  --base-font-size: 15px;
-  /* Prose leading — the 1.55 the body once carried free, and the 1.5 step
-     monospace blocks tighten to; both leading steps land here so a type
-     refresh re-tunes them beside --base-font-size, one source. */
-  --leading-base: 1.55;
-  --leading-tight: 1.5;
-  /* The roomy reading-room step: the guide's prose leaves once ran a free
-     1.72, so a type refresh re-tunes all three leading steps here, one source. */
-  --leading-prose: 1.72;
-  /* The heading step — the 1.25 the type hierarchy once carried free; all
-     four leading steps now land in this block so a type refresh re-tunes
-     them beside --base-font-size, one source. */
-  --leading-heading: 1.25;
+color-scheme: dark;
+--bg:          #0b0a09;
+--surface-1:   #131210;
+--surface-2:   #1a1815;
+--surface-3:   #23201c;
+--border:      #2c2822;
+--border-soft: #241f1a;
+--text:     #d8cfc2;
+--text-dim: #9c938a;
+--text-mute:#6e665e;
+--gold:      #c9a961;
+--gold-bright: #e6c75a;
+--gold-deep: #a08141;
+--rune:      #8fae8b;
+--ember:     #d07a5a;
+--arcane:    #7a93c2;
+--font-display: Georgia, 'Times New Roman', serif;
+--font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+--font-mono:  'Consolas', 'Menlo', monospace;
+--r-xs: 4px;
+--r-sm: 6px;
+--r-md: 10px;
+--r-lg: 14px;
+--sp-0: 2px;
+--sp-1: 4px;
+--sp-2: 8px;
+--sp-3: 12px;
+--sp-4: 16px;
+--sp-5: 24px;
+--sp-6: 32px;
+--sp-7: 48px;
+--ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+--t-fast: 0.15s;
+--t-med: 0.25s;
+--t-slow: 0.4s;
+--focus-width: 2px;
+--focus-offset: var(--sp-1);
+--hairline: 1px;
+--space-0: var(--sp-0);
+--space-1: var(--sp-1);
+--space-2: var(--sp-2);
+--space-3: var(--sp-3);
+--space-4: var(--sp-4);
+--space-5: var(--sp-5);
+--space-6: var(--sp-6);
+--space-7: var(--sp-7);
+--r-hair: 3px;
+--r-pill: 999px;
+--r-xl: 20px;
+--radius-xs: var(--r-xs);
+--radius-hair: var(--r-hair);
+--radius-sm: var(--r-sm);
+--radius-md: var(--r-md);
+--radius-lg: var(--r-lg);
+--radius-xl: var(--r-xl);
+--radius-pill: var(--r-pill);
+--font-serif: var(--font-display);
+--font-serif-plain: var(--font-display);
+--duration: var(--t-med);
+--duration-fast: var(--t-fast);
+--duration-med: var(--t-med);
+--duration-slow: var(--t-slow);
+--ease-emphasized: var(--ease);
+--measure: 68ch;
+--control-height: 44px;
+--wrap-max: 960px;
+--code-panel-h: 24rem;
+--base-font-size: 15px;
+--leading-base: 1.55;
+--leading-tight: 1.5;
+--leading-prose: 1.72;
+--leading-heading: 1.25;
 }
-
-/* Base */
 *, *::before, *::after { box-sizing: border-box; }
-
 html {
-  scroll-behavior: smooth;
-  /* Reserve the scrollbar gutter up front so the themed webkit bar appearing
-     or disappearing never shifts the content track — the page holds still;
-     both-edges splits the reservation symmetrically so the .wrap's centered
-     track never drifts a half-gutter toward one side. */
-  scrollbar-gutter: stable both-edges;
-  /* The document's own scrollbar draws the themed thin bar too — the same
-     thumb/track colours the pre panel already rides, so the page scroll track
-     holds to the charcoal stack instead of the browser default, one source. */
-  scrollbar-width: thin;
-  scrollbar-color: var(--surface-3) var(--bg);
-  /* When the SPA smooth-scrolls to an in-page anchor, the target section
-     lands with a breathing gap on both edges instead of flush against the viewport
-     edge — the gap rides the shared spacing scale, one source. */
-  scroll-padding-top: var(--sp-6);
-  scroll-padding-bottom: var(--sp-6);
-  /* The horizontal anchor gap rides the same shared step as the vertical
-     pair above, so an in-page jump lands with breathing room on the left and
-     right edges too — the gutter holds to one spacing source. */
-  scroll-padding-inline: var(--sp-6);
+scroll-behavior: smooth;
+scrollbar-gutter: stable both-edges;
+scrollbar-width: thin;
+scrollbar-color: var(--surface-3) var(--bg);
+scroll-padding-top: var(--sp-6);
+scroll-padding-bottom: var(--sp-6);
+scroll-padding-inline: var(--sp-6);
 }
-
-/* Reduced motion — the OS preference is honoured once, at the end of the
-    shared floor (with the fade-in keyframes); no rule is declared earlier
-    in the file, so the single authoritative block holds the whole kill-switch. */
-
-/* Typography helpers */
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  /* The base text step rides the shared token instead of a duplicated
-     literal, so secondary scales and the body floor stay one source. */
-  font-size: var(--base-font-size);
-  /* Optical sizing — the shared body floor asks the engine to track the
-     font's optical size when the stack carries the tag, so a heading set
-     large drifts slightly looser and body copy stays tight without a
-     second size source; progressive no-op where unsupported. */
-  font-optical-sizing: auto;
-  line-height: var(--leading-base);
-  -webkit-font-smoothing: antialiased;
-  /* Prose hyphenation — the shared body floor breaks long words on narrow
-     viewports so the measure stays clean-ragged; progressive no-op in
-     engines without the property. */
-  hyphens: auto;
-  /* Sub-pixel glyph positioning — the shared body floor asks the engine to
-     favour legibility over raw paint speed, so both SPAs render the same
-     type without a per-sheet override; the property is a progressive no-op
-     where unsupported. */
-  text-rendering: optimizeLegibility;
-  /* Subtle paper grain so the dark background doesn't band — the wash rides
-     the charcoal stack through color-mix instead of a frozen hex, so a
-     palette refresh reaches the body glow the same way ::selection and
-     mark already re-ride their tokens. */
-  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--surface-2) 50%, var(--bg)) 0%, transparent 70%);
-  background-attachment: fixed;
-  /* The mobile tap flash rides the same charcoal stack instead of the
-     browser's default blue highlight — on touch screens a tap lands as the
-     shared surface wash, so the press signal holds to the one palette the
-     ::selection and hover treatments already use. */
-  -webkit-tap-highlight-color: var(--surface-2);
-  /* Prevent iOS Safari from auto-scaling text on device rotation — the
-     shared body floor holds its declared font-size on both orientations. */
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  /* Native form controls — the shared gold accent the button and input
-     floor below already paints, instead of the browser's default blue
-     widget accent, so checkbox, radio and range hold to the one accent
-     source the whole floor rides; the property inherits, so the body
-     covers every control without a per-sheet rule. */
-  accent-color: var(--gold);
+margin: 0;
+background: var(--bg);
+color: var(--text);
+font-family: var(--font-body);
+font-size: var(--base-font-size);
+font-optical-sizing: auto;
+line-height: var(--leading-base);
+-webkit-font-smoothing: antialiased;
+hyphens: auto;
+text-rendering: optimizeLegibility;
+background-image: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--surface-2) 50%, var(--bg)) 0%, transparent 70%);
+background-attachment: fixed;
+-webkit-tap-highlight-color: var(--surface-2);
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+accent-color: var(--gold);
 }
-
 ::selection {
-  background: var(--gold-deep);
-  /* Selection text rides the same --bg surface as the rest of the app,
-     not a duplicated hex, so the single-source palette holds. */
-  color: var(--bg);
+background: var(--gold-deep);
+color: var(--bg);
 }
-
-/* Highlight — a quiet wash of Westmarch gold instead of the browser's flat
-   yellow mark, so highlighted terms stay legible on the charcoal stack and
-   hold to the single-source accent. The gold wash rides color-mix, the same
-   treatment the ::selection wash above already uses. */
 mark {
-  background: color-mix(in srgb, var(--gold) 28%, transparent);
-  color: var(--text);
-  /* The highlight's breathing room rides the shared first step of the
-     spacing scale instead of a free 2px — the same single-source rule the
-     focus ring and card paddings already hold; the vertical step stays 0
-     so a mark never widens the line it sits in. The wash settles with the
-     shared fast-timing and easing tokens — the same motion the kbd hover
-     already rides — so a highlight painted by a page script eases in
-     instead of snapping. */
-  padding: 0 var(--sp-1);
-  border-radius: var(--r-xs);
-  transition: background var(--t-fast) var(--ease);
+background: color-mix(in srgb, var(--gold) 28%, transparent);
+color: var(--text);
+padding: 0 var(--sp-1);
+border-radius: var(--r-xs);
+transition: background var(--t-fast) var(--ease);
 }
-
-/* Links — the shared keyboard focus floor: every anchor on either SPA paints
-   the Westmarch gold-bright ring instead of the browser's default, so the
-   keyboard user's position reads the same on every page. The ring rides the
-   shared --focus-width and --gold-bright tokens plus the same --space-1
-   offset the arena's .search-clear and .floater rules already hold; sheets
-   that paint their own link focus treatment still override. */
 a:focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright);
-  /* The ring's set-off step rides the shared --focus-offset token instead of a
-     free --space-1 ref, so a ring refresh re-tunes every focus offset in one
-     source — the same single-source rule the kbd and page-sheet rings hold. */
-  outline-offset: var(--focus-offset);
+outline: var(--focus-width) solid var(--gold-bright);
+outline-offset: var(--focus-offset);
 }
-
-/* Focusable controls — a tabbed-to button, text field, select or textarea paints
-   the same lifted-gold ring an anchor does instead of the browser's default
-   outline, so the keyboard user's position reads the same on every control
-   across both SPAs; the ring rides the shared --focus-width and
-   --gold-bright tokens beside the anchor rule above, one source. The text
-   input was once missing from this list — its own UA outline survived on
-   every sheet while its siblings painted the shared ring — so the whole
-   control floor now rides one ring. Sheets
-   that paint their own control focus treatment still override. */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible,
 textarea:focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright);
-  /* The ring's set-off step rides the shared --focus-offset token instead of a
-     free --sp-1 ref, so a ring refresh re-tunes every focus offset in one
-     source — the same single-source rule the kbd and page-sheet rings hold. */
-  outline-offset: var(--focus-offset);
+outline: var(--focus-width) solid var(--gold-bright);
+outline-offset: var(--focus-offset);
 }
-
-/* Images — a shared floor so a portrait or figure can never blow out its
-   track: it grows to the container's width at most and keeps its aspect
-   ratio instead of squashing; pages layer their own framing on top. */
 img {
-  max-width: 100%;
-  height: auto;
-  /* The default inline flow leaves a baseline gap under an image that wraps
-     a line; block flow closes that gap so a portrait or figure sits flush
-     in its card track instead of floating a few pixels high. */
-  display: block;
+max-width: 100%;
+height: auto;
+display: block;
 }
-
-/* Figure - the UA default margin blows out the card track a figure sits in;
-   resetting to 0 lets the page spacing scale own the gap.  A figcaption rides
-   the dimmed secondary text and the same 0.85em compact step inline code
-   already reads in, so a caption typesets as a quiet sub-label without a
-   new type token. */
 figure {
-  margin: 0;
-  /* A figure that carries a wide img inside a flex or grid track must be
-     allowed to shrink with its slot instead of holding the image's natural
-     width and blowing the track out — the same min-width 0 floor the card
-     and fieldset panels already ride, so media panels shrink one way. */
-  min-width: 0;
+margin: 0;
+min-width: 0;
 }
-
-/* (The paragraph's line-break step now lives in the full p rule below, so
-   text-wrap: pretty holds to one source instead of the two earlier blocks.) */
 figcaption {
-  margin-top: var(--sp-2);
-  color: var(--text-dim);
-  font-size: 0.85em;
-  line-height: var(--leading-tight);
-  /* A short caption that wraps to two lines balances instead of leaving a
-     ragged single word on the last line — the same text-wrap treatment the
-     guide's header links already ride, one typographic step, no new token. */
-  text-wrap: balance;
+margin-top: var(--sp-2);
+color: var(--text-dim);
+font-size: 0.85em;
+line-height: var(--leading-tight);
+text-wrap: balance;
 }
-
-/* Form controls — buttons, inputs, selects and textareas inherit the page's
-   type stack and text colour instead of the browser's default control face,
-   so a control dropped onto any page answers in the same letters as the
-   prose around it; sheets that type their own controls still override. */
 button, input, select, textarea {
-  font: inherit;
-  color: inherit;
-  /* Native form widgets (checkboxes, radios, range tracks, select markers)
-     paint their accent in Westmarch gold instead of the browser's default
-     blue, riding the shared --gold token the focus rings and washes already
-     hold — one accent source across the shared floor. */
-  accent-color: var(--gold);
-  /* A control's text rides the page's own leading instead of the UA default
-     step, so an input or textarea sitting inside a paragraph typesets in the
-     same rhythm as the prose around it; sheets that set their own control
-     leading still override. */
-  line-height: inherit;
-  /* Disable the legacy 300 ms tap-zoom delay on touch screens: a tap on a
-     button or field responds immediately without waiting for the browser to
-     decide whether a second tap is a pinch — the same no-delay promise the
-     -webkit-tap-highlight-color treatment above already gives the press
-     feedback, one source for both touch signals. */
-  touch-action: manipulation;
+font: inherit;
+color: inherit;
+accent-color: var(--gold);
+line-height: inherit;
+touch-action: manipulation;
 }
-/* Buttons — the affordance cursor rides the shared floor: an actionable
-   button answers a hover with the pointer signal on every engine, and a
-   disabled button drops it back to the default cursor so the dead state
-   reads as inoperable, the same dead signal the page sheets' :disabled
-   washes already carry; one source, no new token. */
 button { cursor: pointer; }
 button:disabled { cursor: default; }
-
-
-/* Scrollbar — quiet, themed */
-/* Firefox's quiet equivalent of the webkit rules below — same thumb and
-   track colours, so the themed scrollbar holds across engines. width rides
-   the webkit 10px track minus its 2px border inset, so both engines draw a
-   bar of the same visual thickness. */
 * {
-  scrollbar-color: var(--surface-3) var(--bg);
-  scrollbar-width: thin;
+scrollbar-color: var(--surface-3) var(--bg);
+scrollbar-width: thin;
 }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-3);
-  /* The thumb 2px track inset rides the shared --focus-width token instead
-     of a free 2px, so the scrollbar border holds to the one 2px source the
-     focus ring already uses. */
-  border: var(--focus-width) solid var(--bg);
-  /* The thumb's corner rides the shared --r-xs tier, so the bar's silhouette
-     holds to the same radius scale every other control in the sheet already uses */
-  border-radius: var(--r-xs);
-  /* Hover lift rides the same var(--t-fast) var(--ease) curve the shared transitions use */
-  transition: background var(--t-fast) var(--ease);
+background: var(--surface-3);
+border: var(--focus-width) solid var(--bg);
+border-radius: var(--r-xs);
+transition: background var(--t-fast) var(--ease);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
-/* The corner where a vertical and a horizontal bar meet takes the same bg floor as the track, so the empty square never shows the engine's default grey beside the palette. */
 ::-webkit-scrollbar-corner { background: var(--bg); }
-/* The drag state rides the documented lift one step past the hover above —
-   the dimmed neutral tier instead of the border it once shared — so grabbing
-   the bar reads as a continuation of the hover signal, one lift, two states. */
 ::-webkit-scrollbar-thumb:active { background: var(--text-mute); }
-/* The corner where a horizontal and vertical scrollbar meet would otherwise
-   fill with the track wash, leaving a visible square in the overlap; painting
-   it transparent keeps the themed bar's quiet charcoal edge intact, matching
-   the transparent track the webkit corner already rides. */
 ::-webkit-scrollbar-corner { background: transparent; }
- /* The arrows a webkit scrollbar can paint at the bar's two ends (::-webkit-scrollbar-button) would otherwise keep the engine's own chevron in the quiet themed bar, so painting the button box transparent folds the arrows back into the track the corner already rides — the themed scrollbar holds its charcoal silhouette end to end. An engine without the pseudo-element drops the rule and never painted arrows to begin with. */
 ::-webkit-scrollbar-button { background: transparent; }
-
-/* Reduced motion — the OS preference is honoured once, at the end of the
-   shared floor: html drops smooth scrolling and every transition and
-   animation is halted. The single authoritative rule lives with the
-   fade-in keyframes below; no page re-declares it. */
-
-/* Typography helpers */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  /* The heading leading step rides the shared --leading-heading token instead
-     of a free 1.25, so all four leading steps hold to one source. */
-  line-height: var(--leading-heading);
-  /* A long unbroken word in a heading (a proper noun, a technical token)
-     wraps inside the container instead of blowing the track out — the same
-     break-word floor the paragraph rule below already carries, so the
-     overflow-wrap floor stays one single source across the type hierarchy. */
-  overflow-wrap: break-word;
-  /* Headings open with the shared section gap instead of sitting flush on the
-     paragraph above — the rhythm rides the same --sp-5 that hr already uses,
-     so breaks between sections keep one source of breathing room. */
-  margin-top: var(--sp-5);
-  /* A heading closes with the same gap it opens on — a shared bottom step on
-     the spacing scale instead of the browser's default 0.5–1em, so the
-     section rhythm holds one source on the way down as well as up. */
-  margin-bottom: var(--sp-3);
-  letter-spacing: 0.01em;
-  color: var(--text);
-  /* Balance the final line of short headings (titles, section labels) so a
-     two-line break doesn't leave a lone word dangling — ignored where the
-     engine lacks text-wrap, so this is a pure progressive-enhancement win
-     that touches no palette, spacing or radius token. */
-  text-wrap: balance;
-  /* Anchored headings land with a little breathing room instead of flush
-     against the viewport top — the smooth-scroll anchors already ride
-     html's scroll-behavior, this just keeps their landing spot consistent.
-     The gap rides the shared spacing scale. */
-  scroll-margin-top: var(--sp-6);
+font-family: var(--font-display);
+font-weight: 700;
+line-height: var(--leading-heading);
+overflow-wrap: break-word;
+margin-top: var(--sp-5);
+margin-bottom: var(--sp-3);
+letter-spacing: 0.01em;
+color: var(--text);
+text-wrap: balance;
+scroll-margin-top: var(--sp-6);
 }
-
- /* H1 rides the same display scale but scales down gently on narrow
-    viewports instead of holding the desktop 2rem step and squeezing the
-    title: a 1.6rem floor, a 1vw rise, a 2rem cap — the cap stays the
-    desktop step, so the heading type scale keeps one source while small
-    screens get breathing room. */
 h1 { font-size: clamp(1.6rem, 1.25rem + 1vw, 2rem); }
 h2 { font-size: 1.4rem; }
 h3 { font-size: 1.1rem; }
 h4 { font-size: 1rem; }
-/* h5 and h6 complete the heading scale: two compact steps below h4, riding the same font-size rhythm so a deep section label reads as quiet chrome instead of falling back to the browser's default size. */
 h5 { font-size: 0.9rem; }
 h6 { font-size: 0.85rem; }
-
 p {
-  margin: 0 0 var(--sp-3);
-  /* Optimize line breaks so the last line isn't a lone orphan — the same
-     typographic care the shared heading rules already give short titles. */
-  text-wrap: pretty;
-  /* A long unbroken word in prose (a URL, a technical token) wraps inside
-     the .wrap container instead of blowing it out — the same break-word
-     floor the img and inline code rules already carry, one single source. */
-  overflow-wrap: break-word;
+margin: 0 0 var(--sp-3);
+text-wrap: pretty;
+overflow-wrap: break-word;
 }
 strong {
-  /* Emphasis warms one step instead of resting on the identical body tone:
-     a small gold mix on the shared text token — the same single-source
-     color-mix treatment mark above already uses — so strong reads distinct
-     without a new palette value. */
-  color: color-mix(in srgb, var(--text) 85%, var(--gold) 15%);
+color: color-mix(in srgb, var(--text) 85%, var(--gold) 15%);
 }
-
-/* Italic emphasis rides a quieter warm shift than strong — a smaller gold
-   mix on the same shared text token, so an em-set phrase reads as a soft
-   voice-step below its bold sibling without a second palette value; the
-   single-source color-mix rule strong already holds. */
 em {
-  color: color-mix(in srgb, var(--text) 92%, var(--gold) 8%);
+color: color-mix(in srgb, var(--text) 92%, var(--gold) 8%);
 }
-
-/* Lists — the shared rhythm the paragraph already carries: items close with
-   the same trailing step as p, and the group keeps its own gap instead of
-   the browser's default block margins, so lists and paragraphs read one
-   voice. The indentation rides the spacing scale; no new free values. */
 ul, ol, dl {
-  margin: 0 0 var(--sp-3);
-  padding-left: var(--sp-5);
+margin: 0 0 var(--sp-3);
+padding-left: var(--sp-5);
 }
-/* Prose list items get the same ragged-last-line care the paragraph rule
-   above already gives p — the shared pretty-wrap floor, so a bullet or
-   numbered item doesn't strand a lone word on its closing line. */
 ul li, ol li { margin: 0 0 var(--sp-1); text-wrap: pretty; }
-/* Definition terms and descriptions keep the quiet chrome treatment: the
-   dt label already rides the dimmed tier, so only the item gap applies and
-   the wrapping floor stays where prose needs it. */
 dl dt, dl dd { margin: 0 0 var(--sp-1); }
-/* Definition descriptions get the same ragged-last-line care as p and li —
-   the shared pretty-wrap floor, so a dd that wraps doesn't strand a lone
-   word on its closing line. */
 dl dd { text-wrap: pretty; }
-/* Definition terms read as quiet chrome, not a second voice: the dimmed
-   text tier and one step of weight, riding the same muted treatment the
-   table headers already give their label row. */
 dl dt { color: var(--text-dim); font-weight: 600; }
-/* A new definition term opens with the shared second step of the spacing
-   scale, so multiple dt/dd pairs read as distinct entries instead of one
-   tight block; the first term stays flush with the dl's own top edge. */
 dl dt:not(:first-child) { margin-top: var(--sp-2); }
 ul li:last-child, ol li:last-child, dl dd:last-child { margin-bottom: 0; }
-
-/* List markers pick up the dimmed gold accent tier instead of the body text
-   colour — bullets read as quiet chrome rather than a second voice, riding
-   the same single-source accent the headings already lean on. A details
-   disclosure triangle joins the rule so it answers like its list-marker
-   siblings instead of falling back to the engine's default marker tone. */
 ul li::marker, ol li::marker, details summary::marker { color: var(--gold-deep); }
-
-/* A disclosure summary answers like its bound label and select above: pressing
-   the caption or triangle toggles the panel, so it carries the same pointer
-   affordance and no-delay tap promise the label[for] floor already rides —
-   one source across the interactive chrome, no new values. */
 details summary { cursor: pointer; touch-action: manipulation; }
-
-
-
-/* Cursor intent on the base floor: free-form fields answer like text,
-   the select answers like a control, so no page has to re-declare the
-   affordance chrome every input already has. */
 input, textarea {
-  cursor: text;
-  /* The caret rides the lifted gold the later caret rule and the autofilled
-     field's caret already carry, so every text-entry caret sits on one value
-     instead of two gold tiers answering to the same blink. */
-  caret-color: var(--gold-bright);
+cursor: text;
+caret-color: var(--gold-bright);
 }
 select { cursor: pointer; }
-
-/* A label bound to its control toggles it: it answers with the same pointer
-   affordance the summary and select floors above already carry, so pressing
-   a caption reads as one clean intent instead of the browser's text cursor. */
 label[for],
-/* A wrapping label — one that carries its control inside it rather than
-   binding it by name — toggles the control the same way the bound floor
-   above does, yet the [for] attribute never matches that shape, so
-   pressing the caption fell back to the engine's plain cursor and the
-   300 ms tap decision. The :has step reaches the wrapping form only: a
-   label with no control inside it stays a plain caption. An engine
-   without :has() drops the selector and keeps the bound form alone. */
 label:has(input, select, textarea) {
-   cursor: pointer;
-   /* A label toggles its bound control like a button on a touch screen, so it
-      carries the same no-delay manipulation promise the interactive-chrome floor
-      above already gives buttons and fields — a tap answers immediately instead
-      of waiting for the browser's 300 ms double-tap-zoom decision. */
-   touch-action: manipulation;
+cursor: pointer;
+touch-action: manipulation;
 }
-/* A <summary> row is the one disclosure control the base floor names: it
-   answers like the other interactive chrome with a pointer cursor instead of
-   the browser's default, so a details panel's label keeps the same affordance
-   signal the buttons and selects already carry. */
 summary {
-   cursor: pointer;
-   /* A disclosure toggle is not selectable text: clicking it should open or
-      close the panel, not start a drag-select that competes with the affordance.
-      The shared kbd key-cap and chip already ride user-select: none on their
-      interactive siblings; the summary joins that floor so a press reads as
-      one clean signal instead of a half-selected word plus a state flip. */
-       user-select: none;
-    /* A disclosure caption answers on hover like its interactive siblings -
-       the transition rides the shared fast curve, so the colour lift below
-       eases in instead of snapping; one motion source with the cards. */
-    transition: color var(--t-fast) var(--ease);
+cursor: pointer;
+user-select: none;
+transition: color var(--t-fast) var(--ease);
 }
-/* The caption's hover lift takes the deep-gold signal the link hover already
-   carries, so a disclosure reads as a live toggle affordance instead of a
-   static label - the same warm step-up every clickable floor answers with.
-   The zero-specificity :where lets a page sheet that types its own summary
-   hover win without a fight, the floor pattern the button hover above rides. */
 :where(summary):hover { color: var(--gold-deep); }
-
 details {
-   /* A details panel in a flex or grid track must be allowed to shrink with
-      its slot instead of holding the widest child's natural width and
-      blowing the track out — the same min-width 0 floor the figure,
-      fieldset and card panels already ride, so every disclosure and
-      content panel shrinks one way. */
-   min-width: 0;
+min-width: 0;
 }
-
-/* A free-form field grows in height only: the horizontal resize handle
-   can stretch a textarea past the 960px container and break the card
-   track it sits in, while a vertical drag is the actual writing
-   affordance. A long unbroken token pasted or generated into the field
-   (a link, a compound name) wraps at the field edge instead of pushing
-   the field sideways — the same overflow-wrap step the paragraph floor
-   already carries, re-declared on the control because the floor does not
-   reach form elements. */
 textarea { resize: vertical; overflow-wrap: break-word; }
-
-/* Text fields ride the shared chrome: the base surface wash, the soft border
-   cards and chips already carry, and the shared sm radius; hover answers like
-   the cards above. The zero-specificity :where keeps any page-sheet input
-   rule winning without a fight, and native widgets (checkbox, radio, range,
-   file) stay out of the box so the floor never squashes their affordance. */
-/* The date, time, datetime-local, tel, month and week fields are the same
-    free-form text family as the ones above — left to the browser they fall
-    back to native chrome and break the floor, so they ride the same surface
-    wash, border and radius as the text inputs. */
-/* A bare <input> with no type attribute is the same free-text family - it
-   carries no attribute, so the type-prefixed selectors never match it and
-   it falls back to native chrome, breaking the floor; it rides the same
-   surface wash, border and radius as the text inputs above. */
 :where(input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea) {
-  background: var(--surface-1);
-  /* A single-line control's padding floor lands just under the 44px touch
-     target the --control-height token already names; a min-height (not a
-     fixed height) closes that last step without fighting a page that sizes
-     its own control taller — the target stays single-sourced on the token. */
-  min-height: var(--control-height);
-  /* The control's hairline border rides the shared --hairline stroke token
-     instead of a free 1px literal, so a stroke refresh re-tunes text-field
-     rules beside the hr, kbd and chip hairlines in one source. */
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-sm);
-  padding: var(--sp-2) var(--sp-3);
-  /* The focus ring the global :focus-visible rule adds eases in on the same
-     fast curve the border already rides, instead of snapping — the outline
-     colour joins the transition so the ring on any text field, select or
-     textarea fades in smoothly, matching the border-lift the card and chip
-     chrome already carry. */
-  transition: border-color var(--t-fast) var(--ease),
-              outline-color var(--t-fast) var(--ease);
+background: var(--surface-1);
+min-height: var(--control-height);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-sm);
+padding: var(--sp-2) var(--sp-3);
+transition: border-color var(--t-fast) var(--ease),
+outline-color var(--t-fast) var(--ease);
 }
 :where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea):hover {
-  border-color: var(--border);
+border-color: var(--border);
 }
-
-/* A button answers like the other interactive chrome: a pointer cursor and
-   the shared fast-timing hover lift the cards and chips already ride, so
-   interactive elements all signal the same way on the floor of the base. */
 button {
-  cursor: pointer;
-  /* A button's touch target floors on the same shared control height the
-     text fields already ride: a button that carries only a short label
-     never drops under the 44px target its sibling input holds, so the
-     form family keeps one control-height source instead of inputs tall
-     and buttons free to shrink below reach. */
-  min-height: var(--control-height);
-  /* Horizontal breathing room rides the same spacing step the text-input
-     floor already carries, so a bare button label never lands flush
-     against its edges — one padding source across the form family; page
-     sheets that size their own buttons wider simply override, the base
-     only holds the floor. */
-  padding: var(--sp-2) var(--sp-3);
-  /* A button rides the same chrome floor the text-input family above holds —
-     one step up the surface stack, the soft border and the shared sm radius —
-     so a bare button never falls back to native chrome and the hover/press
-     lifts below have a declared border and background to ease between.
-     The zero-specificity :where(button) hover still lets a page sheet that
-     paints its own button chrome win without a fight. */
-  background: var(--surface-1);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-sm);
-  /* The focus ring the global :focus-visible rule adds eases in on the same
-     fast curve the border already rides — the text-input family above joins
-     its outline to the same transition, so a button's ring fades in one way
-     across the whole form floor instead of snapping. */
-  transition: background var(--t-fast) var(--ease),
-              border-color var(--t-fast) var(--ease),
-              color var(--t-fast) var(--ease),
-              outline-color var(--t-fast) var(--ease);
+cursor: pointer;
+min-height: var(--control-height);
+padding: var(--sp-2) var(--sp-3);
+background: var(--surface-1);
+border: 1px solid var(--border-soft);
+border-radius: var(--r-sm);
+transition: background var(--t-fast) var(--ease),
+border-color var(--t-fast) var(--ease),
+color var(--t-fast) var(--ease),
+outline-color var(--t-fast) var(--ease);
 }
-/* The bare button floor above carries a free 1px stroke; the frame's hairline
-   now rides the shared --hairline token instead, so a stroke refresh reaches
-   the button's border with every other hairline rule in one source. */
 :where(button) { border-width: var(--hairline); }
-/* A button answers like its siblings with the shared two-part signal: hover
-   lifts the frame one step up the charcoal stack and the wash one step, the
-   press holds the wash one tier below its hover — exactly the hover/press
-   pair the chips and key-caps above carry. The zero-specificity :where lets
-   any page sheet that paints its own button chrome win without a fight, the
-   same floor pattern the text-input hover above rides. */
 :where(button):hover { border-color: var(--border); background: var(--surface-2); }
 :where(button):active {
-  /* The press state recedes the frame one step with the wash — on touch a
-     press lands with no hover, so the soft border holds the tier the base
-     already carries; on a hovered press the lifted border drops back as
-     well, so the press reads as a full recede instead of a wash-only dip. */
-  background: var(--surface-1);
-  border-color: var(--border-soft);
+background: var(--surface-1);
+border-color: var(--border-soft);
 }
 button:disabled {
-  cursor: default;
-  /* A disabled control drops to the muted text tier — the same --text-mute
-     the placeholders ride — so it reads as "not available" at a glance. */
-  color: var(--text-mute);
-  /* The wash steps up one tier like the disabled text-input family above, so
-     a greyed-out button and its sibling inputs share the same muted surface
-     instead of the button holding its live surface-1 wash. */
-  background: var(--surface-2);
-  /* A disabled control also stops answering the pointer — no hover lift, no
-     click landing on it; the dimmed read is reinforced by an inert affordance. */
-  pointer-events: none;
+cursor: default;
+color: var(--text-mute);
+background: var(--surface-2);
+pointer-events: none;
 }
-/* Placeholders ride the shared muted tone, so half-filled forms never
-   fall back to the browser's grey and the text stack holds on inputs too. */
-/* opacity: 1 overrides the browser's default 0.5 placeholder fade, so the
-   explicit --text-mute tier is the actual rendered value instead of a 50%
-   blend on the surface — one placeholder tone across engines. */
 ::placeholder { color: var(--text-mute); opacity: 1; }
-
-/* A file input is the one text-family control the floor above must NOT box:
-   its native button and filename chrome ride their own metrics, so the input
-   keeps only a surface wash to hold the palette while the browser keeps the
-   affordance; the button itself gets the shared chrome below. */
 input[type="file"] {
-  background: var(--surface-1);
-  /* The file input's stroke rides the shared --hairline token like the text-input floor and the bare button frame above, so a stroke refresh reaches it in the same single source instead of a free 1px literal. */
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-sm);
-  padding: var(--sp-2) var(--sp-3);
+background: var(--surface-1);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-sm);
+padding: var(--sp-2) var(--sp-3);
 }
-/* The native file-button inside rides the same chrome as the chips above —
-   one step up the surface stack with the soft border and xs radius — so the
-   button in the input answers with the same hover lift the shared fast curve
-   already carries; no new accents, all tokens are the floor's own. */
 ::file-selector-button {
-  background: var(--surface-2);
-  color: var(--text);
-  /* The native file button's stroke rides the shared --hairline token like
-     the bare button floor above, so a stroke refresh reaches the file
-     picker in one source instead of a second free 1px literal. */
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-xs);
-  padding: var(--sp-1) var(--sp-3);
-  cursor: pointer;
-  transition: background var(--t-fast) var(--ease),
-              border-color var(--t-fast) var(--ease);
+background: var(--surface-2);
+color: var(--text);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-xs);
+padding: var(--sp-1) var(--sp-3);
+cursor: pointer;
+transition: background var(--t-fast) var(--ease),
+border-color var(--t-fast) var(--ease);
 }
 ::file-selector-button:hover { background: var(--surface-3); border-color: var(--border); }
 ::file-selector-button:active { background: var(--surface-2); }
-::file-selector-button:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); } /* the ring's colour and set-off ride the shared lifted-gold focus tokens, the same single source the global :focus-visible rule already holds, so the file picker's button answers keyboard focus like every other control */
-/* A disabled file input drops its native button to the same muted read the
-   disabled text family already holds — the placeholder's --text-mute tier with
-   inert affordance — so a greyed-out file picker answers like its siblings
-   instead of keeping the live chrome the live state rides. */
+::file-selector-button:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 input[type="file"]:disabled {
-   /* A disabled file picker drops to the same muted read the disabled text
-      family above already holds — the --text-mute tier on one step up the
-      surface stack — so its wash matches the greyed-out fields it sits
-      beside instead of keeping the live surface-1 chrome. */
-   color: var(--text-mute);
-   background: var(--surface-2);
+color: var(--text-mute);
+background: var(--surface-2);
 }
-/* The disabled file button drops to the not-allowed cursor the disabled input, textarea, select and button rules above already hold, so an inert file picker answers like its siblings instead of pretending to be pressable. */
 input[type="file"]:disabled::file-selector-button { color: var(--text-mute); cursor: not-allowed; }
-
-/* A fieldset groups its controls under a legend: left to the browser it
-   falls back to a native box and legend face that break the floor, so the
-   container keeps only the same surface wash, soft border, card radius and
-   padding the input floor above holds — one panel treatment, no new accent;
-   min-width 0 lets it shrink inside a flex or grid track like the cards do.
-   The legend is the group's label, so it rides the same quiet label-role
-   treatment the table caption and figcaption already carry — the compact
-   type step on the muted text tier instead of the browser's default bold —
-   and its side gutters ride the shared sub-scale step, sitting in the
-   border break the fieldset's own border makes. */
 fieldset {
-  min-width: 0;
-  /* An anchored group panel lands with the same breathing room the cards
-     above carry: the shared sp-6 offset instead of flush against the
-     viewport edge, so panel anchor landings hold one source with the
-     card and heading rules. */
-  scroll-margin-top: var(--sp-6);
-  background: var(--surface-1);
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-md);
-  padding: var(--sp-4);
+min-width: 0;
+scroll-margin-top: var(--sp-6);
+background: var(--surface-1);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-md);
+padding: var(--sp-4);
 }
 legend {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--text-mute);
-  padding: 0 var(--sp-1);
+font-size: 0.8rem;
+font-weight: 400;
+color: var(--text-mute);
+padding: 0 var(--sp-1);
 }
-
-/* A modal <dialog> keeps the shared panel treatment — one step up the
-   charcoal stack, the soft border and card radius the fieldset panel
-   above already rides — so a showModal() surface never falls back to the
-   browser's default white box with its 3em padding; the box padding rides
-   the same spacing steps the card floor holds. The backdrop dims with the
-   same color-mix wash the ::selection and mark rules already use, so the
-   charcoal stack stays one source under a modal. */
 dialog {
-  /* A dialog that carries a wide figure or media inside a flex or grid
-     track must be allowed to shrink with its slot instead of holding the
-     child's natural width and blowing the track out — the same min-width 0
-     floor the figure, fieldset and card panels already ride, so the panel
-     family shrinks one way. */
-  min-width: 0;
-  background: var(--surface-1);
-  color: var(--text);
-  border: var(--hairline) solid var(--border-soft); /* the modal stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the dialog beside every other hairline border in this sheet - one source. */
-  border-radius: var(--r-md);
-  padding: var(--sp-4) var(--sp-5);
-  /* A dialog's own box can outgrow a small viewport, so it caps on both axes at the page's breathing step and scrolls inside instead — the min-width floor above already stops the track from inflating it; no new literal, both bounds ride --sp-5. */
-  max-width: calc(100vw - var(--sp-5) * 2);
-  max-height: calc(100vh - var(--sp-5) * 2);
-  overflow: auto;
+min-width: 0;
+background: var(--surface-1);
+color: var(--text);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-md);
+padding: var(--sp-4) var(--sp-5);
+max-width: calc(100vw - var(--sp-5) * 2);
+max-height: calc(100vh - var(--sp-5) * 2);
+overflow: auto;
 }
-/* A modal dialog lifts off its scrim with the same drop shadow the arena panel already rides — the same two spacing steps and the same bg-mix floor, so a modal's shadow stays single-sourced with the rest of the sheet when the scale is refreshed. */
 dialog:modal {
-  box-shadow: 0 var(--sp-4) var(--sp-7) color-mix(in srgb, var(--bg) 45%, transparent);
-  /* A modal dialog centers on the viewport through its own margins rather than the engine's default inset, so a showModal() panel sits dead-centre in every viewport without a new literal — the same auto-centering story the page's flex layout already gives. */
-  inset: auto;
-  margin: auto;
+box-shadow: 0 var(--sp-4) var(--sp-7) color-mix(in srgb, var(--bg) 45%, transparent);
+inset: auto;
+margin: auto;
 }
 dialog::backdrop {
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  /* The scrim's fade-in rides the same medium-pace entrance curve the .fade-in panels already ride, so a modal's darkening settles like the card it reveals instead of snapping to full wash; the fade rides one shared timing source, no new token. */
-  transition: opacity var(--t-med) var(--ease);
+background: color-mix(in srgb, var(--bg) 72%, transparent);
+transition: opacity var(--t-med) var(--ease);
 }
-
-/* The transition above only has effect on the way out, so without a starting style the wash snaps to full strength on open and eases away on close. The starting style sets the open's from-point, so a modal darkens in beside the card it reveals instead of under it; an engine without @starting-style drops the block and keeps the instant wash, and the reduced-motion guard below halts the transition it rides where the universal kill-switch at the foot of this file cannot reach the box pseudo-element. */
 @starting-style {
-  dialog::backdrop {
-    opacity: 0;
-  }
+dialog::backdrop {
+opacity: 0;
 }
-
-/* The scrim's fade rides the transition above, and the universal
-   reduced-motion kill-switch at the foot of this file selects only
-   `*`, `*::before` and `*::after` — the box pseudo-element ::backdrop is
-   out of its reach, so the fade would still run under reduced motion.
-   The guard is declared here, beside the details-content entrance above,
-   which keeps the file's reduced-motion promise: a modal darkens
-   instantly instead of easing. */
+}
 @media (prefers-reduced-motion: reduce) {
-  dialog::backdrop {
-    transition: none;
-  }
+dialog::backdrop {
+transition: none;
 }
-
-/* A disabled field drops to the same muted read button:disabled above holds
-   — the placeholder's --text-mute tier on one step up the surface stack — so
-   a greyed-out control never falls back to the browser's native disabled
-   chrome. Placed after the hover rule so the wash wins the later-match, and
-   pointer events off like button:disabled does, so an inert control stops
-   answering the hover lift its live siblings already carry. */
+}
 :where(input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea):disabled {
-  background: var(--surface-2);
-  color: var(--text-mute);
-  cursor: default;
-  pointer-events: none;
+background: var(--surface-2);
+color: var(--text-mute);
+cursor: default;
+pointer-events: none;
 }
-
 a {
-  color: var(--gold);
-  text-decoration: none;
-  /* The underline's stroke rides the shared hairline token the card frames and key-caps already hold, so a link's quiet border is one source with every other hairline stroke in the floor instead of a free 1px literal that could drift out of step with a hairline refresh. */
-  border-bottom: var(--hairline) solid transparent;
-  transition: border-color var(--t-fast) var(--ease),
-              color var(--t-fast) var(--ease);
+color: var(--gold);
+text-decoration: none;
+border-bottom: var(--hairline) solid transparent;
+transition: border-color var(--t-fast) var(--ease),
+color var(--t-fast) var(--ease);
 }
-/* Hover and pressed both lift to the deep-gold signal in one rule — the
-   two states share the exact same treatment, so they ride one source
-   instead of two near-identical declarations that could drift apart. */
 a:hover, a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
-/* A keyboard-focused link lifts the underline and colour the same way the
-   hover state already does, so the two interactive signals stay visually
-   consistent — the global :focus-visible outline adds the ring, this adds the
-   matching border-bottom and colour shift on top of it. */
 a:focus-visible { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
-/* Visited links dim to the secondary text tier — the gold stays warm but
-   steps back, so a reader scanning the table of contents can see at a
-   glance which chapters are already behind them. Hover and active still
-   lift back to the deep-gold signal the unvisited links ride. */
 a:visited { color: var(--text-dim); }
 a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
-/* A visited link that gains keyboard focus answers the same way its hover and
-   pressed states already do, so the three live signals stay consistent on a
-   link the reader has already followed — the same single-source rule the
-   unvisited a:focus-visible above rides, so the two link families share one
-   focus treatment instead of drifting apart. */
 a:visited:focus-visible { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
-
-/* Cards — the one panel treatment */
 .card {
-  min-width: 0; /* let the card shrink inside a flex or grid track instead of blowing out its parent */
-  background: var(--surface-1);
-  /* The card frame's stroke rides the shared --hairline token instead of a
-     free 1px literal — the key-cap, fieldset and pre rules above already do
-     — so a stroke refresh reaches the panel floor with every other hairline
-     border in one source. */
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-md);
-  padding: var(--sp-4);
-  /* Anchored cards land with the same breathing room as the anchored
-     headings above: a card that is a link target keeps the shared sp-6
-     offset from the viewport top instead of landing flush, so anchor
-     landings hold one source across headings and cards. */
-  scroll-margin-top: var(--sp-6);
-  /* A card's frame and wash ease on the same shared fast curve the chip and
-     key-cap chrome already ride, so a hover lift reads as one signal across
-     the panel family instead of the border alone stepping. */
-  transition: border-color var(--t-fast) var(--ease),
-              background var(--t-fast) var(--ease);
+min-width: 0;
+background: var(--surface-1);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-md);
+padding: var(--sp-4);
+scroll-margin-top: var(--sp-6);
+transition: border-color var(--t-fast) var(--ease),
+background var(--t-fast) var(--ease);
 }
 .card + .card { margin-top: var(--sp-3); }
-/* Hover lifts the card the same two-part way the chip and key-cap chrome
-   already answer — frame up one step to --border, wash up one step to
-   surface-2 — so the panel family carries the same shared hover/press
-   signal instead of the border alone stepping. */
 .card:hover { border-color: var(--border); background: var(--surface-2); }
-/* A card that swallows a keyboard focus announces it the same way the
-   global :focus-visible ring does — the ring's own --gold-bright frame, not
-   a new accent, so the card's edge and its child's outline read as one
-   single focus signal across the app. Declared after :hover so a card that
-   is both hovered and holding focus keeps its lifted frame instead of the
-   hover dim. */
 .card:focus-within { border-color: var(--gold-bright); }
-
-/* Chips */
 .chip {
-  display: inline-block;
-  /* Padding rides the shared spacing scale instead of two free values, so
-     the chip's breathing room stays single-sourced like the card and
-     input chrome already do. */
-  padding: var(--sp-1) var(--sp-3);
-  border-radius: var(--r-xs);
-  font-size: 0.72rem;
-  font-family: var(--font-mono);
-  letter-spacing: 0.05em;
-  background: var(--surface-2);
-  /* The chip's stroke rides the shared --hairline token the card, key-cap and
-     pre chrome already do, so a hairline refresh reaches the chip's frame in
-     one source instead of a free 1px literal. */
-  border: var(--hairline) solid var(--border-soft);
-  color: var(--text-dim);
-  /* Hover lift rides the same var(--t-fast) var(--ease) curve the cards already
-     use, and lifts the wash one step up the charcoal stack exactly like the
-     kbd key-cap above, so every interactive chrome answers with the same
-     two-part signal. */
-  transition: border-color var(--t-fast) var(--ease),
-              background var(--t-fast) var(--ease);
+display: inline-block;
+padding: var(--sp-1) var(--sp-3);
+border-radius: var(--r-xs);
+font-size: 0.72rem;
+font-family: var(--font-mono);
+letter-spacing: 0.05em;
+background: var(--surface-2);
+border: var(--hairline) solid var(--border-soft);
+color: var(--text-dim);
+transition: border-color var(--t-fast) var(--ease),
+background var(--t-fast) var(--ease);
 }
 .chip:hover { border-color: var(--border); background: var(--surface-3); }
-/* A press answers the hover's lift one step down the stack: the wash holds
-   one tier below its hover while the frame keeps its lift, riding the same
-   fast curve — the key-cap and chip now carry the same two-part hover/press
-   signal the scrollbar thumb already uses for its two grab states. */
 .chip:active { background: var(--surface-2); }
-
-/* Keyboard keys — the shared key-cap, used by the arena hint bar and
-   anywhere a shortcut is named. Mono lettering on a raised charcoal tile,
-   a heavier bottom edge suggests the physical key-press. */
 kbd {
-  font-family: var(--font-mono);
-  /* The key-cap's type step rides the shared compact-mono token (0.85em) the
-     inline-code chrome already carries, so a keyboard hint typesets exactly
-     like an inline token — one mono step across both, no free 0.8rem literal. */
-  font-size: 0.85em;
-  /* Digits in a key-cap ride the same tabular-numeric treatment the inline
-     code tokens above already carry, so a shortcut like 1 or 2 keeps one
-     constant numeral width across the shared mono floor. */
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  background: var(--surface-2);
-  /* The key-cap's hairline rides the shared --hairline stroke token instead of a
-     free 1px literal, so a stroke refresh re-tunes it beside the hr, input and
-     control rules in one source. */
-  border: var(--hairline) solid var(--border-soft);
-  /* The heavier bottom edge rides the shared --focus-width token instead of a
-     free 2px — the same single-source reuse the scrollbar thumb inset above
-     already makes, so the key-cap's press edge holds to the one 2px the app
-     already declares. */
-  border-bottom-width: var(--focus-width);
-  border-radius: var(--r-xs);
-  /* The key-cap's breathing room rides the shared spacing scale instead of
-     two free 2px/6px values, so the cap's padding stays single-sourced like
-     the chip and input chrome already do. */
-  padding: var(--sp-1) var(--sp-2);
-  white-space: nowrap;
-  /* A hoverable key-cap answers on the same curve as the chips and cards —
-     the frame lifts one step up the charcoal stack. */
-  transition: border-color var(--t-fast) var(--ease),
-              background var(--t-fast) var(--ease);
+font-family: var(--font-mono);
+font-size: 0.85em;
+font-variant-numeric: tabular-nums;
+color: var(--text);
+background: var(--surface-2);
+border: var(--hairline) solid var(--border-soft);
+border-bottom-width: var(--focus-width);
+border-radius: var(--r-xs);
+padding: var(--sp-1) var(--sp-2);
+white-space: nowrap;
+transition: border-color var(--t-fast) var(--ease),
+background var(--t-fast) var(--ease);
 }
 kbd:hover { border-color: var(--border); background: var(--surface-3); }
-/* The key-cap's press mirrors the chip above: the wash drops one tier
-   under the hover lift instead of a free value, so both key-cap and chip
-   carry the same two-part hover/press signal on one shared curve. */
 kbd:active { background: var(--surface-2); }
-
-/* Focus — always visible, never lost */
-/* The outline already rounds to whatever radius the element itself carries
-   (card, chip, button), so the ring is left to follow the element — a
-   global border-radius here would squash larger radii to the 4px xs tier
-   on every focused element. The ring's width rides the shared token below
-   instead of a free 2px, so the focus width is single-sourced on
-   --focus-width — the ring and every page that references it now read
-   one value. */
 :focus-visible {
-  /* The ring rides the lifted gold tier: on the dark charcoal stack the headline gold reads low-contrast against its own 2px frame, so the focus signal keeps its one accent but lands on the brighter step already reserved for high-contrast readouts — no new palette value. */
-  outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--focus-offset); /* the ring's set-off step rides the shared --focus-offset token, the same single source the kbd and anchor rings above already hold */
+outline: var(--focus-width) solid var(--gold-bright);
+outline-offset: var(--focus-offset);
 }
-
-/* The middle divider rule that carried the border reset, the soft hairline and the section-break margins is retired: the one source for the divider's stroke now sits with the two later hr rules, so a stroke refresh re-tunes every hairline in one place instead of three. */
-
-/* Blockquotes — a hairline spine one step up the charcoal stack and the
-   dimmed text tier, so quoted passages read as "lifted" without a new
-   accent; the inner paragraphs keep the shared p rhythm and drop the
-   trailing gap at the quote's edge. */
 blockquote {
-  margin: 0 0 var(--sp-3);
-  padding: var(--sp-2) 0 var(--sp-2) var(--sp-4);
-     /* The spine's heavier 2px edge rides the shared --focus-width token instead
-      of a free 2px — the same single-source reuse the scrollbar thumb inset
-      and the key-cap's press edge above already make, so the app's one
-      declared 2px stays one source down to the blockquote. */
-   border-left: var(--focus-width) solid var(--border);
-  color: var(--text-dim);
+margin: 0 0 var(--sp-3);
+padding: var(--sp-2) 0 var(--sp-2) var(--sp-4);
+border-left: var(--focus-width) solid var(--border);
+color: var(--text-dim);
 }
 blockquote p:last-child { margin-bottom: 0; }
-/* The attribution line answers like the rest of the shared chrome: the muted
-   tier the figcaption and placeholder already hold, riding the compact type
-   step — so a source named under a quote stays quiet beside its text instead
-   of the browser's italic display face, one quiet label tier across the floor. */
 blockquote cite {
-  font-style: normal;
-  font-size: 0.85rem;
-  color: var(--text-mute);
+font-style: normal;
+font-size: 0.85rem;
+color: var(--text-mute);
 }
-
-/* Figure — an image with its label reads as one unit: the figure block
-   keeps the shared p trailing gap, the figcaption drops to the muted text
-   tier the eyebrows and placeholders already ride, so a caption is quiet
-   chrome instead of a second paragraph. */
 figure { margin: 0 0 var(--sp-3); }
 figcaption {
-  margin-top: var(--sp-1);
-  font-size: 0.8rem;
-  /* A caption is compact prose, so it rides the shared tight-leading token
-     instead of a free 1.4 — the one leading source the pre blocks already
-     hold, so a type refresh re-tunes both compact steps together. */
-  line-height: var(--leading-tight);
-  color: var(--text-mute);
-  /* A caption is short prose, so it earns the same orphan care the shared p
-     rule already gives: the last line keeps two words at a floor instead of
-     dropping a lone straggler. */
-  text-wrap: pretty;
+margin-top: var(--sp-1);
+font-size: 0.8rem;
+line-height: var(--leading-tight);
+color: var(--text-mute);
+text-wrap: pretty;
 }
-
-/* Abbreviations — the one quiet text chrome the floor still left to the
-   browser: an abbr with an expansion in its title answers with the help
-   cursor and a dotted underline in the muted text tier the caption and
-   placeholder rules above already ride, so a term with documentation
-   behind it reads as hoverable chrome instead of plain prose; no new
-   palette value, the dot and tier both hold to the shared tokens. */
 abbr[title] {
-  cursor: help;
-  text-decoration: underline dotted;
-  text-decoration-color: var(--text-mute);
+cursor: help;
+text-decoration: underline dotted;
+text-decoration-color: var(--text-mute);
 }
-
-/* An address is the one text face the floor still left to the browser's
-   default italic: dropping the slant joins the cite rule above, so a
-   contact block typesets in the shared floor's own voice instead of a
-   second, engine-supplied one — no palette or spacing value moves. */
 address { font-style: normal; }
-
-/* Tables — the quiet data treatment: collapsed hairlines on the soft border
-   tier, header cells one step up the charcoal stack in the dimmed text
-   tier, and cell padding on the shared spacing scale so a table on any
-   page never falls back to the browser's bare grid. */
 table {
-   border-collapse: collapse;
-   width: 100%;
-   margin: 0 0 var(--sp-3);
-   font-size: 0.92rem;
+border-collapse: collapse;
+width: 100%;
+margin: 0 0 var(--sp-3);
+font-size: 0.92rem;
 }
 thead th {
-   background: var(--surface-2);
-   color: var(--text-dim);
-   font-family: var(--font-mono);
-   font-size: 0.72rem;
-   letter-spacing: 0.05em;
-   text-transform: uppercase;
-   text-align: left;
-   padding: var(--sp-2) var(--sp-3);
-   border-bottom: 1px solid var(--border);
+background: var(--surface-2);
+color: var(--text-dim);
+font-family: var(--font-mono);
+font-size: 0.72rem;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+text-align: left;
+padding: var(--sp-2) var(--sp-3);
+border-bottom: 1px solid var(--border);
 }
 tbody td, tfoot td {
-   padding: var(--sp-2) var(--sp-3);
-   border-bottom: 1px solid var(--border-soft);
-  /* Digits in a data column stay column-aligned: tabular figures give
-     every numeral one constant width, so stat and count columns keep a
-     vertical grid instead of drifting on proportional letter widths.
-     No-op on fonts without tabular figures. */
-  font-variant-numeric: tabular-nums;
+padding: var(--sp-2) var(--sp-3);
+border-bottom: 1px solid var(--border-soft);
+font-variant-numeric: tabular-nums;
 }
 tbody tr:last-child td { border-bottom: none; }
-/* A data row answers like the cards and chips above: a quiet one-step-up
-   charcoal wash on hover, riding the shared fast-timing curve, so a long
-   table carries the same hover signal the rest of the app already uses
-   instead of the browser's flat default. */
 tbody tr {
-  transition: background var(--t-fast) var(--ease);
+transition: background var(--t-fast) var(--ease);
 }
 tbody tr:hover { background: var(--surface-2); }
-/* Keyboard focus draws the same wash as hover, so a row that holds a focused
-   link or control answers a tab stop the way it already answers the pointer -
-   the row's own transition above carries the ease, so no second timing value
-   and no new palette step are introduced. */
 tbody tr:focus-within { background: var(--surface-2); }
-/* Multi-line cells align their first line to the row's top edge instead of
-   the browser's baseline: a wrapped label sitting in a tall numeric column
-   keeps its reading order against the cell above it — one quiet alignment
-   step across every data cell, riding the table treatment above with no new
-   spacing or palette value. */
 th, td { vertical-align: top; }
 tfoot td {
-  color: var(--text-dim);
-  border-top: 1px solid var(--border);
-  border-bottom: none;
+color: var(--text-dim);
+border-top: 1px solid var(--border);
+border-bottom: none;
 }
-
-/* Code — quiet mono chrome: inline code rides the small mono type the chips
-    and table headers already use, on a one-step-up charcoal wash with the
-    soft border and xs radius; block code opens a panel in the card treatment
-    and scrolls horizontally instead of wrapping the rune. No new accents —
-    the mono stack, charcoal tiers and radii all come from the shared floor. */
 code, pre {
-  font-family: var(--font-mono);
+font-family: var(--font-mono);
 }
 code {
-  font-size: 0.85em;
-  /* Inline code typesets at 0.85em but would otherwise keep the prose's
-     1.55 inherited leading, stretching the line box taller than the letters
-     around it; a tight 1.0 step keeps the token's line box in scale with the
-     reduced size. The pre panel restores the tight shared leading below, so
-     multi-line blocks keep the pre's own rhythm. */
-  line-height: 1;
-  /* Digits in an inline token stay column-aligned: tabular figures give
-     every numeral one constant width, riding the same numeric treatment the
-     data cells above already carry — one numeric source across mono text. */
-  font-variant-numeric: tabular-nums;
-  background: var(--surface-2);
-  /* The stroke rides the shared --hairline token instead of a free 1px —
-     the same single-source reuse the kbd key-cap border above already makes,
-     so a hairline refresh re-tunes both in one source. */
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-xs);
-  /* The sub-scale step instead of free 1/5px literals — one source down to 2px */
-  padding: var(--sp-0) var(--sp-1);
-  /* A long unbroken token (a slug, a path, a rune) is allowed to break
-     instead of blowing out the card track it sits in — the same floor the
-     img and .card rules already give their content. */
-  overflow-wrap: break-word;
+font-size: 0.85em;
+line-height: 1;
+font-variant-numeric: tabular-nums;
+background: var(--surface-2);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-xs);
+padding: var(--sp-0) var(--sp-1);
+overflow-wrap: break-word;
 }
 pre {
-  background: var(--surface-1);
-  /* The panel's stroke rides the shared --hairline token instead of a free
-     1px literal, so a hairline refresh re-tunes the code panel's border with
-     the inline code, key-cap and input chrome in one source. */
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-md);
-  /* The panel reserves its own scrollbar gutter the way the document floor
-     already does, so a code block that starts and stops scrolling — a short
-     panel on a tall page, a long one after a paste — never shifts the panel's
-     width sideways. One source for the reserved track. */
-  scrollbar-gutter: stable;
-  padding: var(--sp-4);
-  /* min-width: 0 stops a code panel inside a flex or grid track from
-     forcing that track wider than its container — the panel scrolls
-     internally instead of stretching the layout. */
-  min-width: 0;
-  /* A long panel scrolls inside itself instead of stretching the whole page:
-     the vertical track rides the same scroll treatment overflow-x already gives
-     the horizontal one, so a code block overflows quietly on both axes. */
-  overflow-x: auto;
-  overflow-y: auto;
-  /* The vertical cap rides the shared --code-panel-h token instead of a free
-     24rem, so a code panel's scroll track holds to one source. */
-  max-height: var(--code-panel-h);
-  /* The panel's scroll track contains its own momentum: reaching the edge of
-     the code block stops the page from scrolling behind it — the same
-     self-contained scroll treatment overflow-x and overflow-y already give
-     the panel's axes, one source. */
-  overscroll-behavior: contain;
-  margin: 0 0 var(--sp-3);
-  /* Block code rides the same compact type step the inline code chrome
-     already reads in, so a code panel never typesets larger than the
-     inline tokens it contains — one mono step across both. */
-  font-size: 0.85em;
-  /* A shared two-column tab stop instead of the browser's default 8-space tab,
-     so code blocks keep consistent indentation across engines — the one
-     source every pre panel's tabbing rides on, no second declaration later
-     in the sheet. */
-  tab-size: 2;
-   /* The code panel scrolls inside itself, so its inner tracks draw the
-      themed scrollbar instead of the browser's default bar — the same
-      thumb and track colours the shared floor already carries, one source.
-      The thumb rides --surface-3, the same step the document
-      scrollbar's thumb already carries — both tracks hold to one source. */
-   scrollbar-width: thin;
-   scrollbar-color: var(--surface-3) var(--bg);
-  /* Tighten the inherited prose leading to the tight shared step — the standard
-     step for monospace blocks, so multi-line code reads compact without
-     fighting the surrounding prose rhythm. */
-  line-height: var(--leading-tight);
-   /* Numeric values read in a single tabular column — multi-line logs and
-      stats keep their digits aligned, the same tabular step kbd already
-      rides on its keyboard hints. */
-   font-variant-numeric: tabular-nums;
+background: var(--surface-1);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-md);
+scrollbar-gutter: stable;
+padding: var(--sp-4);
+min-width: 0;
+overflow-x: auto;
+overflow-y: auto;
+max-height: var(--code-panel-h);
+overscroll-behavior: contain;
+margin: 0 0 var(--sp-3);
+font-size: 0.85em;
+tab-size: 2;
+scrollbar-width: thin;
+scrollbar-color: var(--surface-3) var(--bg);
+line-height: var(--leading-tight);
+font-variant-numeric: tabular-nums;
 }
 pre code {
-  background: none;
-  border: none;
-  padding: 0;
-  /* The pre panel owns the block's leading — undo the inline code's 1.0 step
-     so a token inside a pre keeps the pre's tight shared leading instead of
-     the inline token's flush line box. */
-  line-height: inherit;
-  /* Reset the inline-code 0.85em step so a token inside a pre block keeps
-     the pre's own 0.85rem size instead of compounding to ~0.72rem. */
-  font-size: inherit;
-  /* The pre panel already sets tabular figures for its own content, so undo the
-     inline token's duplicate declaration — the panel is the one numeric source,
-     not the panel stacked over a token that rides the same step a second time. */
-  font-variant-numeric: inherit;
-  /* The pre panel scrolls horizontally for long lines, so undo the inline
-     code's break-word floor — a long token rides the scroll track instead
-     of wrapping and fragmenting the block's line rhythm. */
-  overflow-wrap: normal;
+background: none;
+border: none;
+padding: 0;
+line-height: inherit;
+font-size: inherit;
+font-variant-numeric: inherit;
+overflow-wrap: normal;
 }
-
-/* Kbd — a keyboard hint reads in the shared mono step, lifted one surface
-   tier above the charcoal body so the key pops, with the soft border and xs
-   radius the inline-code chrome already carries; the sub-scale padding holds
-   to the shared floor so a key never widens the line it sits in. No new
-   accents — every value above rides the single-source tokens. */
 kbd {
-  /* One block per key - multi-character combos keep one contiguous
-     background wash instead of per-glyph inline fragments, so the hover
-     and active steps read as a single key-cap. */
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  font-variant-numeric: tabular-nums;
-  background: var(--surface-3);
-  /* The key's stroke rides the shared hairline token instead of a free 1px
-     literal, so a stroke refresh re-tunes the hint's border with every other
-     hairline rule in one source. */
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-xs);
-  padding: var(--sp-0) var(--sp-1);
-  /* A keyboard hint is interface chrome, not content a user copies — a drag
-     across a paragraph that carries a kbd token skips the token instead of
-     dragging it into the selection, so the selection track reads prose-only.
-     The property rides the shared floor, one source, no new accent. */
-  user-select: none;
-  /* A keyboard hint lifts on hover — a one-step-up charcoal wash via color-mix,
-     the same treatment the mark and ::selection washes already ride, so the
-     hover signal holds to the single-source palette; the transition rides the
-     shared fast-timing and easing tokens, one source. */
-  transition: background var(--t-fast) var(--ease);
-  /* The top-lit inset edge the later duplicate kbd rule carried now lives here
-     beside the base keycap: a hairline inset on the lifted charcoal face rides
-     the shared --border-soft step through color-mix, so the keycap reads as a
-     physical key with a lit top instead of a flat chip - one accent source, no
-     new token. */
-  box-shadow: inset 0 var(--hairline) 0 color-mix(in srgb, var(--border-soft) 60%, transparent);
+display: inline-block;
+font-family: var(--font-mono);
+font-size: 0.85em;
+font-variant-numeric: tabular-nums;
+background: var(--surface-3);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-xs);
+padding: var(--sp-0) var(--sp-1);
+user-select: none;
+transition: background var(--t-fast) var(--ease);
+box-shadow: inset 0 var(--hairline) 0 color-mix(in srgb, var(--border-soft) 60%, transparent);
 }
 kbd:hover {
-  background: color-mix(in srgb, var(--border) 40%, var(--surface-3));
+background: color-mix(in srgb, var(--border) 40%, var(--surface-3));
 }
-
-/* The pressed state — a key's grab signal rides the same two-step thumb
-   treatment the scrollbar already holds: hover lifts one step, active settles
-   one step deeper, so the press step stays in the single-source charcoal
-   stack instead of a free value. */
 kbd:active {
-  background: color-mix(in srgb, var(--border) 60%, var(--surface-3));
+background: color-mix(in srgb, var(--border) 60%, var(--surface-3));
 }
-
-/* Keyboard focus — a kbd hint that gains focus (tabbed-to) draws the shared
-   lifted-gold focus ring at the single-source focus width, with the ring set
-   off one scale step so it never sits flush against the key's hairline border;
-   every token above rides the shared foundations, no new accent. */
 kbd:focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright);
-  /* The ring's set-off step rides the shared focus-offset token instead of a
-     free sp-1 ref, so a ring refresh re-tunes it beside --focus-width in one
-     source. */
-  outline-offset: var(--focus-offset);
+outline: var(--focus-width) solid var(--gold-bright);
+outline-offset: var(--focus-offset);
 }
-
-/* Responsive container */
 .wrap {
-  /* The page track cap rides the shared --wrap-max token instead of a free
-     literal, so a layout refresh re-tunes the width in one source. */
-  max-width: var(--wrap-max);
-  margin: 0 auto;
-  /* Bottom breathing room rides the spacing scale via --sp-7 instead of a
-     literal value, so every page gap holds to one shared source. */
-  padding: 0 var(--sp-4) var(--sp-7);
+max-width: var(--wrap-max);
+margin: 0 auto;
+padding: 0 var(--sp-4) var(--sp-7);
 }
-
-/* Touch controls answer to a thumb immediately: the shared floor suppresses
-   the browser's 300ms double-tap-zoom wait on every control, the same treatment
-   the guide's CTA and search input already ride, so both SPAs hold one touch
-   source without per-sheet overrides. */
 button,
 input,
 select,
 textarea {
-  /* The no-delay tap promise is single-sourced in the form-controls floor
-     above, so this block owns only the highlight suppression: a tap on
-     these controls on touch screens would otherwise flash the
-     browser-default highlight box, breaking the charcoal stack on the
-     first press — suppress it so press feedback rides each control's own
-     hover/active states instead; a progressive no-op on engines without
-     the property. */
-  -webkit-tap-highlight-color: transparent;
-  /* The floor's tap-delay promise also rides the touch-action step: the
-     browser's double-tap-zoom wait on these controls is suppressed here
-     instead of per-sheet, so press feedback answers to a thumb immediately
-     on both SPAs; a progressive no-op where unsupported. */
-  touch-action: manipulation;
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
 }
-
-/* Native form controls — checkboxes, radios and range sliders draw in the
-   shared --gold accent instead of the browser-default blue, so any control a
-   page sheet forgets to style still rides the single-source palette; the
-   property is a progressive no-op on engines without it. */
 input,
 select {
-  accent-color: var(--gold);
+accent-color: var(--gold);
 }
-
-/* Headings — the shared floor asks the engine to balance multi-line heading
-   wraps, so a two-line title breaks at equal widths instead of a long-short
-   rag; progressive no-op where unsupported, no second literal introduced. */
 h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
-  /* The shared heading floor rides --leading-heading from the token block,
-     so all four leading steps hold one source when a type refresh re-tunes
-     them beside --base-font-size, the same single-source rule the token's
-     comment promises. */
-  line-height: var(--leading-heading);
+text-wrap: balance;
+line-height: var(--leading-heading);
 }
-
-/* Images scale down to their column rather than overflowing a narrow screen; height follows the aspect ratio so portraits never stretch. */
 img,
 video {
-  max-width: 100%;
-  height: auto;
+max-width: 100%;
+height: auto;
 }
-
-/* Abbreviations with a title show a dotted muted underline and the help cursor, so expandable terms read as hints rather than plain text. */
 abbr[title] {
-  text-decoration: underline dotted var(--text-mute);
-  text-underline-offset: 0.2em;
-  cursor: help;
+text-decoration: underline dotted var(--text-mute);
+text-underline-offset: 0.2em;
+cursor: help;
 }
-
-/* Custom controls marked aria-disabled recede to the same dimmed opacity as native disabled fields, so every inert control reads alike. */
 [aria-disabled="true"] {
-  opacity: 0.55;
+opacity: 0.55;
 }
-
-/* Users who ask for more contrast get the muted tone lifted to the dim secondary tone, so hints and captions stay legible on the charcoal stack. */
 @media (prefers-contrast: more) {
-  :root {
-    --text-mute: var(--text-dim);
-  }
+:root {
+--text-mute: var(--text-dim);
 }
-
-/* A reader who asks for less transparency gets the washes that sit over other
-   content drawn solid: the dialog scrim and the caption box drop their see-through
-   mix for the plain charcoal floor, so nothing shows through behind an opened
-   panel or a subtitle. Only the layers that cover something else change — the
-   in-flow gold washes (a selection, a highlighted passage, a search hit) already
-   sit on the surface they belong to and keep their mix. An engine that does not
-   know the media query keeps the translucent washes above. */
+}
 @media (prefers-reduced-transparency: reduce) {
-  dialog::backdrop {
-    background: var(--bg);
-  }
-
-  ::cue,
-  ::cue-region {
-    background: var(--surface-1);
-  }
+dialog::backdrop {
+background: var(--bg);
 }
-
-/* Search clear buttons show the pointer cursor, so the native cancel control in a search field reads as clickable like every other control. The two duplicate rules that once sat later in this sheet are consolidated into this single source, so a cursor refresh reaches the search clear control through the one rule the floor already carries. */
+::cue,
+::cue-region {
+background: var(--surface-1);
+}
+}
 input[type="search"]::-webkit-search-cancel-button {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* Table cells keep figures on tabular widths, so columns of stats and years line up digit-for-digit down the table. */
 td,
 th {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* A header cell labels its column from the start edge, like the cells beneath it, so a stat table's headings sit over their figures instead of floating centred between columns as the browser's default table style leaves them. A page sheet that centres a header of its own still wins: this is the shared floor, not a page decision. */
 th {
-  text-align: start;
+text-align: start;
 }
-
-/* Preformatted and sample text share the shared mono stack, so code blocks and sample output never fall back to the browser's default monospace. */
 pre,
 samp {
-  font-family: var(--font-mono);
+font-family: var(--font-mono);
 }
-
-/* Disclosure summaries stay unselectable, so a quick click to open or close a panel never highlights its heading text. */
 summary {
-  user-select: none;
+user-select: none;
 }
-
-/* Scrollable code blocks draw a thin scrollbar in the border tone, so a long line scrolls within the charcoal palette instead of a bulky default bar. Tabs ride the shared two-column stop the pre panel above already declares, so sample output keeps the same tabbing without a second declaration. */
 pre {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+scrollbar-width: thin;
+scrollbar-color: var(--border) transparent;
 }
-
-/* List items wrap with the same balanced rag as paragraphs, so a short final line in a long list entry never dangles beneath its bullet. */
 li {
-  text-wrap: pretty;
+text-wrap: pretty;
 }
-
-/* Dropdown options take the raised charcoal surface and bone text, so an open select list stays inside the palette rather than the browser's default panel. */
 select option {
-  background: var(--surface-2);
-  color: var(--text);
+background: var(--surface-2);
+color: var(--text);
 }
-
-/* File pickers show the pointer cursor on their browse button and inherit the page type stack, so an upload control reads like the other buttons. */
 input[type="file"]::file-selector-button {
-  cursor: pointer;
-  font: inherit;
+cursor: pointer;
+font: inherit;
 }
-
-/* Range sliders show the pointer cursor like the checkboxes and radios beside them, so every form control that takes a click reads as interactive. */
 input[type="range"] {
-  cursor: pointer;
-  /* Range sliders take the deep gold accent like checkboxes, so the thumb and fill match the palette. */
-  accent-color: var(--gold-deep);
+cursor: pointer;
+accent-color: var(--gold-deep);
 }
-
-/* Dropdown selects show the pointer cursor like the other form controls, so an openable list reads as clickable. */
 select {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* Disclosure summaries round their focus ring onto the xs radius step, so a keyboard ring hugs the summary's own box instead of a square corner. */
 summary:focus-visible {
-  border-radius: var(--r-xs);
+border-radius: var(--r-xs);
 }
-
-/* Headings break long unbroken words (compound names, URLs pasted into titles) at the edge of the column, so a title never overflows a narrow screen. */
 h1, h2, h3, h4, h5, h6 {
-  overflow-wrap: break-word;
+overflow-wrap: break-word;
 }
-
-/* Tables collapse their cell borders into one hairline grid, so stat tables sit as a single block on the charcoal stack instead of boxed cells. */
 table {
-  border-collapse: collapse;
-  border-spacing: 0;
+border-collapse: collapse;
+border-spacing: 0;
 }
-
-/* Progress bars, meters and audio players take the deep gold accent, so loading fills, value fills and the audio progress bar match the palette instead of the browser's default blue. */
 progress,
 meter,
 audio {
-  accent-color: var(--gold-deep);
+accent-color: var(--gold-deep);
 }
-
-/* Struck and inserted text take the muted and gold tones, so edits in a passage read within the palette rather than the browser's defaults. */
 del,
 s {
-  color: var(--text-mute);
-  text-decoration-color: var(--ember);
-  /* The strike line skips the letters it crosses, so a struck word stays legible under the rule — the same ink-skipping the link and underline rules already carry. */
-  text-decoration-skip-ink: auto;
+color: var(--text-mute);
+text-decoration-color: var(--ember);
+text-decoration-skip-ink: auto;
 }
-
 ins {
-  color: var(--gold);
-  text-decoration-color: var(--gold-deep);
+color: var(--gold);
+text-decoration-color: var(--gold-deep);
 }
-
-/* Text struck as no longer accurate (s) recedes to the muted tone with a muted rule, so a retired figure or outdated note reads as set aside rather than as an error — deletions keep the ember rule, and only the tone is shared. */
 s {
-  color: var(--text-mute);
-  text-decoration-color: var(--text-mute);
+color: var(--text-mute);
+text-decoration-color: var(--text-mute);
 }
-
-/* Text entry carets take the lifted gold, so the blinking cursor in a search or note field matches the focus ring and stays inside the palette. An editable region (contenteditable) answers to the same gold, so a caret inside an in-page editor never drops to the engine's default black beside the gold caret the fields above already carry; an engine that ignores the property on the attribute form keeps the input/textarea floor. */
 input,
 textarea,
 [contenteditable="true"] {
-  caret-color: var(--gold-bright);
+caret-color: var(--gold-bright);
 }
-
-/* Defined terms take the gold tone with a dotted underline, so a term introduced in the text reads as a glossary entry within the palette. */
 dfn {
-  color: var(--gold);
-  font-style: normal;
-  text-decoration: underline dotted var(--gold-deep);
-  text-underline-offset: 0.2em;
-  /* The dotted underline keeps the shared 1px stroke step the u, ins and del marks already hold, so a glossary term's mark lines up on the same thin line beside an underlined word instead of the engine's thick native default; an engine that keeps the property simply lands on that one step. */
-  text-decoration-thickness: 1px;
+color: var(--gold);
+font-style: normal;
+text-decoration: underline dotted var(--gold-deep);
+text-underline-offset: 0.2em;
+text-decoration-thickness: 1px;
 }
-
-/* A defined term lifts its dotted underline one step on hover, so a glossary term in a passage answers the pointer the way the themed scrollbar thumb and the other controls already lift — the base deep gold stays until the pointer arrives, and nothing moves but the stroke. */
 dfn:hover {
-  text-decoration-color: var(--gold-bright);
+text-decoration-color: var(--gold-bright);
 }
-
-/* Citations take the dimmed secondary tone in upright type, so a source credit reads as an attribution beside the passage rather than competing with it. */
 cite {
-  font-style: normal;
-  color: var(--text-dim);
+font-style: normal;
+color: var(--text-dim);
 }
-
-/* Inline quotations use typographic curly quotes, so a quoted line in the chronicle reads as printed prose rather than straight typewriter marks. */
 q {
-  quotes: "\201C" "\201D" "\2018" "\2019";
-  /* Quoted runs take the dimmed secondary tone, so an inline quotation recedes behind the passage that carries it — like small print — instead of reading at full text strength. */
-  color: var(--text-dim);
+quotes: "\201C" "\201D" "\2018" "\2019";
+color: var(--text-dim);
 }
-
-/* The opening and closing quotation marks take the muted tone, so the generated punctuation recedes one step further than the words it brackets, keeping the quoted text itself readable in the dimmed tone. */
 q::before,
 q::after {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* Form outputs (computed readouts such as a live power total) take the gold-bright readout tone in the mono stack, so a calculated value reads as a figure within the palette. Digits ride the same tabular step the kbd key-cap and inline code already carry, so a column of computed values lines up to the single numeric source across mono text. */
 output {
-  color: var(--gold-bright);
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+color: var(--gold-bright);
+font-family: var(--font-mono);
+font-variant-numeric: tabular-nums;
 }
-
-/* Abbreviations that carry a title show the help cursor and a dotted muted underline, so an expandable term reads as hoverable within the palette. */
 abbr[title] {
-  cursor: help;
-  text-decoration: underline dotted var(--text-mute);
-  text-underline-offset: 0.2em;
+cursor: help;
+text-decoration: underline dotted var(--text-mute);
+text-underline-offset: 0.2em;
 }
-
-/* Small print (sources, captions, footnote asides) takes the dimmed secondary tone, so fine print recedes behind the passage it annotates. */
 small {
-  color: var(--text-dim);
+color: var(--text-dim);
 }
-
-/* Date, time, month, week and datetime-local pickers show the pointer cursor on their calendar icon, so the picker trigger reads as clickable like the other controls. */
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator,
 input[type="month"]::-webkit-calendar-picker-indicator,
 input[type="week"]::-webkit-calendar-picker-indicator,
 input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* Strong text sits at a 600 weight rather than the heavy bold, so emphasis in the serif-and-sans stack stays measured against the charcoal ground. */
 b,
 strong {
-  font-weight: 600;
+font-weight: 600;
 }
-
-/* Sample output (command responses, system text quoted in the chronicle) takes the shared mono stack in the dimmed secondary tone, so a quoted machine response reads as output within the palette instead of falling back to the browser's default monospace at full text strength. */
 samp {
-  font-family: var(--font-mono);
-  color: var(--text-dim);
+font-family: var(--font-mono);
+color: var(--text-dim);
 }
-
-/* Variables in running prose (placeholders a passage names, such as a speaker's
-   symbol) take the upright dimmed secondary tone, so they read as labels rather
-   than emphasis within the palette. */
 var {
-  font-style: normal;
-  color: var(--text-dim);
+font-style: normal;
+color: var(--text-dim);
 }
-
-/* Range sliders take the deep gold accent, so a slider's thumb and track match the palette instead of the browser's default blue. */
 input[type="range"] {
-  accent-color: var(--gold-deep);
-  cursor: pointer;
+accent-color: var(--gold-deep);
+cursor: pointer;
 }
-
-/* The caption element rule that once sat with the table row tones is consolidated into the one caption rule further down, so the caption's position, spacing and tone hold to a single source the way the other duplicated element rules already do. */
-
-/* Timestamps and dates set their digits in tabular figures, so a column of dates or times lines up within the same type stack. */
 time {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* Number fields set their digits in tabular figures, so a column of stat values typed or stepped in a form lines up within the mono-free type stack. */
 input[type="number"] {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* A number field's stepper arrows show the pointer cursor too, so stepping a stat value reads as clickable like the date, colour and file pickers beside it. Each engine gets its own rule: an engine without the WebKit steppers simply drops the rule. */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* A locked number field's stepper arrows drop to the not-allowed cursor the disabled input and the disabled file button rules above already hold, so inert steppers answer like their disabled siblings instead of still reading as pressable. An engine without the WebKit steppers drops the rule and keeps the plain disabled field floor. */
 input[type="number"]:disabled::-webkit-inner-spin-button,
 input[type="number"]:disabled::-webkit-outer-spin-button {
-  cursor: not-allowed;
+cursor: not-allowed;
 }
-
-/* Colour swatches show the pointer cursor like the other pickers, so a colour input reads as clickable within the same control family. */
 input[type="color"] {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* The file picker's "Choose file" button shows the pointer cursor too, so an upload control reads as clickable like the other buttons. */
 input[type="file"]::file-selector-button {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* The progress and meter rules that once duplicated the accent-color floor at the top of this sheet are consolidated into that one source, so a value-control refresh reaches every fill through the single rule the checkbox, range and media accents already ride. */
-
-/* Contact and author blocks sit upright in the dimmed secondary tone, so an attribution reads as a note beside the text rather than as emphasis. */
 address {
-  font-style: normal;
-  color: var(--text-dim);
+font-style: normal;
+color: var(--text-dim);
 }
-
-/* A form result readout (<output>) recedes to the dimmed secondary tone like the other quiet notes in the palette, so a computed value sits beside its label as a result rather than as fresh emphasis. */
 output {
-  color: var(--text-dim);
+color: var(--text-dim);
 }
-
-/* Users who ask their OS for more contrast get a heavier keyboard focus ring (twice the shared focus width), so the gold ring stays visible against the charcoal stack. */
 @media (prefers-contrast: more) {
-  :focus-visible {
-    outline-width: calc(var(--focus-width) * 2);
-  }
+:focus-visible {
+outline-width: calc(var(--focus-width) * 2);
 }
-
-/* Definition terms sit in the bone text tone and their definitions in the dimmed secondary tone, so a glossary entry's term leads and its gloss recedes. */
+}
 dt {
-  color: var(--text);
+color: var(--text);
 }
-
 dd {
-  color: var(--text-dim);
-  margin-inline-start: var(--sp-5);
+color: var(--text-dim);
+margin-inline-start: var(--sp-5);
 }
-
-/* A field group draws a quiet hairline rule on the soft border tone, so a grouped form's boundary reads inside the palette instead of the browser's default thick bevel. The group's breathing room and corner ride the shared spacing and radius steps — one source. */
 fieldset {
-  border: var(--hairline) solid var(--border-soft);
-  border-radius: var(--r-xs);
-  padding: var(--sp-4) var(--sp-3) var(--sp-2);
-  margin-block: var(--sp-4);
+border: var(--hairline) solid var(--border-soft);
+border-radius: var(--r-xs);
+padding: var(--sp-4) var(--sp-3) var(--sp-2);
+margin-block: var(--sp-4);
 }
-
-/* A group's legend caption leads the group in the dimmed secondary tone, with a little air on either side so the label never crowds the hairline it breaks. */
 legend {
-  color: var(--text-dim);
-  padding-inline: var(--sp-1);
-  font-size: 0.9em;
-  font-weight: 600;
+color: var(--text-dim);
+padding-inline: var(--sp-1);
+font-size: 0.9em;
+font-weight: 600;
 }
-
-/* A disabled fieldset's legend recedes to the muted tone, so a locked group's caption reads as unavailable beside the dimmed controls it names. */
 fieldset:disabled legend {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* Option group labels in a select menu take the muted tone at a 600 weight, so a grouped dropdown's labels recede behind the options they introduce, like the other quiet captions in the palette. */
 optgroup {
-  color: var(--text-mute);
-  font-style: normal;
-  font-weight: 600;
+color: var(--text-mute);
+font-style: normal;
+font-weight: 600;
 }
-
-/* An abbreviation that carries a title answers a hover by lifting its dotted underline to the gold accent, so the term that can be explained acknowledges the pointer instead of staying as still as plain prose. It only re-tints the underline the shared abbr rule already draws: no new token, no second decoration. */
-/* Keyboard focus draws the same gold lift as hover, so a tabbed-in abbr acknowledges the pointer with the same signal a mouse already gets — the shared :focus-visible ring carries the position, this keeps the underline treatment one source with the hover state above. */
 abbr[title]:hover,
 abbr[title]:focus-visible {
-  text-decoration-color: var(--gold);
+text-decoration-color: var(--gold);
 }
-
-/* A field the user has left in an invalid state takes the ember border tone, so a slip in a form reads in the palette instead of the browser's default red ring. :user-invalid waits for the user's own edit, so a pristine empty required field is never flagged on page load. An engine that does not know the pseudo-class drops the rule and nothing else. */
 input:user-invalid,
 textarea:user-invalid,
 select:user-invalid {
-  border-color: var(--ember);
+border-color: var(--ember);
 }
-
-/* The same slipped field keeps its ember signal when keyboard focus lands on it, so the ring never re-tints a field the user has left invalid back to the gold accent the border is warning against. Only the ring's colour changes: the shared :focus-visible rule keeps the width and set-off. An engine without the pseudo-class drops the rule and keeps the gold ring. */
 input:user-invalid:focus-visible,
 textarea:user-invalid:focus-visible,
 select:user-invalid:focus-visible {
-  outline-color: var(--ember);
+outline-color: var(--ember);
 }
-
-/* A field holding a value outside its min or max bounds takes the same ember border tone as a field the user has left invalid, so an out-of-bounds reading carries the shared warning signal instead of the engine's own red indicator sitting beside a gold border. The shared :focus-visible rule still draws its ring in the field's own colour. An engine without the pseudo-class drops the rule and keeps the native indicator. */
 input[type="number"]:out-of-range,
 input[type="date"]:out-of-range,
 input[type="time"]:out-of-range {
-  border-color: var(--ember);
+border-color: var(--ember);
 }
-
-/* An out-of-bounds field keeps its ember signal when keyboard focus lands on it, so the ring never re-tints a slipped reading back to the gold accent the border is warning against — the same quiet step the user-invalid field above already holds. Only the ring's colour changes: the shared :focus-visible rule keeps the width and set-off. An engine without the pseudo-class drops the rule and keeps the gold ring. */
 input[type="number"]:out-of-range:focus-visible,
 input[type="date"]:out-of-range:focus-visible,
 input[type="time"]:out-of-range:focus-visible {
-  outline-color: var(--ember);
+outline-color: var(--ember);
 }
-
-/* Numeric columns that should align to the single tabular-numeric source the key-cap, inline code, output and time rules already carry: a .tabular-nums column keeps its digits one constant width down the column instead of re-declaring the variant per element — one source for every tabular step. */
 .tabular-nums,
 [tabular] {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* Editorial marks read in the palette: a struck-through word takes the ember alert tone, and a newly inserted word takes the gold accent, so an edit in the text carries the same signal colours as an error or a focus. */
 del {
-  text-decoration-color: var(--ember);
+text-decoration-color: var(--ember);
 }
-
 ins {
-  text-decoration-color: var(--gold);
+text-decoration-color: var(--gold);
 }
-
-/* The jumped-to section's gold wash settles in, holds for a beat, then dims
-   back to the page, so the arrival marker reads as a pointer that acknowledges
-   the landing and recedes rather than a stain that stays lit under the
-   heading. The wash's own rule keeps its fast ease-in transition as the
-   fallback when animations are unavailable, and the dim-out rides the same
-   gold-mix floor — one accent source, no new token. */
 @keyframes target-wash-dim {
-  from {
-    background: color-mix(in srgb, var(--gold) 10%, transparent);
-  }
-  to {
-    background: transparent;
-  }
+from {
+background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
-
-/* The duplicate :target rule that previously re-declared the wash and scroll margin at the end of the file now lives with the rule above, so the one source for the arrival marker's scroll gap, wash and dim-out sits in one place. */
-
-/* Elements marked inert recede to the same dimmed opacity as disabled fields and drop the text cursor, so a section temporarily pulled out of the tab order reads as unavailable beside the disabled controls it joins. */
+to {
+background: transparent;
+}
+}
 [inert] {
-  opacity: 0.55;
-  cursor: not-allowed;
+opacity: 0.55;
+cursor: not-allowed;
 }
-
-
-/* The fallback parentheses (rp) take the same muted tone as the annotation they wrap, so an engine that shows them reads as one quiet gloss around the term instead of two tones competing over the same word. */
 rp {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* The region a disclosure reveals (::details-content) fades up from nothing when
-   its <details> opens, so an expanded panel arrives softly instead of snapping
-   into place — an opacity-only entrance that shifts no layout and needs no script.
-   The transition rides the open state alone, so a panel that closes leaves at
-   once rather than holding its space while it fades, and an engine without the
-   box pseudo-element drops the rule and keeps the instant reveal. The
-   reduced-motion guard is declared here because the universal selector in the
-   kill-switch at the foot of this file cannot reach a box pseudo-element, so
-   this entrance keeps the file's promise only if it says so itself. */
 details[open]::details-content {
-  transition: opacity 160ms ease-out;
+transition: opacity 160ms ease-out;
 }
-
 @starting-style {
-  details[open]::details-content {
-    opacity: 0;
-  }
+details[open]::details-content {
+opacity: 0;
 }
-
+}
 @media (prefers-reduced-motion: reduce) {
-  details[open]::details-content {
-    transition: none;
-  }
+details[open]::details-content {
+transition: none;
 }
-
-/* An open dialog fades up from nothing when it arrives, so a panel enters softly instead of snapping into place against its scrim — the same opacity-only entrance the details disclosure above already gives its revealed content, riding the same 160ms ease-out step so the two soft arrivals read as one motion language. The transition rides the open state alone, so a dialog that closes leaves at once rather than holding its shadow while it fades; an engine without @starting-style shows the panel at full strength and needs no fallback. This rule is declared on the plain open element, not a box pseudo-element, so the reduced-motion kill-switch at the foot of the file already flattens the transition there — no second guard is needed here, unlike the details entrance. */
+}
 dialog[open] {
-  transition: opacity 160ms ease-out;
+transition: opacity 160ms ease-out;
 }
-
 @starting-style {
-  dialog[open] {
-    opacity: 0;
-  }
+dialog[open] {
+opacity: 0;
 }
-
-/* A label whose own control is disabled takes the muted tone, so a locked field's caption reads as unavailable beside the dimmed control it names — the same signal the disabled fieldset's legend already carries. A control inside a disabled fieldset counts as disabled, so a locked group's labels recede with it. An engine without :has() drops the rule and keeps the plain caption. */
+}
 label:has(:disabled) {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A field the browser has filled in for the user takes the palette instead of the
-   engine's own pale fill and dark text, which would sit as a bright slab inside a
-   dark form. The inset shadow paints the field's own surface under the value and
-   the text-fill colour rides the shared text tone, so a filled-in field reads
-   exactly like one the user typed; the caret keeps the lifted gold the text-entry
-   caret rule already holds. The standard pseudo-class reaches the engines that do
-   not know the WebKit one the guide and arena search fields each carry for their
-   own panel, and those page rules stay more specific, so a page that already
-   answers autofill keeps its own wash. */
 input:autofill,
 textarea:autofill,
 select:autofill {
-  -webkit-text-fill-color: var(--text);
-  box-shadow: 0 0 0 1000px var(--surface-1) inset;
-  caret-color: var(--gold-bright);
+-webkit-text-fill-color: var(--text);
+box-shadow: 0 0 0 1000px var(--surface-1) inset;
+caret-color: var(--gold-bright);
 }
-
-/* A locked text field's value recedes to the muted tone like the disabled control's opacity already does, so an uneditable value reads as quiet beside the live fields of the same form. An engine that paints the value in its own disabled grey keeps that grey, and the standard property is the one every engine that knows it answers. */
 input:disabled,
 textarea:disabled,
 select:disabled {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A locked field the browser has filled in (an autofilled value on a read-only or disabled control) recedes to the muted tone like the other disabled values, so a manager's entry in a locked slot reads as quiet beside the live fields of the same form — the same step the disabled value rule above already gives every inert tier. An engine that drops the autofill pseudo-class keeps the disabled value's mute, and an engine that drops the compound rule keeps the autofill paint above on its live fields. */
 input:autofill:disabled,
 input:autofill:read-only,
 textarea:autofill:disabled,
 select:autofill:disabled {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A `hidden` attribute always wins over a component's own display value. The
-   per-component rules in guide.css and style.css exist because those elements
-   set a display of their own; lifting the guard into the shared foundations
-   means a new flex or grid component never silently paints while hidden. */
 :where([hidden]) { display: none !important; }
-
-/* An inert section (inert attribute) fades to the muted tone like the disabled controls already do, so a panel switched off with inert reads as quiet beside its live siblings without dimming each child by hand. Only the outermost inert element dims: a section nested inside an already-inert one keeps full strength against its dimmed parent, the way a muted value inside a disabled field does not stack the field's mute on top of itself, so the fade never compounds down a tree of inert panels. An engine that does not know the pseudo-class keeps the section's own paint, and the inert behaviour still holds. */
 :inert:not(:inert *) {
-  opacity: 0.55;
+opacity: 0.55;
 }
-
-/* The tick a customizable select draws beside its chosen row (::checkmark) takes the lifted gold the caret and the focus ring already carry, so the selected option's mark reads in the palette instead of the engine's own accent. The mark belongs to the row inside the popup, so the rule sits on the option rather than the select; an engine without the pseudo-element drops it and keeps its own tick. */
 option::checkmark {
-  color: var(--gold-bright);
+color: var(--gold-bright);
 }
-
-/* A locked option group's heading (optgroup:disabled) takes the muted tone like
-   the unavailable rows it names, so a whole disabled section of a dropdown
-   recedes together instead of a full-strength label sitting over greyed rows —
-   the same quiet step the disabled field values and the disabled rows already
-   carry. An engine that drops the pseudo-class keeps the plain label. */
 optgroup:disabled {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A scroll-snap carousel's pagination dots (::scroll-marker) sit in the muted tone like the list markers and the disclosure triangle, so the dots recede behind the slides they index; the dot for the slide in view (::scroll-marker:target-current) takes the lifted gold the caret and the focus ring already carry, so the one active dot reads in the palette instead of the engine's own accent. Only the colour is claimed — the group box keeps the engine's spacing. A page that never sets scroll-marker-group never paints a dot, and an engine without the pseudo-elements drops both rules and keeps its own pagination. */
 ::scroll-marker {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
 ::scroll-marker:target-current {
-  color: var(--gold-bright);
+color: var(--gold-bright);
 }
-
-/* The arrows a scroll-snap carousel draws beside its dots (::scroll-button) take the same muted tone the dots and the other affordances already carry — the list markers, the disclosure triangle, a select's picker icon — so the carousel's controls recede behind the slides they move. Only the colour is claimed, exactly as the dots above claim nothing but their tone, so the button box keeps the engine's own size and spacing. A page that never sets scroll-marker-group never paints an arrow, and an engine without the pseudo-element drops the rule and keeps its own arrows. */
 ::scroll-button {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A native progress or meter bar paints its fill in the lifted gold the caret and the focus ring already carry, and its track in the same soft charcoal wash the cue region and the disabled fields sit on, so a value bar in the arena or on a form reads in the palette instead of the engine's default blue on white. An engine that keeps its own progress styling ignores the declarations and stays unchanged. */
 progress {
-  accent-color: var(--gold-bright);
-  /* The fill and track round their own corners on the xs step, so the bar's overflow is clipped, otherwise a webkit engine paints the square value fill past the rounded track's edge and the two corners of the bar read square next to the rounded track beside it. */
-  overflow: hidden;
+accent-color: var(--gold-bright);
+overflow: hidden;
 }
-
-/* The suggestions list a <datalist> floats over a text field (datalist) inherits the form controls' type stack, so a suggestion list typedets in the page's font instead of the engine's system font. An engine without the element drops the rule and keeps its own list. */
 datalist {
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
+font-family: inherit;
+font-size: inherit;
+line-height: inherit;
 }
-
-/* The track behind a native progress bar takes the same soft charcoal wash as the cue region, so the empty part of the bar sits in the palette instead of the engine's default grey. */
 progress::-webkit-progress-bar {
-  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
-  border-radius: var(--r-xs);
+background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+border-radius: var(--r-xs);
 }
-
-/* The filled part of a native progress bar paints the same lifted gold the track's accent rides, so the value fill matches the cue and focus lifts above instead of the engine's default blue fill. */
 progress::-webkit-progress-value {
-  background: var(--gold-bright);
-  border-radius: var(--r-xs);
+background: var(--gold-bright);
+border-radius: var(--r-xs);
 }
-
 meter {
-  accent-color: var(--gold-bright);
-  /* The meter clips its own value fill to the rounded track, exactly like the progress bar above, so a webkit engine never paints the square fill past the rounded meter edge and the two value bars keep one shape. */
-  overflow: hidden;
+accent-color: var(--gold-bright);
+overflow: hidden;
 }
-
-/* The track behind a native meter bar takes the same soft charcoal wash as the progress track, so a gauge's empty part sits in the palette like a value bar's does. */
 meter::-webkit-meter-bar,
 meter::-moz-meter-bar {
-  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
-  /* A gauge's track keeps the same xs radius step the progress bar's track already carries, so the two value bars sit on one shared radius scale instead of the engine's square-cornered meter box. */
-  border-radius: var(--r-xs);
+background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+border-radius: var(--r-xs);
 }
-
-/* Firefox paints a meter's value fill through its own zone pseudo-elements, and the engine defaults sit outside the palette (a green optimum band beside the gold the WebKit fill already carries), so the optimum and under-zone fills take the same lifted gold the progress value rides, and the danger zone takes the shared ember warning tone the out-of-bounds fields already carry. An engine that does not know the pseudo-elements drops the rule and keeps its own fill. */
 meter::-moz-meter-optimum,
 meter::-moz-meter-sub {
-  background: var(--gold-bright);
-  border-radius: var(--r-xs);
+background: var(--gold-bright);
+border-radius: var(--r-xs);
 }
-
 meter::-moz-meter-danger {
-  background: var(--ember);
-  border-radius: var(--r-xs);
+background: var(--ember);
+border-radius: var(--r-xs);
 }
-
-/* An open disclosure's summary lifts to the full bone tone, so the expanded
-   item reads as the active one beside its closed siblings; the closed rows
-   stay in the default text tier. */
 details[open] > summary {
-  color: var(--text);
+color: var(--text);
 }
-
-/* A details' summary shows the pointer, so a disclosure row reads as clickable like the other tappable controls beside it. */
 summary {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* An enabled select shows the pointer like the other tappable controls, so a dropdown reads as clickable. Disabled selects are left to the not-allowed rule below. */
 select:not(:disabled) {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* Ruby annotations (rt) sit in the muted tone at a step under the base size, so a reading gloss recedes behind the word it sits over. */
 rt {
-  color: var(--text-mute);
-  font-size: 0.75em;
-  /* A reading gloss keeps its own tight line box, so the annotation never stretches the line it sits over; the fuller rt rule that lived near the foot of the sheet retires into this one source, where the tone and the box hold together. */
-  line-height: 1.1;
+color: var(--text-mute);
+font-size: 0.75em;
+line-height: 1.1;
 }
-
-/* A horizontal rule draws its divider in the shared hairline token, so section breaks read as a quiet line in the palette instead of the engine's default inset grey. */
 hr {
-  border: 0;
-  /* The divider's stroke rides the shared --hairline token instead of a free 1px
-     literal, so a stroke refresh re-tunes this rule beside the divider floor and
-     every other hairline in this sheet — one source, as the earlier hr rule and
-     the input, button and card frames already hold. */
-  border-top: var(--hairline) solid var(--border-soft);
-  color: inherit;
-  /* The divider's hairline stays full-width inside its column, so a section break never overhangs the reading edge. */
-  max-width: 100%;
+border: 0;
+border-top: var(--hairline) solid var(--border-soft);
+color: inherit;
+max-width: 100%;
 }
-
-/* A region marked busy (aria-busy="true") shows the progress pointer, so a panel that is still loading reads as working rather than idle. */
 [aria-busy="true"] {
-  cursor: progress;
+cursor: progress;
 }
-
-/* A control marked aria-disabled="true" (a button kept focusable for screen readers) shows the not-allowed pointer, matching a natively disabled control. */
 [aria-disabled="true"] {
-  cursor: not-allowed;
+cursor: not-allowed;
 }
-
-/* A file picker's browse button (::file-selector-button) takes the same soft charcoal wash and bone text as the caption and progress tracks, with a hairline border and the small radius step, so an upload control sits inside the palette instead of the engine's default grey chip. */
 ::file-selector-button {
-  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 0.3em 0.8em;
-  margin-inline-end: 0.6em;
-  cursor: pointer;
+background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+color: var(--text);
+border: 1px solid var(--border);
+border-radius: var(--r-sm);
+padding: 0.3em 0.8em;
+margin-inline-end: 0.6em;
+cursor: pointer;
 }
-
-/* A hovered file picker's browse button lifts its hairline to the gold accent, so the upload control answers the pointer the way the other tappable controls do. */
 ::file-selector-button:hover {
-  border-color: var(--gold);
+border-color: var(--gold);
 }
-
-/* The ring a keyboard-focused file picker's browse button shows is pinned in the earlier ::file-selector-button:focus-visible rule, which already rides the shared --gold-bright, --focus-width and --focus-offset tokens — declared once so a focus-token refresh reaches the upload control with every other ring in one place. */
-
-/* A pressed file picker's browse button lifts its wash one step, so the tap answers with the same hover/active cadence the other tappable controls already hold. */
 ::file-selector-button:active {
-  background: var(--surface-1);
+background: var(--surface-1);
 }
-
-/* Images and video never overflow their reading column: they shrink with the column and keep their aspect ratio, so a wide portrait or capture cannot push the layout sideways on a narrow screen. */
 img,
 video {
-  max-width: 100%;
-  height: auto;
+max-width: 100%;
+height: auto;
 }
-
-/* Embedded objects and plug-in frames (object, embed) get the same column cap as images and video, so an embedded document shrinks with the reading column instead of pushing the layout sideways. */
 object,
 embed {
-  max-width: 100%;
+max-width: 100%;
 }
-
-/* A search field's clear button (the x inside type="search") shows the pointer like the other tappable controls, so the clear affordance reads as clickable across engines. The mark also refuses text selection, so a drag that starts on the button never paints a stray selection handle over the field the button clears. */
 input[type="search"]::-webkit-search-cancel-button {
-  cursor: pointer;
-  user-select: none;
+cursor: pointer;
+user-select: none;
 }
-
-/* A disabled control shows the not-allowed pointer, so a control that cannot be pressed reads as inert rather than as a tappable affordance. */
 :where(button, input, select, textarea)[disabled],
 :where(button, input, select, textarea):disabled {
-  cursor: not-allowed;
+cursor: not-allowed;
 }
-
-/* A select's option group label (optgroup) sits in the muted tone and upright, so the group heading recedes behind the options it introduces. */
 optgroup {
-  color: var(--text-mute);
-  font-style: normal;
+color: var(--text-mute);
+font-style: normal;
 }
-
-/* A table caption sits in the muted tone and aligns to the reading edge, so a table's title recedes behind its rows and reads with the column it sits in. The caption stays below its table with the small spacing step above it, so a stat table's note sits inside the grid without competing as a heading — the position and spacing the consolidated caption rule now holds as its one source. */
 caption {
-  caption-side: bottom;
-  color: var(--text-mute);
-  padding-top: var(--sp-2);
-  text-align: start;
-  text-wrap: balance;
+caption-side: bottom;
+color: var(--text-mute);
+padding-top: var(--sp-2);
+text-align: start;
+text-wrap: balance;
 }
-
-/* A live output readout (output) sets its figures in tabular numerals, so a value that updates beside a slider or a counter holds its width instead of jittering the line around it. */
 output {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* A machine-readable time (time) sets its figures in tabular numerals, so chronicle dates and durations line up in a column instead of jittering by digit width. */
 time {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* A contact block (address) sits upright in the body tone, so the engine's default italic does not slant a page's colophon or author line away from the reading column. */
 address {
-  font-style: normal;
-  color: inherit;
+font-style: normal;
+color: inherit;
 }
-
-/* A figure's caption sits in the muted tone, so an illustration's credit recedes behind the reading column it sits in. */
 figcaption {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* A details' summary answers the pointer like the other tappable controls, so a disclosure reads as clickable across engines. */
 summary {
-  cursor: pointer;
+cursor: pointer;
 }
-
-/* A keyboard-focused details' summary shows the lifted-gold focus ring, so a disclosure reached by Tab is visible without a pointer — the ring's colour, width and set-off ride the shared --gold-bright, --focus-width and --focus-offset tokens, the same single source the global :focus-visible rule already holds, so a ring refresh re-tunes this disclosure ring beside every other ring in one place. */
 summary:focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--focus-offset);
+outline: var(--focus-width) solid var(--gold-bright);
+outline-offset: var(--focus-offset);
 }
-
-/* Embedded frames (iframe) take the same column cap as images and video and drop their default border, so an embedded page shrinks with the reading column and sits flush in the palette. */
 iframe {
-  max-width: 100%;
-  border: 0;
+max-width: 100%;
+border: 0;
 }
-
-/* A drawn canvas (canvas) never overflows its reading column either: it shrinks with the column and keeps its aspect ratio, the same cap the images and video already carry. */
 canvas {
-  max-width: 100%;
-  height: auto;
+max-width: 100%;
+height: auto;
 }
-
-/* Superscript and subscript marks (sup, sub) keep their own line box, so a footnote marker or chemical-style index never stretches the line height of the paragraph it sits in. */
 sup {
-  line-height: 0;
-  font-size: 0.75em;
-  vertical-align: super;
-  /* A footnote marker never splits across the break — "1,2" stays one chip on one side of the line — so the marks ride the same no-split guarantee the kbd key-cap chip above already carries. */
-  white-space: nowrap;
+line-height: 0;
+font-size: 0.75em;
+vertical-align: super;
+white-space: nowrap;
 }
-
 sub {
-  line-height: 0;
-  font-size: 0.75em;
-  vertical-align: sub;
-  /* A footnote marker never splits across the break — "1,2" stays one chip on one side of the line — so the marks ride the same no-split guarantee the kbd key-cap chip above already carries. */
-  white-space: nowrap;
+line-height: 0;
+font-size: 0.75em;
+vertical-align: sub;
+white-space: nowrap;
 }
-
-/* Inserted and deleted passages (ins, del) take the gold and ember accents as
-   quiet text tones, with the standard underline and strike marks kept so the
-   edit reads without relying on colour alone. */
 ins {
-  color: var(--gold);
-  text-decoration-thickness: 1px;
+color: var(--gold);
+text-decoration-thickness: 1px;
 }
-
 del {
-  color: var(--ember);
-  text-decoration-thickness: 1px;
+color: var(--ember);
+text-decoration-thickness: 1px;
 }
-
-/* Struck-through passages (s) that are no longer accurate sit in the muted tone with the same thin strike as a deletion, so they recede behind the current text instead of the engine's default grey. */
 s {
-  color: var(--text-mute);
-  text-decoration-thickness: 1px;
+color: var(--text-mute);
+text-decoration-thickness: 1px;
 }
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  /* The kill-switch that already flattens transitions also halts every
-     animation, so the reduced-motion promise holds across page keyframes too. */
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-delay: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+html { scroll-behavior: auto; }
+*, *::before, *::after {
+transition-duration: 0.01ms !important;
+transition-delay: 0.01ms !important;
+animation-duration: 0.01ms !important;
+animation-delay: 0.01ms !important;
+animation-iteration-count: 1 !important;
 }
-
-
-/* A figure keeps a steady rhythm on the shared spacing scale, so an illustration and its caption sit in the reading column without ragged gaps. */
+}
 figure {
-  margin: var(--sp-5) 0;
+margin: var(--sp-5) 0;
 }
-
-/* An illustration sits on its own line box, so an image inside a figure never leaves a descender gap beneath it before the caption. */
 figure > img {
-  display: block;
+display: block;
 }
-
-/* Native form controls (checkboxes, radios, range sliders, progress fills) take the shared Westmarch gold through accent-color, so a ticked box or a slider's thumb sits inside the palette instead of the browser's default blue. An engine without the property keeps its own control colour. */
 :root {
-  accent-color: var(--gold);
+accent-color: var(--gold);
 }
-
-/* An open details' summary keeps a small gap before its body, so an expanded disclosure breathes instead of touching the text it reveals. */
 details[open] > summary {
-  margin-bottom: 0.25em;
+margin-bottom: 0.25em;
 }
-
-/* Ruby fallback parentheses (rp) sit in the muted tone, so an engine without ruby support shows the gloss's brackets as quietly as the gloss itself. */
 rp {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* Bidirectional isolates (bdi) keep their own embedding, so a name written in the other direction never reorders the words around it in the reading column. */
 bdi {
-  unicode-bidi: isolate;
+unicode-bidi: isolate;
 }
-
-/* A thematic break (hr) sits on the shared border tone with the same spacing step as a figure, so a section divider reads as a quiet rule in the palette instead of the engine's inset grey line. */
 hr {
-  border: 0;
-  /* The divider's stroke rides the shared --hairline token instead of a free 1px
-     literal, so a stroke refresh re-tunes this rule beside the two hr rules
-     above and every other hairline in this sheet — one source. */
-  border-top: var(--hairline) solid var(--border);
-  margin: var(--sp-5) 0;
+border: 0;
+border-top: var(--hairline) solid var(--border);
+margin: var(--sp-5) 0;
 }
-
-/* Sample output (samp) sits in the monospace stack on the shared surface wash with the small radius step, so a quoted console line reads as a quiet chip in the palette beside the code it shows. */
 samp {
-  font-family: var(--font-mono);
-  background: color-mix(in srgb, var(--surface-1) 70%, transparent);
-  border-radius: var(--r-xs);
-  padding: 0 0.25em;
+font-family: var(--font-mono);
+background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+border-radius: var(--r-xs);
+padding: 0 0.25em;
 }
-
-/* Small print (small) sits in the muted tone, so fine notes and colophon lines recede behind the reading column they sit in. */
 small {
-  color: var(--text-mute);
+color: var(--text-mute);
 }
-
-/* The ruby annotation's muted step already sits on the floor above, so the second rt rule here is retired — one source for the rule, the same idiom this sheet keeps for the hairlines and the focus ring. */
-
-/* A bidi override (bdo) keeps its own embedding and unicode-bidi, so a forced-direction run never bleeds its direction into the words around it, the same isolation the bdi rule above gives a name. */
 bdo {
-  unicode-bidi: isolate-override;
+unicode-bidi: isolate-override;
 }
-
-/* A disabled control reads as unavailable: it shows the not-allowed cursor and recedes to a soft opacity, so a dimmed button never looks clickable. Uses only the shared palette and no inline style. */
 button:disabled,
 input:disabled,
 select:disabled,
 textarea:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
+cursor: not-allowed;
+opacity: 0.55;
 }
-
-/* A calculation result (output) sits in the bone text tone on the shared surface wash with the small radius step, so a computed value reads as a quiet chip in the palette instead of inheriting its surroundings unmarked. It keeps its figures in tabular spacing exactly like its data and time siblings, so a result that updates — a duel tally, a timer — never shifts the column it sits beside as its digits change. */
 output {
-  color: var(--text);
-  background: color-mix(in srgb, var(--surface-1) 70%, transparent);
-  border-radius: var(--r-xs);
-  padding: 0 0.25em;
-  font-variant-numeric: tabular-nums;
+color: var(--text);
+background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+border-radius: var(--r-xs);
+padding: 0 0.25em;
+font-variant-numeric: tabular-nums;
 }
-
-/* A machine-readable value (data) keeps its figures in tabular spacing, so numbers in a column of stats line up digit for digit and never shift the reading column as they change. */
 data {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* A machine-readable date (time) keeps its figures in tabular spacing beside its data sibling, so a chronicle's stamps and timestamps line up digit for digit and never shift the reading column as they change. */
 time {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
-/* A disclosure summary shows the pointer, so a collapsed details reads as something that opens, the same affordance every other tappable control already gives. A details that carries the disabled attribute keeps its summary on the default cursor, so a locked disclosure never looks tappable. */
 summary {
-  cursor: pointer;
+cursor: pointer;
 }
-
 details[disabled] > summary {
-  cursor: auto;
+cursor: auto;
 }
-
-/* A quotation's marks set upright even inside italic or slanted type, so an em-dash of quoted speech never carries the surrounding emphasis onto its punctuation — the classic printed-book behaviour; an engine without the quote pseudo-elements keeps its own marks. */
 q::before,
 q::after {
-  font-style: normal;
+font-style: normal;
 }
-
-/* An empty citation (a <q> whose text was stripped or never filled in) hides its stray quote pair, so a lone set of empty quotation marks never stands in the margin where its words should be — the marks ride the same upright step their non-empty sibling above holds, and an engine without the pseudo-class simply drops the rule. */
 q:empty {
-  display: none;
+display: none;
 }
-
-/* An intentional insertion (ins) rides the shared gold accent through color-mix instead of the engine's thick green underline, so a marked addition reads inside the palette the same way a highlighted passage already does; it keeps the shared underline geometry — the 0.2em offset, the thin 1px stroke and ink-skipping — so an inserted word lines up on the shared rule beside links. The deletion (del) recedes to the muted tone on the same geometry instead of the engine's default strike, so struck text sits one step behind the live reading column. */
 ins {
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, var(--gold) 60%, transparent);
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: auto;
+text-underline-offset: 0.2em;
+text-decoration-color: color-mix(in srgb, var(--gold) 60%, transparent);
+text-decoration-thickness: 1px;
+text-decoration-skip-ink: auto;
 }
-
 del {
-  color: var(--text-mute);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: auto;
+color: var(--text-mute);
+text-underline-offset: 0.2em;
+text-decoration-thickness: 1px;
+text-decoration-skip-ink: auto;
 }
-
-/* A field the reader has left in a bad state (:user-invalid) takes the ember alert tone for its border, so a rejected entry reads inside the palette beside the misspelling squiggle instead of only the engine's own bubble. It waits on :user-invalid rather than :invalid, so a pristine empty field never looks wrong before anyone has typed into it, and a focused invalid field's ring takes the same ember, so the keyboard path sees the same signal as the mouse one. An engine without the pseudo-class drops both rules and keeps its own validation paint. */
 input:user-invalid,
 textarea:user-invalid,
 select:user-invalid {
-  border-color: color-mix(in srgb, var(--ember) 65%, var(--border));
+border-color: color-mix(in srgb, var(--ember) 65%, var(--border));
 }
-
-
 tt {
-  font-family: var(--font-mono);
+font-family: var(--font-mono);
 }
-
-/* A word-break opportunity (wbr) is a zero-width hint, not a character: it occupies no space at all, so a break point placed inside a long token in the reading column never widens the word it guards — the break it offers is the only step it takes. */
 wbr {
-  display: none;
+display: none;
 }
-
-/* An italic-style span (i) rides the same typeface-italic fallback as em — the shared emphasis step — so a stylistic italic (a ship name, a work title) typesets in the same voice as an emphatic one instead of the engine's synthetic slant; an engine that honors the typeface italic keeps its own slant and drops the rule. */
 i {
-  font-style: italic;
+font-style: italic;
 }
-
-/* A field the reader has left in a bad state also carries a faint ember wash behind its text, so a bad entry reads at a glance on the dark palette instead of leaning on the hairline border tint alone. It is painted as a flat background-image layer rather than a background-color, so the wash stacks over whatever surface the field already holds instead of replacing it, and it rides the same low-strength color-mix idiom the selection, mark and output washes already use. An engine without the pseudo-class drops the rule and keeps its own validation paint. */
 input:user-invalid,
 textarea:user-invalid,
 select:user-invalid {
-  background-image: linear-gradient(color-mix(in srgb, var(--ember) 8%, transparent), color-mix(in srgb, var(--ember) 8%, transparent));
+background-image: linear-gradient(color-mix(in srgb, var(--ember) 8%, transparent), color-mix(in srgb, var(--ember) 8%, transparent));
 }
-
-/* A table's footer rows (tfoot) recede to the muted tone, so a totals or summary row sits one step behind the data rows it summarises — the same recession the list markers, the disclosure triangle and a struck deletion already take. The footer keeps its figures in tabular spacing exactly like its data, time and output siblings, so a tally under a column lines up digit for digit and never shifts the column above it as its digits change. The shared floor claims only the tone and the figures; a page that paints its own footer still wins. */
 tfoot {
-  color: var(--text-mute);
-  font-variant-numeric: tabular-nums;
+color: var(--text-mute);
+font-variant-numeric: tabular-nums;
 }
-
-/* A disclosure's summary heading takes the same balanced wrap as the page headings above, so a long collapsed disclosure that breaks into two lines never leaves a single orphaned word on the second. An engine without the property keeps its plain fill. */
 summary {
-  text-wrap: balance;
+text-wrap: balance;
 }
-
-/* The dropdown list a customizable <select> opens (select::picker) takes the
-   shared surface, the hairline border and the xs radius the mark chip and the
-   cue band already ride, so an opened select's popover sits inside the palette
-   beside the muted arrow it drops from instead of the engine's default menu.
-   The rows keep the reading tone on that surface, and the box takes the first
-   spacing step so the list breathes without pulling the field away from the
-   control that opened it. An engine that does not know the pseudo-element drops
-   the rule and keeps its own menu, and a select still on the native appearance
-   never opens this box at all. */
 select::picker {
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xs);
-  padding: var(--sp-1, 4px);
-  color: var(--text);
+background: var(--surface-1);
+border: 1px solid var(--border);
+border-radius: var(--r-xs);
+padding: var(--sp-1, 4px);
+color: var(--text);
 }
-
-/* An abbreviation that carries a title (abbr[title]) keeps the dotted underline as its affordance but takes it in the muted tone on the shared underline geometry — the same 0.2em offset, thin stroke and ink-skipping an inserted word already rides — so the hint recedes behind the words it marks instead of cutting through them at full text strength. Hovering lifts the rule to the gold accent, the same signal a link's underline gives, and the pointer shows the help cursor, so the reader learns the tooltip is there. An abbreviation without a title draws no underline at all. */
 abbr[title] {
-  text-decoration: underline dotted;
-  text-decoration-color: var(--text-mute);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: auto;
-  cursor: help;
+text-decoration: underline dotted;
+text-decoration-color: var(--text-mute);
+text-underline-offset: 0.2em;
+text-decoration-thickness: 1px;
+text-decoration-skip-ink: auto;
+cursor: help;
 }
-
 abbr[title]:hover {
-  text-decoration-color: var(--gold);
+text-decoration-color: var(--gold);
 }
-
-/* A heading trims the half-leading above its capitals, so a title sits flush at the top of its own box and the space above it is exactly the margin the page set rather than that margin plus a stray band of leading. Only the start edge is trimmed, so a descender on the closing line keeps its room under the baseline and nothing can collide with the paragraph below it. An engine without the properties keeps its full line box. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  text-box-trim: trim-start;
-  text-box-edge: cap;
+text-box-trim: trim-start;
+text-box-edge: cap;
 }
-
-/* Anchor jumps on a long page ease the scroll instead of teleporting the reader, so the gold wash of a jumped-to passage settles under a moving read rather than snapping into view all at once — the same quiet-motion rule the shared duration and ease tokens already hold for the transitions in both pages. The easing respects the OS motion setting: a reader who asks for reduced motion keeps the instant jump, and an engine without the property keeps its default step. */
 html {
-  scroll-behavior: smooth;
+scroll-behavior: smooth;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html {
+scroll-behavior: auto;
 }
-
-/* A select's native dropdown row (option) takes the reading tone on the shared surface wash, so a menu the engine still opens behind an uncustomized select reads inside the dark palette instead of the engine's white list - the same two-tone pairing the fieldset legend and the customizable select's picker box above already ride. A row locked by the page (option:disabled) keeps its own muted tone the earlier disabled-option rule already holds; an engine that honours the customizable-select picker box drops the native menu entirely and keeps its own rows. */
+}
 option {
-  color: var(--text);
-  background-color: var(--surface-1);
+color: var(--text);
+background-color: var(--surface-1);
 }
-
-
-
-/* In print a passage never strands a line: three lines stay together at the foot of a page and three carry over to the next, so a printed guide page reads as whole blocks instead of leaving a single line behind. A heading never sits alone at the bottom of a page while the passage it introduces starts overleaf, and a heading, figure, quotation or code block holds together rather than splitting across the break. These declarations only bite where the page fragments, so nothing on screen moves; an engine without the properties keeps its own pagination. */
 @media print {
-  p,
-  li,
-  blockquote {
-    orphans: 3;
-    widows: 3;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    break-after: avoid;
-    break-inside: avoid;
-  }
-
-  figure,
-  blockquote,
-  pre {
-    break-inside: avoid;
-  }
-
-  /* A table row never splits across a page break, so a printed row's cells stay together on one page instead of a value riding overleaf from the label it belongs to — the same hold-together rule the figure, quotation and code block above already ride. This only bites where the page fragments, so nothing on screen moves; an engine without the property keeps its own pagination. */
-  tr {
-    break-inside: avoid;
-  }
+p,
+li,
+blockquote {
+orphans: 3;
+widows: 3;
 }
-
-/* Tappable controls answer on the first touch, so a tap on a link, a button or a
-   summary no longer waits out the engine's double-tap zoom window before it
-   fires — a quiet-motion claim beside the tap-highlight wash the root already
-   holds for the same touch. Pinch zoom and panning stay available on every one
-   of these controls, so only the double-tap shortcut is retired; a page that
-   wants that shortcut back on a control still wins by setting its own
-   touch-action. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+break-after: avoid;
+break-inside: avoid;
+}
+figure,
+blockquote,
+pre {
+break-inside: avoid;
+}
+tr {
+break-inside: avoid;
+}
+}
 a,
 button,
 input,
@@ -2859,5 +1495,5 @@ select,
 textarea,
 summary,
 label {
-  touch-action: manipulation;
+touch-action: manipulation;
 }
