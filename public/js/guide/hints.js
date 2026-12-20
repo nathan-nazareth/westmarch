@@ -273,7 +273,15 @@ document.addEventListener("keydown", (e) => {
   const words = wordsOf();
   if (words.indexOf(word) === -1) return;
   e.preventDefault();
-  focusWord(e.key === "Home" ? words[0] : words[words.length - 1]);
+  const landed = e.key === "Home" ? words[0] : words[words.length - 1];
+  focusWord(landed);
+  // Home / End are the longest hops of all: on a densely glossed chapter the
+  // first or last term is almost always past the fold, so without this the
+  // focus lands on a word the reader cannot see and the gloss (anchored to
+  // that word's box by the focusin hookup) lifts into empty air off-screen.
+  // The arrow hopper above already reveals the word it lands on; give the
+  // edge hops the same hand-off so every keyboard hop ends on a readable tip.
+  landed.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
 // ── Page hookup ──
