@@ -85,6 +85,10 @@ white-space: nowrap;
 line-height: 1;
 font-family: var(--font-mono);
 font-size: 0.85em;
+/* Keycaps inherit glow from lit headings; keep them flat body text the way
+   mark and ::marker do, so a key stays legible inside a gold title. */
+color: var(--text);
+text-shadow: none;
 background: color-mix(in srgb, var(--surface-2) 70%, transparent);
 border: var(--hairline) solid var(--border);
 border-bottom-width: 2px;
