@@ -117,6 +117,13 @@ h6 {
 text-wrap: balance;
 overflow-wrap: break-word;
 }
+/* A column head is a heading in miniature: balance it like h1–h6 so a two-line
+   header never strands a single word, and let an unbroken token wrap rather
+   than widen the column past its share. */
+th {
+text-wrap: balance;
+overflow-wrap: break-word;
+}
 p,
 li,
 blockquote,
