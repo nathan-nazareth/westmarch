@@ -611,7 +611,23 @@ function syncTopDoor() {
   topSyncQueued = false;
   const door = ensureTopDoor();
   if (!door) return;
-  door.hidden = window.scrollY < TOP_AT;
+  const hide = window.scrollY < TOP_AT;
+  // A keyboard reader can land on the door and then travel home with Home /
+  // PageUp / a trackpad flick instead of pressing it: the door hides, and a
+  // hidden button drops focus to <body>, stranding them at the top of the
+  // document with nothing announced. Hand the focus to the page heading — the
+  // same courtesy the click door below gives. preventScroll keeps this from
+  // fighting the scroll that hid the door.
+  if (hide && document.activeElement === door) {
+    const heading = document.querySelector("#content h1");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    } else {
+      door.blur();
+    }
+  }
+  door.hidden = hide;
 }
 
 // Scroll fires far more often than the door's state changes: coalesce the
