@@ -183,27 +183,57 @@ export interface GlossaryHit {
 const cleanRe = /[^a-z0-9]+/g;
 const clean = (s: string) => s.replace(cleanRe, "");
 
-// The search hot path runs scoreEntry over every glossary entry on every
-// /api/guide/search, so the two normalisation passes on the entry name cost
-// one NFD normalise + one clean regex per entry per query (~838 passes for
-// a 419-entry book). Memoise the cleaned, normalised name ONCE on the entry
-// object: the value is a pure function of e.name (the entries are built a
-// single time and never mutated), so every later search re-reads one stored
-// string instead of re-paying both passes — every score and verdict stays
-// bit-identical.
 const CLEAN_NAME = "_cleanName" as unknown as keyof GlossaryEntry;
-function cleanNameOf(e: GlossaryEntry): string {
-  const memo = e[CLEAN_NAME];
-  if (typeof memo === "string") return memo;
-  const value = clean(glossNorm(e.name));
-  (e as unknown as Record<string, unknown>)[CLEAN_NAME] = value;
-  return value;
+const NAME_FORMS = "_nameForms" as unknown as keyof GlossaryEntry;
+const ALIAS_FORMS = "_aliasForms" as unknown as keyof GlossaryEntry;
+
+interface NameForms { n: string; c: string }
+
+// The search hot path runs scoreEntry over every glossary entry on every
+// /api/guide/search, so the normalisation passes on the entry name - and one
+// on every alias - cost an NFD normalise plus a clean regex each, per entry,
+// per query (~838 passes for a 419-entry book, plus one per alias). Every one
+// of those forms is a pure function of a string the entry never changes, so
+// they are memoised ONCE per entry: a later search re-reads stored strings
+// instead of re-paying the passes, and every score, rank and verdict stays
+// bit-identical.
+//
+// The new memos are written as NON-ENUMERABLE properties: the glossary route
+// projects the entries into a JSON view, and an enumerable memo would ride
+// along in that body. The one pre-existing enumerable memo (_cleanName) is
+// written exactly as before, so the emitted body is unchanged.
+function nameFormsOf(e: GlossaryEntry): NameForms {
+  const memo = (e as unknown as Record<string, unknown>)[NAME_FORMS];
+  if (memo) return memo as NameForms;
+  const n = glossNorm(e.name);
+  const forms: NameForms = { n, c: clean(n) };
+  Object.defineProperty(e, NAME_FORMS, {
+    value: forms, enumerable: false, writable: true, configurable: true,
+  });
+  // Keep the pre-existing memo exactly as it was: same field, same value,
+  // same enumerability, so the JSON view of the glossary is unchanged.
+  (e as unknown as Record<string, unknown>)[CLEAN_NAME] = forms.c;
+  return forms;
 }
 
-function scoreEntry(e: GlossaryEntry, q: string, qWords: string[]): { score: number; via: string } {
-  const qc = clean(q);
-  const nameN = glossNorm(e.name);
-  const nameC = cleanNameOf(e);
+// The cleaned alias forms, one per alias, computed once per entry: the alias
+// loop used to fold and clean every alias of every entry on every query.
+function aliasCleanFormsOf(e: GlossaryEntry): string[] {
+  const memo = (e as unknown as Record<string, unknown>)[ALIAS_FORMS];
+  if (memo) return memo as string[];
+  const forms = (e.aliases || []).map((a) => clean(glossNorm(a)));
+  Object.defineProperty(e, ALIAS_FORMS, {
+    value: forms, enumerable: false, writable: true, configurable: true,
+  });
+  return forms;
+}
+
+function scoreEntry(e: GlossaryEntry, qWords: string[], qc: string): { score: number; via: string } {
+  // The cleaned query arrives from the caller: it was recomputed here for
+  // every entry of the book, so one keystroke paid 419 regex replaces.
+  const forms = nameFormsOf(e);
+  const nameN = forms.n;
+  const nameC = forms.c;
   let best = 0;
   let via = "";
 
@@ -217,9 +247,10 @@ function scoreEntry(e: GlossaryEntry, q: string, qWords: string[]): { score: num
     if (sim >= 0.62) { best = Math.round(sim * 58); via = "name"; }
   }
 
-  for (const a of e.aliases) {
-    const aN = glossNorm(a);
-    const aC = clean(aN);
+  // The aliases are folded and cleaned once per entry (see aliasCleanFormsOf)
+  // instead of once per alias per query; the loop body only ever read the
+  // cleaned form, so the fold is not needed here.
+  for (const aC of aliasCleanFormsOf(e)) {
     let s = 0;
     if (aC === qc && qc) s = 96;
     else if (aC.startsWith(qc) && qc) s = 82;
@@ -251,9 +282,12 @@ export function searchGlossary(entries: GlossaryEntry[], rawQuery: string, limit
   const q = glossNorm(clampQuery(String(rawQuery ?? "")));
   if (!q) return [];
   const qWords = words(q).filter((w) => w.length >= 2);
+  // The cleaned query is the same for every entry, so it is cleaned once here
+  // rather than once per entry inside the scorer.
+  const qc = clean(q);
   const hits: GlossaryHit[] = [];
   for (const e of entries) {
-    const { score, via } = scoreEntry(e, q, qWords);
+    const { score, via } = scoreEntry(e, qWords, qc);
     if (score <= 0) continue;
     hits.push({
       kind: e.kind, name: e.name, slug: e.slug, href: e.href, sub: e.sub,
