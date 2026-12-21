@@ -1511,3 +1511,23 @@ textarea,
 [contenteditable] {
   caret-color: var(--gold-bright);
 }
+
+/* The file input's button is a control like any other, so it gets the same
+   surface, border and radius as the rest of the interface instead of the
+   browser's default chrome. */
+input[type="file"]::file-selector-button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-1) var(--sp-3);
+  margin-inline-end: var(--sp-2);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--surface-3);
+  border-color: var(--gold-deep);
+}
