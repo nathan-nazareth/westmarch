@@ -1324,6 +1324,24 @@ const HOT_FIGHT_SCAN = 8;
   // paragraph markup happen only on a miss.
   let guideArticleCache: { version: number; rows: Map<string, any> } | null = null;
 
+  // The guide's index payloads - the contents page, the glossary and the
+  // dictionary's browse list - are pure functions of the seeded tables: they
+  // change only when a reseed commits a new data version (or, for the
+  // dictionary, when a reader adds a word). Each was rebuilt on every
+  // request - the contents page re-queried three tables, the dictionary
+  // re-read the whole gloss table - and BOTH adapters serialized the payload
+  // again on the way out (the deployed Worker does it with no memo at all,
+  // so a glossary poll re-encoded megabytes of JSON every time).
+  // Hold the ENCODED bytes instead: the queries and the encoding run once
+  // per data version, and every later request hands the adapter a finished
+  // string that it serves without touching the encoder.
+  let guideIndexBody: { version: number; body: string } | null = null;
+  let dictBrowseBody: { version: number; body: string } | null = null;
+  // The glossary's bytes ride with its cached view: the view is rebuilt only
+  // when the glossary itself is (a reseed, or a reader's new word), so the
+  // string beside it is valid for exactly as long as the view.
+  let guideGlossaryBody: string | null = null;
+
   // The timeline of the ages is static content compiled into the router
   // (src/content/guide/timeline.ts), so it changes never; hold one linkified
   // payload keyed by the data version, like the guide pages above, so a
@@ -2456,6 +2474,7 @@ const HOT_FIGHT_SCAN = 8;
             .run(word, norm, gloss, origin, "");
           glossaryCache = null; // a new word is searchable at once
           dictIndex = null;      // and in the dictionary's own search
+          dictBrowseBody = null; // and the browse list is rebuilt with it
           return json({ word, gloss, origin, books: [], source: "reader" }, 201);
         }
         // GET: the words. With a query, the words that match — each with the
@@ -2463,35 +2482,57 @@ const HOT_FIGHT_SCAN = 8;
         // word with the head of its definition. The glosses are too long to
         // ship whole when the reader only wants the list.
         const term = (req.query.get("q") ?? "").trim();
-        let needle = ""; // the term's normalization, reused by the per-word excerpt path below
-        let rows: DictRow[];
-        if (term) {
-          needle = glossNorm(term);
-          // The word the reader asked for comes first, then the words that
-          // start with it, then the rest of the matches.
-          // A single stable 3-bucket partition replaces the former ranked
-          // sort: bucket membership is monotone in the same order the
-          // dictionary index already carries, so a one-pass walk into
-          // retained buckets keeps every original relative order without
-          // allocating a wrapper object per hit or paying O(log n) rank
-          // comparisons. Each word's normalization is computed once, on the
-          // way into its bucket, and the excerpt check below reuses that
-          // same value.
-          const normMemo = new Map<DictRow, string>();
-          const buckets: DictRow[][] = [[], [], []];
-          for (const { hay, row } of dictionaryIndex()) {
-            if (!hay.includes(needle)) continue;
-            let w = normMemo.get(row);
-            if (w === undefined) {
-              w = glossNorm(row.word);
-              normMemo.set(row, w);
-            }
-            buckets[w === needle ? 0 : w.startsWith(needle) ? 1 : 2].push(row);
+        if (!term) {
+          // The whole word list: every word with the head of its definition.
+          // The glosses run to three quarters of a megabyte, so this read and
+          // the excerpt pass over every one of them were the largest
+          // per-request cost in the guide - and the adapter serialized the
+          // whole payload again on the way out. The list changes only when
+          // the dictionary table does (a reseed, or a reader's new word,
+          // which drops the cache below), so hold the encoded bytes per data
+          // version and answer with them.
+          const version = writable ? currentDataVersion() : -1;
+          if (dictBrowseBody === null || dictBrowseBody.version !== version) {
+            const every = q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as DictRow[];
+            dictBrowseBody = {
+              version,
+              body: jsonEncode(every.map((d) => ({
+                word: d.word,
+                origin: d.origin,
+                books: bookTags(d.books),
+                source: d.source,
+                excerpt: firstLine(d.gloss, 240),
+              }))),
+            };
           }
-          rows = buckets[0].concat(buckets[1], buckets[2]);
-        } else {
-          rows = q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as DictRow[];
+          // The bytes go out as a body result: the mime is the one the json
+          // arm would have set and the headers are the same, so the answer
+          // on the wire is byte-identical - only the encoder is skipped.
+          return { type: "body", status: 200, body: dictBrowseBody.body, mime: "application/json; charset=utf-8", headers: cache };
         }
+        const needle = glossNorm(term); // the term's normalization, reused by the per-word excerpt path below
+        // The word the reader asked for comes first, then the words that
+        // start with it, then the rest of the matches.
+        // A single stable 3-bucket partition replaces the former ranked
+        // sort: bucket membership is monotone in the same order the
+        // dictionary index already carries, so a one-pass walk into
+        // retained buckets keeps every original relative order without
+        // allocating a wrapper object per hit or paying O(log n) rank
+        // comparisons. Each word's normalization is computed once, on the
+        // way into its bucket, and the excerpt check below reuses that
+        // same value.
+        const normMemo = new Map<DictRow, string>();
+        const buckets: DictRow[][] = [[], [], []];
+        for (const { hay, row } of dictionaryIndex()) {
+          if (!hay.includes(needle)) continue;
+          let w = normMemo.get(row);
+          if (w === undefined) {
+            w = glossNorm(row.word);
+            normMemo.set(row, w);
+          }
+          buckets[w === needle ? 0 : w.startsWith(needle) ? 1 : 2].push(row);
+        }
+        const rows: DictRow[] = buckets[0].concat(buckets[1], buckets[2]);
         return json(rows.map((d) => ({
           word: d.word,
           origin: d.origin,
@@ -2524,11 +2565,26 @@ const HOT_FIGHT_SCAN = 8;
 
       if (rest === "index") {
         // One call to build the contents page: every person, place, article.
-        return json({
-          characters: q("SELECT slug, name, species FROM characters ORDER BY name").all(),
-          places: q("SELECT slug, name, type, region FROM places ORDER BY name").all(),
-          articles: q("SELECT slug, title, kicker FROM articles ORDER BY id").all(),
-        }, 200, cache);
+        // The payload is a pure function of the seeded tables, so it changes
+        // only when a reseed commits a new data version - but the three
+        // queries and the serialization ran on every visit. Hold the encoded
+        // bytes per version: the guide's home page fetches this on every
+        // load, and the deployed adapter serialized it again on the way out.
+        const version = writable ? currentDataVersion() : -1;
+        if (guideIndexBody === null || guideIndexBody.version !== version) {
+          guideIndexBody = {
+            version,
+            body: jsonEncode({
+              characters: q("SELECT slug, name, species FROM characters ORDER BY name").all(),
+              places: q("SELECT slug, name, type, region FROM places ORDER BY name").all(),
+              articles: q("SELECT slug, title, kicker FROM articles ORDER BY id").all(),
+            }),
+          };
+        }
+        // A body result, so the adapter hands the finished string to the
+        // wire without encoding it again: the mime and the headers are the
+        // ones the json arm would have set, so the answer is byte-identical.
+        return { type: "body", status: 200, body: guideIndexBody.body, mime: "application/json; charset=utf-8", headers: cache };
       }
 
       if (rest === "glossary") {
@@ -2539,8 +2595,19 @@ const HOT_FIGHT_SCAN = 8;
         if (glossaryJsonSource !== glossarySource) {
           glossaryJsonSource = glossarySource;
           glossaryJsonView = glossarySource.map(({ text, ...e }: any) => e);
+          // The view moved, so the bytes encoded from the old one are stale.
+          guideGlossaryBody = null;
         }
-        return json(glossaryJsonView, 200, cache);
+        // The view is cached but its ENCODING was not: the adapter
+        // serialized the whole glossary again on every poll (the deployed
+        // one has no memo at all, so a megabyte of JSON was re-encoded per
+        // request). The bytes are a pure function of the view, so they are
+        // held beside it and answered as a body result - the same mime, the
+        // same headers, the same bytes on the wire.
+        if (guideGlossaryBody === null) {
+          guideGlossaryBody = jsonEncode(glossaryJsonView);
+        }
+        return { type: "body", status: 200, body: guideGlossaryBody, mime: "application/json; charset=utf-8", headers: cache };
       }
 
       if (rest === "reading") {
