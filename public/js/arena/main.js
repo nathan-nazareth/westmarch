@@ -77,10 +77,14 @@ function syncFloater() {
     // the next move reads as replacing a warrior instead of an empty board.
     // S (swap) is omitted: swapping two identical warriors is a no-op, so
     // advertising it would promise a visible change that never comes.
-    btn.textContent = "/ Replace";
+    // Both working doors, like the other branches: the "/" shortcut hands the
+    // caret to a search box, and the document-level "f" handler resolves a
+    // disabled (mirror) Resolve to side B's box — so F is a working replace
+    // key here too, and advertising only "/" promised a key set that hid it.
+    btn.textContent = "/ or f Replace";
     btn.disabled = false;
-    keys = "/";
-    btn.title = "A mirror duel can't resolve — press / to replace a warrior";
+    keys = "/ F";
+    btn.title = "A mirror duel can't resolve — press / or F to replace a warrior (F hands you the second slot)";
   } else if (state.a || state.b) {
     // One side is already named: point at the open slot so the next move
     // reads as filling a single box instead of restarting from a blank board.

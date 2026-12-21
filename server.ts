@@ -189,9 +189,18 @@ const router = createRouter({
 const GZIP_CACHE_MAX_ENTRIES = 64;
 const GZIP_CACHE_MAX_BYTES = 2 * 1024 * 1024;
 // Hoist the gzip options object to a module-scope constant: a cache miss used
-// to build a fresh `{ level: 6 }` literal on every fresh compression, an
+// to build a fresh options literal on every fresh compression, an
 // avoidable allocation on the JSON gzip hot path.
-const GZIP_OPTS = { level: 6 };
+// Level 9, not the zlib-default 6: the compression itself runs only at
+// cache-FILL time — once per distinct body, never on a repeat hit, which
+// re-serves the very Buffer this call produced — so the extra CPU is paid
+// once per distinct answer while every later 200 of the heaviest bodies
+// (the ~100 KB roster JSON) ships the level-9 bytes. Smaller cached
+// buffers also stretch the 2 MB byte budget below across MORE distinct
+// bodies before an eviction, so the steady state both transfers less and
+// refills less. The Worker never runs this file (its edge gzips), so the
+// two adapters cannot drift.
+const GZIP_OPTS = { level: 9 };
 // Entries in LRU order — index 0 is the coldest, the last index the hottest.
 // The key is the exact JSON string, so a match is always a full-string
 // compare and can never serve another payload's bytes. The lookup walks at
@@ -620,7 +629,12 @@ const shellCache = new Map<string, ShellEntry>();
 // changes on disk, so a deploy can never serve a stale variant, and the
 // global `vary: Accept-Encoding` header already keeps the two variants apart
 // in caches. Conditional requests still answer 304 before any of this runs.
-const SHELL_GZIP_OPTS = { level: 6 };
+// Same level-9 trade as the JSON gzip cache above: the shell compresses
+// once per (file, mtime) and every page navigation re-serves the cached
+// buffer, so the best-compression level only costs one fill per deploy
+// while each 200 ships the smaller bytes. A 304 revalidation never runs
+// the compressor at all.
+const SHELL_GZIP_OPTS = { level: 9 };
 function sendShell(res: express.Response, warm: ShellEntry, wantsGzip: boolean) {
   res.setHeader("content-type", "text/html; charset=utf-8");
   res.setHeader("etag", warm.etag);
