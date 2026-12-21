@@ -1211,7 +1211,9 @@ const HOT_FIGHT_SCAN = 8;
   function searchRows(): any[] {
     const version = writable ? currentDataVersion() : -1;
     if (searchRowsCache?.version === version) return searchRowsCache.rows;
-    const rows = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm, duellable FROM characters").all();
+    // Search the arena only: folk and Relics stay findable through the Red
+    // Book's own guide search, not here.
+    const rows = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm, duellable FROM characters WHERE duellable <> 0 AND species <> 'Relic'").all();
     searchRowsCache = { version, rows };
     return rows;
   }
@@ -1432,13 +1434,14 @@ const HOT_FIGHT_SCAN = 8;
     if (writable && version >= 0 && rosterCache && rosterVersion === version) {
       return rosterCache;
     }
+    // The arena holds living fighters only: folk of the Red Book (places,
+    // things, frame figures — every character the audit left duellable = 0)
+    // and Relic heirlooms keep their pages and links through the guide
+    // routes, but they are not part of the arena, not even in its search.
     const characters = q(`SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility,
-                          experience, age, max_age, vigor, power, blurb, duellable FROM characters ORDER BY name_norm`)
+                          experience, age, max_age, vigor, power, blurb, duellable FROM characters
+                          WHERE duellable <> 0 AND species <> 'Relic' ORDER BY name_norm`)
       .all()
-      // Relics are heirlooms with a page in the Red Book, not duellable
-      // fighters. They stay in the roster so their pages and links resolve,
-      // but the arena does not offer them in the picker.
-      .filter((c: any) => c.species !== "Relic")
       .map((c: any) => ({
         slug: c.slug, name: c.name, aliases: c.aliases, species: c.species, faction: c.faction,
         kind: kindOf(c.slug, c.species),
