@@ -944,6 +944,17 @@ const assetGzCache = new Map<
   { mtimeMs: number; size: number; at: number; etag: string; gz: Buffer; headers: Record<string, string | number> }
 >();
 let assetGzBytes = 0;
+// One retained 304 header object for this route: the revalidation is the
+// steady-state answer on the text-asset path (the browser re-GETs the ETag of
+// every JS/CSS/JSON/SVG module it holds), and each one paid a setHeader()
+// validation pass plus a res.status() store before the bodyless end.
+// res.writeHead(304, .) takes the status and the one header RFC 9110 requires
+// a 304 to carry in a single call and merges with the security headers set
+// earlier, so the answer on the wire is byte-identical: same 304, same etag,
+// same bodyless end. The HTML-document route above and the /images route below
+// keep their own retained 304 objects for the same reason; each is keyed by
+// its route so none can serve a stale etag.
+const ASSET_HEAD_304: Record<string, string> = { etag: "" };
 
 app.use((req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
@@ -1027,9 +1038,19 @@ app.use((req, res, next) => {
   // ordering — the ETag is the only header a 304 must carry, so answer it
   // before the content-type / cache-control writes the full-body path needs,
   // exactly as the /images route does.
-  res.setHeader("etag", hit.etag);
   if (req.headers["if-none-match"] === hit.etag) {
-    res.status(304).end();
+    // One header pass instead of two: the unconditional setHeader() plus the
+    // res.status() store each paid their own validation pass before the
+    // bodyless end. The retained object writes the status and the one header
+    // RFC 9110 requires a 304 to carry in a single res.writeHead(304, .),
+    // merging with the security headers set earlier - same 304, same etag,
+    // same bodyless end, the same retained-304 pattern the HTML-document and
+    // /images routes already run. The 200 arm below writes its complete
+    // header set (etag included) off the entry in one writeHead, so dropping
+    // the unconditional setHeader leaves both arms byte-identical on the wire.
+    ASSET_HEAD_304.etag = hit.etag;
+    res.writeHead(304, ASSET_HEAD_304);
+    res.end();
     return;
   }
   // One header pass instead of four: this route's 200 answer is the browser's
