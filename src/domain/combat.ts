@@ -691,9 +691,9 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // the hot repeat duel is two index-signature reads with no call frame at
   // all — one fewer frame per duel side on the arena's hottest route, every
   // pa/pb value bit-identical.
-  const powerScoreFn = powerScore;
-  const pa = typeof a.power === "number" ? a.power : powerScoreFn(a);
-  const pb = typeof b.power === "number" ? b.power : powerScoreFn(b);
+  // The old local alias cost a module-cell store on every duel - including the memoised repeats that never call it - so both sides below read the module binding directly.
+  const pa = typeof a.power === "number" ? a.power : powerScore(a);
+  const pb = typeof b.power === "number" ? b.power : powerScore(b);
   // Read slug once per fighter: the old body re-dispatched .slug on the index
   // signature four times (tie-breaker, firstSlug, secondSlug, winnerIsFirst)
   // and .name four times more for the returned FightSide objects — plain
