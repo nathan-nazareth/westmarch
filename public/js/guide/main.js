@@ -333,6 +333,21 @@ function closeDrop() {
 // Keep focus in the box while a suggestion is pressed: otherwise the blur
 // closes the list before the click lands (a press lasts longer than the blur timer).
 drop.addEventListener("mousedown", (e) => { if (e.target.closest(".opt")) e.preventDefault(); });
+// Hovering a row moves the same highlight the arrow keys drive, so a reader
+// who steers with the mouse and then presses Enter opens the row under their
+// pointer instead of whichever row the keyboard last lit. Without this the two
+// cursors disagreed: the list showed one row marked active while the pointer
+// sat on another, and Enter followed the invisible keyboard one. mousemove (not
+// mouseover) keeps the two in step as the pointer travels down the list, and
+// the `i === highlight` guard makes a stationary pointer cost nothing.
+drop.addEventListener("mousemove", (e) => {
+  const option = e.target.closest(".opt");
+  if (!option) return;
+  const i = opts().indexOf(option);
+  if (i < 0 || i === highlight) return;
+  highlight = i;
+  paintHighlight();
+});
 drop.addEventListener("click", (e) => {
   const option = e.target.closest(".opt[data-guide-href]");
   if (!option) return;
