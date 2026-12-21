@@ -267,8 +267,10 @@ display: block;
 dialog {
 color: var(--text);
 }
+/* Match the html scroll-padding so an anchored section lands below the same
+   top band as programmatic scrolling, instead of drifting sp-5 short. */
 :target {
-scroll-margin: var(--sp-5);
+scroll-margin: var(--sp-6);
 background: color-mix(in srgb, var(--gold) 10%, transparent);
 transition: background var(--t-fast) var(--ease);
 animation: target-wash-dim 1.2s var(--ease) 0.3s both;

@@ -614,8 +614,8 @@ export function clearResult() {
     // The Resolve button is disabled while a slot is open (or a mirror duel is
     // staged): hand focus to the first empty search slot so a keyboard user
     // lands where the next pick happens, instead of stranded on a disabled
-    // control. A mirror duel leaves both slots filled — in that case there is
-    // no empty slot to focus, so leave focus where it already sits.
+    // control. A dismissed mirror duel has no empty slot — that case hands
+    // off below instead.
     const emptySide = !state.a ? "a" : !state.b ? "b" : null;
     if (emptySide) {
       const inp = $(`input-${emptySide}`);
@@ -633,6 +633,23 @@ export function clearResult() {
         // where the next pick happens without hunting for it. Skipped under
         // reduced motion, like every other hand-off pulse in the file.
         if (!REDUCED) pulseOutline(inp);
+      }
+    } else if (hadVerdict && state.a && state.b && state.a.slug === state.b.slug) {
+      // A dismissed mirror duel leaves both slots filled and the Resolve
+      // button disabled: the dismissal strands the reader on the just-hidden
+      // panel with no empty slot to focus and no armed control to land on.
+      // Hand off to side A's input — the same hand-off the Enter handler in
+      // wireDuelKey gives a mirror-staged board — so starting the swap is
+      // one keystroke away instead of a hunt across the "again" strip.
+      // Gated on hadVerdict: a fresh resolve's opening clear of a settled
+      // (non-mirror) board stays quiet, and a mid-resolve clear never
+      // grabs the side-A box out from under a verdict in flight.
+      const input = $("input-a");
+      if (input) {
+        input.focus({ preventScroll: true });
+        input.select();
+        input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        if (!REDUCED) pulseOutline(input);
       }
     }
   }
