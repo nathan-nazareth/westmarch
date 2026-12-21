@@ -739,12 +739,18 @@ text-align: left;
 padding: var(--sp-2) var(--sp-3);
 border-bottom: 1px solid var(--border);
 }
-tbody td, tfoot td {
+tbody td, tbody th, tfoot td {
 padding: var(--sp-2) var(--sp-3);
 border-bottom: 1px solid var(--border-soft);
 font-variant-numeric: tabular-nums;
 }
-tbody tr:last-child td { border-bottom: none; }
+/* Row headers read as quiet labels, not as the uppercase column band above them. */
+tbody th {
+text-align: left;
+font-weight: 600;
+color: var(--text-dim);
+}
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
 tbody tr {
 transition: background var(--t-fast) var(--ease);
 }
