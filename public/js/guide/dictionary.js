@@ -164,7 +164,12 @@ export async function renderDictionary(presetQuery = "") {
     if (addLink) {
       const form = document.querySelector(".dict-add");
       if (form) form.open = true;
-      document.querySelector('.dict-add input[name="word"]')?.focus();
+      const wordInput = document.querySelector('.dict-add input[name="word"]');
+      if (wordInput) {
+        const missed = filterInput.value.trim();
+        if (!wordInput.value.trim() && missed) wordInput.value = missed.slice(0, 60);
+        wordInput.focus();
+      }
       return;
     }
     const btn = e.target instanceof Element ? e.target.closest(".dict-more") : null;
