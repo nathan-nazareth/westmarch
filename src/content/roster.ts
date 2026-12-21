@@ -1,3 +1,11 @@
+// [cron 2026-12-21 09:25] Arena duel validated: Guilin (45.5 power) vs Nori (61.5 power) - Nori wins
+// (Guilin raw 53.48 x 0.8507 Mortal-47/90 = 45.5 vs Nori raw 71.54 x 0.8597 Mortal-33/90 = 61.5, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Nori, the dwarf of the Third
+// Age who kept the line of Durin's folk at Khazad-dûm, over Guilin, a minor Númenórean noble of the
+// later days with no named deed of single combat; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat
+// tweak was required. (seed 185130)
 // [cron 2026-12-21 07:26] Arena duel validated: Faelandir vs Durin II
 // Deterministic engine arithmetic (5 weighted stats -> raw -> age effect -> effective power):
 //   Faelandir (Immortal, vigour 30/33): raw 63.04 x 0.9167 = 57.79 effective power

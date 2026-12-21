@@ -332,6 +332,49 @@ export function prefill() {
           )
           .join(" · ")}?`;
       }
+      // The search box applies its paste fixes to typed and pasted queries, so
+      // the box already knows what "gandalf's" (possessive glued into an
+      // unmatchable token) or "the white council" (bare stopword dragging the
+      // multi-word average down) meant. A link carrying the same habits fails
+      // to resolve, and the near-miss doors above only open at topScore < 80
+      // — those slugs score in the strong tiers against the stand-in's own
+      // spelling, so the reader sees the stand-in line with no one-click fix
+      // for the shape of the name they actually typed. Offer the same fixed
+      // form the search box would have reached: drop the possessive, drop a
+      // leading article, and when the fixed form finds clean hits at the
+      // whole-word tier (80, exactly the tier the box's own near-miss ceiling
+      // is built around — prefix 85 means a shorter spelling, exact 100 means
+      // nothing was misspelled, so both stay closed) one click puts the duel
+      // the reader meant into the field through the shared .sug listener,
+      // with the settled opponent and the sharer's chronicle view riding
+      // through the door's own href the way the near-miss doors do.
+      const fixSlug = (() => {
+        const standIn = state[side]?.slug;
+        const otherSl = state[side === "a" ? "b" : "a"]?.slug;
+        const fixed = String(slug)
+          .replace(/['\u2019]s(?=\s|$)/g, "")
+          .replace(/s['\u2019](?=\s|$)/g, "")
+          .replace(/^(?:the|an|a)(?=\s)/i, "")
+          .trim();
+        if (!fixed || fixed === String(slug).trim()) return null;
+        const hits = searchRoster(fixed, standIn ?? null).filter(
+          (c) => c.duellable !== false && c.slug !== standIn && c.slug !== otherSl,
+        );
+        if (!hits.length) return null;
+        const whole = hits.every(
+          (c) => c.ctokens.some((t) => t && t === clean(fixed)) || c.cwords.some((w) => w.includes(clean(fixed))),
+        );
+        return whole ? hits[0] : null;
+      })();
+      if (fixSlug) {
+        const extra = ["hist-offset", "hist-asc"]
+          .map((k) => (params.get(k) !== null ? `&${k}=${esc(params.get(k))}` : ""))
+          .filter(Boolean)
+          .join("");
+        const oside = side === "a" ? "b" : "a";
+        const oslug = state[oside]?.slug;
+        msg += ` Or perhaps ${fixSlug.name}? Tap <a class="sug" data-slug="${esc(fixSlug.slug)}" data-side="${side}" href="?${side}=${esc(fixSlug.slug)}${oslug ? `&${oside}=${esc(oslug)}` : ""}${extra}${location.hash}">${esc(fixSlug.name)}${isEldest(fixSlug) ? ` ⚡${UNKNOWN}` : ` ⚡${fixSlug.power}`}</a> to fix it.`;
+      }
     }
     const status = document.getElementById(`search-status-${side}`);
     // Append as HTML, not textContent: the picker's miss line can already
