@@ -147,7 +147,12 @@ export async function boot() {
     st.append(" ");
     const door = document.createElement("a");
     door.className = "status-reload";
-    door.href = `${location.pathname}${location.search}`;
+    // Keep the fragment: a reader who followed an in-page anchor (a rank row,
+    // the tape, a fighter card) and then hits the no-JS href door would
+    // otherwise be dropped back at the top of the page, while the scripted
+    // reload right below it keeps their place. Two doors to the same reload
+    // should land the reader in the same spot.
+    door.href = `${location.pathname}${location.search}${location.hash}`;
     door.textContent = "Reload now";
     st.append(door);
     // Wire once per document, not once per boot(): a second boot must not
