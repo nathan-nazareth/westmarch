@@ -1158,17 +1158,22 @@ document.addEventListener("click", (e) => {
   // otherwise stall on an empty side of the board: name the missing side so
   // the user knows to pick a replacement instead of waiting on the Resolve
   // button, which will not open until both sides stand.
-  const missing = ((pa && !store.bySlug.has(pa)) ? `“${pa}”` : null) || ((pb && !store.bySlug.has(pb)) ? `“${pb}”` : null);
+  const missingA = pa && !store.bySlug.has(pa);
+  const missingB = pb && !store.bySlug.has(pb);
+  const missing = missingA || missingB;
   updateCenter();
   // updateFightButton hides the error line whenever the two sides are not an
   // identical pair, so the missing-warrior note must land after it.
   if (missing) {
-    showError(`${missing} is no longer in the chronicle — pick that side of the duel to continue.`);
+    const msg = missingA && missingB
+      ? `“${pa}” and “${pb}” are no longer in the chronicle — pick both sides of the duel to continue.`
+      : `“${missingA ? pa : pb}” is no longer in the chronicle — pick that side of the duel to continue.`;
+    showError(msg);
     // The missing warrior leaves one side of the board dead: hand the reader's
     // hands to that side's search box so the fix is one keystroke away — the
     // same handoff every rejected-pick path gives instead of stranding focus
     // on the dead link that brought the reader here.
-    const openSide = pa && !store.bySlug.has(pa) ? "a" : "b";
+    const openSide = missingA ? "a" : "b";
     const openInput = $(`input-${openSide}`);
     if (openInput) {
       openInput.focus({ preventScroll: true });
