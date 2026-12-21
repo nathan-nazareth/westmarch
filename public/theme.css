@@ -1644,3 +1644,22 @@ textarea {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
+
+/* Auto-hyphenation belongs to running prose. Headings and interface text are
+   short labels, so they keep their words whole and break only where a soft
+   hyphen asks them to. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+summary,
+label,
+legend,
+th,
+dt,
+caption {
+  hyphens: manual;
+}
