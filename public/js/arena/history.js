@@ -1083,7 +1083,14 @@ export function renderRanks() {
     // the warrior and rank. Fold the kind and power into the aria-label so the
     // row is fully self-describing without changing the visible layout.
     const kind = esc(c.kind ?? c.species);
-    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${c.power.toFixed(1)}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${c.power.toFixed(1)}</span>`;
+    // The ladder's power reads through the same guard the dropdown's
+    // powerLabel applies: a row whose power is missing or non-numeric (a
+    // trimmed dev build, a stale cached roster) shows the shared unknown mark
+    // instead of printing "⚡NaN" into the rank row — and into the accessible
+    // name a screen reader announces for it.
+    const pwNum = c.power == null || c.power === "" ? NaN : Number(c.power);
+    const pw = Number.isFinite(pwNum) ? pwNum.toFixed(1) : UNKNOWN;
+    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${pw}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${pw}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
