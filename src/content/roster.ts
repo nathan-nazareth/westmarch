@@ -1,3 +1,11 @@
+// [cron 2026-12-21 11:44] Arena duel validated: Dior the Steward (56.4 power) vs Folcwine (47.8 power) - Dior the Steward
+// wins (Dior the Steward raw 66.18 x 0.8516 Mortal-50/90 = 56.4 vs Folcwine raw 59.08 x 0.8083 Mortal-55/90 = 47.8,
+// verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore (Dior
+// the Steward, Elendil's son and the ninth Ruling Steward of Gondor, a statesman of long service who held the city and
+// its northern marches through the War of the Ring, over Folcwine, fourteenth King of Rohan who repaid Gondor's old debt
+// with his sons and died of the Black Wind's plague rather than in battle; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
+// which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 20261221114404)
 // [cron 2026-12-21 10:43] Arena duel validated: Vána (94.3 power) vs Dudo Baggins (21.6 power) - Vána wins
 // (Vána raw 94.26 x 1.0000 Immortal-60000/60000 = 94.3 vs Dudo Baggins raw 29.20 x 0.7409 Mortal-90/130 = 21.6,
 // verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore
