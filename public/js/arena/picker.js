@@ -210,6 +210,15 @@ function wireQuickFocus() {
     // on a box with only a placeholder), matching the guide box's hint. Only
     // fills in a title the markup does not already set.
     if (!box.title) box.title = "Search fighters (press / to jump here; Esc clears)";
+    // Keep the browser's own autofill history out of the fighter boxes: its
+    // dropdown paints straight over the arena's fuzzy-match list and swallows
+    // the Enter that was meant for a match, so a reader who once typed a name
+    // sees a browser suggestion covering the warriors they were choosing
+    // between. Spellcheck underlines warrior names as misspellings too, and
+    // the box is a search field, not prose. Both are set only when the markup
+    // has not already spoken for them.
+    if (!box.hasAttribute("autocomplete")) box.setAttribute("autocomplete", "off");
+    if (!box.hasAttribute("spellcheck")) box.setAttribute("spellcheck", "false");
   }
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
