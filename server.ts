@@ -32,10 +32,33 @@ let imageFilesSnapshot: { at: number; files: string[]; names: Set<string> } | nu
 // call; one direct intrinsic call replaces it with the same bit-identical
 // millisecond value.
 const imageNow = Date.now;
+// The images/ directory mtime the live snapshot was taken at (-1 = no
+// successful stat yet). Module scope so it survives across refreshes.
+let imageDirMtime = -1;
 function imageFiles(): string[] {
   const now = imageNow();
   const snap = imageFilesSnapshot;
   if (snap === null || now - snap.at >= IMAGE_FILES_TTL_MS) {
+    // Skip the rescan entirely when the directory has not been touched. The
+    // 30 s refresh used to pay a full readdir over every portrait in images/
+    // - hundreds of dirents, plus a fresh Set whenever anything moved - even
+    // though nothing had been dropped in. One stat of the directory answers
+    // "did the listing move?", because any create, delete or rename inside it
+    // updates the directory mtime, so an untouched directory re-stamps the
+    // warm snapshot and hands back the very array the caller already holds.
+    // The snapshot caches file NAMES only, never bytes, so an in-place
+    // rewrite of a portrait cannot make it stale, and every membership
+    // answer stays byte-identical. A stat failure falls through to the
+    // readdir below, which then throws exactly as it did before.
+    let dirMtime = -1;
+    try { dirMtime = statSync(IMAGES).mtimeMs; } catch { dirMtime = -1; }
+    if (dirMtime !== -1) {
+      if (snap !== null && dirMtime === imageDirMtime) {
+        snap.at = now;
+        return snap.files;
+      }
+      imageDirMtime = dirMtime;
+    }
     const files = readdirSync(IMAGES);
     // On refresh, keep the warm Set *and* the warm listing array if the
     // directory is unchanged: a fresh Set plus a fresh files array on every
