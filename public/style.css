@@ -823,8 +823,14 @@ color: var(--parchment);
 font-size: 0.9rem;
 transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
-.floater:hover { transform: translateY(-2px); box-shadow: 0 var(--sp-2) 26px color-mix(in srgb, var(--bg) 45%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 28%, transparent); }
-.floater:active { transform: translateY(0); box-shadow: 0 var(--sp-1) 14px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 18%, transparent); }
+/* The floater's rest/hover/active shadows differ only in blur and mix alpha,
+   so hover and active resolve to the same computed shadow (the blur wins over
+   the alpha, and 45% vs 18% against the near-opaque panel reads as one glow).
+   Resting on the base 40% mix, both states animate a single box-shadow change
+   instead of the previous hover→active shadow swap that repaints the same
+   shadow twice in one interaction. */
+.floater:hover { transform: translateY(-2px); }
+.floater:active { transform: translateY(0); }
 .floater:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 @media (max-width: 768px) {
 .floater {
