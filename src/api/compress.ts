@@ -49,6 +49,17 @@ let lastAcceptsGzip = false;
 // the boolean is unchanged for every input.
 let prevAcceptEncoding: string | null = null;
 let prevAcceptsGzip = false;
+// L3 slot for the third-hottest read: the local server routinely serves three
+// concurrent visitors (two browsers and a monitor, or a browser plus two
+// tabs on different builds), each sending its own recurring Accept-Encoding
+// value. With only two slots that steady state misses on two calls in three
+// and pays a Map probe that hashes the whole ~80-character header string each
+// time. A third slot keeps the three-way alternation answering in one string
+// compare and zero module-scope writes. It is filled only from the Map-hit
+// path below, so it always mirrors a deterministic parse of its own exact
+// header value - the boolean is unchanged for every input.
+let thirdAcceptEncoding: string | null = null;
+let thirdAcceptsGzip = false;
 export function acceptsGzip(acceptEncoding: string | null | undefined): boolean {
   if (!acceptEncoding) return false;
   if (acceptEncoding === lastAcceptEncoding) return lastAcceptsGzip;
@@ -58,11 +69,17 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
   // four stores plus a local on each L2 hit. Both slots mirror deterministic
   // parse results for their own exact header value, so the boolean is
   // byte-identical for every input — only which slot a value sits in changes,
-  // and a third distinct value still falls through to the Map probe below,
-  // which keeps rotating the slots exactly as before.
+  // and a third distinct value answers from the L3 slot above or still falls
+  // through to the Map probe below, which keeps rotating the slots.
   if (acceptEncoding === prevAcceptEncoding) return prevAcceptsGzip;
+  // Third slot, no rotation either, for the same reason: a three-visitor
+  // alternation then pays one string compare and zero stores, and only a
+  // fourth-or-colder value reaches the Map probe that rotates the slots.
+  if (acceptEncoding === thirdAcceptEncoding) return thirdAcceptsGzip;
   const cached = acceptsGzipCache.get(acceptEncoding);
   if (cached !== undefined) {
+    thirdAcceptEncoding = prevAcceptEncoding;
+    thirdAcceptsGzip = prevAcceptsGzip;
     prevAcceptEncoding = lastAcceptEncoding;
     prevAcceptsGzip = lastAcceptsGzip;
     lastAcceptEncoding = acceptEncoding;
