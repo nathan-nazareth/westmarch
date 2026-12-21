@@ -245,48 +245,41 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   const f = s as Fighter;
   let raw = f.raw;
   if (typeof raw !== "number") {
-    // Delegate the weighted sum to rawScore — the single source of truth for
-    // the five-clamp expression above — instead of re-typing it here. The
-    // value is bit-identical, and this branch is only reached on the cold
-    // cache-miss path; the hot path returns the memoized `raw` above.
-    // rawScore already memoizes f.raw on its miss path, so no second store:
-    // the redundant write was pure per-miss write amplification.
+    // Delegate the weighted sum to rawScore — the single source of truth —
+    // instead of re-typing the five-clamp expression. The value is
+    // bit-identical; rawScore writes f.raw on its miss path, so no second
+    // store here (a redundant write would be pure per-miss amplification).
     raw = rawScore(s);
   }
-  // Handle the rare override case up front: a caller-supplied power never
-  // consults or writes the fighter's power memo, so it skips the memo reads
-  // and the _scored sharing entirely and returns a fresh pair — the same
-  // { raw, power: overridePower } the old trailing branch built.
-  if (overridePower !== undefined) {
-    return { raw, power: overridePower };
+  // A fighter that already carries a finished power memo on its own field
+  // (powerScore's write-back) also necessarily carries a written raw memo, so
+  // when the power memo is present both values are already stored: the hot
+  // repeat path (standings builds, every duel resolve that re-scores a side)
+  // re-shares one stored Scored for the fighter's memoized life instead of
+  // delegating to powerScore and paying its memo check, age destructure, raw
+  // re-read, bounds test, table read and round. The guard re-stores only when
+  // the memos have shifted under us (a stale pair from an earlier power
+  // memo); otherwise the returned pair's fields are the bit-identical stored
+  // values, so every downstream comparison is unchanged. The rare override
+  // case never consults or writes the fighter's power memo: a caller-supplied
+  // power skips the memo reads and the _scored sharing and returns a fresh
+  // pair — the same { raw, power: overridePower } a trailing branch built.
+  if (overridePower === undefined) {
+    const memoPower = f.power;
+    if (typeof memoPower === "number") {
+      const scored = f._scored as { raw: number; power: number } | undefined;
+      if (scored && scored.raw === raw && scored.power === memoPower) return scored;
+      return (f._scored = { raw, power: memoPower });
+    }
+    // Genuine power cache-miss: powerScore is the single source of truth for
+    // the in-band / out-of-band math and writes its power memo back, so the
+    // next hot call re-shares this one stored object.
+    const power = powerScore(s);
+    const scored = { raw, power };
+    f._scored = scored;
+    return scored;
   }
-  // A fighter that has already been scored carries its finished power memo on
-  // the same field powerScore reads and writes back, and that memo only ever
-  // coexists with a written raw memo. So when the power memo is present, both
-  // raw and power are already the stored values — the hot repeat path
-  // (standings builds, every duel resolve that re-scores a side) returns
-  // after two reads instead of delegating to powerScore and paying its memo
-  // check, age destructure, raw re-read, bounds test, table read and round.
-  const memoPower = f.power;
-  if (typeof memoPower === "number") {
-    // Re-share one stored Scored for the fighter's whole memoized life: a
-    // repeat scoring (standings builds, every duel resolve that re-scores a
-    // side) returns the same value pair instead of allocating a fresh
-    // object on the hot path. The fields are the bit-identical raw/power
-    // values the caller would build, so every downstream comparison is
-    // unchanged; the guard re-stores only when the memos have since
-    // shifted under us (e.g. a stale pair from an earlier power memo).
-    let scored = f._scored as { raw: number; power: number } | undefined;
-    if (scored && scored.raw === raw && scored.power === memoPower) return scored;
-    return (f._scored = { raw, power: memoPower });
-  }
-  // Genuine power cache-miss: powerScore is the single source of truth for
-  // the in-band / out-of-band math and writes its power memo back, so the
-  // next hot call re-shares this one stored object.
-  const power = powerScore(s);
-  const scored = { raw, power };
-  f._scored = scored;
-  return scored;
+  return { raw, power: overridePower };
 }
 
 /** Computes power for callers that don't need the raw score. Inlines the
@@ -355,12 +348,17 @@ export function powerScore(s: Stats): number {
     n <= 10 && d <= 10 && (n | d) >= 0
       ? AGE_EFFECT[(vigor === "M" ? 0 : vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
-  // Write the finished power back onto the fighter under its declared `power`
-  // field — the same deterministic write-back cache powerOf and resolveFight
-  // keep warm: the memo read above means every later scoring of the same
-  // fighter object drops to a single stored read instead of the raw cache
-  // check, bounds test, table read and round. The value is a pure function of
-  // the fighter's fields, so the one-decimal power stays bit-identical.
+  // One-decimal power, written back onto the fighter's `power` field — the
+  // deterministic write-back cache powerOf and resolveFight keep warm: every
+  // later scoring of the same fighter object re-reads the stored value
+  // instead of the raw check, bounds test, table read and round. The value
+  // is a pure function of the fighter's fields, so it stays bit-identical.
+  // One-decimal power: round(raw * factor * 10) / 10. The write-back lands on
+  // the fighter's declared `power` field — the same deterministic cache
+  // powerOf and resolveFight keep warm, so a repeat scoring of the same
+  // fighter object re-reads one stored value instead of the raw cache check,
+  // bounds test, table read and round. The value is a pure function of the
+  // fighter's fields, so it stays bit-identical.
   const power = round(raw * factor * 10) / 10;
   f.power = power;
   return power;
