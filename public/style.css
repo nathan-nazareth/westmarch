@@ -242,7 +242,7 @@ padding-top: var(--space-1);
 border-top: 1px solid var(--panel-edge);
 }
 .akas::first-letter { text-transform: uppercase; }
-.blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic;  line-height: var(--leading-tight); min-height: 2.4em; }
+.blurb { margin: var(--space-2) 0 var(--space-3); font-size: 1rem; color: #dacba9; font-style: italic; line-height: var(--leading-snug); min-height: 2.6em; letter-spacing: 0.01em; }
 .powerline {
 margin: 0; padding-top: var(--space-3); border-top: var(--hairline) solid color-mix(in srgb, currentColor 30%, transparent);
 display: flex; justify-content: space-between; align-items: baseline;
