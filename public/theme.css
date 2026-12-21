@@ -1699,3 +1699,11 @@ dt,
 caption {
   hyphens: manual;
 }
+
+/* An open disclosure keeps the gold cue its triangle takes on hover, so the
+   expanded state reads at a glance instead of only showing while the pointer
+   is on the summary. */
+details[open] > summary::marker,
+details[open] > summary::-webkit-details-marker {
+  color: var(--gold);
+}
