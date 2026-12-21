@@ -46,6 +46,31 @@ export async function boot() {
   try { etag = sessionStorage.getItem(ETAG_KEY); } catch {}
   if (cached && Array.isArray(cached.characters) && cached.characters.length) applyRoster(cached);
 
+  // The stale-roster notice both degraded paths below share: say in the live
+  // status slots prefill writes into that this is a cached run, so a screen
+  // reader hears it and a mouse reader sees why the data may be stale,
+  // together with the one thing that fixes it (a reload). Append, not
+  // overwrite — a cached arrival already ran prefill and may have left its
+  // own lines (the stand-in notice, the named-duel confirmation) in the
+  // slots, and clobbering them would lose those affordances.
+  const noteCachedRoster = (why = "The live roster could not be reached") => {
+    for (const side of ["a", "b"]) {
+      const st = document.getElementById(`search-status-${side}`);
+      if (!st) continue;
+      if (!st.hasAttribute("role")) st.setAttribute("role", "status");
+      if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
+      const msg =
+        `${why} — you are viewing the cached roster, which may be out of date. Reload the page to try again.`;
+      // Append as a text node, not a textContent read/write: a stand-in
+      // arrival on this cached roster can leave prefill's clickable
+      // "closest match" doors in the same slot, and a text write would
+      // flatten those anchors to inert text — the same clobbering prefill
+      // guards against when it appends its miss line to a slot that
+      // already carries suggestion links.
+      st.append(document.createTextNode(st.textContent ? ` ${msg}` : msg));
+    }
+  };
+
   try {
     // The roster payload is ~100 kB of JSON for the whole company. The server
     // already stamps it with an ETag and answers If-None-Match with 304, so
@@ -70,6 +95,20 @@ export async function boot() {
     if (serverEtag && serverEtag !== etag) {
       try { sessionStorage.setItem(ETAG_KEY, serverEtag); } catch {}
     }
+    // An error status (a 502 from a proxy, a 500, a 404) is the same degraded
+    // state a thrown fetch is, but it never enters the catch below — the fetch
+    // resolved. Without this branch a reader with a usable cached roster ran
+    // on possibly stale data with no signal at all, the very silence the
+    // catch block was written to end. Say it in the same slots, with the same
+    // reload advice (the post-boot loop below appends its "Reload now" door to
+    // any slot carrying that advice, so the notice arrives actionable too).
+    // A 304 also reads as !res.ok, but there `unchanged` is true — the cached
+    // copy was just confirmed current — so the `!unchanged` guard keeps the
+    // notice from firing on a healthy revalidation.
+    if (!unchanged && !res.ok && cached && Array.isArray(cached.characters) && cached.characters.length) {
+      console.warn("Westmarch arena: roster fetch answered with an error status — running on the cached roster.");
+      noteCachedRoster("The roster service could not be reached");
+    }
   } catch {
     // Offline (or the live endpoint is down): the cached roster (if any) still
     // runs the arena. Make the degraded state diagnosable instead of silent —
@@ -80,29 +119,7 @@ export async function boot() {
     const cachedUsable = !!(cached && Array.isArray(cached.characters) && cached.characters.length);
     if (cachedUsable) {
       console.warn("Westmarch arena: live roster fetch failed — running on the cached roster.");
-      // A reader on a dead or offline connection can tell they are running on the
-      // cached roster only from the console today: say it in the same live status
-      // slots prefill writes into, so a screen reader hears it and a mouse reader
-      // sees why the data may be stale, together with the one thing that fixes it
-      // (a reload). Append, not overwrite — a cached arrival already ran prefill
-      // and may have left its own lines (the stand-in notice, the named-duel
-      // confirmation) in the slots, and clobbering them would lose those
-      // affordances.
-      for (const side of ["a", "b"]) {
-        const st = document.getElementById(`search-status-${side}`);
-        if (!st) continue;
-        if (!st.hasAttribute("role")) st.setAttribute("role", "status");
-        if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
-        const msg =
-          "The live roster could not be reached — you are viewing the cached roster, which may be out of date. Reload the page to try again.";
-        // Append as a text node, not a textContent read/write: a stand-in
-        // arrival on this cached roster can leave prefill's clickable
-        // "closest match" doors in the same slot, and a text write would
-        // flatten those anchors to inert text — the same clobbering prefill
-        // guards against when it appends its miss line to a slot that
-        // already carries suggestion links.
-        st.append(document.createTextNode(st.textContent ? ` ${msg}` : msg));
-      }
+      noteCachedRoster();
     } else {
       console.warn("Westmarch arena: live roster fetch failed and no cached roster is available — the arena is running with no data.");
     }
