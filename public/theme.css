@@ -1530,9 +1530,13 @@ input[type="file"]::file-selector-button {
   transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
 
-input[type="file"]::file-selector-button:hover {
+input[type="file"]::file-selector-button:hover:not(:disabled) {
   background: var(--surface-3);
   border-color: var(--gold-deep);
+}
+input[type="file"]::file-selector-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 /* A reader who asks for less transparency gets solid overlays rather than a

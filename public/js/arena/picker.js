@@ -1193,6 +1193,22 @@ export function wireSearchBoxes() {
             ? `Enter a warrior's name to face ${opp.name}.`
             : "Enter a warrior's name to search.";
         }
+        // An emptied box hands the reader straight to the next open slot
+        // instead of leaving their hands in the field they just cleared:
+        // the same hand-off the F door and advanceFocus give - focus without
+        // a jump, one nearest-block hop, caret selected so the next
+        // keystroke types a name. With both slots settled there is nothing
+        // to fill, so the hand-off stays off and the reader keeps the
+        // caret where it is.
+        const otherSide = side === "a" ? "b" : "a";
+        if (!state[otherSide]) {
+          const otherInput = $(`input-${otherSide}`);
+          if (otherInput) {
+            otherInput.focus({ preventScroll: true });
+            otherInput.select();
+            otherInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+          }
+        }
         return;
       }
       const opponent = opponentOf(side);
