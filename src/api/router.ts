@@ -567,9 +567,18 @@ ${placeholders}`,
         // args directly (its length is fixed at construction to rowParams)
         // keeps the hot chronicle write path free of any per-chunk allocation.
         statement.run(args);
-        offset = src;
         remaining -= rowParams;
       }
+      // Hoist the `offset = src` store out of the per-chunk repeat loop:
+      // `offset` is a per-flush local (re-zeroed on entry) whose only reader
+      // is the NEXT statement's `let src = offset` — nothing reads it between
+      // chunks — so the src value left after the loop is the exact value the
+      // last in-loop store would have written, and the walk stays
+      // byte-identical for every chunk decomposition. A multi-chunk repeat
+      // (a flush larger than the top chunk) previously paid one redundant
+      // store per extra chunk on the hottest DB-write path; the steady-state
+      // single-run-per-statement case stores exactly once either way.
+      offset = src;
       // `remaining` is a non-negative int32, so the zero test is a single
       // truthiness read instead of a === compare against a fresh 0 constant
       // on the inner loop of the hottest chronicle write path.
