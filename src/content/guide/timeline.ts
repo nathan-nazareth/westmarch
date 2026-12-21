@@ -52,7 +52,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "The Years of the Lamps",
         title: "The Two Lamps",
-        text: "[[yavanna|Yavanna]] sang the Two Lamps into being and [[aule|Aulë]] wrought them of glass and stone: Illuin set in the north, Ormal in the south. Under their light the first forests and creatures grew, and there was neither night nor winter in the world.",
+        text: "[[yavanna|Yavanna]] sang the Two Lamps into being, and [[aule|Aulë]] wrought them of glass and metal: Illuin, shining blue in the north, and Ormal, golden in the south. Their pillars were taller than any mountain, and under their mingled light Arda was green and fruitful, unmarred by shadow or cold (Quenta Silmarillion, 'The Vala-máriar'). The Valar dwelt in peace upon [[almaren|Almaren]], and the first forests and living things grew under a sky with neither night nor winter. See also [[melkor-prime|Melkor]] and [[yavanna|Yavanna]].",
       },
       {
         year: "The Years of the Lamps",
