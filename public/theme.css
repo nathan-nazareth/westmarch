@@ -1426,6 +1426,14 @@ select:user-invalid {
 border-color: color-mix(in srgb, var(--ember) 65%, var(--border));
 background-image: linear-gradient(color-mix(in srgb, var(--ember) 8%, transparent), color-mix(in srgb, var(--ember) 8%, transparent));
 }
+/* The mirror of the invalid tint: a field the reader has corrected settles on
+   the quiet rune green, so the pair reads as one rule. It stays off the focused
+   field so the gold focus border is never overridden. */
+input:user-valid:not(:focus),
+textarea:user-valid:not(:focus),
+select:user-valid:not(:focus) {
+border-color: color-mix(in srgb, var(--rune) 45%, var(--border));
+}
 tt {
 font-family: var(--font-mono);
 }
