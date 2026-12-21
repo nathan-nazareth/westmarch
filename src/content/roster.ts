@@ -1,3 +1,12 @@
+// [cron 2026-12-21 10:43] Arena duel validated: Vána (94.3 power) vs Dudo Baggins (21.6 power) - Vána wins
+// (Vána raw 94.26 x 1.0000 Immortal-60000/60000 = 94.3 vs Dudo Baggins raw 29.20 x 0.7409 Mortal-90/130 = 21.6,
+// verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore
+// (Vána, the Vala of Lórien, whose beauty the Valar chose above all others and whose favour kept Doriath in
+// grace through the shadow of Morgoth, over Dudo Baggins, the Shire-hobbit father of Bilbo who kept his head
+// down through the Smaug-raid and lived to see the Shire at peace; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak
+// was required. (seed 1797830097719)
 // [cron 2026-12-21 10:16] Arena duel validated: Ufthak (59.8 power) vs Valacar (65.8 power) - Valacar
 // wins (Ufthak raw 59.82 x 1.0000 Tough-110/200 = 59.8 vs Valacar raw 73.72 x 0.8921 Mortal-120/240 = 65.8,
 // verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with
