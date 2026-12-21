@@ -1059,6 +1059,17 @@ app.use((req, res, next) => {
 // cache-control (never the long-lived asset one) keeps HTML freshness intact.
 const HTML_GZ_CACHE_MAX_ENTRIES = 32;
 const htmlGzCache = new Map<string, { mtimeMs: number; etag: string; gz: Buffer; headers: Record<string, string | number> }>();
+// One retained 304 header object for the whole route: a revalidation is the
+// dominant answer on the HTML document path (every guide page re-GET revalidates
+// its ETag), and each one allocated a fresh one-key literal that res.writeHead
+// immediately copied into the response. writeHead reads the object synchronously
+// and stores the header value (a string) on the response, so the same retained
+// object can answer every revalidation: the etag is refreshed in place from the
+// cached entry, and the header on the wire — and the object writeHead sees — is
+// byte-identical. The /images route below keeps its own HEAD_304 for the same
+// reason; the two are keyed by different routes so neither can serve a stale
+// etag.
+const HTML_HEAD_304: Record<string, string> = { etag: "" };
 app.use((req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
   if (!acceptsGzip(req.headers["accept-encoding"] as string | undefined)) return next();
@@ -1098,7 +1109,8 @@ app.use((req, res, next) => {
     }
     const hit = cached!;
     if (req.headers["if-none-match"] === hit.etag) {
-      res.writeHead(304, { etag: hit.etag });
+      HTML_HEAD_304.etag = hit.etag;
+      res.writeHead(304, HTML_HEAD_304);
       res.end();
       return;
     }
