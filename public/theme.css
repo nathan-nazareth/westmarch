@@ -95,6 +95,12 @@ summary::marker,
 summary::-webkit-details-marker {
 color: var(--text-mute);
 }
+/* Disclosure triangles are controls too, so they pick up the same gold
+   hover cue as links and buttons instead of staying flat grey. */
+summary:hover::marker,
+summary:focus-visible::marker {
+color: var(--gold);
+}
 select::picker-icon {
 color: var(--text-mute);
 }
