@@ -1073,6 +1073,14 @@ type ImageEntry = {
   headers: Record<string, string | number>;
 };
 const imageCache = new Map<string, ImageEntry>();
+// One retained 304 header object for the whole route: a revalidation is the
+// dominant answer on this hottest asset path, and every one of them allocated a
+// fresh one-key literal that res.writeHead immediately copied into the
+// response. writeHead reads the object synchronously and stores the header
+// values (strings) on the response, so the same object can answer every
+// revalidation: the etag is refreshed in place from the served entry, and the
+// header on the wire — and the object writeHead sees — is byte-identical.
+const HEAD_304: Record<string, string> = { etag: "" };
 app.use("/images", (req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
   // Strip the leading slashes without the regexp engine: this route is the
@@ -1239,7 +1247,8 @@ app.use("/images", (req, res, next) => {
       // requires a 304 to carry in a single call and merges with anything set
       // earlier, so the answer on the wire is byte-identical: same 304, same
       // etag, same bodyless end.
-      res.writeHead(304, { etag: served.etag });
+      HEAD_304.etag = served.etag;
+    res.writeHead(304, HEAD_304);
       res.end();
       return;
     }
