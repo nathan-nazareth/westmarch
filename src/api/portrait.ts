@@ -162,10 +162,25 @@ function textUnits(text: string): number {
     // unbounded map would then hold every distinct string for the life of the
     // Bun server and inside the Worker's heap. The roster's working set sits
     // far below the cap, so the steady-state hit rate is unchanged; when a
-    // caller does feed unbounded text the map is dropped whole and refilled by
-    // the same pure scan, so every returned total — and therefore every
-    // rendered card — stays byte-identical.
-    if (UNIT_CACHE.size >= 512) UNIT_CACHE.clear();
+    // caller does feed unbounded text the map now drops only its OLDEST HALF
+    // instead of being wiped whole: Map iteration order is insertion order, so
+    // draining from the front keeps the 256 most recently measured names warm
+    // — a burst of distinct per-request strings used to zero every learned
+    // width, forcing the very next roster card miss to re-scan each name
+    // character by character. An evicted entry that is measured again simply
+    // re-inserts at the back, so the retained half always holds the newest
+    // measurements, and one shared iterator covers the whole drain (the same
+    // eviction shape acceptsGzipCache and the server's content caches use).
+    // The scan is a pure function of the text, so every returned total — and
+    // therefore every rendered card — stays byte-identical.
+    if (UNIT_CACHE.size >= 512) {
+      const evict = UNIT_CACHE.keys();
+      for (let i = 0; i < 256; i++) {
+        const key = evict.next().value;
+        if (key === undefined) break;
+        UNIT_CACHE.delete(key);
+      }
+    }
     UNIT_CACHE.set(text, units);
   }
   return units;

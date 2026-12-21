@@ -1637,3 +1637,10 @@ option:checked {
   background-color: var(--surface-3);
   color: var(--text);
 }
+
+/* A textarea scrolls inside its own box, so it takes the same quiet scrollbar
+   a code panel uses instead of the browser's default chrome. */
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
