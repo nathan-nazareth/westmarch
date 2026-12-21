@@ -1,7 +1,7 @@
 // ── The router, the header search, and the app entry point ────────────────
 // The guide is a single-page app: every /guide path renders into the same
 // shell, and links inside the book are intercepted rather than reloaded.
-import { $, esc, getJson, paintGate, paintToggle } from "./core.js";
+import { $, esc, getJson, paintGate, paintToggle, scrollBehavior } from "./core.js";
 // Every page of the book but one is a single route: the contents, a
 // character, a place, an article, the glossary, the verse, a reading guide,
 // the timeline, a word, the request form. Each of those modules is loaded
@@ -581,7 +581,71 @@ document.addEventListener("keydown", (e) => {
   input.select();
 });
 
+// ── Back to top ───────────────────────────────────────────────────────────
+// The book's long pages — a reading guide, a character with a whole life —
+// leave a reader who has scrolled far below the header with nothing but a
+// long scroll (or the Home key, if they happen to know it) to get back to
+// the search box and the contents. One fixed door appears a screen or so
+// down and glides them home. It is built here rather than in the markup so
+// every page the SPA paints gets it without touching a template.
+const TOP_AT = 600; // px scrolled before the door appears
+let topDoor = null;
+let topSyncQueued = false;
+
+function ensureTopDoor() {
+  if (topDoor || !document.body) return topDoor;
+  topDoor = document.createElement("button");
+  topDoor.type = "button";
+  topDoor.id = "back-to-top";
+  topDoor.className = "back-to-top";
+  topDoor.textContent = "↑ Top";
+  // The visible "↑ Top" is enough for a sighted reader; a screen reader would
+  // otherwise announce a bare arrow character, so name the action in full.
+  topDoor.setAttribute("aria-label", "Back to top of the page");
+  topDoor.hidden = true;
+  document.body.appendChild(topDoor);
+  return topDoor;
+}
+
+function syncTopDoor() {
+  topSyncQueued = false;
+  const door = ensureTopDoor();
+  if (!door) return;
+  door.hidden = window.scrollY < TOP_AT;
+}
+
+// Scroll fires far more often than the door's state changes: coalesce the
+// reads into one per frame so a fast flick does not queue a layout read per
+// event. Passive, because nothing here ever needs to cancel the scroll.
+window.addEventListener("scroll", () => {
+  if (topSyncQueued) return;
+  topSyncQueued = true;
+  requestAnimationFrame(syncTopDoor);
+}, { passive: true });
+
+// One delegated click door, no inline handler. The page under the reader may
+// have been swapped since the door appeared, so read the heading at click time.
+document.addEventListener("click", (e) => {
+  const door = e.target instanceof Element ? e.target.closest("#back-to-top") : null;
+  if (!door) return;
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  // The door hides the moment the scroll lands, so a reader who reached it
+  // with the keyboard would be left focused on a vanished button. Hand the
+  // focus to the top of the page instead — the same courtesy every in-book
+  // navigation gives (see focusThePage above). preventScroll keeps the glide
+  // from being cancelled by the focus that follows it.
+  const heading = document.querySelector("#content h1");
+  if (heading) {
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  } else {
+    door.blur();
+  }
+});
+
 // ── Start ─────────────────────────────────────────────────────────────────
 route();
 paintToggle();
 startHints(); // hover hints on every Tolkien word, on every page the SPA paints
+syncTopDoor(); // a page opened on a #anchor can start already scrolled down

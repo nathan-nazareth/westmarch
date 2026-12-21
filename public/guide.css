@@ -83,3 +83,18 @@ box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 22%, transparent);
 outline: var(--focus-width) solid var(--rubric);
 outline-offset: var(--focus-offset);
 }
+
+/* ── Back to top ───────────────────────────────────────────────────────────
+   A fixed door the guide SPA appends to the body once a reader is a screen or
+   so down a long page (see public/js/guide/main.js). It stays out of the tab
+   order while hidden, so the keyboard never lands on an invisible button. */
+.back-to-top {position: fixed; right: var(--sp-4); bottom: var(--sp-4); z-index: 150;
+  padding: var(--sp-2) var(--sp-4); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill);
+  background: var(--paper-raised); color: var(--ink-soft); font: inherit; font-size: .85rem; line-height: 1;
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--ink) 18%, transparent); cursor: pointer;
+  transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);}
+.back-to-top[hidden] { display: none; }
+.back-to-top:hover { background: var(--rubric); border-color: var(--rubric); color: var(--paper); }
+.back-to-top:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.back-to-top:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
