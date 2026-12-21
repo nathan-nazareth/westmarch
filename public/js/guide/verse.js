@@ -125,7 +125,7 @@ function riddleHtml(riddle, idx) {
         <button type="submit" class="riddle-check-btn">Guess</button>
         <button type="button" class="riddle-gate">🕯️ Reveal</button>
       </div>
-      <div class="riddle-feedback"></div>
+      <div class="riddle-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
     </form>
     <div class="riddle-answer">
       <span class="riddle-answer-you"></span>
@@ -149,7 +149,7 @@ function verseDocHtml(doc) {
             <h2>Riddles in the Dark</h2>
             <p class="cave-quote">“What has it got in its pocketses? Ask us, yes, ask us!”</p>
           </div>
-          <div class="riddle-score-pill">
+          <div class="riddle-score-pill" role="status" aria-live="polite" aria-atomic="true">
             <span class="score-num" id="riddles-score">0 / ${chunks.length}</span>
             <span class="score-lbl">solved</span>
           </div>
