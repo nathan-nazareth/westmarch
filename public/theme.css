@@ -454,7 +454,7 @@ line-height: inherit;
 touch-action: manipulation;
 }
 button { cursor: pointer; }
-button:disabled { cursor: default; }
+button:disabled { cursor: not-allowed; }
 button:not(:disabled):active { filter: brightness(0.92); }
 * {
 scrollbar-color: var(--surface-3) var(--bg);
