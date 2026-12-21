@@ -388,7 +388,7 @@ background-color: var(--gold-wash);
 color: var(--gold-bright);
 border-color: var(--gold-bright);
 background-color: color-mix(in srgb, var(--gold) 18%, transparent);
-transform: translateY(var(--sp-0));
+transform: translateY(1px);
 }
 #copy-btn::before {
 content: "";
