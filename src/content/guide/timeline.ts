@@ -349,7 +349,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "T.A. 861",
         title: "Arnor is divided",
-        text: "The North-kingdom, weakened by the wars of the Witch-king's shadow-years, was divided among the sons of its last king into three realms: Arthedain, Cardolan and Rhudaur, whose princes, of one blood, fell to quarrelling over weather and boundaries while the shadow gathered quietly in the hills.",
+        text: "The North-kingdom had long been dwindling in people and in wealth, and in 861 Eärendur, last king of the undivided realm, died. His three sons divided Arnor between them: Amlaith, the eldest, took Arthedain in the north-west, where the old blood and the old allegiance were kept; Beleg took Cardolan in the south; and Valandur took Rhudaur, where the mountains closed in upon the hill-men (The Return of the King, Appendix B, 'The Tale of Years'; Appendix A, 'The North-kingdom and the Dúnedain'). The sons of one house were soon at odds over boundaries and the right of the whole realm, and the North was three kingdoms where one had been. Only Arthedain's line endured — down through the Dúnedain of the North and the Rangers of the wild, and at the last to [[aragorn|Aragorn]]; Rhudaur fell to the hill-men and to the [[witch-king-of-angmar|Witch-king]]'s agents, who came to the North some four centuries after this division, and Cardolan was emptied by plague and war until only the dead of the Barrow-downs kept its mounds.",
       },
       {
         year: "T.A. c. 1000",
