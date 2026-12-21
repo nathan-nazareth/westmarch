@@ -153,6 +153,12 @@ transition: background var(--duration-fast) var(--ease);
 }
 .dropdown::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 .dropdown::-webkit-scrollbar-thumb:active { background: var(--text-mute); }
+/* The shared foundations give a reader who asks for less transparency solid
+   surfaces instead of a film showing through; the roster dropdown honours the
+   same ask by dropping its blur - the panel beneath is already opaque. */
+@media (prefers-reduced-transparency: reduce) {
+  .dropdown { backdrop-filter: none; }
+}
 @keyframes dropdownIn {
 from { opacity: 0; transform: translateY(-4px); }
 to   { opacity: 1; transform: translateY(0); }
