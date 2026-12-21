@@ -1,5 +1,15 @@
 :root {color-scheme: light dark;--paper: #f2e8d3;--paper-deep: #e9dcc0;--paper-edge: #d8c8a4;--ink: #241d12;--ink-soft: #574a35;--ink-faint: #8a7a5f;--rubric: #8a2f1f;--rubric-soft: #a9563f;--blue-ink: #2c4a6e;--blue-ink-hover: #3d6a9e;--paper-raised: #fffcf2;--paper-soft: #f8f0df;
---rubric-wash: color-mix(in srgb, var(--rubric) 7%, transparent);--hint-max-w: 24rem;}html { background: var(--paper); overflow-x: clip; }@media (prefers-color-scheme: dark) {:root {color-scheme: dark;--paper: #211d17;--paper-deep: #1a1712;--paper-edge: #3a3226;--ink: #e7dcc4;--ink-soft: #b7a889;--ink-faint: #8a7d65;--rubric: #d07853;--rubric-soft: #e0946e;--blue-ink: #7ba3cf;--blue-ink-hover: #93b8e0;--paper-raised: #2a251d;--paper-soft: #282318;--rubric-wash: color-mix(in srgb, var(--rubric) 8%, transparent);}}body {font-family: var(--font-serif);background:linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);color: var(--ink);font-variant-numeric: oldstyle-nums;line-height: var(--leading-prose);min-height: 100vh;font-kerning: normal;}::selection { color: var(--ink); background: color-mix(in srgb, var(--rubric) 20%, transparent); }
+--rubric-wash: color-mix(in srgb, var(--rubric) 7%, transparent);--hint-max-w: 24rem;}html { background: var(--paper); overflow-x: clip; }
+/* The guide's pages are paper; the shared chrome's scrollbar is drawn from
+   the arena's dark surfaces, so a charcoal rail ran down the cream pages.
+   Paint the rail from the paper palette instead (it follows the guide's
+   own dark-mode tokens), leaving the arena untouched. */
+html:root { scrollbar-color: var(--paper-edge) var(--paper-deep); }
+html:root::-webkit-scrollbar-track { background: color-mix(in srgb, var(--paper-deep) 60%, transparent); }
+html:root::-webkit-scrollbar-thumb { background: var(--paper-edge); border: var(--focus-width) solid var(--paper); border-radius: var(--radius-pill); transition: background var(--duration-fast) var(--ease); }
+html:root::-webkit-scrollbar-thumb:hover { background: var(--rubric-soft); }
+html:root::-webkit-scrollbar-thumb:active { background: var(--rubric); }
+html:root::-webkit-scrollbar-corner { background: var(--paper-deep); }@media (prefers-color-scheme: dark) {:root {color-scheme: dark;--paper: #211d17;--paper-deep: #1a1712;--paper-edge: #3a3226;--ink: #e7dcc4;--ink-soft: #b7a889;--ink-faint: #8a7d65;--rubric: #d07853;--rubric-soft: #e0946e;--blue-ink: #7ba3cf;--blue-ink-hover: #93b8e0;--paper-raised: #2a251d;--paper-soft: #282318;--rubric-wash: color-mix(in srgb, var(--rubric) 8%, transparent);}}body {font-family: var(--font-serif);background:linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);color: var(--ink);font-variant-numeric: oldstyle-nums;line-height: var(--leading-prose);min-height: 100vh;font-kerning: normal;}::selection { color: var(--ink); background: color-mix(in srgb, var(--rubric) 20%, transparent); }
 mark { color: var(--ink); }
 ::target-text { color: var(--ink); }
 ::search-text { color: var(--ink); }
