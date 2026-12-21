@@ -1,6 +1,27 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
 import { $, REDUCED, clean, disp, esc, hooks, isEldest, normalize, opponentOf, scrollBehavior, showToast, state, store, UNKNOWN } from "./core.js";
 
+// Mobile keyboards fight a fantasy-name box: iOS autocorrect rewrites
+// "Tinuviel" into a dictionary word and auto-capitalises the first letter of a
+// name the matcher accepts in any case, and the phone's return key still reads
+// "return" on a field that only ever searches. The markup already carries
+// autocomplete/spellcheck; these three attributes are the phone-side
+// equivalents, applied here so both fighter slots stay in step. A missing slot
+// (a trimmed build) is simply skipped.
+const tuneSearchKeyboards = () => {
+  for (const id of ["input-a", "input-b"]) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.setAttribute("autocorrect", "off");
+    el.setAttribute("autocapitalize", "none");
+    el.setAttribute("enterkeyhint", "search");
+  }
+};
+// Module scripts are deferred, so the inputs normally exist already; the guard
+// only covers a build that pulls this module in before the markup is parsed.
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tuneSearchKeyboards);
+else tuneSearchKeyboards();
+
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
 const RE_NON_ALPHANUM = /[^a-z0-9]+/g;
