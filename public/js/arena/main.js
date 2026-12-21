@@ -638,9 +638,23 @@ function randomMatchup() {
   const fighters = store.roster.characters.filter((c) => c.duellable !== false);
   if (fighters.length < 2) return;
   clearResult();
-  let i = Math.floor(Math.random() * fighters.length);
-  let j = Math.floor(Math.random() * (fighters.length - 1));
-  if (j >= i) j++;
+  // A roll that lands on the very pair already standing on the board reads as
+  // a dead key: pressing R twice in a row could hand back the same duel with
+  // nothing visibly changed, and the reader has no way to tell the dice ran.
+  // Re-draw a few times so a roll always moves the field on, and keep the last
+  // draw so a two-fighter roster (whose only possible pair is the current one)
+  // still rolls instead of looping.
+  const curA = state.a?.slug, curB = state.b?.slug;
+  let i = 0, j = 1;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    i = Math.floor(Math.random() * fighters.length);
+    j = Math.floor(Math.random() * (fighters.length - 1));
+    if (j >= i) j++;
+    const same = curA && curB &&
+      ((fighters[i].slug === curA && fighters[j].slug === curB) ||
+       (fighters[i].slug === curB && fighters[j].slug === curA));
+    if (!same) break;
+  }
   pick("a", fighters[i], { setInput: true, quiet: true });
   pick("b", fighters[j], { setInput: true, quiet: true });
   // A reader can be standing on the chronicle or leaderboard when they roll:
