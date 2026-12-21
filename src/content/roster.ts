@@ -1,3 +1,13 @@
+// [cron 2026-12-21 12:52] Arena duel validated: Meriadoc Brandybuck (57.5 power) vs Baran (47.7 power) - Meriadoc
+// Brandybuck wins (Meriadoc Brandybuck raw 58.98 x 0.9744 Mortal-37/130 = 57.5 vs Baran raw 51.28 x 0.9293
+// Mortal-40/90 = 47.7, verdict identical in both orders, deterministic engine verdict, engine canon note: null);
+// consistent with lore (Meriadoc Brandybuck, Merry of the Fellowship, who broke the Witch-king of Angmar's spell
+// with his barrow-blade and knelt the Lord of the Nazgul low with a dagger of Westernesse, over Baran, the elder
+// son of Beor the Old who ruled a whole people in the green plains of Estolad and whose line gave Beren and
+// Morwen, but to whom the books give no deed of single combat; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
+// and the engine's canon map in src/domain/combat.ts holds no note for the pairing, so data/expected-duels.json
+// carries no entry or override marking for it; no stat tweak was required. (seed 1797837805978)
 // [cron 2026-12-21 11:44] Arena duel validated: Dior the Steward (56.4 power) vs Folcwine (47.8 power) - Dior the Steward
 // wins (Dior the Steward raw 66.18 x 0.8516 Mortal-50/90 = 56.4 vs Folcwine raw 59.08 x 0.8083 Mortal-55/90 = 47.8,
 // verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore (Dior
