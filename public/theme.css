@@ -1131,7 +1131,12 @@ transition: none;
 }
 }
 dialog[open] {
-transition: opacity 160ms ease-out;
+transition: opacity var(--t-fast) var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+dialog[open] {
+transition: none;
+}
 }
 @starting-style {
 dialog[open] {
