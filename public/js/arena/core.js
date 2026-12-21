@@ -181,3 +181,27 @@ export const opponentOf = (side) => state[side === "a" ? "b" : "a"];
  */
 export const isEldest = (c) => !!c && c.slug === "tom-bombadil";
 export const UNKNOWN = "?";
+
+/* "/" jumps to the next empty fighter box. A duel is two names and the flow
+ * starts by typing the first one, but reaching that box meant tabbing past the
+ * header and the roster every time. One delegated keydown on the document does
+ * it: the key is ignored while a form control has focus (so a slash typed into
+ * a box or a <select> still types), and with any modifier held, so browser
+ * shortcuts are untouched. It prefers the empty side, otherwise the first box,
+ * and selects the contents so a re-pick overtypes instead of appending.
+ * The guard keeps the module importable outside a browser (the unit tests load
+ * it under Bun, where the document stub has no addEventListener). */
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
+    const a = document.getElementById("input-a");
+    const b = document.getElementById("input-b");
+    if (!a || !b) return;
+    const box = !a.value.trim() ? a : !b.value.trim() ? b : a;
+    e.preventDefault();
+    box.focus();
+    if (typeof box.select === "function") box.select();
+  });
+}
