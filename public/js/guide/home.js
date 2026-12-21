@@ -171,7 +171,7 @@ const readingBanner = `
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
-      <input id="toc-filter" type="search" class="toc-filter" placeholder="Filter the book — type a name, place or article" aria-label="Filter the book's entries by name" />
+      <input id="toc-filter" type="search" class="toc-filter" placeholder="Filter the book — type a name, place or article" aria-label="Filter the book's entries by name" autocomplete="off" spellcheck="false" />
         <p id="toc-filter-status" class="quiet quiet-small" hidden>Nothing in the grouped entries answers that — try a shorter or better-spelled name.</p>
         <p>
           <a href="/guide/character/turin">Túrin</a> ·
