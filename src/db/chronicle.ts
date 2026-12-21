@@ -322,7 +322,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
     trimWmL1Db = db;
     trimWmL1Total = lastTrimmed;
   }
-  if (total - lastTrimmed < slack) return 0;
+  // Guard two early-out: `total < lastTrimmed + slack` is the same decision
+  // as `total - lastTrimmed < slack` (fewer than FIGHT_SLACK new duels
+  // since the last trimmed total) in one compare.
+  if (total < lastTrimmed + slack) return 0;
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
