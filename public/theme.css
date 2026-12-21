@@ -1507,6 +1507,20 @@ touch-action: manipulation;
   }
 }
 
+/* Number-field spin buttons keep the same quiet surfaces as the rest of the
+   controls instead of the browser's default chrome. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  color: var(--text-mute);
+  border-color: var(--border);
+  cursor: pointer;
+}
+
+input[type="number"]:disabled::-webkit-inner-spin-button {
+  color: var(--text-mute);
+  cursor: not-allowed;
+}
+
 /* A gold caret keeps the typing point in the palette, matching the focus
    ring and the text selection. */
 input,
