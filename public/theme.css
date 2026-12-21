@@ -1527,13 +1527,15 @@ touch-action: manipulation;
 }
 
 /* Honour a reader who asks for more contrast: lift the quiet tokens toward
-   the text colour without leaving the palette. */
+   the text colour without leaving the palette, and thicken the focus ring so
+   the keyboard's position stays findable on the dimmer surfaces too. */
 @media (prefers-contrast: more) {
   :root {
     --border: #4a433a;
     --border-soft: #3a332b;
     --text-dim: #b9b0a5;
     --text-mute: #938a80;
+    --focus-width: 3px;
   }
 }
 
