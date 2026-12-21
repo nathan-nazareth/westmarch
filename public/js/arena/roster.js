@@ -95,7 +95,13 @@ export async function boot() {
         if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
         const msg =
           "The live roster could not be reached — you are viewing the cached roster, which may be out of date. Reload the page to try again.";
-        st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
+        // Append as a text node, not a textContent read/write: a stand-in
+        // arrival on this cached roster can leave prefill's clickable
+        // "closest match" doors in the same slot, and a text write would
+        // flatten those anchors to inert text — the same clobbering prefill
+        // guards against when it appends its miss line to a slot that
+        // already carries suggestion links.
+        st.append(document.createTextNode(st.textContent ? ` ${msg}` : msg));
       }
     } else {
       console.warn("Westmarch arena: live roster fetch failed and no cached roster is available — the arena is running with no data.");
