@@ -1531,3 +1531,17 @@ input[type="file"]::file-selector-button:hover {
   background: var(--surface-3);
   border-color: var(--gold-deep);
 }
+
+/* A reader who asks for less transparency gets solid overlays rather than a
+   dimmed page or film showing through, staying on the same palette. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop,
+  [popover]::backdrop {
+    background: var(--bg);
+  }
+
+  ::cue,
+  ::cue-region {
+    background: var(--surface-1);
+  }
+}
