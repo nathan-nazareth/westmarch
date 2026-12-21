@@ -1667,6 +1667,13 @@ textarea {
   scrollbar-color: var(--border) transparent;
 }
 
+/* A dialog scrolls inside its own box the same way, so a long modal takes the
+   same quiet scrollbar instead of the browser's default chrome. */
+dialog {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
 /* Auto-hyphenation belongs to running prose. Headings and interface text are
    short labels, so they keep their words whole and break only where a soft
    hyphen asks them to. */
