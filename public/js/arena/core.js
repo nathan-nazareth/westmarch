@@ -64,6 +64,15 @@ export function showToast(html, ms = 3000) {
     el.setAttribute("aria-live", "polite");
     el.style.cursor = "pointer";
     el.addEventListener("click", () => hideToast(el));
+    // Keyboard parity with the pointer: a toast could be held or dismissed by
+    // hover and tap but not from the keyboard, so a keyboard user had to wait
+    // out the timer on a message they had finished reading. Esc now dismisses
+    // whatever toast is on screen. Attached once, with no inline handlers, and
+    // it only acts while a toast is actually showing.
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || el.hidden || !el.classList.contains("show")) return;
+      hideToast(el);
+    });
     el.addEventListener("pointerenter", () => {
       if (!el.classList.contains("show")) return;
       clearTimeout(toastTimer);
