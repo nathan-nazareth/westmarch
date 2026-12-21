@@ -304,7 +304,11 @@ const readingBanner = `
       anyVisible += visible;
     }
     // A filter that hides everything reads as a broken book; say plainly that
-    // no entry matched instead of leaving a wall of empty groups.
+    // no entry matched instead of leaving a wall of empty groups. A filter that
+    // keeps some rows says nothing at all today: the rows simply vanish and
+    // the reader is left guessing whether the book holds one Túrin or twenty.
+    // Give the count in the same live region the miss notice uses, so a
+    // screen-reader reader hears the book narrowing as well.
     const status = $("toc-filter-status");
     if (status) {
       if (q && anyVisible === 0) {
@@ -323,8 +327,19 @@ const readingBanner = `
         status.innerHTML =
           "Nothing in the grouped entries answers that — try a shorter or better-spelled name." +
           (doors ? ` Did you mean ${doors}?` : "");
+      } else if (q) {
+        // The count names the query as the reader typed it — folded queries
+        // match unaccented spellings, so the raw text is the one the reader
+        // recognises. textContent (not innerHTML) writes it in, so a pasted
+        // name carrying markup cannot become part of the page.
+        status.hidden = false;
+        status.textContent = `${anyVisible} ${anyVisible === 1 ? "entry" : "entries"} match “${e.target.value.trim()}”.`;
       } else {
         status.hidden = true;
+        // Clear the line as it goes: the next miss writes its "did you mean"
+        // doors into the same slot, and a stale count left behind would sit
+        // above them.
+        status.textContent = "";
       }
     }
   });
