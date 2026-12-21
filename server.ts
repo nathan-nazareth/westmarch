@@ -722,11 +722,22 @@ app.get("/", (req, res) => serveShell(req, res, "guide.html"));
 // snapshot already assumes that), so read each file once, keep its
 // mtime-guarded etag and its buffer, and answer repeat requests -
 // conditional or not - entirely from memory.
-// Two bounded caches keep the cost down: at most 64 portraits are retained
-// at once, evicted by mtime when the limit is hit (portrait images are
-// megabyte-scale, so a hard cap is required, unlike the shell cache's few
-// kilobyte HTML files).
-const PORTRAIT_CACHE_MAX = 64;
+// Two bounded caches keep the cost down: the portrait set is retained whole
+// and evicted by mtime when a limit is hit. The old 64-entry cap was sized
+// for a directory of megabyte-scale portraits, but images/ now carries 500
+// files (the roster alone has 282 fighters) totalling ~18 MB - about 36 KB a
+// file - and the arena paints every character card's portrait at once. A
+// 64-entry cap could not hold the roster, so a single roster paint evicted
+// the cards it had just warmed and the next paint re-read them off disk: a
+// statSync plus a full readFileSync per portrait, on the hottest delivery
+// path there is. The entry cap now covers the whole directory with headroom,
+// and the byte budget bounds the resident memory for a directory that grows
+// past it - the same two-budget shape the /images warm cache below uses.
+const PORTRAIT_CACHE_MAX = 512;
+// The byte budget sits above the measured footprint of the whole portrait
+// set (~18 MB for 500 files) so every portrait is resident in the steady
+// state, while still bounding memory if the directory ever grows.
+const PORTRAIT_CACHE_MAX_BYTES = 32 * 1024 * 1024;
 // Re-stat an in-cache portrait no more often than this: the images directory
 // only changes when a file is dropped in, the same 30 s horizon the imageFiles
 // snapshot already assumes. Warm portraits skip the statSync syscall in between.
@@ -747,6 +758,9 @@ const portraitCache = new Map<string, PortraitEntry>();
 // just-inserted name is already at the back after a set, so a back hit pays
 // no reinsertion - the guard is one string compare on the hot path.
 let portraitMostRecent: string | null = null;
+// Bytes currently held by portraitCache, so the byte budget below is enforced
+// without walking the map on every insert.
+let portraitCacheBytes = 0;
 function servePortrait(req: express.Request, res: express.Response, file: string, filePath: string, mime: string, status: number) {
   try {
     let entry = portraitCache.get(file);
@@ -787,6 +801,9 @@ function servePortrait(req: express.Request, res: express.Response, file: string
     }
     const st = statSync(filePath);
     if (!entry || st.mtimeMs !== entry.mtimeMs) {
+      // Bytes this name held before the re-read, so the byte budget stays
+      // exact whether the buffer was replaced or the entry is new.
+      const prevLen = entry ? entry.buf.length : 0;
       const entryBuf = readFileSync(filePath);
       const entryEtag = `"${st.size}-${Math.round(st.mtimeMs)}"`;
       entry = {
@@ -807,17 +824,25 @@ function servePortrait(req: express.Request, res: express.Response, file: string
       // overflow eviction below could drop the file just refreshed).
       portraitCache.delete(file);
       portraitCache.set(file, entry);
-      // mtime-order eviction: Map insertion order tracks recency, so on
-      // overflow drop the oldest-updated file - the one least likely to be
-      // re-requested soon (hot portraits keep getting bumped to the back on
-      // refresh, so they survive).
-      if (portraitCache.size > PORTRAIT_CACHE_MAX) {
-        // O(1) eviction: every refresh re-sets the entry, so Map insertion
-        // order tracks recency (hot portraits sit at the back) and the
-        // oldest entry is the Map's first key - the same one the former
-        // full mtime scan selected, without the O(n) walk per overflow.
-        const oldestKey = portraitCache.keys().next().value;
-        if (oldestKey !== undefined && oldestKey !== file) portraitCache.delete(oldestKey);
+      // The re-read replaced this name's bytes: drop the old ones from the
+      // budget and add the new ones, so the budget tracks the resident set
+      // exactly instead of drifting on every re-read.
+      portraitCacheBytes += entry.buf.length - prevLen;
+      // Two budgets, one drain: the entry cap covers the whole images/
+      // directory and the byte cap bounds resident memory, so a full roster
+      // paint answers every portrait GET from memory instead of paying a
+      // statSync plus a full readFileSync per portrait.
+      // One shared iterator for the whole drain: Map iterators track their
+      // own position and survive deletion of already-yielded keys, so the
+      // eviction loop pays a single iterator allocation instead of a fresh
+      // Map.keys() iterator on every iteration.
+      const drain = portraitCache.keys();
+      while (portraitCache.size > PORTRAIT_CACHE_MAX || portraitCacheBytes > PORTRAIT_CACHE_MAX_BYTES) {
+        const oldestKey = drain.next().value;
+        if (oldestKey === undefined || oldestKey === file) break;
+        const dropped = portraitCache.get(oldestKey);
+        portraitCacheBytes -= dropped?.buf.length ?? 0;
+        portraitCache.delete(oldestKey);
       }
       portraitMostRecent = file;
     } else {

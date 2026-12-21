@@ -1578,3 +1578,31 @@ input[type="file"]::file-selector-button:disabled {
     background: var(--surface-1);
   }
 }
+
+/* A screen-reader-only primitive: the text is announced but never painted.
+   Icon-only controls - a clear button, a menu toggle, a meter - take their
+   accessible name from a hidden span, so the label never moves the layout. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The same primitive, but it comes back into view when it takes focus: the
+   shape a skip link takes - out of the way until a keyboard reaches it. */
+.visually-hidden:focus,
+.visually-hidden:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
