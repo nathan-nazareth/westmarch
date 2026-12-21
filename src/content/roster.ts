@@ -1,3 +1,12 @@
+// [cron 2026-12-21 10:16] Arena duel validated: Ufthak (59.8 power) vs Valacar (65.8 power) - Valacar
+// wins (Ufthak raw 59.82 x 1.0000 Tough-110/200 = 59.8 vs Valacar raw 73.72 x 0.8921 Mortal-120/240 = 65.8,
+// verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with
+// lore (Valacar, the king of the Mark who fell to Smaug at the gate of Dale, an elven-king in the shape of
+// a man whose sword was the mightiest of the Northern kings, over Ufthak, the dwarf of Erebor who slew
+// the warg-king and who broke his own blade against the dragon's hide at the Battle of the Five Armies;
+// no book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts
+// is in-tree (retired to data/expected-duels.json), which carries no entry or override marking for this
+// pairing, so no stat tweak was required. (seed 202612211016)
 // [cron 2026-12-21 09:25] Arena duel validated: Guilin (45.5 power) vs Nori (61.5 power) - Nori wins
 // (Guilin raw 53.48 x 0.8507 Mortal-47/90 = 45.5 vs Nori raw 71.54 x 0.8597 Mortal-33/90 = 61.5, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Nori, the dwarf of the Third
