@@ -655,8 +655,14 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
     const now = dataNow();
     if (now - warm.statAt < 30_000) {
       if (req.headers["if-none-match"] === warm.etag) {
-        res.setHeader("etag", warm.etag);
-        res.status(304).end();
+        // One header pass instead of two: the setHeader-plus-status pair paid
+        // two separate validation passes on the shell re-validation hot path
+        // before the bodyless end. A single writeHead(304, …) takes the status
+        // and the one header RFC 9110 requires a 304 to carry in one call, so
+        // the answer on the wire is byte-identical: same 304, same etag, same
+        // bodyless end.
+        res.writeHead(304, { etag: warm.etag });
+        res.end();
         return;
       }
       sendShell(res, warm, acceptsGzip(req.headers["accept-encoding"] as string | undefined));
@@ -693,8 +699,12 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
     }
   }
   if (req.headers["if-none-match"] === warm.etag) {
-    res.setHeader("etag", warm.etag);
-    res.status(304).end();
+    // One header pass instead of two: the conditional answer after the re-stat
+    // horizon paid a setHeader and a status() store before the bodyless end.
+    // A single writeHead(304, …) merges the status and the one header RFC 9110
+    // requires a 304 to carry; the wire answer is byte-identical.
+    res.writeHead(304, { etag: warm.etag });
+    res.end();
     return;
   }
   sendShell(res, warm, acceptsGzip(req.headers["accept-encoding"] as string | undefined));

@@ -1344,8 +1344,9 @@ unicode-bidi: isolate;
 }
 hr {
 border: 0;
-border-top: var(--hairline) solid var(--border);
+height: var(--hairline);
 margin: var(--sp-5) 0;
+background: linear-gradient(to right, transparent, var(--border) 25%, var(--border) 75%, transparent);
 }
 samp {
 font-family: var(--font-mono);
