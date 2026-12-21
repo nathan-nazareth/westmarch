@@ -68,6 +68,71 @@ let levCur: Int32Array = new Int32Array(64);
 // so every distance (and every fuzzy verdict) stays bit-for-bit unchanged.
 let bCharsBuf: Int32Array = new Int32Array(64);
 
+// Band-bounded distance for the fuzzy branch only: levWithin returns the
+// EXACT Levenshtein distance when it is at most `bound`, and some value
+// strictly greater than `bound` when it is not. The early bail is sound
+// because a DP row's minimum never decreases - the diag step carries
+// prev[j-1] forward and up+1 / left+1 only add - so once a row's minimum
+// passes `bound` the answer cell, which lives in a later row, cannot be at
+// or under `bound` either, and the scan stops without finishing the matrix.
+// scoreMatchClean passes maxLen * 0.45 + 1: every distance that could still
+// pass its `sim >= 0.55` verdict (d <= maxLen * 0.45) is strictly below the
+// bound and comes back exact, while a bail means d > maxLen * 0.45 + 1, so
+// sim < 0.55 and the score stays 0 - the same score the full scan produced.
+// lev() is untouched and keeps serving its exact-distance callers; this
+// copy of the DP mirrors lev's strip + scratch buffers + rolled locals and
+// is not reentrant for the same reason lev is not (shared module scratch).
+function levWithin(a: string, b: string, bound: number): number {
+  const m = a.length;
+  const n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  const minLen = m < n ? m : n;
+  let lo = 0;
+  while (lo < minLen && a.charCodeAt(lo) === b.charCodeAt(lo)) lo++;
+  let endA = m;
+  let endB = n;
+  while (endA > lo && endB > lo && a.charCodeAt(endA - 1) === b.charCodeAt(endB - 1)) {
+    endA--;
+    endB--;
+  }
+  const mm = endA - lo;
+  const nn = endB - lo;
+  if (!mm) return nn;
+  if (!nn) return mm;
+  if (levPrev.length < nn + 1) {
+    const size = Math.max(nn + 2, 64);
+    levPrev = new Int32Array(size);
+    levCur = new Int32Array(size);
+  }
+  if (bCharsBuf.length < nn) bCharsBuf = new Int32Array(Math.max(nn + 1, 64));
+  let prev = levPrev;
+  let cur = levCur;
+  const bChars = bCharsBuf;
+  for (let j = 0; j < nn; j++) bChars[j] = b.charCodeAt(lo + j);
+  for (let i = 0; i <= nn; i++) prev[i] = i;
+  for (let i = 1; i <= mm; i++) {
+    cur[0] = i;
+    let rowMin = i;
+    const ai = a.charCodeAt(lo + i - 1);
+    let diag = prev[0];
+    let left = i;
+    for (let j = 1; j <= nn; j++) {
+      const up = prev[j];
+      const v = min(diag + (ai === bChars[j - 1] ? 0 : 1), up + 1, left + 1);
+      if (v < rowMin) rowMin = v;
+      cur[j] = v;
+      diag = up;
+      left = v;
+    }
+    if (rowMin > bound) return rowMin;
+    const t = prev;
+    prev = cur;
+    cur = t;
+  }
+  return prev[nn];
+}
+
 export function lev(a: string, b: string): number {
   const m = a.length;
   const n = b.length;
@@ -241,7 +306,14 @@ export function scoreMatchClean(
       const tcLen = tc.length;
       const maxLen = max(qcLen, tcLen);
       if (abs(qcLen - tcLen) <= maxLen * 0.45) {
-        const sim = 1 - lev(qc, tc) / maxLen;
+        // Band-bounded scan: only a distance at or under 0.45 * maxLen can
+        // pass the verdict below, and levWithin returns those exactly (its
+        // bound adds one unit of slack), so a bail's greater distance makes
+        // sim < 0.55 and the score stays 0 - the score the full lev() scan
+        // produced for the same pair. The arena's 284-candidate scan now
+        // abandons a hopeless pair after ~0.45 * maxLen rows instead of
+        // walking the whole matrix.
+        const sim = 1 - levWithin(qc, tc, maxLen * 0.45 + 1) / maxLen;
         if (sim >= 0.55) s = round(sim * 60);
       }
     }
