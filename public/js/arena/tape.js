@@ -239,15 +239,16 @@ function renderTape() {
     // the other warrior's real figure. When both sides are Eldest forms the
     // title carries that wording too — never leave a row with a silent bar
     // and no explanation for why it reads "?".
-    // A keyboard shortcut hint in the title makes the Enter/S row actions
-    // discoverable for mouse users who don't know about the tape keydowns.
+    // A keyboard shortcut hint in the title makes the Enter/Space/F/S row
+    // actions discoverable for mouse users who don't know about the tape
+    // keydowns — the same set the aria-label above names for screen readers.
     // The actions work even when one side is the Eldest — the row still
     // starts the duel or swaps the lineup — so never withhold the hint just
     // because a bar cannot be measured.
     // Mirror the aria-label's honesty in the mouse title too: when the Resolve
     // button is locked the hint would advertise keys that do nothing.
     const keyHint = keysLive
-      ? " · (focus this row: Enter → duel, S → swap)"
+      ? " · (focus this row: Enter, Space or F → duel, S → swap)"
       : " · (the Resolve button is locked — the row's keys are idle)";
     div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}${keyHint}`;
     // Append bars after tip so focus/blur listeners survive. Must use
