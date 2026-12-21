@@ -363,11 +363,16 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // `changes`, so read it directly instead of the defensive `res?.changes ?? 0`
   // branch this sole write path paid on every trim batch.
   const res = delStmt.run(cutoff) as { changes: number };
-  lastTrimmedTotal.set(db, total);
-  // The guard read's refresh above moved the dedicated watermark pair to this
-  // handle (hit or miss alike), so the write path only moves the total — the
-  // pair stays in lockstep with the WeakMap, so a later hot-handle guard read
-  // never sees a stale level.
-  trimWmL1Total = total;
+  // Store the NEXT due total (this trim's total + slack): the guard compares
+  // straight against it on every later call, so the add moves off the
+  // once-per-request guard onto the once-per-batch write. The boundary is
+  // the same `watermark + FIGHT_SLACK` the old guard computed, so every
+  // keep/trim decision stays identical for every sequence of duels.
+  lastTrimmedTotal.set(db, total + slack);
+  // The guard read's refresh above moved the dedicated due-total pair to this
+  // handle (hit or miss alike), so the write path only moves the due total —
+  // the pair stays in lockstep with the WeakMap, so a later hot-handle guard
+  // read never sees a stale level.
+  trimWmL1Total = total + slack;
   return res.changes;
 }
