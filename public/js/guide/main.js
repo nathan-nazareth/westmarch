@@ -440,7 +440,16 @@ input.addEventListener("keydown", (e) => {
       return;
     }
     e.preventDefault();
-    explicitNav = true;
+    // The arrow moves the highlight through the list, and paintHighlight()
+    // below is what tells the reader — and the screen reader, through
+    // aria-activedescendant — which row Enter will open.
+    // (An earlier version of this handler also set an `explicitNav` flag
+    // here. Nothing ever read that flag, and because this module is an ES
+    // module it runs in strict mode, so the assignment to an undeclared
+    // name threw a ReferenceError on every arrow press — after the key
+    // had been swallowed and before the list was repainted. The caret could
+    // not move and no row was ever highlighted, so the box looked dead to
+    // anyone steering it with the keyboard.)
     // With nothing highlighted yet (-1), ArrowUp should land on the last
     // row, not on the second-to-last one that the modular formula gave.
     highlight = e.key === "ArrowDown"
