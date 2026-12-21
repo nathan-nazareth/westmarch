@@ -1447,7 +1447,15 @@ export function wireSearchBoxes() {
         }
         return;
       }
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      // PageUp/PageDown are listbox keys here too, not page-scroll keys: with
+      // the result list still closed (a fresh query inside the 60 ms debounce,
+      // or a blank box) they open it and land on a row the way the arrows do,
+      // instead of falling through to the browser and scrolling the whole page
+      // away from the box the reader is typing in.
+      if (
+        e.key === "ArrowDown" || e.key === "ArrowUp" ||
+        ((e.key === "PageDown" || e.key === "PageUp") && !list.length)
+      ) {
         e.preventDefault();
         if (!list.length) {
           // Do not swallow the first arrow key while the 60 ms search debounce
@@ -1462,7 +1470,7 @@ export function wireSearchBoxes() {
           const onlyTheOpponent = opponent && !matches.length && searchRoster(q).some((c) => c.slug === opponent.slug);
           if (matches.length || onlyTheOpponent) {
             renderOptions(side, matches, onlyTheOpponent ? opponent : null, q);
-            if (matches.length) setActive(side, e.key === "ArrowDown" ? 0 : matches.length - 1);
+            if (matches.length) setActive(side, e.key === "ArrowDown" || e.key === "PageDown" ? 0 : matches.length - 1);
           } else {
             // A typo with no plausible near-miss: open the dead-end box so
             // the arrow press gives a visible cue ("no warrior found — try a
