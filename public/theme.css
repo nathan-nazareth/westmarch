@@ -1617,8 +1617,12 @@ input[type="file"]::file-selector-button:disabled {
 }
 
 /* A reader who asks for less motion keeps the anchor highlight but not the
-   wash that fades it, so jumping to a section settles without animating. */
+   wash that fades it, so jumping to a section settles without animating, and
+   the page jumps to an anchor instead of gliding the whole way down. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   :target {
     animation: none;
     transition: none;
