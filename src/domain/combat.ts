@@ -123,38 +123,52 @@ export function rawScore(
 // float division, clamp, curve branch and pow/sqrt — the table is frozen
 // after build, so every duel resolves through one array access.
 const AGE_EFFECT: Float64Array = (() => {
-  const t: number[] = [];
+  // Build straight into the final fixed-length block. The table used to grow a
+  // plain array of boxed doubles and then re-walk it through Float64Array.from's
+  // iterator protocol, so every cold start — a fresh Worker isolate, a Bun
+  // boot, each test process — paid the growth reallocations plus a generic
+  // 363-step copy before the first duel could read a cell. One allocation and
+  // one pass now, with the cells written in the same row-major order, so the
+  // table is bit-identical.
+  const t = new Float64Array(3 * 11 * 11);
   const clamp = (f: number) => (f > 1 ? 1 : f < 0 ? 0 : f);
+  let i = 0;
   for (let code = 0; code < 3; code++) {
     for (let n = 0; n <= 10; n++) {
       for (let d = 0; d <= 10; d++) {
         if (code === 2) {
           // Immortals: unclamped age/lifespan ratio.
-          t.push(d === 0 ? 0.55 : 0.55 + 0.45 * sqrt(n / d));
+          t[i++] = d === 0 ? 0.55 : 0.55 + 0.45 * sqrt(n / d);
         } else {
           // Mortals: lifespan fraction clamped to [0, 1] first. d === 0 is
           // f = 0 in the original, so the cell is well defined.
           const frac = d === 0 ? 0 : clamp(n / d);
           if (code === 1) {
-            // Tough.
-            t.push(frac < 0.55 ? 0.7 + 0.3 * (frac / 0.55) : 1 - 0.15 * (() => { const x = (frac - 0.55) / 0.45; return x * sqrt(x); })());
+            // Tough. The old per-cell IIFE allocated a closure for every cell
+            // just to name `x`; a block-scoped local computes the identical
+            // 1 - 0.15 * (x * sqrt(x)) with no allocation.
+            if (frac < 0.55) {
+              t[i++] = 0.7 + 0.3 * (frac / 0.55);
+            } else {
+              const x = (frac - 0.55) / 0.45;
+              t[i++] = 1 - 0.15 * (x * sqrt(x));
+            }
           } else {
             // Mortal.
-            t.push(frac < 0.3 ? 0.5 + 0.5 * (frac / 0.3) : 1 - 0.55 * pow((frac - 0.3) / 0.7, 1.3));
+            t[i++] = frac < 0.3 ? 0.5 + 0.5 * (frac / 0.3) : 1 - 0.55 * pow((frac - 0.3) / 0.7, 1.3);
           }
         }
       }
     }
   }
-  // Flatten the finished cells onto a Float64Array. The two in-band reads
-  // above are the engine's hottest table accesses (twice per duel, plus
-  // every standings build), and a fixed-length double array has one
-  // monomorphic element kind, no hole checks and a single contiguous
+  // The two in-band reads above are the engine's hottest table accesses (twice
+  // per duel, plus every standings build), and a fixed-length double array has
+  // one monomorphic element kind, no hole checks and a single contiguous
   // 8-byte-per-cell block instead of a generic JS array's boxed elements.
-  // Every cell the loop pushes is a finite IEEE-754 double, so each value —
+  // Every cell the loop writes is a finite IEEE-754 double, so each value —
   // and therefore every power and verdict — is bit-identical to the plain
   // array form.
-  return Float64Array.from(t);
+  return t;
 })();
 
 // The in-band fast paths (ageEffect and scoreFighter) select the vigor base
