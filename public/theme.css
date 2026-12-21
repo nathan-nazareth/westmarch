@@ -46,6 +46,7 @@ text-decoration-color: var(--ember);
 -webkit-tap-highlight-color: color-mix(in srgb, var(--gold) 18%, transparent);
 -webkit-text-size-adjust: 100%;
 text-size-adjust: 100%;
+scrollbar-color: color-mix(in srgb, var(--text-mute) 55%, transparent) transparent;
 }
 ::-moz-grammar-error {
 text-decoration-color: var(--ember);

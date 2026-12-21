@@ -43,11 +43,18 @@ function syncFloater() {
     // shortcut alongside rematch and the side swap so a result is one
     // M/W/C away without leaving the floater, the same way the ready-state
     // bar pairs "f Resolve · s Swap". W was previously missing here even
-    // though the verdict strip's swap button already advertises it.
-    btn.textContent = "m Rematch · w Swap · c Copy · n New";
+    // though the verdict strip's swap button already advertises it. The
+    // branch's own comment already names Enter and Space as working
+    // rematch doors (the shared Enter/Space rematch listener in main.js
+    // refights a settled pair from anywhere on the page), but neither
+    // the label, the keys advertisement nor the title carried them — a
+    // sighted keyboard user parked on the floater read the M/W/C/N label
+    // as the complete key set and had to dig back into main.js's
+    // listener to learn the one-key rematch already works.
+    btn.textContent = "m Rematch · w Swap · c Copy · n New · Enter rematch";
     btn.disabled = false;
-    keys = "M W C N";
-    btn.title = "Press M to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
+    keys = "M W C N ENTER";
+    btn.title = "Press M or Enter to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
   } else if (state.a && state.b && state.resolving) {
     // A duel mid-resolve neither reads as "ready" nor as a mirror lock: the
     // floater used to fall through to the "/ Replace" mirror branch and tell a
