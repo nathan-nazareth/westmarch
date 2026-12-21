@@ -443,7 +443,18 @@ function wireHistoryList(ul) {
         // appending — one character from overriding the stand-in, the same
         // hand-off prefill.js's fallback already gives the reader.
         const fallback = $("input-a");
-        if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); fallback.select(); }
+        if (fallback) {
+          fallback.focus({ preventScroll: true });
+          fallback.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+          fallback.select();
+          if (!REDUCED) {
+            const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+            fallback.animate(
+              [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+              { duration: 500, easing: "ease-out" },
+            );
+          }
+        }
       }
     }
   });
