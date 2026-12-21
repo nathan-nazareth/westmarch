@@ -204,10 +204,15 @@ export function fightTotal(db: ChronicleDb): number {
  *  cutoff bind as a plain parameter instead of a subquery. */
 // Trims are monotonic: MAX(id) never decreases, and a trim run at total T
 // leaves the table holding the newest FIGHT_CAP rows. A later trim at the
-// same total is a guaranteed zero-match DELETE, so remember the highest
-// total trimmed per database and skip its write transaction (in steady state
-// periodic trims between duels would otherwise open a rollback-journal
-// write that changes nothing).
+// same total is a guaranteed zero-match DELETE, so remember per database
+// the total at which the NEXT trim falls due — the last trimmed total plus
+// FIGHT_SLACK — and skip the write transaction while MAX(id) sits below it
+// (in steady state periodic trims between duels would otherwise open a
+// rollback-journal write that changes nothing). Storing the due total
+// instead of the watermark folds the guard's `watermark + slack` add into
+// the store: the periodic trim runs its guard on every request, so the
+// hot early-out drops to one compare with no arithmetic, and the add is
+// paid once per FIGHT_SLACK-duel batch on the rare write path instead.
 const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
 // L1 mirror of the trim watermark for the single hot db handle: the
 // steady-state periodic trim that passes the below-cap guard pays one
@@ -221,7 +226,10 @@ const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
 // consulted this dedicated pair plus the WeakMap — so its stores were pure
 // write amplification on the hot trim path and are dropped.)
 let trimWmL1Db: ChronicleDb | null = null;
-let trimWmL1Total = -1;
+// Holds the due total (never the watermark): a never-trimmed handle seeds
+// at FIGHT_SLACK - 1 — the boundary the old watermark -1 produced — so the
+// guard's first comparisons see the same cut-off as before.
+let trimWmL1Total = FIGHT_SLACK - 1;
 // Dedicated L1 pair for the hot handle's prepared DELETE: a hit keeps the
 // trim write at one identity compare instead of the cachedStatement call
 // frame (its own weakL1 compare plus a WeakMap/Map fall-through when the
@@ -288,18 +296,21 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // handle re-reads the watermark every call (most calls bail at the guard),
   // so the hot handle pays two identity compares and one local read; a miss
   // falls through to the WeakMap mirror refresh exactly as before.
-  let lastTrimmed: number;
+  let nextDue: number;
   if (db === trimWmL1Db) {
-    lastTrimmed = trimWmL1Total;
+    nextDue = trimWmL1Total;
   } else {
-    lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
+    nextDue = lastTrimmedTotal.get(db) ?? slack - 1;
     trimWmL1Db = db;
-    trimWmL1Total = lastTrimmed;
+    trimWmL1Total = nextDue;
   }
-  // Guard two early-out: `total < lastTrimmed + slack` is the same decision
-  // as `total - lastTrimmed < slack` (fewer than FIGHT_SLACK new duels
-  // since the last trimmed total) in one compare.
-  if (total < lastTrimmed + slack) return 0;
+  // Guard two early-out: the WeakMap and the pair both hold the due total,
+  // so the compare the periodic trim pays on every request is a plain
+  // `total < nextDue` — the old form re-added slack to the watermark on
+  // every call; that add now happens once per trim batch, on the store.
+  // `slack - 1` seeds a never-trimmed handle with the boundary the old
+  // watermark -1 produced, so every keep/trim decision is identical.
+  if (total < nextDue) return 0;
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
