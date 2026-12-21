@@ -116,9 +116,17 @@ export async function renderArticle(slug) {
   }
   setTitle(d.title);
   setDescription(d.html);
+  // An article reached from a hub (the Glossary, the contents page) owes its
+  // reader the same "back to ..." door the person and place pages already
+  // give: without it, the only road back from an article is the browser's own
+  // Back button or the contents page. Read the incoming hub BEFORE this page
+  // writes itself over it - calling hubBackLink() after saveHub() would print
+  // a link back to the very page it sits on.
+  const back = hubBackLink();
   saveHub(`/guide/article/${slug}`, d.title);
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
+    ${back}
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
       <h1>${esc(d.title)}</h1>
