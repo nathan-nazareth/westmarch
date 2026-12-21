@@ -1636,6 +1636,17 @@ input[type="file"]::file-selector-button:disabled {
     animation: none;
     transition: none;
   }
+  /* The same ask applies to the rest of the page: every easing settles
+     instantly, so nothing drifts, pulses or glides, while the end states
+     themselves still apply. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 /* A select's list belongs to the interface, so hovering or choosing an option
    lifts it to the same raised surface the rest of the controls use, keeping
