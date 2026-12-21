@@ -28,7 +28,32 @@ export const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "
 export const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
 
 // Simple toast notification for transient messages (visible to all users).
+// The toast used to run on a fixed timer with no way to hold or dismiss it: a
+// longer message could fade out mid-read, a tap on it did nothing (the
+// stylesheet keeps the resting toast pointer-transparent), and a second toast
+// raised inside the 150ms fade-out of the first was hidden by that pending
+// timer. It now pauses while the pointer rests on it, dismisses on click or
+// tap, and cancels the stale fade-out — so the full message stays up for as
+// long as the reader needs it. Listeners are attached once, when the element
+// is first created; there are no inline handlers.
 let toastTimer = null;
+let toastHideTimer = null;
+let toastLeft = 0;     // ms still to run on the auto-hide timer
+let toastShownAt = 0;  // when the current run of that timer started
+
+function hideToast(el) {
+  clearTimeout(toastTimer);
+  clearTimeout(toastHideTimer);
+  el.classList.remove("show");
+  el.style.pointerEvents = "none";
+  toastHideTimer = setTimeout(() => { el.hidden = true; }, 150);
+}
+
+function armToast(el) {
+  toastShownAt = Date.now();
+  toastTimer = setTimeout(() => hideToast(el), toastLeft);
+}
+
 export function showToast(html, ms = 3000) {
   let el = document.getElementById("arena-toast");
   if (!el) {
@@ -37,16 +62,28 @@ export function showToast(html, ms = 3000) {
     el.className = "arena-toast";
     el.setAttribute("role", "status");
     el.setAttribute("aria-live", "polite");
+    el.style.cursor = "pointer";
+    el.addEventListener("click", () => hideToast(el));
+    el.addEventListener("pointerenter", () => {
+      if (!el.classList.contains("show")) return;
+      clearTimeout(toastTimer);
+      // Never resume with less than a readable beat left.
+      toastLeft = Math.max(toastLeft - (Date.now() - toastShownAt), 800);
+    });
+    el.addEventListener("pointerleave", () => {
+      if (!el.classList.contains("show")) return;
+      armToast(el);
+    });
     document.body.appendChild(el);
   }
   el.innerHTML = html;
   el.hidden = false;
   el.classList.add("show");
+  el.style.pointerEvents = "auto";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    el.classList.remove("show");
-    setTimeout(() => { el.hidden = true; }, 150);
-  }, ms);
+  clearTimeout(toastHideTimer);
+  toastLeft = ms;
+  armToast(el);
 }
 
 // The rule the arena, the API and the canon checker share: a fighter may be
