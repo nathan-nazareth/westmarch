@@ -402,7 +402,16 @@ const readingBanner = `
      );
       if (!q) return;
       const first = content().querySelector(".toc-group:not([hidden]) .toc-links a:not([hidden])");
-      if (!first) return;
+      if (!first) {
+        // A miss leaves Enter a dead key: the status line carries "did you
+        // mean" doors right where the reader is looking, but Enter never
+        // took them. Open the first door instead — the same rescue the
+        // header search's Enter gives when the highlighted row is not
+        // itself clickable.
+        const door = $("toc-filter-status")?.querySelector("a[href^='/guide/']");
+        if (door) { e.preventDefault(); navigate(door.getAttribute("href")); }
+        return;
+      }
       e.preventDefault();
       navigate(first.getAttribute("href"));
       return;
