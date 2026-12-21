@@ -2,20 +2,17 @@
 // The guide is a single-page app: every /guide path renders into the same
 // shell, and links inside the book are intercepted rather than reloaded.
 import { $, esc, getJson, paintGate, paintToggle } from "./core.js";
-import { renderHome } from "./home.js";
-import { renderCharacter, renderPlace, renderArticle } from "./pages.js";
-import { renderGlossary } from "./glossary.js";
-import { renderVerse } from "./verse.js";
-import { renderReading, renderReadingBook } from "./reading.js";
-import { renderTimeline } from "./timeline.js";
-// The five scene-by-scene watching pages run to ~145 KB of module source
-// and only five routes in the whole book open them, so they load lazily
-// instead of shipping on every guide page load: a static import would force
-// every reader — even one opening a character page — to download and parse
-// all of it. A dynamic import fetches the one page actually being shown,
-// and nothing else pays for the rest.
-import { renderDictionary } from "./dictionary.js";
-import { renderRequest } from "./request.js";
+// Every page of the book but one is a single route: the contents, a
+// character, a place, an article, the glossary, the verse, a reading guide,
+// the timeline, a word, the request form. Each of those modules is loaded
+// only when its route is opened. A static import would make every reader —
+// even one opening one character page — download and parse the code for
+// every page of the book before the page they asked for could paint:
+// ~100 KB of module source on every one of the thousand character pages, for
+// code that renders nothing there. A dynamic import fetches the one module
+// the route needs and nothing else, exactly as the watching pages below have
+// always done. The hints are the one exception: they run on every page the
+// book paints, so they stay a static import.
 import { startHints } from "./hints.js";
 
 // The book swaps its pages without a reload, so the browser's own scroll
@@ -113,12 +110,15 @@ const LEGACY_CHARACTER_SLUGS = {
 function route() {
   if (redirectArenaParams()) return;
   const p = location.pathname;
-  if (p === "/guide" || p === "/guide/") return renderHome(navigate);
+  if (p === "/guide" || p === "/guide/")
+    return import("./home.js").then((mod) => mod.renderHome(navigate));
   if (p === "/guide/glossary" || p === "/guide/glossary/")
-    return renderGlossary(new URLSearchParams(location.search).get("q") || "");
-  if (p === "/guide/reading" || p === "/guide/reading/") return renderReading();
+    return import("./glossary.js").then((mod) =>
+      mod.renderGlossary(new URLSearchParams(location.search).get("q") || ""));
+  if (p === "/guide/reading" || p === "/guide/reading/")
+    return import("./reading.js").then((mod) => mod.renderReading());
   const rb = p.match(/^\/guide\/reading\/([a-z0-9-]+)\/?$/);
-  if (rb) return renderReadingBook(rb[1]);
+  if (rb) return import("./reading.js").then((mod) => mod.renderReadingBook(rb[1]));
   if (p === "/guide/watching" || p === "/guide/watching/")
     return import("./watching.js").then((m) => m.renderWatching());
   if (p === "/guide/watching-2" || p === "/guide/watching-2/")
@@ -131,27 +131,31 @@ function route() {
     return import("./watching-lotr-2.js").then((m) => m.renderWatchingLotr2());
   if (p === "/guide/watching-lotr-3" || p === "/guide/watching-lotr-3/")
     return import("./watching-lotr-3.js").then((m) => m.renderWatchingLotr3());
-  if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
-  if (p === "/guide/timeline" || p === "/guide/timeline/") return renderTimeline();
+  if (p === "/guide/verse" || p === "/guide/verse/")
+    return import("./verse.js").then((mod) => mod.renderVerse());
+  if (p === "/guide/timeline" || p === "/guide/timeline/")
+    return import("./timeline.js").then((mod) => mod.renderTimeline());
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
-    return renderDictionary(new URLSearchParams(location.search).get("q") || "");
+    return import("./dictionary.js").then((mod) =>
+      mod.renderDictionary(new URLSearchParams(location.search).get("q") || ""));
   if (p === "/guide/request" || p === "/guide/request/") {
     const sp = new URLSearchParams(location.search);
-    return renderRequest(sp.get("q") || "", sp.get("type") || "other");
+    return import("./request.js").then((mod) =>
+      mod.renderRequest(sp.get("q") || "", sp.get("type") || "other"));
   }
   const m = p.match(/^\/guide\/(character|place|article)\/([a-z0-9-]+)\/?$/);
-  if (!m) return renderHome(navigate);
+  if (!m) return import("./home.js").then((mod) => mod.renderHome(navigate));
   if (m[1] === "character") {
     const moved = LEGACY_CHARACTER_SLUGS[m[2]];
     if (moved) {
       // Replace the legacy URL so Back does not bounce through it again.
       history.replaceState(null, "", `/guide/character/${moved}`);
-      return renderCharacter(moved);
+      return import("./pages.js").then((mod) => mod.renderCharacter(moved));
     }
-    return renderCharacter(m[2]);
+    return import("./pages.js").then((mod) => mod.renderCharacter(m[2]));
   }
-  if (m[1] === "place") return renderPlace(m[2]);
-  return renderArticle(m[2]);
+  if (m[1] === "place") return import("./pages.js").then((mod) => mod.renderPlace(m[2]));
+  return import("./pages.js").then((mod) => mod.renderArticle(m[2]));
 }
 window.route = route; // the retry button uses it
 
