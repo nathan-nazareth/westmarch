@@ -95,36 +95,11 @@ export const FIGHT_SLACK = 284;
 const SELECT_TOTAL_SQL = "SELECT COALESCE(MAX(id), 0) AS n FROM fights";
 const DELETE_OLD_SQL = "DELETE FROM fights WHERE id <= ?";
 
-// WeakMap-only statement lookup: the dedicated counter/trim L1 pairs call this
-// on a miss so the shared last-used pair is not flipped by every counter read
-// or DELETE, which would otherwise thrash the shared L1 on each batch.
-// The hot (db, sql) pair is mirrored in module locals so the steady-state
-// fall-through pays two identity compares and one Map.get instead of the
-// WeakMap lookup a repeat miss on the same handle would otherwise pay; the
-// mirror is written on the same paths that create or prepare a statement, so
-// it matches the WeakMap's (db, sql) -> statement cell exactly.
+// Dedicated L2 pair for the counter SELECT fallback: only fightTotal writes
+// it, so trim-path DELETE lookups can never clobber the counter statement or
+// thrash handle-switch reads.
 let weakL1Db: ChronicleDb | null = null;
-let weakL1Sql = "";
 let weakL1Stmt: ChronicleStatement | null = null;
-function cachedStatement(db: ChronicleDb, sql: string): ChronicleStatement {
-  if (db === weakL1Db && sql === weakL1Sql) {
-    return weakL1Stmt!;
-  }
-  let cache = statementCache.get(db);
-  if (!cache) {
-    cache = new Map();
-    statementCache.set(db, cache);
-  }
-  let statement = cache.get(sql);
-  if (!statement) {
-    statement = db.prepare(sql);
-    cache.set(sql, statement);
-  }
-  weakL1Db = db;
-  weakL1Sql = sql;
-  weakL1Stmt = statement;
-  return statement;
-}
 
 export function fightTotal(db: ChronicleDb): number {
   // COALESCE moves the empty-table fallback into the single b-tree seek:
@@ -152,7 +127,7 @@ export function fightTotal(db: ChronicleDb): number {
   // handle — reuse that cached statement object directly instead of paying the
   // WeakMap.get + Map.get fall-through. It is the identical object
   // cachedStatement would return, so the read is byte-identical.
-  if (db === weakL1Db && weakL1Sql === SELECT_TOTAL_SQL) {
+  if (db === weakL1Db) {
     // weakL1Stmt is provably live here: the weak mirror is written atomically
     // by cachedStatement (SQL and statement together) and by this path's own
     // totalL1 refresh, which never touches the weak pair, so the SQL match
@@ -212,7 +187,6 @@ export function fightTotal(db: ChronicleDb): number {
     cache.set(SELECT_TOTAL_SQL, stmt);
   }
   weakL1Db = db;
-  weakL1Sql = SELECT_TOTAL_SQL;
   weakL1Stmt = stmt;
   // The fall-through is only reachable after branch one failed, i.e. with
   // db !== totalL1Db, so the pair refresh below is unconditional: the old
@@ -360,9 +334,19 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   if (trimStmtL1Db === db) {
     delStmt = trimStmtL1Stmt!;
   } else {
-    delStmt = cachedStatement(db, DELETE_OLD_SQL);
+    let cache = statementCache.get(db);
+    if (!cache) {
+      cache = new Map();
+      statementCache.set(db, cache);
+    }
+    let stmt = cache.get(DELETE_OLD_SQL);
+    if (!stmt) {
+      stmt = db.prepare(DELETE_OLD_SQL);
+      cache.set(DELETE_OLD_SQL, stmt);
+    }
+    delStmt = stmt;
     trimStmtL1Db = db;
-    trimStmtL1Stmt = delStmt;
+    trimStmtL1Stmt = stmt;
   }
   // bun:sqlite's run() always returns a result object carrying a numeric
   // `changes`, so read it directly instead of the defensive `res?.changes ?? 0`
