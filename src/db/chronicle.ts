@@ -368,11 +368,21 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // once-per-request guard onto the once-per-batch write. The boundary is
   // the same `watermark + FIGHT_SLACK` the old guard computed, so every
   // keep/trim decision stays identical for every sequence of duels.
-  lastTrimmedTotal.set(db, total + slack);
+  // Both cells below take the SAME due total — the WeakMap watermark and its
+  // dedicated L1 mirror — and the old form computed `total + slack` twice,
+  // paying the add plus the `total`/`slack` loads once per store on the
+  // trim's write path. One local feeds both cells, so the stored level is
+  // bit-identical in both and the write pays the add once.
+  // Reuse the guard's own binding: `nextDue` was declared for the guard read
+  // above and its old value is dead on every path that reaches here (the
+  // guard already returned on `total < nextDue`), so reassigning it adds no
+  // new binding to the function's scope.
+  nextDue = total + slack;
+  lastTrimmedTotal.set(db, nextDue);
   // The guard read's refresh above moved the dedicated due-total pair to this
   // handle (hit or miss alike), so the write path only moves the due total —
   // the pair stays in lockstep with the WeakMap, so a later hot-handle guard
   // read never sees a stale level.
-  trimWmL1Total = total + slack;
+  trimWmL1Total = nextDue;
   return res.changes;
 }
