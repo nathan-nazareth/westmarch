@@ -1614,3 +1614,12 @@ input[type="file"]::file-selector-button:disabled {
   clip-path: none;
   white-space: normal;
 }
+
+/* A reader who asks for less motion keeps the anchor highlight but not the
+   wash that fades it, so jumping to a section settles without animating. */
+@media (prefers-reduced-motion: reduce) {
+  :target {
+    animation: none;
+    transition: none;
+  }
+}
