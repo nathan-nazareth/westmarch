@@ -122,5 +122,40 @@ export async function boot() {
         "The roster could not be loaded, so there is nobody to pit against anyone yet. Reload the page to try again — if it keeps failing, the roster is temporarily unavailable.";
     }
   }
+  // Both failure lines above close with the same advice — "Reload the page to
+  // try again" — but advice is not a door: a reader on a phone, or one whose
+  // hands are parked in a search box, has to leave the arena and go hunting
+  // for the browser's own reload control. Make the advice actionable by
+  // appending a real "Reload now" link to each status slot that carries it.
+  // The link is a genuine anchor whose href re-opens this very duel URL, so
+  // it still works with JS off; one delegated document listener (no inline
+  // handler, so the strict CSP holds) turns a plain click into a true reload,
+  // so the fresh boot re-asks the server instead of reusing a navigation the
+  // browser may have cached. A modified click (Ctrl/Cmd/Shift/Alt) or a
+  // non-primary button is the reader asking for a new tab, and falls through
+  // to the href door untouched.
+  for (const side of ["a", "b"]) {
+    const st = document.getElementById(`search-status-${side}`);
+    if (!st || !/Reload the page to try again/.test(st.textContent || "")) continue;
+    if (st.querySelector("a.status-reload")) continue; // already offered on this slot
+    st.append(" ");
+    const door = document.createElement("a");
+    door.className = "status-reload";
+    door.href = `${location.pathname}${location.search}`;
+    door.textContent = "Reload now";
+    st.append(door);
+    // Wire once per document, not once per boot(): a second boot must not
+    // stack a second listener on the same door. The marker rides on <html>
+    // because this loop owns no module-level state of its own.
+    if (document.documentElement.hasAttribute("data-reload-wired")) continue;
+    document.documentElement.setAttribute("data-reload-wired", "1");
+    document.addEventListener("click", (e) => {
+      const t = e.target && e.target.closest ? e.target.closest("a.status-reload") : null;
+      if (!t) return;
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      location.reload();
+    });
+  }
   refreshFooter(); // the fight count is no longer part of the roster payload
 }
