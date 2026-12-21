@@ -177,6 +177,11 @@ function textUnits(text: string): number {
 // that path. The values are bit-identical to the Math.* originals.
 const floor = Math.floor;
 const max = Math.max;
+// …and the same for the initials loop's String.fromCharCode: it re-loaded
+// the global-object property once per surviving word of every first-rendered
+// card. The retained intrinsic keeps that lookup off the global scope, and
+// the character it returns is bit-identical to the String.* original.
+const fromCharCode = String.fromCharCode;
 
 /** The width of `text` drawn at `size`, in pixels. */
 export function textWidth(text: string, size: number): number {
@@ -323,7 +328,7 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
     // per surviving word on the card-miss path. The integer form is the same
     // character, so the two-initial cap is the same "first two filtered words"
     // slice(0, 2) took and the joined string stays byte-identical.
-    initialsRaw += String.fromCharCode(w.charCodeAt(0));
+    initialsRaw += fromCharCode(w.charCodeAt(0));
     if (initialsRaw.length >= 2) break;
   }
   const initials = xmlEscape(initialsRaw.toUpperCase());
