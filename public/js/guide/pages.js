@@ -23,7 +23,18 @@ export async function renderCharacter(slug) {
   const akas = allAka.slice(0, 8);
   const moreAka = allAka.length - akas.length;
   const akasLine = akas.length
-    ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span>${moreAka ? ` <span class="quiet" tabindex="0" title="${allAka.slice(8).map(esc).join(" · ")}">and ${moreAka} more</span>` : ""}</p>`
+    ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span></p>` +
+      // The names past the eighth used to hide behind a hover title on a
+      // focusable span: a touch reader has no hover at all, and a keyboard or
+      // screen-reader reader is not guaranteed to be read the title. A native
+      // <details> disclosure opens for every input method and needs no
+      // listener, which the strict CSP would otherwise demand. It sits beside
+      // the line rather than inside it because <details> is flow content and
+      // may not nest in <p>.
+      (moreAka
+        ? `<details class="more-aka"><summary class="quiet">and ${moreAka} more</summary>` +
+          `<p class="akas"><span>${allAka.slice(8).map(esc).join(" · ")}</span></p></details>`
+        : "")
     : "";
   const grouped = REL_GROUPS.map(([title, kinds]) => {
     let rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
