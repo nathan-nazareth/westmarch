@@ -89,7 +89,7 @@ export const BANES: Record<string, string> = {
   castamir: "slain by Eldacar",
   earnur: "rode to Minas Morgul against the Witch-king and was never seen again",
   eorl: "died at great age in the Wold, after many battles with the Easterlings, and was buried in the Hoof of the Horse in the middle of the field later called the Pelennor; his son Frumgar succeeded him as King of the Mark, and his line of Kings came down in the fullness of time to [[helm-hammerhand|Helm]] — Appendix A, 'The Rohirrim'",
-  fram: "slain by the dwarves quarrelling over Scatha's hoard",
+  fram: "slain by the Dwarves of the [[grey-mountains|Grey Mountains]], who came to claim the hoard of [[scatha|Scatha]] the Worm after Fram had killed her - the dragon had robbed them of their own treasure, and Fram would not yield it, so they fell on him and killed him; from that day the Éothéod and the Dwarves were at enmity, and the [[rohan|Rohirrim]] kept it long after; Fram was the son of Frumgar, who had led the Éothéod north in T.A. 1975 to the upper Anduin between the Misty Mountains and the Ered Mithrin, and he was a great hunter whose name stands first in the king-lists of the Northmen - from his line came [[eorl|Eorl the Young]], who rode south to found [[rohan|Rohan]] - 'The Return of the King', Appendix A, 'The House of Eorl'",
   "helm-hammerhand": "froze to death where he stood at Helm's Deep, in the Long Winter",
   wulf: "slain by Fréaláf in Meduseld",
   theodred: "slain at the Fords of Isen",
