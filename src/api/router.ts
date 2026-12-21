@@ -164,12 +164,12 @@ export function createRouter(platform: Platform) {
   // the clz32 start index are generated from this constant, so the
   // fixed-size statement set and the walk adapt automatically.
   const FIGHT_CHUNK_ROWS = 512;
-  // The statement table holds the eight fixed INSERT sizes in descending
+  // The statement table holds the ten fixed INSERT sizes in descending
   // powers of two, so the index of the largest prepared chunk that still
-  // fits a flush of n rows is exactly 31 - clz32(n): the flush walk starts
+  // fits a flush of n rows is clz32(n) - CHUNK_TOP_CLZ: the flush walk starts
   // directly at the fitting chunk instead of paying trial iterations over
   // the oversized ones on every flush of the hottest write path.
-  const CHUNK_START_SHIFT = 31;
+  const CHUNK_TOP_CLZ = Math.clz32(FIGHT_CHUNK_ROWS);
   // Bound both statement preparation and retained SQL to nine fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
@@ -509,7 +509,7 @@ ${placeholders}`,
     // smaller than the smallest one, so every flush walks from the first
     // statement that actually fits instead of starting past the table and
     // writing zero rows while totalFights still advances.
-    const rawIdx = CHUNK_START_SHIFT - clz32(rowCount);
+    const rawIdx = clz32(rowCount) - CHUNK_TOP_CLZ;
     // Reuse the already-computed `lastIdx` local (stmtCount - 1) instead of
     // re-reading the closure-captured stmtCount and re-doing the subtraction
     // on every flush of the hottest DB-write path: identical value, one less
@@ -521,9 +521,16 @@ ${placeholders}`,
     // flush larger than the top chunk must start the walk at the smallest
     // statement, exactly as before — one fewer ternary on the hottest DB
     // write path, byte-identical chunk start for every reachable rowCount.
-    const startIdx = rawIdx >= stmtCount ? lastIdx : rawIdx;
+    const startIdx = rawIdx < 0 ? 0 : rawIdx >= stmtCount ? lastIdx : rawIdx;
     for (let s = startIdx; s < stmtCount; s++) {
       const rowParams = rowParamsOf[s];
+      // Skip an oversized chunk: after the first - largest fitting - chunk
+      // every later ladder entry can exceed the rows still queued, and
+      // running an oversized chunk would copy past the queued window and
+      // bind stale slots left from the previous batch. The skip keeps the
+      // walk decomposing the remainder exactly in descending powers of
+      // two, so every bind value reaching the driver comes from this flush.
+      if (rowParams > remaining) continue;
       const statement = insertStmts[s];
       const args = argsOf[s];
       // Each chunk owns its pre-sized bind buffer: the flush copies the
@@ -539,7 +546,13 @@ ${placeholders}`,
       // DB-write path. The read order, slot order and values are unchanged,
       // so the bind values reaching the driver stay bit-identical.
       let src = offset;
-      while (remaining) {
+      // Run the chunk only while a whole chunk still fits: the remainder
+      // after a larger chunk can be smaller than this chunk, and a partial
+      // run would copy past the queued window and bind NULLs (the queue
+      // buffer is Int32Array-typed, so the out-of-bounds slots read as
+      // undefined). The per-chunk repeats stay for flushes larger than the
+      // top chunk, and the walk still ends with remaining exactly 0.
+      while (remaining >= rowParams) {
         // Copy the chunk window into the retained bind buffer: args is a
         // plain array by design — the Worker's sql.js driver would bind a
         // typed array as a single blob — so it has no typed .set() method
