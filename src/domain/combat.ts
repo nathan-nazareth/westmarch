@@ -277,10 +277,8 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
     // unchanged; the guard re-stores only when the memos have since
     // shifted under us (e.g. a stale pair from an earlier power memo).
     let scored = f._scored as { raw: number; power: number } | undefined;
-    if (!scored || scored.raw !== raw || scored.power !== memoPower) {
-      scored = (f._scored = { raw, power: memoPower });
-    }
-    return scored;
+    if (scored && scored.raw === raw && scored.power === memoPower) return scored;
+    return (f._scored = { raw, power: memoPower });
   }
   // Genuine power cache-miss: powerScore is the single source of truth for
   // the in-band / out-of-band math and writes its power memo back, so the
