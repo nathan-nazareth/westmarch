@@ -1534,6 +1534,14 @@ const LOST_PAGE_TYPE = "text/html; charset=utf-8";
 // single res.writeHead(404, headers) with the retained objects merges the
 // status and the whole set in one call; the on-wire answer is byte-identical
 // (same status, same header names and values, same body).
+// One shared freshness directive for both 404 header sets: crawler probes
+// of dead routes and dead asset URLs are a steady share of the traffic (the
+// very reason the bytes, the gzip and the header sets are prebuilt at all),
+// yet the answer carried no caching hint - every probe re-fetched the full
+// 404 on every crawl. A short max-age lets well-behaved clients skip the
+// repeat request entirely; the status and body stay byte-identical, and a
+// URL a later deploy makes live is retried within five minutes.
+const LOST_PAGE_CACHE = "public, max-age=300";
 const LOST_PAGE_HEAD_GZ: Record<string, string> | null =
   lostPageGz && lostPageBuf
     ? {
@@ -1545,12 +1553,14 @@ const LOST_PAGE_HEAD_GZ: Record<string, string> | null =
         // (and the terminating zero-length chunk) on a body already fully in
         // memory. String form is what Node serializes on the wire.
         "content-length": String(lostPageGz.length),
+        "cache-control": LOST_PAGE_CACHE,
       }
     : null;
 const LOST_PAGE_HEAD_ID: Record<string, string> | null = lostPageBuf
   ? {
       "content-type": LOST_PAGE_TYPE,
       "content-length": String(lostPageBuf.length),
+      "cache-control": LOST_PAGE_CACHE,
     }
   : null;
 app.use((_req, res) => {
