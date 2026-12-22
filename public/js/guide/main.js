@@ -665,3 +665,38 @@ route();
 paintToggle();
 startHints(); // hover hints on every Tolkien word, on every page the SPA paints
 syncTopDoor(); // a page opened on a #anchor can start already scrolled down
+
+// ── Escape re-hides an open ending ───────────────────────────────────────
+// A spoiler gate opens on one click, but closing it again means finding the
+// small toggle a second time — and a reader who opened one by accident (a
+// stray click, a tap on a narrow phone) wants the ending hidden again at
+// once. Escape, pressed anywhere outside a text field, closes every open
+// gate on the page and hands the focus to the last one it closed, so the
+// keyboard reader lands on the control that owns what just happened — the
+// same courtesy the back-to-top door and the focus hand-offs give. One
+// delegated listener, no inline handler, so the strict CSP still holds.
+document.addEventListener("keydown", (e) => {
+  // Mid-composition Escape (an IME cancelling its own candidate bar) must
+  // not count: the reader is still typing.
+  if (e.key !== "Escape" || e.isComposing) return;
+  // A reader typing in a field (the search box, the request form) owns the
+  // Escape key: the browser uses it to leave or clear the field, and
+  // stealing it to close gates would strand their half-typed query.
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  // Close every open gate, in page order, so the focus hand-off lands on
+  // the gate nearest the end of what the reader was reading.
+  let lastGate = null;
+  for (const gate of document.querySelectorAll(".deep-gate")) {
+    const body = gate.nextElementSibling;
+    if (!body || !body.classList.contains("open")) continue;
+    body.classList.remove("open");
+    paintGate(gate);
+    lastGate = gate;
+  }
+  if (!lastGate) return;
+  // Bring the closed gate into view and hand the focus to it — the reader's
+  // hands stay with the control that just acted, not dropped to <body>.
+  lastGate.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+  focusAnchor(lastGate);
+});
