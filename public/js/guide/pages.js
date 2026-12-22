@@ -1,6 +1,8 @@
 // ── The three page kinds: a person, a place, an article ───────────────────
 import { content, esc, setTitle, setDescription, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
 
+// Each page kind ends with a foot link back to the contents, so a reader who
+// finishes a long article or profile can leave it without scrolling to the top.
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
   if (failed(d)) return errorPanel("This page");
@@ -78,7 +80,8 @@ export async function renderCharacter(slug) {
         ${akasLine}
         ${grouped || bane ? `<div class="rels">${grouped}${bane}</div>` : ""}
       </div>
-    </div>`;
+    </div>
+    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a></p>`;
 }
 
 export async function renderPlace(slug) {
@@ -104,7 +107,8 @@ export async function renderPlace(slug) {
         ? `<div class="notables"><h2>In the arena</h2><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
         : ""}
       <a class="arena-cta" href="${(d.notables && d.notables.length) ? `/arena?a=${d.notables[0].slug}` : "/arena"}">⚔️ settle a duel in the arena${(d.notables && d.notables.length) ? ` — ${esc(d.notables[0].name)} is waiting in the first corner` : ""}</a>
-    </div>`;
+    </div>
+    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a></p>`;
 }
 
 export async function renderArticle(slug) {
@@ -131,5 +135,6 @@ export async function renderArticle(slug) {
       <p class="kicker">${esc(d.kicker || "")}</p>
       <h1>${esc(d.title)}</h1>
       <div class="body">${d.html}</div>
-    </div>`;
+    </div>
+    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a></p>`;
 }
