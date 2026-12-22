@@ -1125,7 +1125,9 @@ document.addEventListener("click", (e) => {
 
 /* ── Handle famous duel links & leaderboard rows ─────────────────── */
 document.addEventListener("click", (e) => {
-  const rankLink = e.target instanceof Element ? e.target.closest("a.rank-link") : null;
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!(e.target instanceof Element)) return;
+  const rankLink = e.target.closest("a.rank-link");
   if (rankLink) {
     // A leaderboard row replays in place: a full reload would drop the reader
     // back to the top of the page and re-paint the whole arena just to open
