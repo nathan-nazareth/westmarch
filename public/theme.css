@@ -123,7 +123,13 @@ color: var(--text-mute);
 /* The chevron's gold hover cue is a state change like any other, so it eases
 over the same fast curve the controls use rather than snapping; the
 reduced-motion block still settles it instantly. */
-transition: color var(--t-fast) var(--ease);
+transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+/* Once the list is open the chevron flips to point up at it - the same cue an
+   open disclosure's turned triangle gives - so the reader can see the panel
+   is live without hunting for the list's edge. */
+select:open::picker-icon {
+transform: rotate(180deg);
 }
 /* A select's chevron is a control too, so it takes the same gold hover cue a
    disclosure triangle takes, instead of staying flat grey until the list opens. */
