@@ -173,7 +173,23 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
       )
     : null;
 
-  return function linkify(text: string, selfSlug?: string): string {
+  // Per-instance render memo. `render` below is a pure function of its two
+  // parameters for the life of this linker instance: its only inputs are the
+  // frozen bySlug/byPhrase maps, the shared `pattern` regex (only ever handed
+  // to String.replace, which resets lastIndex itself) and the arguments. The
+  // guide re-renders the same immutable paragraphs on every request, so each
+  // repeat was re-paying the full phrase-alternation regex scan over text the
+  // previous request had already linked byte-identically. Key the memo on the
+  // exact (text, selfSlug) pair — selfSlug changes the output (a page never
+  // links to itself), so it must live in the key. A hit returns the very
+  // string built before; delete+set refreshes insertion order so eviction
+  // drops cold entries — the same bounded shape the portrait unit cache and
+  // the server's content caches use. Exported callers may hand per-request
+  // text to the linker, so the cap keeps a burst of distinct inputs from
+  // growing the table without bound.
+  const LINK_MEMO_MAX = 2048;
+  const linkMemo = new Map<string, string>();
+  function render(text: string, selfSlug: string | undefined): string {
     if (!text) return "";
 
     // Extract explicit wiki markers first: [[slug]], [[slug|label]], or a
@@ -230,5 +246,36 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
     return tokens.length
       ? linked.replace(/\u0000WL(\d+)\u0000/g, (_m, i) => tokens[Number(i)] ?? "")
       : linked;
+  }
+
+  return function linkify(text: string, selfSlug?: string): string {
+    if (!text) return "";
+    const key = selfSlug === undefined ? text : text + "\u0000" + selfSlug;
+    const hit = linkMemo.get(key);
+    if (hit !== undefined) {
+      // Refresh recency without allocating: re-inserting the same string
+      // object keeps the Map's insertion order tracking use, so the
+      // oldest-half eviction below drops the coldest renders first.
+      linkMemo.delete(key);
+      linkMemo.set(key, hit);
+      return hit;
+    }
+    const out = render(text, selfSlug);
+    // Insert before the cap check so the fresh answer always survives the
+    // drain below — it is the newest entry, and eviction walks from the front.
+    linkMemo.set(key, out);
+    if (linkMemo.size > LINK_MEMO_MAX) {
+      // One shared iterator for the whole drain: Map iterators track their
+      // own position and survive deletion of already-yielded keys, so the
+      // eviction pays one iterator allocation instead of a fresh one per
+      // removed entry.
+      const evict = linkMemo.keys();
+      for (let i = 0; i < LINK_MEMO_MAX >> 1; i++) {
+        const k = evict.next().value;
+        if (k === undefined) break;
+        linkMemo.delete(k);
+      }
+    }
+    return out;
   };
 }
