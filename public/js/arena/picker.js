@@ -51,6 +51,70 @@ const wireSelectOnFocus = () => {
 };
 wireSelectOnFocus();
 
+// A pasted matchup names BOTH duelists, but the box it lands in can answer
+// only one slot: pasting "Gandalf vs Sauron" (copied out of a recap, a post
+// or a chat) scored the paste for the first name only — the scorer's
+// stopword list drops the "vs" — and the second warrior was stranded in the
+// query, to be retyped by hand. Catch the paste before it lands, split it on
+// the same joiners the scorer already treats as noise ("vs", "v", "versus",
+// "against", "and"), and fill both slots in one gesture. Strict gates keep
+// prose safe: exactly two parts, and BOTH halves must resolve to a real
+// duellable warrior at prefix strength or better (the same bar the
+// auto-pick gate uses) — anything else falls through to the native paste
+// untouched, so ordinary names and sentences behave exactly as before. One
+// delegated listener on the document serves both boxes: no per-input
+// handler, no inline attributes — the strict CSP holds.
+let pasteMatchupWired = false;
+const wirePasteMatchupFill = () => {
+  if (pasteMatchupWired) return;
+  pasteMatchupWired = true;
+  document.addEventListener("paste", (e) => {
+    const el = e.target;
+    if (!el || (el.id !== "input-a" && el.id !== "input-b")) return;
+    const text =
+      (e.clipboardData && e.clipboardData.getData && e.clipboardData.getData("text")) || "";
+    // Split on a spaced joiner with an optional trailing period ("Gandalf
+    // v. Sauron") — the same forms the scorer's stopword list drops.
+    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v)\.?\s+/i);
+    if (parts.length !== 2) return;
+    const [rawA, rawB] = parts;
+    // Both halves must name a real duellable warrior, or the paste is prose:
+    // the gate mirrors topScore's own auto-pick honesty, so a one-sided paste
+    // ("Sauron and friends") or a merely-wordy one never hijacks the box.
+    if (topScore(rawA) < 85 || topScore(rawB) < 85) return;
+    const first = searchRoster(rawA).find((c) => c.duellable !== false);
+    const second = searchRoster(rawB).find((c) => c.duellable !== false);
+    // A trimmed build's index can disagree with the score gate; if either
+    // half cannot actually be picked, let the native paste run untouched
+    // rather than swallowing the reader's text into a half-filled duel.
+    if (!first || !second) return;
+    // We own this paste now: the two boxes show the two names instead of one
+    // box wearing the whole glued query.
+    e.preventDefault();
+    const side = el.id === "input-a" ? "a" : "b";
+    const otherSide = side === "a" ? "b" : "a";
+    pick(side, first, { setInput: true });
+    // Fill the other side only when it is open and the two names really are
+    // two warriors: never clobber a settled slot, and never stage a
+    // self-duel (two aliases of one fighter, "Gandalf vs Mithrandir").
+    if (!state[otherSide] && second.slug !== first.slug) {
+      pick(otherSide, second, { setInput: true });
+    }
+    // The same hand-off a suggestion pick gives: when the paste filled the
+    // whole duel, hand the keys to Resolve so Space/Enter starts it
+    // immediately. A one-sided fill leaves focus where pick put it — the
+    // open box is the next keystroke's destination.
+    if (state.a && state.b) {
+      const btn = $("fight-btn");
+      if (btn && !btn.disabled) {
+        btn.focus({ preventScroll: true });
+        btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      }
+    }
+  });
+};
+wirePasteMatchupFill();
+
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
 const RE_NON_ALPHANUM = /[^a-z0-9]+/g;

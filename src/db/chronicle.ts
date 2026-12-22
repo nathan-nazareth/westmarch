@@ -226,10 +226,18 @@ const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
 // consulted this dedicated pair plus the WeakMap — so its stores were pure
 // write amplification on the hot trim path and are dropped.)
 let trimWmL1Db: ChronicleDb | null = null;
-// Holds the due total (never the watermark): a never-trimmed handle seeds
-// at FIGHT_SLACK - 1 — the boundary the old watermark -1 produced — so the
-// guard's first comparisons see the same cut-off as before.
-let trimWmL1Total = FIGHT_SLACK - 1;
+// The due total a never-trimmed handle seeds at: FIGHT_SLACK - 1, the
+// boundary the old watermark -1 produced. Hoisted into one module-scope
+// constant so the guard's WeakMap-miss fallback — which seeds a fresh
+// handle's due total — reads a single frozen cell instead of paying the
+// FIGHT_SLACK binding load plus the subtraction on every miss, and so
+// both seed sites share one spelling and cannot drift apart. The seeded
+// value is bit-identical.
+const TRIM_FIRST_DUE = FIGHT_SLACK - 1;
+// Holds the due total (never the watermark); a never-trimmed handle seeds
+// at TRIM_FIRST_DUE, so the guard's first comparisons see the same
+// cut-off as before.
+let trimWmL1Total = TRIM_FIRST_DUE;
 // Dedicated L1 pair for the hot handle's prepared DELETE: a hit keeps the
 // trim write at one identity compare instead of the cachedStatement call
 // frame (its own weakL1 compare plus a WeakMap/Map fall-through when the
@@ -305,7 +313,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   if (db === trimWmL1Db) {
     nextDue = trimWmL1Total;
   } else {
-    nextDue = lastTrimmedTotal.get(db) ?? FIGHT_SLACK - 1;
+    nextDue = lastTrimmedTotal.get(db) ?? TRIM_FIRST_DUE;
     trimWmL1Db = db;
     trimWmL1Total = nextDue;
   }
