@@ -423,6 +423,8 @@ background: color-mix(in srgb, var(--gold) 28%, transparent);
 color: var(--text);
 padding: 0 var(--sp-1);
 border-radius: var(--r-xs);
+-webkit-box-decoration-break: clone;
+box-decoration-break: clone;
 transition: background var(--t-fast) var(--ease);
 }
 a:focus-visible {
