@@ -7,6 +7,93 @@
 import { content, setTitle, setDescription } from "./core.js";
 import { feedbackForm, bindFeedback } from "../feedback.js";
 
+// ── Draft keeping ───────────────────────────────────────────────────────
+// A report is often a paragraph or two of carefully gathered detail, and the
+// page offers three easy ways to lose it: the backlink at the top, a browser
+// Back that re-renders the route, or a refresh. Keep a per-tab draft of the
+// text fields and put it back on the next render so the reader resumes
+// instead of rewriting. sessionStorage (not localStorage) so the draft dies
+// with the tab and never outlives the visit.
+
+const DRAFT_KEY = "westmarch:feedback-draft:v1";
+
+function draftRead() {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    // Storage can be blocked (private mode, sandboxed frame) or hold junk from
+    // an older build: a lost draft must never take the page down with it.
+    return {};
+  }
+}
+
+function draftWrite(data) {
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+  } catch {
+    // Quota or a blocked store — the form itself still works without a draft.
+  }
+}
+
+function draftClear() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Nothing to clear.
+  }
+}
+
+/** The text-bearing fields worth keeping. Only named ones, so an unnamed
+ *  control (or a hidden/checkbox the reader never typed into) is skipped. */
+function draftFields(form) {
+  return [
+    ...form.querySelectorAll(
+      "textarea[name], input[type='text'][name], input[type='search'][name], input:not([type])[name]",
+    ),
+  ];
+}
+
+function keepDraft(form) {
+  const fields = draftFields(form);
+  if (!fields.length) return;
+
+  // Restore, but never overwrite: a deep link that presets a subject keeps its
+  // preset, and a field the browser already autofilled is left alone.
+  const saved = draftRead();
+  for (const el of fields) {
+    const value = saved[el.name];
+    if (typeof value === "string" && value && !el.value) el.value = value;
+  }
+
+  // Delegated: one listener on the form covers every field, including any the
+  // dialog's own script adds later.
+  form.addEventListener("input", () => {
+    const next = {};
+    for (const el of fields) next[el.name] = el.value;
+    draftWrite(next);
+  });
+
+  // The draft has done its job once the request goes out — but a send that
+  // fails leaves the text in the fields, and dropping the draft there would
+  // lose exactly what this was built to protect. So: clear on submit, then
+  // re-read the fields a moment later. On success the fields are empty and
+  // nothing worth keeping is written back; on failure the text is preserved.
+  form.addEventListener("submit", () => {
+    draftClear();
+    setTimeout(() => {
+      const after = {};
+      let any = false;
+      for (const el of fields) {
+        after[el.name] = el.value;
+        if (el.value) any = true;
+      }
+      if (any) draftWrite(after);
+    }, 2000);
+  });
+}
+
 export function renderRequest(presetQuery = "", presetType = "other") {
   setTitle("Give Feedback");
   setDescription("Tell the keeper what the Red Book got wrong or left out — a suggestion, a correction, or a note on the stats.");
@@ -19,7 +106,9 @@ export function renderRequest(presetQuery = "", presetType = "other") {
       ${feedbackForm({ name: presetQuery, kind: presetType })}
     </div>`;
 
-  bindFeedback(content().querySelector(".fb-form"));
+  const form = content().querySelector(".fb-form");
+  bindFeedback(form);
+  if (form) keepDraft(form);
 
   // An SPA navigation leaves focus on the link that was clicked, so a
   // keyboard or screen-reader reader is stranded far from the new page.
