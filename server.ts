@@ -676,22 +676,33 @@ const shellCache = new Map<string, ShellEntry>();
 // the compressor at all.
 const SHELL_GZIP_OPTS = { level: 9 };
 function sendShell(res: express.Response, warm: ShellEntry, wantsGzip: boolean) {
-  res.setHeader("content-type", "text/html; charset=utf-8");
-  res.setHeader("etag", warm.etag);
-  res.setHeader("cache-control", "public, max-age=0, must-revalidate");
+  // One header pass instead of five: the shell 200 answer used to pay a
+  // setHeader per header (content-type, etag, cache-control, content-length,
+  // plus content-encoding on the gzip variant) and then a separate status()
+  // store — each call re-validating and re-storing its own header entry on
+  // every non-conditional page load. A single writeHead(200, …) takes the
+  // status and the whole header set in one pass, exactly as the 304 paths
+  // below and the portrait 200 path already do. end() writes the same bytes
+  // with the same headers, so the answer on the wire is byte-identical.
   if (wantsGzip && worthCompressing(warm.buf.length)) {
     if (!warm.gz) warm.gz = gzipSync(warm.buf, SHELL_GZIP_OPTS);
-    res.setHeader("content-encoding", "gzip");
-    res.setHeader("content-length", warm.gz.length);
-    // end() instead of send(): content-type, content-encoding, content-length
-    // and etag are all set here, so send()'s Buffer-branch bookkeeping (charset
-    // sniff, etag re-derivation) is pure overhead on the shell delivery path —
-    // it writes the same bytes with the same headers.
-    res.status(200).end(warm.gz);
+    res.writeHead(200, {
+      "content-type": "text/html; charset=utf-8",
+      etag: warm.etag,
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-encoding": "gzip",
+      "content-length": warm.gz.length,
+    });
+    res.end(warm.gz);
     return;
   }
-  res.setHeader("content-length", warm.buf.length);
-  res.status(200).end(warm.buf);
+  res.writeHead(200, {
+    "content-type": "text/html; charset=utf-8",
+    etag: warm.etag,
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-length": warm.buf.length,
+  });
+  res.end(warm.buf);
 }
 function serveShell(req: express.Request, res: express.Response, name: string) {
   let warm = shellCache.get(name);
