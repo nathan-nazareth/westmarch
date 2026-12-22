@@ -79,7 +79,7 @@ export const FIGHT_CAP = 8;
  *  wrap-around partner fighters[(i + FIGHT_SLACK) mod roster] so a full
  *  batch needs only the roster's 284 distinct duellable fighters
  *  regardless of batch size — one trim transaction per 284 duels. */
-export const FIGHT_SLACK = 142;
+export const FIGHT_SLACK = 284;
 
 /** Total duels ever judged — the highest fight id.
  *
