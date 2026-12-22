@@ -1101,7 +1101,15 @@ export function renderRanks() {
     // name a screen reader announces for it.
     const pwNum = c.power == null || c.power === "" ? NaN : Number(c.power);
     const pw = Number.isFinite(pwNum) ? pwNum.toFixed(1) : UNKNOWN;
-    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${pw}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${pw}</span>`;
+    // The partner a rank replay opens — the humblest rival on the top board,
+    // the strongest on the bottom — was named only in the hover title and the
+    // accessible name, so a touch reader, who has no hover and no focus ring
+    // before the tap, committed to a duel they never saw named. Show the
+    // partner in the visible row too: the `.p` detail span already renders
+    // beside the link, and the aria-label above still leads the accessible
+    // name, so a screen reader's announcement is unchanged while a glance —
+    // the only channel a touch reader has — now says which duel the tap opens.
+    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${pw}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${pw}${partner ? ` · vs ${esc(partner.name)}` : ""}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";

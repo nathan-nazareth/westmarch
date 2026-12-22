@@ -1510,12 +1510,16 @@ font-variant-numeric: tabular-nums;
 summary {
 text-wrap: balance;
 }
+/* The open select list floats above the page the way a dialog does, so it
+   takes the same depth cue - a shadow drawn from the page background - rather
+   than sitting flat on the content beneath it. */
 select::picker {
 background: var(--surface-1);
 border: 1px solid var(--border);
 border-radius: var(--r-xs);
 padding: var(--sp-1, 4px);
 color: var(--text);
+box-shadow: 0 12px 32px color-mix(in srgb, var(--bg) 65%, transparent), 0 4px 12px color-mix(in srgb, var(--bg) 45%, transparent);
 }
 abbr[title] {
 text-decoration: underline dotted;
