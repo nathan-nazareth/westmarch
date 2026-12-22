@@ -32,11 +32,38 @@ const clean = (s) => norm(s).replace(/[^a-z0-9]+/g, "");
 // to a fresh empty Set as before.
 const keysCache = new WeakMap();
 
+// Stable-key mirror beneath the object-keyed WeakMap: the engine's why-cache
+// ladder keeps a string-keyed Map beside its int-keyed fast path precisely
+// because identity-keyed caches thrash when a caller rotates the objects it
+// hands through, and the writable server answers each roster request with
+// fresh DB row objects for the same fighters — a fresh identity every
+// request, so the WeakMap above misses every time and the full NFD +
+// casefold + punctuation strip below runs again for fields that never
+// changed. The slug is the row's stable key and the key set is a pure
+// function of the row's own fields, so a Map keyed on c.slug answers those
+// repeats in one hash of a short string. The WeakMap stays first, so
+// stable-object callers keep their identity-hit path untouched; the slug
+// map is consulted — and populated — only on a WeakMap miss, and only for
+// a fully-shaped row (non-empty string slug AND string name), so a partial
+// object can never install a key set a complete row would contradict.
+// Same fields in, same key set out: the mirror only ever returns a set
+// some row built through the identical code path, and callers only read
+// the set — the sharing invariant the WeakMap already relies on.
+const keysBySlug = new Map();
+
 /** Every normalized stem key that can claim a portrait for `c`. */
 export function portraitKeys(c) {
   if (c && typeof c === "object") {
     let keys = keysCache.get(c);
     if (keys) return keys;
+    const slugKey =
+      typeof c.slug === "string" && c.slug !== "" && typeof c.name === "string"
+        ? c.slug
+        : null;
+    if (slugKey !== null) {
+      const bySlug = keysBySlug.get(slugKey);
+      if (bySlug) return bySlug;
+    }
     keys = new Set();
     if (c.slug) keys.add(clean(c.slug));
     if (c.name) keys.add(clean(c.name));
@@ -46,6 +73,23 @@ export function portraitKeys(c) {
       if (k) keys.add(k);
     }
     keysCache.set(c, keys);
+    if (slugKey !== null) {
+      // Bound the mirror the way the server's content caches bound theirs:
+      // every in-repo caller's working set is the roster (a few hundred
+      // slugs), far under the cap, so the steady-state hit rate is
+      // unchanged; a caller feeding invented slugs drops only the OLDEST
+      // HALF (Map iteration order is insertion order) instead of wiping
+      // the map whole, and one shared iterator covers the drain.
+      if (keysBySlug.size >= 512) {
+        const evict = keysBySlug.keys();
+        for (let i = 0; i < 256; i++) {
+          const key = evict.next().value;
+          if (key === undefined) break;
+          keysBySlug.delete(key);
+        }
+      }
+      keysBySlug.set(slugKey, keys);
+    }
     return keys;
   }
   return new Set();
