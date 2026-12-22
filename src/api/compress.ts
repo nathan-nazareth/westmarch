@@ -66,6 +66,20 @@ let prevAcceptsGzip = false;
 // header value - the boolean is unchanged for every input.
 let thirdAcceptEncoding: string | null = null;
 let thirdAcceptsGzip = false;
+// L4 slot for the fourth-hottest read: a busy evening on the shared build
+// serves a fourth recurring Accept-Encoding value at once (a third browser
+// family beside the two the L1/L2 slots keep, or the nightshift board's
+// poller beside a browser and a monitor), and the three slots above only
+// hold the three most recently rotated values, so a four-value alternation
+// pays the Map probe — a hash of the whole ~80-character header string — on
+// every call. The Map-hit rotation below stores the evicted third slot here
+// instead of discarding it, so the alternation converges with all four
+// recurring values warm and each answering in one string compare and zero
+// module-scope writes. Like L3, this slot is filled only from the Map-hit
+// path below, so it always mirrors a deterministic parse of its own exact
+// header value — the boolean is unchanged for every input.
+let fourthAcceptEncoding: string | null = null;
+let fourthAcceptsGzip = false;
 export function acceptsGzip(acceptEncoding: string | null | undefined): boolean {
   if (!acceptEncoding) return false;
   if (acceptEncoding === lastAcceptEncoding) return lastAcceptsGzip;
@@ -82,8 +96,22 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
   // alternation then pays one string compare and zero stores, and only a
   // fourth-or-colder value reaches the Map probe that rotates the slots.
   if (acceptEncoding === thirdAcceptEncoding) return thirdAcceptsGzip;
+  // Fourth slot, no rotation either, for the same reason once more: a
+  // four-visitor alternation then pays one string compare and zero stores,
+  // and only a fifth-or-colder value reaches the Map probe below, which
+  // still rotates the slots and still rescues the evicted third value into
+  // this slot, so the four most recent rotations stay warm.
+  if (acceptEncoding === fourthAcceptEncoding) return fourthAcceptsGzip;
   const cached = acceptsGzipCache.get(acceptEncoding);
   if (cached !== undefined) {
+    // Rescue the evicted third slot into the fourth before overwriting it:
+    // the rotation used to drop the value leaving third, which is exactly
+    // why a four-value alternation could never warm past three slots and
+    // paid a Map probe on every call. Storing it keeps the four most recent
+    // rotations memoized; both cells mirror deterministic parses of their
+    // own exact header values, so every returned boolean is unchanged.
+    fourthAcceptEncoding = thirdAcceptEncoding;
+    fourthAcceptsGzip = thirdAcceptsGzip;
     thirdAcceptEncoding = prevAcceptEncoding;
     thirdAcceptsGzip = prevAcceptsGzip;
     prevAcceptEncoding = lastAcceptEncoding;
