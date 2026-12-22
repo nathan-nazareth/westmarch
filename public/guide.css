@@ -97,6 +97,6 @@ outline-offset: var(--focus-offset);
 /* Lift a shade on hover, mirror the :active press-down: a tiny vertical
    breathe that already has a transform slot in the transition above. */
 .back-to-top:hover { background: var(--rubric); border-color: var(--rubric); color: var(--paper); transform: translateY(-1px); }
-.back-to-top:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.back-to-top:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); }
 .back-to-top:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
