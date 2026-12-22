@@ -1555,12 +1555,23 @@ const LOST_PAGE_HEAD_ID: Record<string, string> | null = lostPageBuf
   : null;
 app.use((_req, res) => {
   if (lostPageBuf) {
+    // HEAD probes carry no body: the catch-all answers every crawler probe
+    // and every dead asset URL, and a HEAD response is forbidden a body the
+    // client would only discard — res.end(chunk) on a HEAD request hands
+    // Node bytes it must not write for the wire to stay well-formed. The
+    // branch answers the probe from the same prebuilt header set (RFC: a
+    // HEAD answer carries the headers a GET would, content-length included)
+    // and ends the response empty — the same bodyless HEAD shape the
+    // prebuilt static handler above already answers with. GET answers are
+    // byte-identical; only the dead bytes on HEAD probes are gone.
     if (LOST_PAGE_HEAD_GZ && acceptsGzip(_req.headers["accept-encoding"])) {
       res.writeHead(404, LOST_PAGE_HEAD_GZ);
-      res.end(lostPageGz!);
+      if (_req.method === "HEAD") res.end();
+      else res.end(lostPageGz!);
     } else {
       res.writeHead(404, LOST_PAGE_HEAD_ID!);
-      res.end(lostPageBuf);
+      if (_req.method === "HEAD") res.end();
+      else res.end(lostPageBuf);
     }
   } else {
     res.status(404);
