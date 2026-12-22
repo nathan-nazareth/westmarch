@@ -73,6 +73,16 @@ export async function renderGlossary(presetQuery = "") {
   const filterInput = $("gloss-filter");
   const listEl = $("gloss-list");
   const countEl = $("gloss-count");
+  // The count line is a live region: while the reader narrows the index by
+  // typing or picking a kind, the number of matching entries changes under
+  // them, but nothing announced it — a screen-reader reader keeping their
+  // hands in the filter box had no way to learn how big the list now is
+  // short of leaving the box and walking into the list. Polite announcing
+  // never interrupts the keystroke that caused it, and the 150 ms debounce
+  // already coalesces one announcement per settled query instead of one per
+  // character. The element exists from the first paint, so only the later
+  // updates announce — exactly the changes the reader cannot see coming.
+  countEl.setAttribute("aria-live", "polite");
   const lettersEl = $("gloss-letters");
   const clearBtn = $("gloss-clear");
   const box = $("gloss-searchbox");
