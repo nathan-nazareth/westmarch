@@ -1828,6 +1828,16 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
+/* An ordered list's numbers are read against the numbers above and below them
+   the same way a table's figures are, so its markers take the font's tabular
+   figures too: every digit keeps one advance from item 9 to item 10 and the
+   gutter between the numbers and the words never jogs, instead of each digit
+   keeping its own width. The words themselves are untouched - only the
+   markers' digits change advance. */
+ol > li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Deletions and insertions are editorial marks rather than links, so they keep
    the hairline geometry every other underline in the type stack takes and take
    their colour from the palette: ember for what was struck out, rune for what
