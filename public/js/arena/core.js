@@ -223,9 +223,15 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
     e.preventDefault();
+    // The help toast now names the full document-level key set the floater
+    // advertises state by state — F resolve, S/W swap, R roll, M rematch,
+    // C copy, N new — beside the search-box keys, so "?" stays the one place
+    // a reader sees every shortcut at once instead of a four-item list that
+    // predated the rest. The longer list gets a longer lease than the
+    // four-item toast carried, so a slower reader is not timed out of it.
     showToast(
-      "Keyboard shortcuts — <strong>/</strong> jump to the empty fighter box · <strong>Esc</strong> clear the box or dismiss this · <strong>↑↓</strong> walk the suggestions · <strong>Enter</strong> take the highlighted pick",
-      6000,
+      "Keyboard shortcuts — <strong>/</strong> jump to the empty fighter box · <strong>↑↓</strong> walk the suggestions · <strong>Enter</strong> take the highlighted pick · <strong>F</strong> resolve the ready duel or fill the open slot · <strong>S</strong>/<strong>W</strong> swap the sides · <strong>R</strong> roll a random matchup · <strong>M</strong> rematch the settled duel · <strong>C</strong> copy the duel link · <strong>N</strong> start a new duel · <strong>Esc</strong> clear the box or dismiss this",
+      9000,
     );
   });
 }
