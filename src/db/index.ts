@@ -373,10 +373,19 @@ const commitStmt = rawDb.prepare("COMMIT");
 const rollbackStmt = rawDb.prepare("ROLLBACK");
 
 export const db: DbHandle = {
-  query(sql: string) {
-    return getQuery(sql);
-  },
-  prepare: (sql: string) => getStmt(sql),
+  // Direct references, not wrapper closures: query and prepare sit on the
+  // per-request hot path — the flush guard, the MAX(id) total read and the
+  // trim guard all enter the engine through these two accessors — and the
+  // old forms re-entered getQuery/getStmt through one extra call frame per
+  // call. The wrapper bodies already invoked both functions as plain calls
+  // (strict-mode `this` = undefined), and neither function reads `this`:
+  // getStmt and getQuery close over the module-scope handle, the Map cache
+  // and the L1 slots, so a method-position call passing this = db is the
+  // only difference and both ignore it. Every call resolves to the same
+  // cached StatementSync / QueryResult object the wrapper returned —
+  // byte-identical behaviour, one frame less per entry.
+  query: getQuery,
+  prepare: getStmt,
   exec: (sql: string) => rawDb.exec(sql),
   close: () => rawDb.close(),
   transaction: (fn: () => void) => {
