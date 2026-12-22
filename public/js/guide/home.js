@@ -424,4 +424,26 @@ const readingBanner = `
     e.target.value = "";
     e.target.dispatchEvent(new Event("input"));
   });
+  // That walk is bound to the box itself, so the arrows stop walking the moment
+  // focus lands on a row: a keyboard reader's second press falls back to
+  // scrolling the page, and the "from a row it moves to the neighbour" promise
+  // above never holds. One delegated listener on the contents region carries
+  // the same walk from row to row — rows only, so the box keeps its own
+  // Enter/Escape and a focused link keeps its native Enter.
+  content()?.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const t = e.target instanceof Element ? e.target.closest(".toc-links a") : null;
+    if (!t) return;
+    const rows = [...content().querySelectorAll(".toc-group:not([hidden]) .toc-links a:not([hidden])")];
+    if (!rows.length) return;
+    e.preventDefault();
+    const idx = rows.indexOf(t);
+    const next =
+      e.key === "ArrowDown"
+        ? rows[idx < 0 ? 0 : (idx + 1) % rows.length]
+        : rows[idx <= 0 ? rows.length - 1 : idx - 1];
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ block: "nearest" });
+  });
 }
