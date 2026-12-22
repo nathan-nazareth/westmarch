@@ -1798,3 +1798,11 @@ textarea[aria-invalid="true"]:focus-visible,
 select[aria-invalid="true"]:focus-visible {
   outline-color: var(--ember);
 }
+
+/* Figures are read against the figures above and below them, so a table takes
+   the font's tabular figures and a column of numbers stays aligned instead of
+   each digit keeping its own width and jogging the reading edge. The digits
+   themselves are untouched - only their advance - so no cell changes face. */
+table {
+  font-variant-numeric: tabular-nums;
+}
