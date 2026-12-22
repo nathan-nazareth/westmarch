@@ -11,7 +11,13 @@ const WORD_SPLIT_RE = /[^a-z0-9]+/;
  *  them once at load keeps the box's keystroke-to-list latency flat. The
  *  stopword list itself is documented at its use site below. */
 const WHITESPACE_SPLIT_RE = /\s+/;
-const STOP_RE = /^(the|a|an|de|la|les|van|el|los|of|and|or|vs|versus|against)$/;
+// "v" is the bare-letter joiner ("Gandalf v Sauron", the recap or
+// chess-notation style): unlike "vs" it is not scoreless — a one-letter word
+// still rides the prefix tier, so kept, it hands Varda, Vairë and every other
+// V-name an 85 and pushes them into the results of a paste whose intended
+// fighters are only the two names around it. Dropped with the other joiners at
+// the use site below.
+const STOP_RE = /^(the|a|an|v|de|la|les|van|el|los|of|and|or|vs|versus|against)$/;
 /** Shared scratch rows for Levenshtein distance; one pair avoids O(n²) per-row
  *  heap allocation during every keystroke so a burst of typing pays only the
  *  growth cost once and reuses the backing buffer after that. */
