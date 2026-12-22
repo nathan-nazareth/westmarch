@@ -22,6 +22,35 @@ const tuneSearchKeyboards = () => {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tuneSearchKeyboards);
 else tuneSearchKeyboards();
 
+// A filled fighter box is a name the reader almost always wants to REPLACE,
+// not extend: tabbing (or tapping) back into a slot that already holds a
+// picked warrior and typing "g" would append to it ("Gandalfg"), a miss that
+// has to be backspaced out before the real query can start. Selecting the
+// whole name on focus makes the next keystroke begin a fresh query — the same
+// hand-off every other focus hand-off in this module already gives ("select
+// any existing text so the next keystroke replaces the query"). One delegated
+// focusin listener on the document serves both slots, so there is no per-input
+// handler to keep in step and no inline handler to trip the strict CSP.
+let selectOnFocusWired = false;
+const wireSelectOnFocus = () => {
+  if (selectOnFocusWired) return;
+  selectOnFocusWired = true;
+  document.addEventListener("focusin", (e) => {
+    const el = e.target;
+    if (!el || (el.id !== "input-a" && el.id !== "input-b")) return;
+    const side = el.id === "input-a" ? "a" : "b";
+    const picked = state[side];
+    // Only when the box holds exactly the picked warrior's name: a half-typed
+    // query, an alias the reader is still editing, or an empty box is left
+    // alone, so focus never hijacks a name mid-edit. A mouse click lands after
+    // focus and places its own caret, so this sticks for keyboard and tap
+    // focus only — which is exactly the hand-off that was missing.
+    if (!picked || el.value !== picked.name) return;
+    try { el.select(); } catch { /* a non-text field cannot be selected */ }
+  });
+};
+wireSelectOnFocus();
+
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
 const RE_NON_ALPHANUM = /[^a-z0-9]+/g;
