@@ -1718,3 +1718,10 @@ details[open] > summary::-webkit-details-marker {
   color: var(--gold);
   text-decoration-color: var(--gold-deep);
 }
+
+/* A placeholder is a hint, not content: once the field takes focus the reader
+   is typing, so the hint steps back and leaves the caret the only thing
+   competing for attention. It stays on the same mute token, just quieter. */
+:focus::placeholder {
+  color: color-mix(in srgb, var(--text-mute) 62%, transparent);
+}
