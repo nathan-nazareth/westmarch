@@ -391,8 +391,12 @@ color-scheme: dark;
 --wrap-max: 960px;
 --code-panel-h: 24rem;
 --base-font-size: 16px;
+/* The snug step completes the leading scale: tighter than the tight token the
+   interface labels use, looser than a heading, and sized so two lines of the
+   arena card blurb fit the 2.6em its box reserves. */
 --leading-base: 1.55;
 --leading-tight: 1.5;
+--leading-snug: 1.35;
 --leading-prose: 1.72;
 --leading-heading: 1.25;
 }
