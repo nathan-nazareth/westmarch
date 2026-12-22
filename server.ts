@@ -1120,9 +1120,18 @@ const htmlGzCache = new Map<string, { mtimeMs: number; size: number; checkedAt: 
 const HTML_HEAD_304: Record<string, string> = { etag: "" };
 app.use((req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
-  if (!acceptsGzip(req.headers["accept-encoding"] as string | undefined)) return next();
+  // Path gate first: this middleware sits in front of every route the app
+  // answers — the /images portrait polls (the hottest asset path), every
+  // /api JSON GET, every JS/CSS/JSON asset — and every one of them used to
+  // pay acceptsGzip's parse of the accept-encoding header before the .html
+  // test rejected them. One endsWith compare now answers every non-document
+  // request, and the gzip capability is only parsed for requests that can
+  // actually use it. The fall-through set is identical: a request that fails
+  // either gate next()s either way, so only the order of the two cheap
+  // gates changed and every HTML document still checks gzip exactly once.
   const pathname = req.path;
   if (!pathname.endsWith(".html")) return next();
+  if (!acceptsGzip(req.headers["accept-encoding"] as string | undefined)) return next();
   // Refuse traversal outright: join() would happily walk out of PUBLIC, and
   // this guard runs on every text GET that reaches the static mount.
   if (pathname.includes("\\") || pathname.includes("\0") || pathname.includes("..")) return next();
