@@ -233,8 +233,10 @@ window.addEventListener("popstate", () => {
 // The header search form must never submit — it searches as you type.
 document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
 
-// Escape in the header search closes its suggestion list, so a reader can
-// dismiss stale results without tabbing away. One delegated listener, no inline handler.
+// Escape in the header search backs out one step at a time: first it closes
+// the suggestion list, then it clears the query, and with an empty box it
+// hands focus back to the page — the reader never tabs away to leave the
+// search. One delegated listener, no inline handler.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.target?.id !== "search-input") return;
   const list = document.getElementById("search-drop");
@@ -250,6 +252,15 @@ document.addEventListener("keydown", (e) => {
     // native Escape can leave focus ambiguous on some platforms, so hand the
     // caret back to the empty box (preventScroll: the reader is already here).
     e.target.focus({ preventScroll: true });
+  } else {
+    // Empty box, closed list: there is nothing left to back out of, so a
+    // third Escape hands focus back to the page — the same ending the
+    // glossary and contents filters already give ("with nothing typed,
+    // Escape hands focus back to the page") — instead of the key
+    // dead-ending in the field. A reader who wants the box again presses
+    // "/" or Ctrl+K, the shortcut the box's own tooltip already names.
+    e.preventDefault();
+    e.target.blur();
   }
 });
 
