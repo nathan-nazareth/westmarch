@@ -1102,7 +1102,11 @@ app.use((req, res, next) => {
 // falls through to express.static exactly as before, and the revalidate-only
 // cache-control (never the long-lived asset one) keeps HTML freshness intact.
 const HTML_GZ_CACHE_MAX_ENTRIES = 32;
-const htmlGzCache = new Map<string, { mtimeMs: number; etag: string; gz: Buffer; headers: Record<string, string | number> }>();
+/** How long a confirmed-unchanged document may answer without re-statting.
+ *  30 s is the staleness bound the warm asset and portrait caches already
+ *  accept; the documents themselves only change when the tree does. */
+const HTML_GZ_FRESH_MS = 30_000;
+const htmlGzCache = new Map<string, { mtimeMs: number; size: number; checkedAt: number; etag: string; gz: Buffer; headers: Record<string, string | number> }>();
 // One retained 304 header object for the whole route: a revalidation is the
 // dominant answer on the HTML document path (every guide page re-GET revalidates
 // its ETag), and each one allocated a fresh one-key literal that res.writeHead
@@ -1124,13 +1128,26 @@ app.use((req, res, next) => {
   if (pathname.includes("\\") || pathname.includes("\0") || pathname.includes("..")) return next();
   try {
     const filePath = join(PUBLIC, pathname);
-    const st = statSync(filePath);
     let cached = htmlGzCache.get(pathname);
+    // A warm document used to pay a statSync on EVERY request, including the
+    // dominant ETag revalidation, just to prove the file had not changed.
+    // Inside the freshness horizon the entry's own stored stat answers the
+    // mtime compare with zero syscalls; the entry stands in for the stat on
+    // that path, so the compare - and the rebuild branch below - are
+    // byte-identical either way. The horizon bounds how long a changed
+    // document can go unseen at 30 s, the same bound the warm asset and
+    // portrait caches already accept, and it is a fixed window (only a real
+    // stat refreshes the stamp), never a sliding one.
+    const now = Date.now();
+    const st: { mtimeMs: number; size: number } =
+      cached !== undefined && now - cached.checkedAt < HTML_GZ_FRESH_MS ? cached : statSync(filePath);
     if (!cached || cached.mtimeMs !== st.mtimeMs) {
       const gz = gzipSync(readFileSync(filePath), GZIP_OPTS);
       const etag = `"${st.size}-${Math.round(st.mtimeMs)}-gz"`;
       cached = {
         mtimeMs: st.mtimeMs,
+        size: st.size,
+        checkedAt: now,
         etag,
         gz,
         // The 200 header set is a pure function of this entry, so it is built
@@ -1150,6 +1167,13 @@ app.use((req, res, next) => {
         const oldest = htmlGzCache.keys().next().value;
         if (oldest !== undefined && oldest !== pathname) htmlGzCache.delete(oldest);
       }
+    } else if (st !== cached) {
+      // Re-statted and unchanged: stamp the confirmation so the next
+      // HTML_GZ_FRESH_MS of requests answer from memory with no syscall at
+      // all. The stamp refresh rides only on a real stat, so the horizon
+      // stays a fixed 30 s window a hot document re-pays once per horizon,
+      // never a sliding one that could defer the stat forever.
+      cached.checkedAt = now;
     }
     const hit = cached!;
     if (req.headers["if-none-match"] === hit.etag) {
