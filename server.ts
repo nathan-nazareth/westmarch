@@ -35,8 +35,15 @@ const imageNow = Date.now;
 // The images/ directory mtime the live snapshot was taken at (-1 = no
 // successful stat yet). Module scope so it survives across refreshes.
 let imageDirMtime = -1;
-function imageFiles(): string[] {
-  const now = imageNow();
+function imageFiles(nowIn?: number): string[] {
+  // Reuse the caller's clock read when it has one: imageHas already paid
+  // Date.now() for its TTL test, and the expiry refresh re-reading the clock
+  // bought a second intrinsic call inside the same request for a timestamp
+  // microseconds apart. The optional parameter keeps every other caller
+  // byte-identical (its own read, the same millisecond bound), and a threaded
+  // `now` is the exact value imageHas already compared, so the refresh
+  // condition fires on the same side of the TTL boundary as before.
+  const now = nowIn ?? imageNow();
   const snap = imageFilesSnapshot;
   if (snap === null || now - snap.at >= IMAGE_FILES_TTL_MS) {
     // Skip the rescan entirely when the directory has not been touched. The
@@ -101,9 +108,19 @@ function imageFiles(): string[] {
 // only place the snapshot is built, and the cold/expired path still delegates
 // to it, so the refresh condition and the answer are byte-identical.
 function imageHas(file: string): boolean {
+  // One clock read for both branches: the warm test read Date.now() inline in
+  // the condition and the expiry path then called imageFiles(), which read
+  // the clock a second time inside the same request — two intrinsic calls for
+  // one TTL decision. Hoisting the read and threading it into the refresh
+  // keeps the keep/refresh boundary bit-identical: imageFiles re-tests the
+  // very `now` that already failed the warm compare (snap.at is untouched
+  // between the two tests — request handling is synchronous), so the refresh
+  // block is entered exactly when it was, and direct imageFiles() callers
+  // still take their own clock read on the optional parameter.
+  const now = imageNow();
   const snap = imageFilesSnapshot;
-  if (snap !== null && imageNow() - snap.at < IMAGE_FILES_TTL_MS) return snap.names.has(file);
-  imageFiles(); // TTL expired (or no snapshot yet): refresh, then answer
+  if (snap !== null && now - snap.at < IMAGE_FILES_TTL_MS) return snap.names.has(file);
+  imageFiles(now); // TTL expired (or no snapshot yet): refresh, then answer
   return imageFilesSnapshot!.names.has(file);
 }
 
