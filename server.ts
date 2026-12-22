@@ -1454,6 +1454,19 @@ app.use("/images", (req, res, next) => {
 app.use("/images", express.static(IMAGES, {
   etag: true,
   lastModified: false,
+  // Two flags that only remove work from the portrait hot path. With the
+  // express.static defaults, every /images request that is not a plain
+  // file — crawler probes of /images/, trailing-slash and subdirectory
+  // shapes, a steady share of dead-asset traffic — pays extra stat calls
+  // hunting for an index.html that does not exist and a directory-
+  // redirect round-trip before falling through to the 404 page. images/
+  // holds flat portrait files only, so neither feature can ever serve a
+  // real request: index:false skips the index probe on directory
+  // requests and redirect:false skips the redirect machinery, so every
+  // non-file request goes straight to next() → the prebuilt 404 answer,
+  // while real portrait requests answer byte-identically as before.
+  index: false,
+  redirect: false,
   setHeaders: setCacheHeaders,
 }));
 
