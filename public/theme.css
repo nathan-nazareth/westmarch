@@ -1732,3 +1732,10 @@ details[open] > summary::-webkit-details-marker {
 abbr[title]:hover {
   text-decoration-color: var(--gold-deep);
 }
+
+/* A placeholder stepping back when its field takes focus is a state change
+   like any other, so it eases over the same fast curve the controls use rather
+   than snapping; the reduced-motion block still settles it instantly. */
+::placeholder {
+  transition: color var(--t-fast) var(--ease);
+}
