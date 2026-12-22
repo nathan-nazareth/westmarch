@@ -206,6 +206,30 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
   });
 }
 
+/* "?" — Shift plus the same key — is the conventional help key, and the
+ * arena's shortcuts are otherwise discoverable only one tooltip at a time.
+ * One more delegated keydown on the document answers with a toast naming
+ * them: "/" jumps to the empty fighter box, Esc clears that box (or
+ * dismisses whatever is on screen, this toast included), the arrows and
+ * Enter walk and take a suggestion. The same guards as "/" apply — the key
+ * is ignored while a form control has focus (so a "?" typed into a search
+ * box still types) and with any modifier held — plus the Bun import guard
+ * that keeps the module loadable where the document stub has no
+ * addEventListener. The toast is role=status, so a screen reader hears the
+ * list too, and the Esc-dismiss wired at its creation covers this one. */
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
+    e.preventDefault();
+    showToast(
+      "Keyboard shortcuts — <strong>/</strong> jump to the empty fighter box · <strong>Esc</strong> clear the box or dismiss this · <strong>↑↓</strong> walk the suggestions · <strong>Enter</strong> take the highlighted pick",
+      6000,
+    );
+  });
+}
+
 /* The "/" shortcut wired above is invisible until a reader is told it exists:
    a keyboard reader who never tries the key, and a screen-reader reader who is
    never announced it, both reach the first box by Tab alone. Name the shortcut
