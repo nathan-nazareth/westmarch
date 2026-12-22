@@ -1822,3 +1822,13 @@ del {
 ins {
   text-decoration-color: var(--rune);
 }
+/* An abbreviation is a control too, so its dotted underline takes the same gold
+   hover cue links, buttons and disclosure triangles take, and eases into it
+   over the same fast curve instead of snapping. */
+abbr[title] {
+transition: text-decoration-color var(--t-fast) var(--ease);
+}
+abbr[title]:hover,
+abbr[title]:focus-visible {
+text-decoration-color: var(--gold);
+}
