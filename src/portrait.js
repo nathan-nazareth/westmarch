@@ -93,39 +93,70 @@ export function portraitFileExt(file) {
   return shapeOf(file).ext;
 }
 
-// matchPortraitFile is pure in (files, keys), and the arena asks the same
-// question for the same roster entry on every character-card portrait
-// request: the scan below walks every filename in images/ (a Map read plus
-// a Set membership test per file) to reach an answer that cannot change
-// while the image-directory snapshot and the character's key set are the
-// same objects. A per-key-set memo holding the last (files, result) pair
-// turns the repeat call into two identity compares and one WeakMap read.
-// The key set is the one portraitKeys() caches per character, which callers
-// only read - the keysCache above already depends on that - and the files
-// array is the server's snapshot, replaced by a fresh array rather than
-// mutated when the directory is rescanned, so a stale hit is impossible.
-// The memo is written only for real Sets, so an exotic key object can never
-// throw on the WeakMap.
-const matchMemo = new WeakMap();
+// Invert the match: instead of every character walking every filename in
+// images/ (a shapeOf Map read plus a keys.has() Set probe per file - with
+// ~300 portraits and ~284 roster entries that is tens of thousands of
+// probes per snapshot rotation, and the no-image majority walked the whole
+// directory only to learn it), build ONE stem -> winner index per files
+// snapshot and answer each character from its own handful of keys. The
+// index is keyed on the files array itself in a WeakMap: the server's
+// snapshot is replaced by a fresh array rather than mutated when the
+// directory is rescanned, so a rotation builds the next index once and the
+// old array (with its index) becomes garbage exactly when the snapshot
+// does - no staleness is possible, and a reused array reuses the index.
+// The per-stem winner stores the (rank, filename) pair the linear scan
+// compared, and the cross-key choice below applies the identical
+// rank-first, filename-ascending order, so the returned filename is
+// bit-identical to the full scan for every (files, keys) pair.
+const stemIndex = new WeakMap();
+
+/** The stem -> { rank, file } winner index for one files snapshot. */
+function indexOf(files) {
+  let index = stemIndex.get(files);
+  if (index === undefined) {
+    index = new Map();
+    for (const f of files) {
+      const shape = shapeOf(f);
+      const rank = shape.rank;
+      if (rank < 0 || !shape.stem) continue;
+      // The same update test the linear scan applied, narrowed to one stem:
+      // better extension rank wins, equal rank keeps the smaller filename.
+      const cur = index.get(shape.stem);
+      if (cur === undefined || rank < cur.rank || (rank === cur.rank && f < cur.file)) {
+        index.set(shape.stem, { rank, file: f });
+      }
+    }
+    stemIndex.set(files, index);
+  }
+  return index;
+}
 
 /** Pick the matching image filename from `files` for `keys`, or null. */
 export function matchPortraitFile(files, keys) {
   if (!files || !keys || keys.size === 0) return null;
-  // The memo object is allocated once per key-set and mutated on later
-  // misses instead of a fresh { files, result } allocation every time the
-  // server's files snapshot rotates (a data-version rescan): a portrait
-  // request against a resnapshotted directory then pays one WeakMap read
-  // and one re-scan, reusing the same two-slot object the key-set owns.
-  let memo = matchMemo.get(keys);
-  if (memo !== undefined) {
-    if (memo.files === files) return memo.result;
-    memo.files = files;
-    memo.result = scanPortraitFile(files, keys);
-    return memo.result;
+  // Set keys - the shape portraitKeys() returns - take the inverted index:
+  // one probe per key instead of one pass over the whole directory, with
+  // the index built at most once per snapshot rotation for every character
+  // to share. The best-of-union choice over the per-key winners applies
+  // the scan's exact (rank, filename) order, so the answer is identical.
+  if (keys instanceof Set) {
+    const index = indexOf(files);
+    let best = null;
+    let bestRank = Infinity;
+    for (const stem of keys) {
+      const hit = index.get(stem);
+      if (hit === undefined) continue;
+      if (hit.rank < bestRank || (hit.rank === bestRank && hit.file < best)) {
+        best = hit.file;
+        bestRank = hit.rank;
+      }
+    }
+    return best;
   }
-  const result = scanPortraitFile(files, keys);
-  if (keys instanceof Set) matchMemo.set(keys, (memo = { files, result }));
-  return result;
+  // An exotic key object (not a Set) keeps the original full scan: it may
+  // carry has()/size without being iterable, and the scan never iterates
+  // keys, only files.
+  return scanPortraitFile(files, keys);
 }
 
 function scanPortraitFile(files, keys) {
