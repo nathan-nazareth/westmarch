@@ -289,36 +289,44 @@ export function scoreMatchClean(
   for (let i = 0; i < ctLen; i++) {
     const tc = ct[i];
     if (!tc) continue;
-    let s = 0;
-    if (tc === qc) {
-      s = 100;
-    } else if (tc.startsWith(qc)) {
-      s = 85;
-    } else if (cw[i].includes(qn)) {
-      s = 80;
-    } else if (qcLen >= 2 && tc.length >= qcLen && tc.includes(qc)) {
-      s = 70;
-    } else if (qcLen >= 3) {
-      // Hoist tc.length to a local: the fuzzy branch read it twice (max and
-      // the abs-difference test), and a string's length is immutable, so one
-      // read is bit-identical and drops two property loads off the arena's
-      // 284-candidate scan. Every distance and verdict is unchanged.
-      const tcLen = tc.length;
-      const maxLen = max(qcLen, tcLen);
-      if (abs(qcLen - tcLen) <= maxLen * 0.45) {
-        // Band-bounded scan: only a distance at or under 0.45 * maxLen can
-        // pass the verdict below, and levWithin returns those exactly (its
-        // bound adds one unit of slack), so a bail's greater distance makes
-        // sim < 0.55 and the score stays 0 - the score the full lev() scan
-        // produced for the same pair. The arena's 284-candidate scan now
-        // abandons a hopeless pair after ~0.45 * maxLen rows instead of
-        // walking the whole matrix.
-        const sim = 1 - levWithin(qc, tc, maxLen * 0.45 + 1) / maxLen;
-        if (sim >= 0.55) s = round(sim * 60);
+    if (tc === qc) return 100;
+    // Skip checks whose maximum possible score cannot beat `best`: once a
+    // candidate matches as a prefix (85), word (80), substring (70) or max
+    // fuzzy match (60), remaining aliases only need to test for a strictly
+    // higher tier (exact 100 is always checked first).
+    if (best >= 85) continue;
+    if (tc.startsWith(qc)) {
+      best = 85;
+    } else if (best < 80) {
+      if (cw[i].includes(qn)) {
+        best = 80;
+      } else if (best < 70) {
+        if (qcLen >= 2 && tc.length >= qcLen && tc.includes(qc)) {
+          best = 70;
+        } else if (best < 60 && qcLen >= 3) {
+          // Hoist tc.length to a local: the fuzzy branch read it twice (max and
+          // the abs-difference test), and a string's length is immutable, so one
+          // read is bit-identical and drops two property loads off the arena's
+          // 284-candidate scan. Every distance and verdict is unchanged.
+          const tcLen = tc.length;
+          const maxLen = max(qcLen, tcLen);
+          if (abs(qcLen - tcLen) <= maxLen * 0.45) {
+            // Band-bounded scan: only a distance at or under 0.45 * maxLen can
+            // pass the verdict below, and levWithin returns those exactly (its
+            // bound adds one unit of slack), so a bail's greater distance makes
+            // sim < 0.55 and the score stays 0 - the score the full lev() scan
+            // produced for the same pair. The arena's 284-candidate scan now
+            // abandons a hopeless pair after ~0.45 * maxLen rows instead of
+            // walking the whole matrix.
+            const sim = 1 - levWithin(qc, tc, maxLen * 0.45 + 1) / maxLen;
+            if (sim >= 0.55) {
+              const s = round(sim * 60);
+              if (s > best) best = s;
+            }
+          }
+        }
       }
     }
-    if (s > best) best = s;
-    if (best === 100) break;
   }
 
   return best;
