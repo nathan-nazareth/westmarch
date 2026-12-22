@@ -1741,3 +1741,12 @@ abbr[title]:hover {
 ::placeholder {
   transition: color var(--t-fast) var(--ease);
 }
+
+/* A legend or a term is a label in miniature the same way a column head and a
+   caption are, so it balances like h1–h6: a two-line label never strands its
+   last word, and an unbroken token still wraps rather than widening its box. */
+legend,
+dt {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
