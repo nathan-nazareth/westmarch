@@ -12,6 +12,12 @@
 /** Bodies under this size are not worth a gzip round. */
 export const COMPRESS_MIN_BYTES = 1024;
 
+// Retained reference to the parse intrinsic: the q= refusal check on the
+// parse path read Number.parseFloat off the global object (a property load
+// on the Number constructor) for every parsed parameter; a module-scope
+// const is one direct intrinsic call returning the same value.
+const numParseFloat = Number.parseFloat;
+
 /**
  * Does the visitor accept gzip? "gzip;q=0" is a refusal, not an offer, and
  * "br" alone means there is nothing to give it.
@@ -117,8 +123,15 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
     for (;;) {
       const next = part.indexOf(";", start + 1);
       const param = part.slice(start + 1, next === -1 ? undefined : next).trim().toLowerCase();
-      if (param.startsWith("q=")) {
-        refused = Number.parseFloat(param.slice(2)) === 0;
+      // The q= prefix as two code units ('q' = 113, '=' = 61): startsWith is
+      // a String.prototype property load plus a call frame on every parameter
+      // the refusal loop visits, and the charCode pair is true for exactly
+      // the strings startsWith("q=") accepts — a shorter param ("" or "q")
+      // fails the second or first compare exactly as startsWith did, and a
+      // charCodeAt past the end is NaN, never 61 — so the branch taken, and
+      // the refusal decision, is identical for every input.
+      if (param.charCodeAt(0) === 113 && param.charCodeAt(1) === 61) {
+        refused = numParseFloat(param.slice(2)) === 0;
         break;
       }
       if (next === -1) break;
