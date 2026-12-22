@@ -580,7 +580,9 @@ function explainFight(
  *  without the write-back every build re-ran powerScore's ageEffect math on
  *  every fighter. The value is deterministic, so the cache is safe. */
 export function powerOf(f: Fighter): number {
-  return typeof f.power === "number" ? f.power : (f.power = powerScore(f));
+  // powerScore writes f.power on its miss path before returning, so drop the
+  // redundant second store here (matches resolveFight and scoreFighter).
+  return typeof f.power === "number" ? f.power : powerScore(f);
 }
 
 // explainFight's text is a pure function of the judged pair: the printed
