@@ -19,7 +19,7 @@ const BASE_RELATIONS: [string, string, string, string?][] = [
   ["idril", "turgon", "father"],
   ["maeglin", "eol", "father"], ["maeglin", "aredhel", "mother"],
   ["celebrimbor", "curufin", "father"],
-  ["gil-galad", "fingon", "father"],
+  ["gil-galad", "fingon", "father", "The published Silmarillion names {{gil-galad}} as [[fingon]]'s son (p. 340). However, Tolkien’s later drafts and letters suggest instead he was the son of [[orodreth]] (of the house of [[finarfin]]). Readers interested in the evidence should compare The Silmarillion (Index of Names: Gil-galad), with Tolkien’s letters #347 and The Peoples of Middle-earth (HoMe XII pp. 350–353). The Westmarch guide follows published Silmarillion convention, but both lineages occur in canon."],
   ["elrond", "earendil", "father"], ["elros", "earendil", "father"],
   ["elrond", "elwing", "mother"], ["elros", "elwing", "mother"],
   ["elwing", "dior-eluchil", "father"],
