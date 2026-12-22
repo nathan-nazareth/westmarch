@@ -95,7 +95,14 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
   // for every input and costs nothing when gzip IS offered (the common case
   // still parses exactly as before).
   if (acceptEncoding.indexOf("gzip") !== -1) {
-  for (const part of acceptEncoding.split(",")) {
+  // Index the split parts instead of walking them with for…of: the array
+  // iterator allocated one extra object on every parse of a header value the
+  // cache had not seen, and this parse is the only allocation-heavy step left
+  // on the compression-negotiation path. Same parts in the same order, so
+  // every decision below — and the returned boolean — is unchanged.
+  const parts = acceptEncoding.split(",");
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
     // The raw encoding is everything before the first ';' - scanning with
     // indexOf keeps the parse allocation-free (the old part.split(';') plus
     // params.map(...).find(...) built two fresh arrays on every parse of a
