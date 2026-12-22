@@ -149,11 +149,24 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
     // best above and the multi-word path merges through Math.max, so
     // nothing that matched before can rank lower now. A client-side
     // convenience over the server matcher, which keeps its own copy.
-  const words = String(query)
+  const frags = String(query)
     .split(WORD_SPLIT_RE)
     .map(clean)
-    .filter((w) => w && !STOP_RE.test(w));
-  if (words.length > 1) {
+    .filter(Boolean);
+  const words = frags.filter((w) => !STOP_RE.test(w));
+  // A query holding one real name plus only joiners ("gandalf v", "the
+  // gandalf", "vs sauron" - the finished half of a "name vs name" paste,
+  // or a stopword typed ahead of the name) used to lose the word-by-word
+  // scoring entirely: the stopword pass left a single word, the gate below
+  // stayed false, and the whole glued string scored at best a weak
+  // similarity on the single-word tiers - so a fighter the reader had
+  // completely typed surfaced only through the near-miss fallback, below
+  // the cut. When a stopword was dropped but a real word survives, score
+  // that surviving word through the same machinery so the name lands as a
+  // direct hit. The merge is Math.max, so nothing that already matched can
+  // rank lower, and the surviving-word call cannot recurse: its own query
+  // is one clean word with nothing left to drop.
+  if (words.length > 1 || (words.length === 1 && frags.length > words.length)) {
     const scores = words.map((word) => scoreTokens(tokens, ctokens, cwords, word));
     if (scores.every((sc) => sc > 0)) {
       const avg = scores.reduce((sum, sc) => sum + sc, 0) / scores.length;
