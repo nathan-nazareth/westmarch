@@ -274,7 +274,12 @@ document.addEventListener("keydown", (e) => {
   // or Ctrl+K mid-composition would yank the caret out of the field and drop
   // the half-built name on the floor. Leave them alone, the same way the
   // guide's header search guards its own shortcut.
-  if ((!slash && !searchKey) || e.defaultPrevented || e.isComposing) return;
+  // A held "/" (or Ctrl+K) auto-repeats: without this guard each repeat re-runs
+  // the focus/select/scroll hand-off several times a second, re-selecting the
+  // slot's text and nudging the viewport long after the reader's intent was
+  // served once. The "f" and "t" shortcuts guard the same way — only the first
+  // press of a hold acts.
+  if ((!slash && !searchKey) || e.defaultPrevented || e.isComposing || e.repeat) return;
   const target = e.target;
   const inField = target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable);
   // "/" pressed inside one of the arena's own search boxes used to be a silent
