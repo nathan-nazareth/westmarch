@@ -41,6 +41,16 @@ navigation: auto;
 navigation: none;
 }
 }
+/* The built-in hop is a touch brisk and linear; pacing it to the same unhurried
+   eased beat as the in-page crossfades makes the two kinds of surface change
+   read as one motion language. Under reduced motion navigation is none, the
+   pseudos never exist, and the swap stays plain. The fallbacks keep the fade
+   gentle on any page that lacks the pace tokens. */
+::view-transition-old(root),
+::view-transition-new(root) {
+animation-duration: var(--duration-slow, 300ms);
+animation-timing-function: var(--ease, ease-out);
+}
 ::search-text {
 background: color-mix(in srgb, var(--gold) 16%, transparent);
 color: var(--text);

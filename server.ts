@@ -154,8 +154,20 @@ const dataFs: DataFs = {
     // stamp) still needs the delete+set so insertion order keeps tracking
     // recency. Guard the delete on the entry already loaded above — the cache
     // contents and their order stay identical.
-    if (hit) contentCache.delete(name);
-    contentCache.set(name, { at: now, text });
+    // Re-stamp the loaded entry in place before the recency move: the old
+    // form allocated a fresh { at, text } wrapper on every TTL refresh, so
+    // each hot data file (index.json, a book body — re-read at most once a
+    // minute) paid a throwaway object per refresh. The entry is referenced
+    // only by this closure and the Map, so the two field stores are safe; a
+    // genuine miss still allocates the wrapper once on first insert.
+    if (hit) {
+      hit.at = now;
+      hit.text = text;
+      contentCache.delete(name);
+      contentCache.set(name, hit);
+    } else {
+      contentCache.set(name, { at: now, text });
+    }
     if (contentCache.size > 1024) {
       // Evict the oldest half instead of clearing the whole map: a full
       // clear forced every hot data file (index.json, book bodies) to be
