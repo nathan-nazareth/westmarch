@@ -613,6 +613,7 @@ ${placeholders}`,
     // write per no-op batch). When the queue is non-empty or the trim is due
     // the path is byte-identical to before, including the post-flush trim test
     // below, which still runs after totalFights has advanced.
+    if (!fightQueueLen) return;
     // Hoist the closure-captured duel counter into a plain local so the
     // two trim guards read a stack value instead of re-resolving the closure
     // binding on the hottest flush path; the trim update writes it back.
@@ -647,7 +648,6 @@ ${placeholders}`,
     // write stored false and no path ever re-armed it), so the early-out
     // reads the queue counter alone — one fewer closure-cell load on the
     // idle probe, byte-identical skip decision.
-    if (!fightQueueLen) return;
     beginFightWrite.run();
     try {
       // The empty-queue early-out above guarantees a queued flush on every
