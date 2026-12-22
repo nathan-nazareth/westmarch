@@ -7,7 +7,7 @@
 // The words live on the server and the search runs there too: the glosses run
 // to three quarters of a megabyte, so the list carries an excerpt per word
 // and the whole entry comes when the reader opens one.
-import { $, content, esc, setTitle, setDescription, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
+import { $, content, esc, setTitle, setDescription, getJson, errorPanel, failed, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
 
 export async function renderDictionary(presetQuery = "") {
   setTitle("Dictionary of Middle-earth");
@@ -207,7 +207,16 @@ export async function renderDictionary(presetQuery = "") {
     const d = await getJson(`/api/guide/dictionary/${encodeURIComponent(word)}`);
     const box = btn.closest(".dict-gloss");
     if (d && d.gloss && box) box.innerHTML = esc(d.gloss);
-    else btn.remove();
+    else if (failed(d)) {
+      // A dropped request or an offline moment used to swallow the button —
+      // and with it the only door to the rest of the definition — until a
+      // full reload. Re-arm it instead: the reader sees the click is still
+      // worth making, and finishing the read costs one more click, nothing
+      // else. A genuine "no more to read" answer (not a failure) still takes
+      // the button away.
+      btn.disabled = false;
+      btn.textContent = "read the rest — try again";
+    } else btn.remove();
   });
 
   $("dict-form").addEventListener("submit", async (e) => {
