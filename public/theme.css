@@ -108,6 +108,12 @@ color: var(--gold);
 select::picker-icon {
 color: var(--text-mute);
 }
+/* A select's chevron is a control too, so it takes the same gold hover cue a
+   disclosure triangle takes, instead of staying flat grey until the list opens. */
+select:hover::picker-icon,
+select:focus-visible::picker-icon {
+color: var(--gold);
+}
 h1,
 h2,
 h3,
