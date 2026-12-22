@@ -223,9 +223,32 @@ const rankPower = (c) => (c.duellable === false ? -Infinity : c.power || 0);
 // (common after pasting a name), strips wrapping quotes, and strips sentence
 // punctuation at either end: "Gandalf?" or a comma-led paste like ", Gandalf"
 // both find Gandalf instead of dropping to the near-miss list.
+// Pasted text sometimes arrives with its HTML entities still encoded — a name
+// copied out of a page source, a raw forum quote or a plain-text digest spells
+// the fighter "F&euml;anor" or pads it with "&#160;" instead of the real
+// characters. clean() has no notion of entities: the "&euml;" rides through as
+// token glue, "f&euml;anor" never reaches the exact or prefix tiers, and the
+// paste surfaces only as one 85-point "f" prefix hit among every other F-name.
+// Decode entities up front through a detached textarea — the browser's own
+// entity table, so named (&euml;), decimal (&#235;) and hex (&#xEB;) forms all
+// resolve — and the paste then flows through the rest of the pipeline shaped
+// exactly like a typed name. The box is created once, off-document: innerHTML
+// on a detached textarea never executes anything, only well-formed "&…;" runs
+// decode, and a bare "&" in "Gandalf & Sauron" passes through untouched.
+// Skipped entirely when the query holds no "&" (or when no document exists,
+// e.g. the module imported outside the page), so an ordinary keystroke never
+// pays the round-trip.
+let entityBox = null;
+function decodeEntities(s) {
+  if (!s.includes("&") || typeof document === "undefined") return s;
+  if (!entityBox) entityBox = document.createElement("textarea");
+  entityBox.innerHTML = s;
+  return entityBox.value;
+}
+
 function normaliseQuery(q) {
   return normalize(
-    String(q ?? "")
+    decodeEntities(String(q ?? ""))
       .trim()
       // A name copied out of a wiki page, a slug-style source or a filename
       // arrives with underscores standing in for spaces — "Gandalf_the_Grey".
