@@ -205,3 +205,32 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
     if (typeof box.select === "function") box.select();
   });
 }
+
+/* The "/" shortcut wired above is invisible until a reader is told it exists:
+   a keyboard reader who never tries the key, and a screen-reader reader who is
+   never announced it, both reach the first box by Tab alone. Name the shortcut
+   on both search boxes and give sighted readers the same hint as a tooltip,
+   the way the guide's search box already does. Purely additive: anything the
+   markup already sets wins, and the guards keep the module importable outside
+   a browser (the unit tests load it under Bun, where the document stub may be
+   missing pieces). */
+(function markSlashShortcut() {
+  if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
+  for (const id of ["input-a", "input-b"]) {
+    const box = document.getElementById(id);
+    if (!box || typeof box.setAttribute !== "function") continue;
+    if (!box.getAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", "/");
+    if (!box.title) box.title = "Search warriors (press / to jump here; Esc cancels)";
+  }
+})();
+if (typeof document !== "undefined" && typeof document.addEventListener === "function" && document.readyState === "loading") {
+  // Boxes rendered after this module loads still get the hint.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const id of ["input-a", "input-b"]) {
+      const box = document.getElementById(id);
+      if (!box || typeof box.setAttribute !== "function") continue;
+      if (!box.getAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", "/");
+      if (!box.title) box.title = "Search warriors (press / to jump here; Esc cancels)";
+    }
+  }, { once: true });
+}
