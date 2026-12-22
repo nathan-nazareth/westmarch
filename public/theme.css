@@ -1806,3 +1806,19 @@ select[aria-invalid="true"]:focus-visible {
 table {
   font-variant-numeric: tabular-nums;
 }
+
+/* Deletions and insertions are editorial marks rather than links, so they keep
+   the hairline geometry every other underline in the type stack takes and take
+   their colour from the palette: ember for what was struck out, rune for what
+   was put in. The strike skips the ink so the words under it stay readable. */
+del,
+ins {
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+}
+del {
+  text-decoration-color: var(--ember);
+}
+ins {
+  text-decoration-color: var(--rune);
+}

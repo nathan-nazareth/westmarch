@@ -54,6 +54,10 @@ function armToast(el) {
   toastTimer = setTimeout(() => hideToast(el), toastLeft);
 }
 
+// Alternates on every toast so a repeated message is never byte-identical to
+// the one it replaces (see showToast).
+let toastFlip = false;
+
 export function showToast(html, ms = 3000) {
   let el = document.getElementById("arena-toast");
   if (!el) {
@@ -85,7 +89,16 @@ export function showToast(html, ms = 3000) {
     });
     document.body.appendChild(el);
   }
-  el.innerHTML = html;
+  // A toast that repeats the very message already on screen — a rapid second
+  // "Link copied", or the same reminder re-armed — replaces the live region's
+  // text with an identical string, and a polite region announces nothing when
+  // its text has not changed: a screen-reader reader gets no confirmation for
+  // the action they just took. Alternate an invisible trailing no-break space
+  // so the string always differs from the one before it and the region speaks
+  // every time. The space is text, not markup, so it cannot disturb the HTML
+  // the caller passed in, and it is invisible to a sighted reader.
+  toastFlip = !toastFlip;
+  el.innerHTML = toastFlip ? `${html}\u00a0` : html;
   el.hidden = false;
   el.classList.add("show");
   el.style.pointerEvents = "auto";
