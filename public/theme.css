@@ -28,6 +28,19 @@ background: color-mix(in srgb, var(--gold) 22%, transparent);
 color: var(--text);
 text-shadow: none;
 }
+/* A page-to-page hop - guide into the arena, arena back into the guide, a jump
+   to the night-shift board - is a surface change like any other, so it fades
+   the old page into the new one the way the in-page surfaces crossfade,
+   instead of flashing hard. Readers who ask for less motion keep the plain
+   swap, the same way the transition block settles instantly. */
+@view-transition {
+navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+@view-transition {
+navigation: none;
+}
+}
 ::search-text {
 background: color-mix(in srgb, var(--gold) 16%, transparent);
 color: var(--text);
