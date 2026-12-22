@@ -256,13 +256,13 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // read MAX(id) — one b-tree seek on the rowid, so the trim path pays no
   // table scan either way.
   const total = knownTotal ?? fightTotal(db);
-  // Two early-outs keep the periodic-trim hot path free of a write
+  // The early-out keeps the periodic-trim hot path free of a write
   // transaction.  In steady state the table holds ≤ cap + slack rows, so
-  // most trims find (a) the total still within cap or (b) the total already
-  // trimmed — either way the DELETE would be a zero-match journal write;
-  // skip it.  The guard read lands on the L1 pair when the hot path repeats
-  // its single db handle, paying two identity compares instead of the
-  // WeakMap lookup; a miss falls through and refreshes the pair.
+  // most trims find the total already trimmed — the DELETE would be a
+  // zero-match journal write; skip it.  The guard read lands on the L1 pair
+  // when the hot path repeats its single db handle, paying two identity
+  // compares instead of the WeakMap lookup; a miss falls through and
+  // refreshes the pair.
   //
   // The DELETE predicate `id <= ?` is anchored on the implicit rowid
   // b-tree (no secondary index needed): the walk touches only the rows
@@ -271,10 +271,16 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // The cheaper guard first: in steady state most trims find fewer than
   // FIGHT_SLACK new duels since the last trimmed total and bail here,
   // so defer the cutoff math to the rare path that actually trims.
-  // Below the cap there is nothing to delete, so bail before the WeakMap read
-  // and never open a write transaction (lastTrimmed is always past the cap
-  // once a trim has run, so this cannot skip a needed trim).
-  if (total <= cap) return 0;
+  // The former below-cap early-out (total <= cap) is subsumed by this
+  // guard and dropped: every due total this module can hold exceeds the
+  // cap — a never-trimmed handle seeds at slack - 1 = 283 > cap = 8, and
+  // a stored level is trimTotal + slack, written only after total reached
+  // a due level, so every level is ≥ the seed — hence any total the old
+  // guard caught fails `total < nextDue` below and still returns 0 before
+  // a write transaction is opened. The guard runs on every request, so
+  // the steady state pays one compare fewer; the only extra work is the
+  // watermark L1 read on the transient young-table totals the old guard
+  // caught first — the same two identity compares the steady state pays.
   // Defer the watermark read past the two cheap early-outs: in steady state
   // a periodic trim either finds the total still within the cap (guard one)
   // or finds fewer than FIGHT_SLACK new duels since the last trimmed total
