@@ -1766,7 +1766,8 @@ abbr[title]:hover {
    caption are, so it balances like h1–h6: a two-line label never strands its
    last word, and an unbroken token still wraps rather than widening its box. */
 legend,
-dt {
+dt,
+caption {
   text-wrap: balance;
   overflow-wrap: break-word;
 }
