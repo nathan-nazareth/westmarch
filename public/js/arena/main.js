@@ -128,6 +128,11 @@ export function toggleBoardVisibility(visible) {
 // When only one side is filled the bar shows "/ Search" instead; F hands the
 // caret to the empty slot so the user can finish the duel with one more keystroke.
 document.addEventListener("keydown", (e) => {
+  // Holding the key down must not re-fire the hand-off: OS key auto-repeat
+  // would otherwise re-focus the target, re-scroll it into view and restart the
+  // outline pulse several times a second, so the pulse never finishes and the
+  // caret keeps being yanked around. Only the first press of a hold acts.
+  if (e.repeat) return;
   if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   // A focused <select> keeps "f" for its own type-ahead, as the Escape rule does.
