@@ -1725,3 +1725,10 @@ details[open] > summary::-webkit-details-marker {
 :focus::placeholder {
   color: color-mix(in srgb, var(--text-mute) 62%, transparent);
 }
+
+/* An abbreviation is a control too - its dotted underline says the title is
+   there to be read - so hovering it takes the same gold cue a link or a
+   disclosure triangle takes, instead of leaving the cue flat grey. */
+abbr[title]:hover {
+  text-decoration-color: var(--gold-deep);
+}
