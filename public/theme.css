@@ -1778,3 +1778,23 @@ caption {
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+
+/* The app can flag a field invalid itself - feedback.js writes aria-invalid
+   once its own check fails - and :user-invalid only answers the browser's
+   constraint validation, so the flag a screen reader hears left nothing for
+   the eye. The same ember tint the native state takes closes that gap. */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: color-mix(in srgb, var(--ember) 65%, var(--border));
+  background-image: linear-gradient(color-mix(in srgb, var(--ember) 8%, transparent), color-mix(in srgb, var(--ember) 8%, transparent));
+}
+
+/* The focused field keeps its gold outline but leans ember, the same way the
+   native invalid and out-of-range states do, so a keyboard reader lands on
+   the very field the flag named. */
+input[aria-invalid="true"]:focus-visible,
+textarea[aria-invalid="true"]:focus-visible,
+select[aria-invalid="true"]:focus-visible {
+  outline-color: var(--ember);
+}
