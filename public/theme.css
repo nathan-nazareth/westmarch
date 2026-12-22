@@ -1882,8 +1882,11 @@ text-decoration-color: var(--gold);
 
 /* The caret is the focus cue that travels with the typing, so it takes the
    same gold-bright the focus outline takes instead of the body grey, and the
-   eye follows the gold from the outline into the words. */
+   eye follows the gold from the outline into the words. An editable region
+   types prose rather than form data, but its caret is the same cue, so it
+   follows the same gold from outline to word. */
 input,
-textarea {
+textarea,
+[contenteditable="true"] {
 caret-color: var(--gold-bright);
 }
