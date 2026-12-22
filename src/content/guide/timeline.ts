@@ -75,7 +75,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "The Two Trees of Valinor",
-        text: "On the green mound of Ezellohar [[yavanna|Yavanna]] sang the Two Trees into being: silver Telperion, whose light was like moonlight, and golden Laurelin, whose leaves shone as late daylight. Each gave light for seven hours while the other slept; from their first waking the count of the Years of the Trees begins.",
+        text: "On the Green Mound of Ezellohar, raised in the plain before the gates of Valmar, [[yavanna|Yavanna]] sang the Two Trees into being: silver Telperion, whose light was like moonlight, and golden Laurelin, whose leaves shone as late daylight (The Silmarillion, ch. 2). Each gave light for seven hours while the other slept, and from their first waking the count of the Years of the Trees begins. The Valar reckoned all their hours by that waxing and waning, and the light was so pure that Fëanor later captured it in the Silmarils.",
       },
       {
         year: "Years of the Trees",
