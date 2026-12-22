@@ -284,6 +284,55 @@ document.addEventListener("keydown", (e) => {
   landed.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
+// ArrowDown / ArrowUp hop by visual line. A densely glossed paragraph is
+// several lines tall, and the horizontal hopper alone walks every term on the
+// current line to reach the one sitting just below it — the reader's eye
+// drops a line and their hands are still pressing Right. Down lands on the
+// nearest term of the next line (closest line first, then the term nearest the
+// column the reader is leaving), Up on the nearest term of the line above.
+// Words that overlap the current one vertically are the horizontal arrows'
+// business and are skipped. Intercepted only while a hint word has focus, so
+// arrows in real inputs never change hands, and left alone when there is no
+// line to land on, so a reader at the last line still scrolls the page.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  const word = e.target.closest?.(".hint-word");
+  if (!word) return;
+  const words = wordsOf();
+  if (words.indexOf(word) === -1) return;
+  const down = e.key === "ArrowDown";
+  const from = word.getBoundingClientRect();
+  const mid = from.left + from.width / 2;
+  let best = null;
+  let bestScore = Infinity;
+  for (const w of words) {
+    if (w === word) continue;
+    const r = w.getBoundingClientRect();
+    // A term that is not painted (a collapsed section, a detached span) has an
+    // empty box that would read as sitting at the page origin: skip it.
+    if (!r.width && !r.height) continue;
+    // Vertical gap to the line above or below; <= 0 means the term shares the
+    // current line, which the left/right hopper already walks.
+    const gap = down ? r.top - from.bottom : from.top - r.bottom;
+    if (gap <= 0) continue;
+    // Closest line wins outright (the ×1000 outweighs any horizontal reach),
+    // and within that line the term nearest the reader's column is the one
+    // their eye falls on.
+    const score = gap * 1000 + Math.abs(r.left + r.width / 2 - mid);
+    if (score < bestScore) {
+      bestScore = score;
+      best = w;
+    }
+  }
+  if (!best) return;
+  e.preventDefault();
+  focusWord(best);
+  // Same hand-off the arrow and edge hoppers give: the landed term is almost
+  // always off-screen on a densely glossed chapter, so reveal it and let the
+  // focusin hookup re-anchor the gloss to a word the reader can actually see.
+  best.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+
 // ── Page hookup ──
 
 // Every page paints #content — watch it once, decorate whatever lands there.
