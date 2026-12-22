@@ -126,9 +126,20 @@ const stmtCache = new Map<string, StatementSync>();
 const IMPOSSIBLE_SQL = "\u0000";
 let lastStmtSql = IMPOSSIBLE_SQL;
 let lastStmt: StatementSync | null = null;
-let prevStmtSql = "";
+// The sentinel has to guard every slot, not only the last-used one. The
+// demoted slots used to seed with "" while their statements were null, so
+// the one call the sentinel exists for — a degenerate empty-string SQL
+// text — matched a "" seed and returned the null statement (a TypeError at
+// the call site) instead of falling through to rawDb.prepare(""), the
+// clear driver error the null-guarded form this hot resolver replaced
+// always raised. Seeding both demoted slots with the sentinel restores
+// that fall-through and is behaviour-identical everywhere else: every
+// real SQL text matches neither the sentinel nor the "" it replaces, and
+// each rotation still stores a live statement, so the dropped null tests
+// stay dead on every hit exactly as before.
+let prevStmtSql = IMPOSSIBLE_SQL;
 let prevStmt: StatementSync | null = null;
-let prev2StmtSql = "";
+let prev2StmtSql = IMPOSSIBLE_SQL;
 let prev2Stmt: StatementSync | null = null;
 
 function getStmt(sql: string): StatementSync {
