@@ -244,13 +244,12 @@ let trimStmtL1Db: ChronicleDb | null = null;
 let trimStmtL1Stmt: ChronicleStatement | null = null;
 
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
-  // Hoist the two module-scope caps into plain locals at the top of the
-  // body: the guard and the cutoff below each read FIGHT_SLACK / FIGHT_CAP
-  // on every trim, and a plain local read drops the module-scope binding
-  // load those hot branches paid on each call. The values are the same
-  // frozen constants, so the guard level and cutoff stay byte-identical.
-  const slack = FIGHT_SLACK;
-  const cap = FIGHT_CAP;
+  // Load each cap at its use site, below the early-out: the steady-state
+  // guard (an L1 watermark hit with the total still below the due level)
+  // returns before either constant is read, so the per-request trim probe
+  // now pays no module-scope binding loads at all; the once-per-FIGHT_SLACK
+  // write path reads the same frozen constants where it uses them, so the
+  // seed level, the cutoff and the stored due total stay byte-identical.
   // Resolve the highest id ever judged, then bind the cutoff to a single
   // cached DELETE. With knownTotal the caller already holds it; otherwise
   // read MAX(id) — one b-tree seek on the rowid, so the trim path pays no
@@ -306,7 +305,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   if (db === trimWmL1Db) {
     nextDue = trimWmL1Total;
   } else {
-    nextDue = lastTrimmedTotal.get(db) ?? slack - 1;
+    nextDue = lastTrimmedTotal.get(db) ?? FIGHT_SLACK - 1;
     trimWmL1Db = db;
     trimWmL1Total = nextDue;
   }
@@ -331,7 +330,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // is necessarily strictly positive — the old `cutoff <= 0` early-out was
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
-  const cutoff = total - cap;
+  const cutoff = total - FIGHT_CAP;
   // L1: the hot handle repeats between trims, so the last-used pair is an
   // identity-compare read of the prepared DELETE; a miss (a second handle
   // or the first call) refreshes through cachedStatement — the statement
@@ -383,7 +382,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // above and its old value is dead on every path that reaches here (the
   // guard already returned on `total < nextDue`), so reassigning it adds no
   // new binding to the function's scope.
-  nextDue = total + slack;
+  nextDue = total + FIGHT_SLACK;
   lastTrimmedTotal.set(db, nextDue);
   // The guard read's refresh above moved the dedicated due-total pair to this
   // handle (hit or miss alike), so the write path only moves the due total —
