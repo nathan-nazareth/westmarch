@@ -1849,3 +1849,11 @@ abbr[title]:hover,
 abbr[title]:focus-visible {
 text-decoration-color: var(--gold);
 }
+
+/* The caret is the focus cue that travels with the typing, so it takes the
+   same gold-bright the focus outline takes instead of the body grey, and the
+   eye follows the gold from the outline into the words. */
+input,
+textarea {
+caret-color: var(--gold-bright);
+}
