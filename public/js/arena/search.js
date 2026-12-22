@@ -3,14 +3,13 @@
 import { clean, normalize, store } from "./core.js";
 
 const WORD_SPLIT_RE = /[^a-z0-9]+/;
-/** The multi-word path's splitter and stopword list are module constants, not
+/** The multi-word path's stopword list is a module constant, not
  *  literals written inside scoreTokens: an ES regex literal is re-created every
  *  time it is evaluated, and the scorer runs once per fighter (and once more
  *  per word of a multi-word query) on every keystroke — so a burst of typing
  *  rebuilt the same two patterns a few hundred times per character. Building
  *  them once at load keeps the box's keystroke-to-list latency flat. The
  *  stopword list itself is documented at its use site below. */
-const WHITESPACE_SPLIT_RE = /\s+/;
 // "v" is the bare-letter joiner ("Gandalf v Sauron", the recap or
 // chess-notation style): unlike "vs" it is not scoreless — a one-letter word
 // still rides the prefix tier, so kept, it hands Varda, Vairë and every other
@@ -138,8 +137,20 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
   // alias uses it as a word, so keeping it would only drag the every-word
   // average of the names that do match down toward nothing.
   // Stopwords live in the module-level STOP_RE (built once at load).
+      // Split on every run of non-alphanumerics, not on whitespace alone: a pasted
+    // “Gandalf,Sauron” or “Gandalf-the-Grey” arrives as ONE whitespace-word
+    // with the joiner glued on, so the single-word tiers above compare
+    // “gandalfsauron” against every token and find nothing — the names the
+    // reader actually pasted fall into the near-miss list instead of the
+    // results. Splitting with the same WORD_SPLIT_RE that built the token
+    // word list hands each pasted fragment to the per-word scoring below,
+    // so a glued-together paste ranks like the spaced one. This can only
+    // raise a score: the unsplit query already scored its own tier into
+    // best above and the multi-word path merges through Math.max, so
+    // nothing that matched before can rank lower now. A client-side
+    // convenience over the server matcher, which keeps its own copy.
   const words = String(query)
-    .split(WHITESPACE_SPLIT_RE)
+    .split(WORD_SPLIT_RE)
     .map(clean)
     .filter((w) => w && !STOP_RE.test(w));
   if (words.length > 1) {
