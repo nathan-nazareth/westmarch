@@ -155,6 +155,34 @@ export async function renderDictionary(presetQuery = "") {
     filterInput.focus();
   });
 
+  // Keyboard inside the results list: complete the loop that ArrowDown/ArrowUp
+  // on the filter input opens — step between "read the rest" / empty-state
+  // "add it yourself" doors, and return focus to the search box on Escape or
+  // when stepping past the first entry.
+  listEl.addEventListener("keydown", (e) => {
+    const target = e.target instanceof Element ? e.target.closest(".dict-more, .dict-add-link") : null;
+    if (!target) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      filterInput.focus();
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const doors = [...listEl.querySelectorAll(".dict-more, .dict-add-link")];
+    const idx = doors.indexOf(target);
+    if (idx === -1) return;
+    e.preventDefault();
+    const nextIdx = e.key === "ArrowDown" ? idx + 1 : idx - 1;
+    if (nextIdx < 0) {
+      filterInput.focus();
+      return;
+    }
+    const next = doors[nextIdx];
+    if (!next) return;
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ block: "nearest" });
+  });
+
   // Open a word: the server hands over the whole definition.
   listEl.addEventListener("click", async (e) => {
     // Empty-state door: one click opens the add form and hands the keys to the
