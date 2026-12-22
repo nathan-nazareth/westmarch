@@ -1211,6 +1211,12 @@ export function wireSearchBoxes() {
       searchbox.classList.toggle("has-text", hasText);
       clearBtn.hidden = !hasText;
     }
+    // Wire-time sync: a reload can restore the field's text straight from the
+    // browser's saved form state without ever firing an input event, leaving a
+    // name in the box but no one-click clear (and no has-text styling) until
+    // the first keystroke. Derive the state once from the real value here so
+    // the clear affordance agrees with the restored box from the first paint.
+    toggleClearBtn();
 
     input.addEventListener("input", () => {
       // Invalidate stale matches immediately so Enter cannot select a
