@@ -1275,3 +1275,30 @@ document.addEventListener("keydown", (e) => {
   btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   btn.click();
 });
+
+// "1" and "2" name a side outright: "/" hands the caret to the first slot that
+// still needs a warrior, so a keyboard reader who wants to replace the side
+// that is ALREADY filled has to tab there by hand. The digits jump straight to
+// that side's search box — 1 for warrior A, 2 for warrior B — with the current
+// name selected, so the next keystroke replaces it instead of appending, the
+// same hand-off the backfill and rejected-pick paths give. Bare digits only: a
+// focused field keeps them for its own typing and type-ahead, and the modifier
+// chords belong to the browser and the screen reader. The shortcut is
+// advertised on the boxes themselves, so assistive tech can discover it.
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  if (e.key !== "1" && e.key !== "2") return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  const input = $(e.key === "1" ? "input-a" : "input-b");
+  if (!input) return;
+  e.preventDefault();
+  input.focus({ preventScroll: true });
+  input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+  input.select();
+});
+
+for (const [key, id] of [["1", "input-a"], ["2", "input-b"]]) {
+  const input = $(id);
+  if (input && !input.hasAttribute("aria-keyshortcuts")) input.setAttribute("aria-keyshortcuts", key);
+}
