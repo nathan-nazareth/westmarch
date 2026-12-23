@@ -1591,7 +1591,30 @@ const LOST_PAGE_HEAD_ID: Record<string, string> | null = lostPageBuf
       "cache-control": LOST_PAGE_CACHE,
     }
   : null;
+// Dead asset URLs are a steady share of what reaches the catch-all — a stale
+// deploy's chunk, a crawler walking an old asset list, a broken <img> — and
+// every one of them was answered with the whole 404 page: a gzipped HTML
+// document the client has to decode and then discard (a script tag refuses it
+// outright, a broken image renders it as a broken image). Answer those probes
+// bodyless instead: the same 404 status and the same caching hint, with no
+// bytes for a client that can never use them. The extension list is
+// deliberately narrow, so page routes keep the human-readable 404 page
+// exactly as before.
+const LOST_ASSET_RE = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|wasm)$/i;
+// content-length: 0 keeps Node from framing the bodyless answer as chunked
+// transfer encoding — a header plus chunk framing for a body that is empty.
+const LOST_ASSET_HEAD: Record<string, string> = {
+  "content-length": "0",
+  "cache-control": LOST_PAGE_CACHE,
+};
 app.use((_req, res) => {
+  // One regex test against the path, paid only by requests that already
+  // missed every real route and every static file.
+  if (LOST_ASSET_RE.test(_req.path)) {
+    res.writeHead(404, LOST_ASSET_HEAD);
+    res.end();
+    return;
+  }
   if (lostPageBuf) {
     // HEAD probes carry no body: the catch-all answers every crawler probe
     // and every dead asset URL, and a HEAD response is forbidden a body the
