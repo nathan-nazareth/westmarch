@@ -140,13 +140,23 @@ function relTime(foughtAt) {
   if (days < 7) return `${days} days ago`;
   // "3 weeks ago" reads far better than "21 days ago" for the older rows:
   // the week is the natural unit once a fight is more than a few days back.
-  if (days < 30) { const w = Math.round(days / 7); return w === 1 ? "1 week ago" : `${w} weeks ago`; }
+  // Floor the week band for the same reason the minute, hour and day bands
+  // above floor: a label must never claim that more time has passed than
+  // actually has. Rounding labelled a duel fought 25 days ago "4 weeks ago",
+  // overstating the row's age by three days the moment it crossed the band.
+  // Flooring keeps a row in the smaller unit until a whole week has genuinely
+  // elapsed, and a row leaving the day band at 7 days still reads "1 week ago".
+  if (days < 30) { const w = Math.floor(days / 7); return w === 1 ? "1 week ago" : `${w} weeks ago`; }
   // "2 months ago" beats a raw "MM-DD HH:MM" for the ~30–365-day band: the
   // month is the natural unit once a fight is weeks back but still under a
   // year, so the labels stay conversational until a row is truly ancient.
   // Only the oldest rows (> ~1 year) fall through to the date label below.
   if (days < 365) {
-    const mo = Math.max(1, Math.round(days / 30));
+    // Floored for the same reason every band above floors: rounding labelled a
+    // duel fought 45 days ago "2 months ago", claiming a full extra month that
+    // had not elapsed. Math.max(1, …) still keeps the first month conversational
+    // for a row that has just left the week band.
+    const mo = Math.max(1, Math.floor(days / 30));
     return mo === 1 ? "1 month ago" : `${mo} months ago`;
   }
   // "YYYY-MM-DDTHH:MM" → "MM-DD HH:MM": the hour was stitched on with a T,
