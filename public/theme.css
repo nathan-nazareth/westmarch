@@ -1940,3 +1940,12 @@ sub {
     background: var(--surface-1);
   }
 }
+
+/* A fullscreened element draws a backdrop over the rest of the page, the same
+   veil a dialog or popover draws, so its letterbox takes the page background
+   instead of the browser's pure black: the element floats on the same dark the
+   surfaces are built from rather than a harsher one. The fill is already
+   opaque, so a reader asking for less see-through needs no separate answer. */
+:fullscreen::backdrop {
+  background: var(--bg);
+}
