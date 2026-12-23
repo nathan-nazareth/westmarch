@@ -2134,3 +2134,11 @@ dd {
 [tabindex="-1"]:focus {
   outline: none;
 }
+
+/* A chosen option too long for its select is cut off at the edge with nothing
+   to say it ran on, exactly as an over-long placeholder was, so it ends in an
+   ellipsis the way any other clipped label does. Nothing else about the control
+   changes: the select already clips its own text, and this only marks where. */
+select {
+  text-overflow: ellipsis;
+}
