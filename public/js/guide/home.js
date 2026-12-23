@@ -431,6 +431,21 @@ const readingBanner = `
   // the same walk from row to row — rows only, so the box keeps its own
   // Enter/Escape and a focused link keeps its native Enter.
   content()?.addEventListener("keydown", (e) => {
+    // Escape from a row hands focus back to the filter box: a reader who walked
+    // down into the results with the arrows would otherwise have to Shift+Tab
+    // back past every visible row to refine the query. The box keeps its own
+    // Escape (clear, then blur), so this only answers while focus sits on a
+    // row — and a row's own Enter still opens the page as the browser intends.
+    if (e.key === "Escape") {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      const onRow = e.target instanceof Element ? e.target.closest(".toc-links a") : null;
+      if (!onRow) return;
+      const box = $("toc-filter");
+      if (!box) return;
+      e.preventDefault();
+      box.focus();
+      return;
+    }
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     const t = e.target instanceof Element ? e.target.closest(".toc-links a") : null;
