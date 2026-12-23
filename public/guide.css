@@ -100,3 +100,15 @@ outline-offset: var(--focus-offset);
 .back-to-top:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); }
 .back-to-top:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+
+/* A reader who prints a chapter should get the page, not the app: the search
+   field, the spoiler lamp, the disclosure gates, the back links and the arena
+   call-to-action are screen controls, so they step out of the way and the text
+   prints on the plain sheet at the measure and rhythm it has on screen. A
+   contents group or a chapter row is kept whole rather than split across two
+   sheets. */
+@media print {
+  .guide-search, #search-drop, .spoiler-toggle, .reading-toggles,
+  .deep-gate, .retry-btn, .backlink, .arena-cta { display: none; }
+  .toc-group, .reading-chapter { break-inside: avoid; }
+}
