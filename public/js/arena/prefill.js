@@ -132,10 +132,17 @@ export function prefill() {
       // line below. The URL rewrite at the end means a refresh re-shows the
       // same line, which is correct: the link still names the duel.
       const msg = `The link named this duel — ${a.name} vs ${b.name}. Press Resolve to start it, or pick another warrior to change the field.`;
-      for (const side of ["a", "b"]) {
-        const st = document.getElementById(`search-status-${side}`);
-        if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
-      }
+      // One copy, in side A's slot. Writing it into both slots announced the
+      // same sentence twice: prefill promotes both status slots to polite live
+      // regions up front, so a screen reader read the whole line once per side
+      // the moment it landed — and a sighted reader saw the identical sentence
+      // printed under both boxes. The line already names both warriors, so a
+      // single copy says everything the pair did. Append (not overwrite) so a
+      // ready hint the pick left behind survives; fall back to side B's slot
+      // only when A's is missing (a trimmed build), so the arrival is never
+      // silent.
+      const readySlot = document.getElementById("search-status-a") || document.getElementById("search-status-b");
+      if (readySlot) readySlot.textContent = readySlot.textContent ? `${readySlot.textContent} ${msg}` : msg;
       }
       // The ready line is in place, so the hand-off can measure the slots it
       // scrolls: keyboard readers land on Resolve with the confirmation still
