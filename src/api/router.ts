@@ -543,7 +543,21 @@ ${placeholders}`,
       // bind stale slots left from the previous batch. The skip keeps the
       // walk decomposing the remainder exactly in descending powers of
       // two, so every bind value reaching the driver comes from this flush.
-      if (rowParams > remaining) continue;
+      if (rowParams > remaining) {
+        // Jump straight to the largest ladder entry that still fits instead of
+        // walking the oversized entries one at a time: the sizes halve per
+        // index, so the fitting entry is the clz32 difference between the rows
+        // still queued and the top chunk - exactly the entry the `continue`
+        // scan landed on, so the descending power-of-two decomposition and
+        // every bound value are unchanged. The steady-state 283-row batch
+        // used to skip three oversized entries per flush of the hottest DB
+        // write path. `remaining` is non-zero here (the body breaks at zero)
+        // and is a multiple of four, so rowsLeft >= 1 and clz32 stays
+        // defined; the fitted entry is strictly smaller than this one, so the
+        // walk still moves forward and ends with remaining exactly 0.
+        s = (remaining >> 2 >= FIGHT_CHUNK_ROWS ? 0 : clz32(remaining >> 2) - CHUNK_TOP_CLZ) - 1;
+        continue;
+      }
       const statement = insertStmts[s];
       const args = argsOf[s];
       // Each chunk owns its pre-sized bind buffer: the flush copies the
