@@ -1033,7 +1033,7 @@ let assetGzBytes = 0;
 // same bodyless end. The HTML-document route above and the /images route below
 // keep their own retained 304 objects for the same reason; each is keyed by
 // its route so none can serve a stale etag.
-const ASSET_HEAD_304: Record<string, string> = { etag: "" };
+const ASSET_HEAD_304: Record<string, string> = { etag: "", vary: "accept-encoding" };
 
 app.use((req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
@@ -1075,37 +1075,55 @@ app.use((req, res, next) => {
     if (!entry || entry.mtimeMs !== st.mtimeMs || entry.size !== st.size) {
       let raw: Buffer;
       try { raw = readFileSync(file); } catch { return next(); }
-      // A body under the shared threshold is not worth a gzip round: leave it to
-      // express.static rather than compress a file that saves a few hundred bytes.
-      if (!worthCompressing(raw.length)) return next();
-      const gz = gzipSync(raw, GZIP_OPTS);
+      // A body under the shared threshold is not worth a gzip round, but it is
+      // still worth keeping. Falling through to express.static made every GET
+      // of a small module - the SPA's many short ES modules - re-open and
+      // re-read the file off disk, and re-stat it, for a body that never
+      // changes. Serve it identity out of this same warm entry instead: raw
+      // bytes, no content-encoding, the same weak ETag shape express.static
+      // would have derived, so a warm small asset answers with zero filesystem
+      // reads exactly like a large one.
+      const compress = worthCompressing(raw.length);
+      const body = compress ? gzipSync(raw, GZIP_OPTS) : raw;
       if (entry) assetGzBytes -= entry.gz.length;
       // Same weak-validator shape express.static derives from the stat, so a
       // browser holding an ETag from the static mount still revalidates to a 304.
       const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
       // The 200 header set is a pure function of this entry - the etag, the
-      // resolved content type, the cache-control constant and the gzip length -
+      // resolved content type, the cache-control constant and the body length -
       // so it is built once here and kept on the entry, mirroring the /images
       // warm cache below: every later body answer writes the stored object in
       // one res.writeHead() instead of five separate setHeader() calls, and
       // the headers on the wire are byte-identical (same names, values, order).
+      // The compressed variant carries vary: accept-encoding so a shared cache
+      // keys it separately and never hands the gzipped body to a client that
+      // did not ask for one; the identity variant needs no such key.
+      const headers: Record<string, string | number> = compress
+        ? {
+            etag,
+            "content-type": type,
+            "cache-control": CACHE_ASSET,
+            "content-encoding": "gzip",
+            vary: "accept-encoding",
+            "content-length": body.length,
+          }
+        : {
+            etag,
+            "content-type": type,
+            "cache-control": CACHE_ASSET,
+            "content-length": body.length,
+          };
       entry = {
         mtimeMs: st.mtimeMs,
         size: st.size,
         at: now,
         etag,
-        gz,
-        headers: {
-          etag,
-          "content-type": type,
-          "cache-control": CACHE_ASSET,
-          "content-encoding": "gzip",
-          "content-length": gz.length,
-        },
+        gz: body,
+        headers,
       };
       assetGzCache.delete(pathname);
       assetGzCache.set(pathname, entry);
-      assetGzBytes += gz.length;
+      assetGzBytes += body.length;
       while (assetGzCache.size > GZ_ASSET_CACHE_MAX_ENTRIES || assetGzBytes > GZ_ASSET_CACHE_MAX_BYTES) {
         const oldest = assetGzCache.keys().next().value;
         // Never evict the entry just built: a file bigger than the whole byte
