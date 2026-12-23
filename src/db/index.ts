@@ -71,17 +71,17 @@ rawDb.exec("PRAGMA journal_size_limit = 65536;");
    The cost is one bounded 8 MB charge per server process; the
    Worker ships its own bundled read-only copy on a separate engine
    and is unaffected by this handle's pragmas. */
-// 2 MB (512 KiB units) still holds the whole database — the seeded
-// duels.db is ~1.9 MB (≈463 4 KB pages), and the bounded chronicle
-// can never grow it past the capped FIGHT_CAP + FIGHT_SLACK rows, so
-// all working set fits the cache with headroom and the hot duel path
-// and every guide read keep the same one-fault-then-cached behaviour
-// as the 4 MB cache. Halving the reservation to 2 MB lines up the
-// page cache with the 2 MB mmap read window and drops another 2 MB
-// of per-process pages the database can never fill. The Worker ships
-// its own bundled read-only copy on a separate engine and is
+// 4 MB (4096 KiB units): the file outgrew the old 2 MB reservation —
+// db/duels.db is now 2,351,104 bytes (2.24 MB, ~574 4 KB pages), so a 2 MB
+// cache could no longer hold the whole working set and the pages it evicted
+// were re-faulted by the hot duel path and by every guide read that touched
+// them. 4 MB covers the file plus the bounded chronicle's capped
+// FIGHT_CAP + FIGHT_SLACK rows with ~1.7 MB of headroom, restoring the
+// one-fault-then-cached behaviour the smaller cache had while the database
+// was still 1.9 MB. The cost is 2 MB more of per-process cache; the Worker
+// ships its own bundled read-only copy on a separate engine and is
 // unaffected by this handle's pragmas either way.
-rawDb.exec("PRAGMA cache_size = -2048;");
+rawDb.exec("PRAGMA cache_size = -4096;");
 // Keep temp tables (sorts, hash joins, materialized subqueries) in RAM so
 // the hot read path never faults a scratch file into the OS page cache.
 // Safe: the largest working set a single query can build is bounded by the
@@ -110,7 +110,17 @@ rawDb.exec("PRAGMA temp_store = MEMORY;");
 // virtual address reservation per process (not committed memory on a 64-bit
 // host); no new file, no new fsync, and the Worker's bundled read-only copy
 // on its separate engine is unaffected by this handle's pragmas either way.
-rawDb.exec("PRAGMA mmap_size = 2097152;");
+// Re-sized to 4 MB: db/duels.db is now 2,351,104 bytes (2.24 MB, ~574 4 KB
+// pages), so the 2 MB window above no longer covered the whole file — the
+// last ~62 pages fell outside the mapping and every read that touched them
+// paid the read() syscall fallback this pragma exists to eliminate (the
+// highest pages are also where the chronicle's newest rows and the most
+// recently seeded content live, i.e. the hot duel path). 4 MB maps the
+// entire database with ~1.7 MB of headroom, so every guide read and the hot
+// duel path's page traffic resolves in the process address space with no
+// read() fallback. Virtual address reservation only; no new file, no new
+// fsync, and the Worker's bundled read-only copy is unaffected.
+rawDb.exec("PRAGMA mmap_size = 4194304;");
 
 const stmtCache = new Map<string, StatementSync>();
 
