@@ -108,8 +108,15 @@ const wirePasteMatchupFill = () => {
     const text =
       (e.clipboardData && e.clipboardData.getData && e.clipboardData.getData("text")) || "";
     // Split on a spaced joiner with an optional trailing period ("Gandalf
-    // v. Sauron") — the same forms the scorer's stopword list drops.
-    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v)\.?\s+/i);
+    // v. Sauron") — the same forms the scorer's stopword list drops — plus
+    // the two joiners readers most often paste out of a recap, a post or a
+    // chat that the list never covered: an ampersand ("Gandalf & Sauron")
+    // and a spaced dash ("Gandalf - Sauron", "Gandalf — Sauron"). Neither
+    // can occur inside a warrior's name, and the two-halves gate below
+    // still demands that BOTH sides resolve to a real duellable warrior at
+    // prefix strength, so "Gandalf & friends" and other prose keep falling
+    // through to the native paste exactly as before.
+    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+/i);
     if (parts.length !== 2) return;
     const [rawA, rawB] = parts;
     // Both halves must name a real duellable warrior, or the paste is prose:
