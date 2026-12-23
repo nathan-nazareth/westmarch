@@ -135,6 +135,43 @@ export function isLinkablePhrase(phrase: string, kind: "character" | "place"): b
   return true;
 }
 
+// Hoisted module-scope regexes so render() never reallocates them per call.
+// `[[` / `]]` and `\u0000WL(\d+)\u0000` are matched identically with `g`.
+const WIKI_MARKER_RE = /\[\[([^\]]+)\]\]/g;
+const WIKI_TOKEN_RE = /\u0000WL(\d+)\u0000/g;
+
+function makePlaceholderReplacer(
+  tokens: string[],
+  bySlug: Map<string, { slug: string; kind: "character" | "place"; name: string }>,
+  byPhrase: Map<string, { slug: string; kind: "character" | "place"; phrase: string }>,
+  selfSlug: string | undefined,
+): (_full: string, rawTarget: string) => string {
+  return (_full, rawTarget) => {
+    const written = String(rawTarget);
+    const bar = written.indexOf("|");
+    const targetPart = (bar >= 0 ? written.slice(0, bar) : written).trim();
+    const labelPart = bar >= 0 ? written.slice(bar + 1).trim() : "";
+    const slug = targetPart.toLowerCase();
+    const bySlugHit = bySlug.get(slug);
+    let phraseHit: { slug: string; kind: "character" | "place"; phrase: string } | undefined;
+    if (!bySlugHit) {
+      for (let len = slug.length; len > 0; len--) {
+        const hit = byPhrase.get(slug.slice(0, len));
+        if (hit) { phraseHit = hit; break; }
+      }
+    }
+    const hit = bySlugHit ?? phraseHit;
+    const label = escHtml(labelPart || (bySlugHit ? bySlugHit.name : written));
+    const html =
+      hit && hit.slug !== selfSlug
+        ? `<a href="/guide/${hit.kind}/${hit.slug}">${label}</a>`
+        : label;
+    const idx = tokens.length;
+    tokens.push(html);
+    return "\u0000WL" + idx + "\u0000";
+  };
+}
+
 export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: string) => string {
   const bySlug = new Map<string, { slug: string; kind: "character" | "place"; name: string }>();
   const byPhrase = new Map<string, { slug: string; kind: "character" | "place"; phrase: string }>();
@@ -195,44 +232,14 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
     // Extract explicit wiki markers first: [[slug]], [[slug|label]], or a
     // name as written — [[Gandalf the Grey]] — which resolves by the longest
     // known phrase it starts with, keeping the words exactly as written.
+    // Fast-path: most prose paragraphs contain no `[[` markers, so an
+    // indexOf guard skips the token array allocation, regex scan, and
+    // placeholder restore pass completely.
     const tokens: string[] = [];
-    const withTokens = text.replace(/\[\[([^\]]+)\]\]/gi, (_full, rawTarget) => {
-      const written = String(rawTarget);
-      const bar = written.indexOf("|");
-      const targetPart = (bar >= 0 ? written.slice(0, bar) : written).trim();
-      const labelPart = bar >= 0 ? written.slice(bar + 1).trim() : "";
-      const slug = targetPart.toLowerCase();
-      const bySlugHit = bySlug.get(slug);
-      // phrases keys are already lowercase (stored via toLowerCase at build
-      // time), so no further toLowerCase allocation is needed. A simple
-      // longest-first scan short-circuits on the first hit instead of paying
-      // filter + map + two array allocations per wiki marker.
-      let phraseHit: { slug: string; kind: "character" | "place"; phrase: string } | undefined;
-      if (!bySlugHit) {
-        // The longest-first scan is a prefix probe, not a phrase scan: the
-        // first key `p` in the longest-first array with slug.startsWith(p) is
-        // the longest phrase key that is a prefix of `slug` — and two keys of
-        // the same length can never both be prefixes of one string, so the
-        // array order picks exactly the longest prefix. Walking the slug's own
-        // prefixes from longest to shortest and probing the map therefore
-        // returns the identical entry (same key, same object) at O(slug.length)
-        // lookups instead of one startsWith per known phrase for every wiki
-        // marker on a guide page. An empty slug matches nothing, as before.
-        for (let len = slug.length; len > 0; len--) {
-          const hit = byPhrase.get(slug.slice(0, len));
-          if (hit) { phraseHit = hit; break; }
-        }
-      }
-      const hit = bySlugHit ?? phraseHit;
-      const label = escHtml(labelPart || (bySlugHit ? bySlugHit.name : written));
-      const html =
-        hit && hit.slug !== selfSlug
-          ? `<a href="/guide/${hit.kind}/${hit.slug}">${label}</a>`
-          : label;
-      const idx = tokens.length;
-      tokens.push(html);
-      return "\u0000WL" + idx + "\u0000";
-    });
+    const withTokens =
+      text.indexOf("[[") === -1
+        ? text
+        : text.replace(WIKI_MARKER_RE, makePlaceholderReplacer(tokens, bySlug, byPhrase, selfSlug));
 
     const escaped = escHtml(withTokens);
     const linked = pattern
@@ -244,7 +251,7 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
       : escaped;
 
     return tokens.length
-      ? linked.replace(/\u0000WL(\d+)\u0000/g, (_m, i) => tokens[Number(i)] ?? "")
+      ? linked.replace(WIKI_TOKEN_RE, (_m, i) => tokens[Number(i)] ?? "")
       : linked;
   }
 
