@@ -228,7 +228,15 @@ function aliasCleanFormsOf(e: GlossaryEntry): string[] {
   return forms;
 }
 
-function scoreEntry(e: GlossaryEntry, qWords: string[], qc: string): { score: number; via: string } {
+function scoreEntry(
+  e: GlossaryEntry,
+  qWords: string[],
+  qc: string,
+  // The query words long enough to count as a text mention. Same value for
+  // every entry of a query, so the caller hoists it out of this per-entry loop
+  // (see searchGlossary); the default keeps any other caller byte-identical.
+  longWords: string[] = qWords.filter((w) => w.length >= 3),
+): { score: number; via: string } {
   // The cleaned query arrives from the caller: it was recomputed here for
   // every entry of the book, so one keystroke paid 419 regex replaces.
   const forms = nameFormsOf(e);
@@ -264,7 +272,14 @@ function scoreEntry(e: GlossaryEntry, qWords: string[], qc: string): { score: nu
 
   // Full text: a mention inside the gloss or the sub-label.
   if (qWords.length && e.text) {
-    const hits = qWords.filter((w) => w.length >= 3 && e.text.includes(w)).length;
+    // Count the mentions with a plain loop over the hoisted long-word list: the
+    // old form built a filtered array (one closure, one throwaway array, one
+    // length test per word) for every entry of the glossary on every keystroke.
+    // Same words, same substring tests, same hit count — every score, ranking
+    // and hit is unchanged.
+    const text = e.text;
+    let hits = 0;
+    for (let i = 0; i < longWords.length; i++) if (text.includes(longWords[i])) hits++;
     if (hits === qWords.length && qWords.length > 1) {
       if (best < 55) { best = 55; via = "text"; }
     } else if (hits > 0 && qWords.length === 1) {
@@ -282,12 +297,17 @@ export function searchGlossary(entries: GlossaryEntry[], rawQuery: string, limit
   const q = glossNorm(clampQuery(String(rawQuery ?? "")));
   if (!q) return [];
   const qWords = words(q).filter((w) => w.length >= 2);
+  // The words long enough to count as a text mention are the same for every
+  // entry, so hoist that filter out of scoreEntry's per-entry loop: /api/guide/
+  // search scores the whole glossary per keystroke, and the old form allocated
+  // one filtered array per entry (~419 per query for a book).
+  const longWords = qWords.filter((w) => w.length >= 3);
   // The cleaned query is the same for every entry, so it is cleaned once here
   // rather than once per entry inside the scorer.
   const qc = clean(q);
   const hits: GlossaryHit[] = [];
   for (const e of entries) {
-    const { score, via } = scoreEntry(e, qWords, qc);
+    const { score, via } = scoreEntry(e, qWords, qc, longWords);
     if (score <= 0) continue;
     hits.push({
       kind: e.kind, name: e.name, slug: e.slug, href: e.href, sub: e.sub,
