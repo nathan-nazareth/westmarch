@@ -180,6 +180,15 @@ text-wrap: balance;
 overflow-wrap: break-word;
 scroll-margin-top: 1rem;
 }
+
+/* Keyboard focus is a shared cue rather than a page one: the same gold the
+   links and disclosure markers already use, offset clear of any surface or
+   shadow the control carries. :where() keeps specificity at zero so a page
+   that wants its own focus colour can override it without extra rules. */
+:where(a, button, summary, select, input, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 /* A column head is a heading in miniature: balance it like h1–h6 so a two-line
    header never strands a single word, and let an unbroken token wrap rather
    than widen the column past its share. */
