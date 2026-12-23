@@ -1922,3 +1922,21 @@ sub {
   top: 0.25em;
   white-space: nowrap;
 }
+
+/* A reader who asks the system for less see-through surfaces gets the same
+   surfaces without the see-through: the dialog and popover veil closes to a
+   near-solid wash, and a caption box stops letting the moving frame bleed
+   through its fill. The tinted backdrops and cue boxes are the only
+   translucent surfaces in the shared foundations, so this one block answers
+   the preference in full, the way the reduced-motion and forced-colors blocks
+   give those preferences their own answer. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop,
+  [popover]::backdrop {
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+  }
+  ::cue,
+  ::cue-region {
+    background: var(--surface-1);
+  }
+}
