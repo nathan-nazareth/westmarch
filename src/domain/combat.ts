@@ -989,6 +989,9 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // object is bit-identical to the one the miss path builds, so every
     // printed word stays unchanged and the cap mirrors WHY_CACHE.
     const whyKey = probeA + "|" + probeB;
+// Perf: function-local cache bindings avoid module-scope property loads
+const resultCache = RESULT_STR_CACHE;
+const whyCache = WHY_CACHE;
     // The string-keyed result cache gets its own L1 pair, kept in lockstep
     // with RESULT_STR_CACHE on every miss so the two never disagree: a
     // steady-state repeat of a cached exotic pair reads the stored result in
@@ -998,7 +1001,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       cachedRes = l1ResultStr;
     }
     if (cachedRes === undefined) {
-      cachedRes = RESULT_STR_CACHE.get(whyKey);
+      cachedRes = resultCache.get(whyKey);
       l1ResultStrKey = whyKey;
       l1ResultStr = cachedRes;
     }
@@ -1015,7 +1018,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       cachedStr = l1WhyStr;
     }
     if (cachedStr === undefined) {
-      cachedStr = WHY_CACHE.get(whyKey);
+      cachedStr = whyCache.get(whyKey);
       l1WhyStrKey = whyKey;
       l1WhyStr = cachedStr;
     }
@@ -1045,8 +1048,8 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // the L0 slots adopt the same stored object, exactly as the int-keyed
     // miss path does, so a repeat POST of this exotic ordered pair answers
     // in two identity compares instead of re-probing the caches.
-    if (RESULT_STR_CACHE.size < RESULT_STR_CACHE_CAP) {
-      RESULT_STR_CACHE.set(whyKey, result);
+    if (resultCache.size < RESULT_STR_CACHE_CAP) {
+      resultCache.set(whyKey, result);
     }
     l1ResultStrKey = whyKey;
     l1ResultStr = result;
