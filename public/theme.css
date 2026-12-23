@@ -1122,6 +1122,17 @@ input[type="color"]::-webkit-color-swatch,
 input[type="color"]::-moz-color-swatch {
 border: var(--hairline) solid var(--border);
 border-radius: var(--r-xs);
+transition: border-color var(--t-fast) var(--ease);
+}
+/* The chip is a control inside the field like the file button and the select's
+   chevron, so reaching the field gives it the same gold edge cue those take
+   instead of leaving it flat grey until a colour is picked; the reduced-motion
+   block still settles it instantly. */
+input[type="color"]:hover::-webkit-color-swatch,
+input[type="color"]:focus-visible::-webkit-color-swatch,
+input[type="color"]:hover::-moz-color-swatch,
+input[type="color"]:focus-visible::-moz-color-swatch {
+border-color: var(--gold-deep);
 }
 input[type="file"]::file-selector-button {
 cursor: pointer;
