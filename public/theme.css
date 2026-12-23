@@ -1965,3 +1965,27 @@ sub {
 --hairline: 0.5px;
 }
 }
+
+/* A file input's button is a control like any other, so it wears the shared
+   surfaces instead of the browser's own light chrome: the same surface fill and
+   hairline edge the keycaps and other controls take, the radius scale's corner,
+   and the gold hover cue links and disclosure triangles take, eased over the
+   same fast curve instead of snapping. The reduced-motion block still settles
+   it instantly. */
+::file-selector-button {
+  font: inherit;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 0.2em 0.6em;
+  cursor: pointer;
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+::file-selector-button:hover,
+::file-selector-button:focus-visible {
+  color: var(--gold);
+  border-color: var(--gold-deep);
+}

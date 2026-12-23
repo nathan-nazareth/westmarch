@@ -88,7 +88,15 @@ function relTime(foughtAt) {
   const s = String(foughtAt).slice(0, 16).replace(" ", "T");
   const t = new Date(s);
   if (isNaN(t)) return String(foughtAt);
-  const mins = Math.round((Date.now() - t.getTime()) / 60000);
+  // Floor, not round: rounding labelled a duel fought 31 seconds ago "1 min
+  // ago" the instant it landed, so the chronicle's newest row claimed a minute
+  // that had not passed yet and the "just now" band below only ever covered
+  // the first 29 seconds. Flooring keeps "just now" for the whole first minute
+  // and prints "1 min ago" only once a full minute has elapsed. The hour/day
+  // bands below round on their own, so their labels are unchanged, and a
+  // slightly-future stamp still floors into the -1 … 0 window the guard below
+  // already answers with "just now".
+  const mins = Math.floor((Date.now() - t.getTime()) / 60000);
   // A negative reading means the stamp sits in the future (clock skew or a
   // mis-dated row): "just now" is wrong for a far-future fight, and the raw
   // "2026-12-11T03:15" stamp reads as a bug, so name the gap conversationally
