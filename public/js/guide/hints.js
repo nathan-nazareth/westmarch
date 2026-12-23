@@ -237,6 +237,7 @@ document.addEventListener("focusout", (e) => {
 // a hint word actually has focus, so arrows in real inputs never change
 // hands.
 document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
   const word = e.target.closest?.(".hint-word");
   if (!word) return;
@@ -267,6 +268,7 @@ document.addEventListener("keydown", (e) => {
 // their native behaviour; the existing focus hookup lifts the landed
 // word's gloss along the way.
 document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.key !== "Home" && e.key !== "End") return;
   const word = e.target.closest?.(".hint-word");
   if (!word) return;
@@ -295,6 +297,7 @@ document.addEventListener("keydown", (e) => {
 // arrows in real inputs never change hands, and left alone when there is no
 // line to land on, so a reader at the last line still scrolls the page.
 document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
   const word = e.target.closest?.(".hint-word");
   if (!word) return;
