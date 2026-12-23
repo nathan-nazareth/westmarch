@@ -1681,6 +1681,17 @@ const httpServer = app.listen(PORT, "0.0.0.0", () => {
   console.log(`   Drop fighter pictures into images/ (e.g. images/gandalf.jpg)`);
 });
 
+// Hold idle keep-alive sockets for a minute instead of Node's 5 s default:
+// the arena's history panel polls /api/fights on a short interval and a Red
+// Book session walks many pages, so every connection the server lets die
+// between requests costs the client a fresh TCP handshake — plus a fresh
+// upstream connect whenever a proxy sits in front — before the next
+// request's first byte can move. 59 s stays just under Node's default 60 s
+// headersTimeout so that timer remains the binding slow-header protection;
+// only sockets idle longer than a minute are closed, and every request's
+// headers, body and status are byte-identical.
+httpServer.keepAliveTimeout = 59_000;
+
 const shutdown = () => {
   httpServer.closeAllConnections?.();
   httpServer.close(() => {
