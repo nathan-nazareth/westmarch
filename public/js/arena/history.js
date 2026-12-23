@@ -97,7 +97,7 @@ function relTime(foughtAt) {
   if (mins < 1) {
     if (mins >= -1) return "just now";
     const ahead = -mins;
-    if (ahead < 60) return `in ${ahead} min`;
+    if (ahead < 60) return `in ${ahead} min${ahead === 1 ? "" : "s"}`;
     const hrsA = Math.round(ahead / 60);
     if (hrsA < 24) return `in ${hrsA} hr${hrsA === 1 ? "" : "s"}`;
     const daysA = Math.round(hrsA / 24);
@@ -118,7 +118,7 @@ function relTime(foughtAt) {
     // keep the day conversational with "today" the way the past side does.
     return daysA === 1 ? "tomorrow" : daysA === 0 ? "today" : `in ${daysA} days`;
   }
-  if (mins < 60) return `${mins} min ago`;
+  if (mins < 60) return `${mins} min${mins === 1 ? "" : "s"} ago`;
   const hrs = Math.round(mins / 60);
   if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
   const days = Math.round(hrs / 24);
