@@ -126,7 +126,22 @@ export async function renderGlossary(presetQuery = "") {
   // is narrowing the index down.
   // Enter applies the pending debounced filter at once, as the dictionary
   // search does, so keyboard readers never wait out the debounce.
+  // Escape in the filter box clears the query and brings the whole
+  // glossary back in one press: a reader who narrowed the book with a
+  // long typed name should not have to backspace it out letter by
+  // letter to see the full list again. Clearing through a dispatched
+  // "input" event reuses the filter's own listener, so the restore runs
+  // exactly the path typing takes — no second render path to keep in
+  // step. An empty box keeps Escape's native behaviour, and an IME
+  // still cancelling its own candidate bar (isComposing) is never
+  // mistaken for a clear.
   filterInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !e.isComposing && filterInput.value) {
+      e.preventDefault();
+      filterInput.value = "";
+      filterInput.dispatchEvent(new Event("input", { bubbles: true }));
+      return;
+    }
     if (e.key === "Enter") {
       e.preventDefault();
       clearTimeout(debounceTimer);
