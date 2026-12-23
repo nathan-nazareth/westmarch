@@ -171,19 +171,12 @@ export function createRouter(platform: Platform) {
   // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
-  // Chunk size trades nothing against journal cost: inside one explicit
-  // transaction the capped rollback journal is written once per CHANGED
-  // PAGE, not once per chunk, and the append-only fights table dirties
-  // the same trailing pages at any chunk size - so chunk size only buys
-  // fewer native statement.run() calls per flush. Raised to 512 rows: a
-  // full FIGHT_SLACK (284-row) steady-state flush now runs as ONE 512-row
-  // INSERT instead of the 256-row top chunk's 256 + 128 + 32 - one fewer
-  // native call on every full-batch flush of the hottest DB write path. A
-  // 512-row INSERT's placeholder list (2048 placeholders) still parses
-  // once at construction like any other fixed size. The chunk table and
-  // the clz32 start index are generated from this constant, so the
-  // fixed-size statement set and the walk adapt automatically.
-  const FIGHT_CHUNK_ROWS = 512;
+  // The queue holds at most FIGHT_SLACK (284) rows, so a 512-row chunk is
+  // unreachable: preparing it parsed 2048 unused placeholders and retained a
+  // 2048-slot bind array on every server/Worker cold start. Capping at 256
+  // drops that dead statement while keeping exact descending power-of-two
+  // decomposition for every reachable flush (284 = 256 + 16 + 8 + 4).
+  const FIGHT_CHUNK_ROWS = 256;
   // The statement table holds the ten fixed INSERT sizes in descending
   // powers of two, so the index of the largest prepared chunk that still
   // fits a flush of n rows is clz32(n) - CHUNK_TOP_CLZ: the flush walk starts
