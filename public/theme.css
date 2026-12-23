@@ -156,6 +156,16 @@ background: var(--surface-1);
 border: var(--hairline) solid var(--border);
 border-radius: var(--r-sm);
 }
+/* A row in that open list is a control too, so the option under the pointer
+   takes the same gold hover cue the chevron and the disclosure triangles take,
+   washed over the picker's own surface, instead of the browser's own highlight
+   colour. A disabled option keeps the plain grey it already wears. Where
+   ::picker cannot be styled the rule drops out whole and the native row stands. */
+select::picker(select) option:not(:disabled):hover,
+select::picker(select) option:not(:disabled):focus-visible {
+background: color-mix(in srgb, var(--gold) 16%, transparent);
+color: var(--gold-bright);
+}
 h1,
 h2,
 h3,
