@@ -51,7 +51,7 @@ function syncFloater() {
     // sighted keyboard user parked on the floater read the M/W/C/N label
     // as the complete key set and had to dig back into main.js's
     // listener to learn the one-key rematch already works.
-    btn.textContent = "m Rematch · w Swap · c Copy · n New · Enter rematch";
+    btn.textContent = "m Rematch · w Swap · c Copy · n New";
     btn.disabled = false;
     keys = "M W C N ENTER";
     btn.title = "Press M or Enter to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
