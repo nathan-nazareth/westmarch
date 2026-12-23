@@ -2072,5 +2072,5 @@ textarea {
 }
 
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--sp-6); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Inline code wraps like other text instead of overflowing its line box. */
+code { overflow-wrap: anywhere; }
