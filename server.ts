@@ -1037,11 +1037,20 @@ const ASSET_HEAD_304: Record<string, string> = { etag: "" };
 
 app.use((req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
-  if (!acceptsGzip(req.headers["accept-encoding"] as string | undefined)) return next();
+  // Test the request's shape before its headers: this middleware sits in
+  // front of every static route the app serves, so the HTML documents, the
+  // /images portraits and every other non-compressible GET used to pay the
+  // acceptsGzip() scan of the accept-encoding header before the extension
+  // probe could reject them. Every guard here is a pure predicate with no
+  // side effects, so hoisting the backslash/null scan and the GZ_ASSET_TYPES
+  // probe above the header parse claims exactly the same requests while the
+  // document, image and favicon traffic this middleware can never serve
+  // stops parsing an accept-encoding header at all.
   const pathname = req.path;
   if (pathname.includes("\\") || pathname.includes("\0")) return next();
   const type = GZ_ASSET_TYPES.get(extname(pathname).toLowerCase());
   if (!type) return next();
+  if (!acceptsGzip(req.headers["accept-encoding"] as string | undefined)) return next();
   // Refuse a `..` segment outright — join() would happily walk out of PUBLIC.
   // The scan is allocation-free: the old pathname.split("/").includes("..")
   // built a fresh array of every segment on each JS/CSS/JSON/SVG GET, and this
