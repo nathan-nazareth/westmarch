@@ -770,13 +770,17 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // keeps its own pair lookup, so the `CanonNote | null` result is
   // identical to the old optional-chaining form without its undefined-
   // handling detour.
-  // Hoist the canon map into a function local: the per-duel probe re-resolved
-  // the module-scope binding as a global property load on the arena's
-  // hottest route; one local read of the same frozen map keeps the probe
-  // and its values bit-identical.
-  const canonPairs = CANON_PAIRS;
-  const canonRow = canonPairs[probeA];
-  const canon = canonRow ? (canonRow[probeB] ?? null) : null;
+  // Canon is probed lazily now. Every read of the note builds a result
+  // object, and each build site runs only once per cache miss — the
+  // repeat-hit paths below return a stored FightResult that already
+  // embeds the canon note the eager probe would have recomputed, so the
+  // two dictionary reads (the CANON_PAIRS row and its entry) were pure
+  // per-hit waste on the arena's hottest route. `undefined` is the
+  // "not probed yet" sentinel: the probe's ?? folds a missing entry to
+  // null, so a probed canon is never undefined and the sentinel can never
+  // collide with a real note. Each build site probes once, immediately
+  // before it reads the value, so every stored note is bit-identical.
+  let canon: FightResult["canon"] | undefined;
   // The finished `why` sentence is a pure function of the judged pair, so a
   // repeat duel re-reads the cached string through one Map probe on the
   // probe pair the canon lookup already computed — the hot path skips
@@ -878,6 +882,13 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
         l1WhyInt = why;
       }
     }
+    // Lazy canon probe — this build site is the only reader on the
+    // int-keyed miss path, so the probe runs here, never on the hits
+    // that returned the stored result above.
+    if (canon === undefined) {
+      const canonRow = CANON_PAIRS[probeA];
+      canon = canonRow ? (canonRow[probeB] ?? null) : null;
+    }
     const result: FightResult = {
       winnerIsFirst,
       winner: { slug: winnerSlug, name: winnerName, power: wp },
@@ -937,6 +948,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // int-keyed result cache instead of re-entering this allocation branch
     // and re-probing the why cache - the stored object is the very one
     // returned, so every field is bit-identical and the cap is unchanged.
+    // Lazy canon probe — first reader on the slug-registration path, the
+    // same guarded shape as the int-keyed miss block above.
+    if (canon === undefined) {
+      const canonRow = CANON_PAIRS[probeA];
+      canon = canonRow ? (canonRow[probeB] ?? null) : null;
+    }
     const result: FightResult = {
       winnerIsFirst,
       winner: { slug: winnerSlug, name: winnerName, power: wp },
@@ -995,6 +1012,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
       if (WHY_CACHE.size < WHY_CACHE_CAP) WHY_CACHE.set(whyKey, why);
       l1WhyStr = why;
+    }
+    // Lazy canon probe — first reader on the string-keyed exotic path,
+    // the same guarded shape as every other build site.
+    if (canon === undefined) {
+      const canonRow = CANON_PAIRS[probeA];
+      canon = canonRow ? (canonRow[probeB] ?? null) : null;
     }
     const result: FightResult = {
       winnerIsFirst,
