@@ -144,7 +144,7 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
     // first parse of a value the cache has not seen. The first q= parameter
     // decides, exactly as the old find() did: a q of 0 refuses gzip.
     const first = part.indexOf(";");
-    const enc = (first === -1 ? part : part.slice(0, first)).trim().toLowerCase();
+    if (first === -1 && ((part.length === 4 && part.charCodeAt(0) === 103 && part.charCodeAt(1) === 122 && part.charCodeAt(2) === 105 && part.charCodeAt(3) === 112) || (part.length === 5 && part.charCodeAt(0) === 32 && part.charCodeAt(1) === 103 && part.charCodeAt(2) === 122 && part.charCodeAt(3) === 105 && part.charCodeAt(4) === 112))) { result = true; break; } const enc = (first === -1 ? part : part.slice(0, first)).trim().toLowerCase();
     if (enc !== "gzip") continue;
     let start = first;
     let refused = false;
