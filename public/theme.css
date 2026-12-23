@@ -2142,3 +2142,27 @@ dd {
 select {
   text-overflow: ellipsis;
 }
+
+/* The focus ring is the one cue a keyboard reader cannot do without, so a
+   reader who asks the system for more contrast gets a heavier ring rather than
+   the same thin one: same gold, same offset, same control list as the shared
+   cue above, and only the weight changes. */
+@media (prefers-contrast: more) {
+  :where(
+    a,
+    button,
+    summary,
+    select,
+    input,
+    textarea,
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="option"],
+    [role="menuitem"],
+    [role="checkbox"],
+    [role="switch"]
+  ):focus-visible {
+    outline-width: 3px;
+  }
+}
