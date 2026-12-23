@@ -389,6 +389,14 @@ const SECURITY_HEADER_ENTRIES: [string, string][] = Object.entries(SECURITY_HEAD
 
 const app = express();
 
+// The tuple count is a constant of this module: reading `.length` off the
+// retained array once at module scope turns the per-request loop bound into a
+// plain constant instead of a property load on every iteration — eight of them
+// on the hottest path in the server, for all routes including static and
+// portrait GETs. The array itself is read into one local for the same reason.
+// Same headers, same order, same values on the wire.
+const SECURITY_HEADER_COUNT = SECURITY_HEADER_ENTRIES.length;
+
 // Security headers middleware
 app.use((_req, res, next) => {
   // Indexed walk over the retained array instead of `for (const [key, value] of …)`:
@@ -397,8 +405,9 @@ app.use((_req, res, next) => {
   // hottest path in the server, for all routes including static and portrait
   // GETs. Reading entry[0]/entry[1] off the stored tuple is allocation-free and
   // emits the same headers in the same order.
-  for (let i = 0; i < SECURITY_HEADER_ENTRIES.length; i++) {
-    const entry = SECURITY_HEADER_ENTRIES[i];
+  const entries = SECURITY_HEADER_ENTRIES;
+  for (let i = 0; i < SECURITY_HEADER_COUNT; i++) {
+    const entry = entries[i];
     res.setHeader(entry[0], entry[1]);
   }
   next();

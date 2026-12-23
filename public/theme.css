@@ -2098,3 +2098,11 @@ dd {
   hyphenate-limit-chars: 6 3 3;
   overflow-wrap: break-word;
 }
+
+/* A surface that only ever takes focus by script - a heading or a region the
+   SPA moves focus to when the reader changes page - is not a control the reader
+   is driving, so it lands quietly instead of drawing a ring around a block of
+   text. Anything tabbable keeps its focus ring exactly as before. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
