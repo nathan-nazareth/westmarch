@@ -1816,11 +1816,12 @@ details[open] > summary::-webkit-details-marker {
 }
 
 /* A control that reports itself as on - a pressed toggle, a selected tab or
-   option, the current page in a nav - takes the same gold cue an open
-   disclosure takes, so the state reads at a glance and never depends on the
-   pointer being on it. */
+   option, an opened disclosure, the current page in a nav - takes the same
+   gold cue an open disclosure takes, so the state reads at a glance and never
+   depends on the pointer being on it. */
 [aria-pressed="true"],
 [aria-selected="true"],
+[aria-expanded="true"],
 [aria-current]:not([aria-current="false"]) {
   color: var(--gold);
   text-decoration-color: var(--gold-deep);

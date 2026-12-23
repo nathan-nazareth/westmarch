@@ -311,7 +311,14 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
     l1Svg = cached;
     return cached;
   }
-  const [dark, light] = SVG_PALETTES[c.species] ?? FALLBACK_PALETTE;
+  // Indexed reads instead of array destructuring: destructuring a two-element
+  // array runs the iterator protocol (an iterator object plus two next() calls)
+  // on every card miss, while pal[0]/pal[1] are two plain element loads off the
+  // same tuple. The palette and the fallback are the same arrays as before, so
+  // dark and light — and therefore the rendered card — are byte-identical.
+  const palette = SVG_PALETTES[c.species] ?? FALLBACK_PALETTE;
+  const dark = palette[0];
+  const light = palette[1];
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
   // A word in the name may begin with & < > — the initials are the first
   // character of each word, so a raw & or < can land in the string and
