@@ -87,7 +87,17 @@ function focusThePage(main, before) {
   if (!main) return;
   const settle = () => {
     const heading = main.querySelector("h1");
-    if (!heading || heading === before) return false;
+    if (!heading) return false;
+    // Navigating to the page you are already on, or clicking a link that names
+    // a section this page does not have, leaves the very same heading in
+    // place: focusing it would put the reader back on the page they just left,
+    // with their old link still in the tab order. Park the focus on the
+    // content region itself instead - it is the one thing that has changed.
+    if (before && heading === before) {
+      main.setAttribute("tabindex", "-1");
+      main.focus({ preventScroll: true });
+      return true;
+    }
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
     return true;
