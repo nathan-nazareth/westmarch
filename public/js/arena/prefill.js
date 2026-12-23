@@ -109,7 +109,11 @@ export function prefill() {
     // Resolve the way the backfill and bare-arrival paths do, so a single
     // Enter starts the named duel instead of hunting for the button.
     if (a && b) {
-      focusResolve();
+      // The hand-off to Resolve runs at the END of this block, after the ready
+      // line below has been written: focusResolve measures both status slots
+      // before it scrolls them and the button into view, so a line appended
+      // after the call would grow a slot that was already measured and could
+      // push the button it just focused back below the fold.
       // A link that named both sides the same warrior is reworked by the
       // mirror-swap below, whose own line explains what happened; confirm the
       // matchup as a named duel only when the two sides are distinct, so the
@@ -133,6 +137,11 @@ export function prefill() {
         if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
       }
       }
+      // The ready line is in place, so the hand-off can measure the slots it
+      // scrolls: keyboard readers land on Resolve with the confirmation still
+      // on screen beside it, and a mouse reader gets a button that is actually
+      // in view.
+      focusResolve();
     }
     // One side arrived with an unknown or missing slug: quietly backfill it
     // with a featured warrior that isn't the filled side, so the duel is
