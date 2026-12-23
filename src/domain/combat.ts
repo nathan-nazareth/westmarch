@@ -243,6 +243,19 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   // the same fighter object re-reads the stored raw instead of paying the
   // five multiplies again on the hot path.
   const f = s as Fighter;
+  // Steady-state hit first: a fighter that already carries the shared
+  // {raw, power} pair still has both memo cells holding the values it was
+  // built from, so the compare below is exactly the one the slow path makes
+  // — but reading _scored up front folds the two typeof tests and the
+  // rawScore / powerScore fall-throughs off the hottest duel path (every
+  // re-scored side, every standings build). A fighter whose memos shifted, or
+  // whose raw is not yet a number, fails the compare and falls through
+  // unchanged, so every returned pair stays bit-identical. The override case
+  // still never consults the memos.
+  if (overridePower === undefined) {
+    const hit = f._scored as { raw: number; power: number } | undefined;
+    if (hit !== undefined && hit.raw === f.raw && hit.power === f.power) return hit;
+  }
   let raw = f.raw;
   if (typeof raw !== "number") {
     // Delegate the weighted sum to rawScore — the single source of truth —
