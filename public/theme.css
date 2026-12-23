@@ -1,5 +1,11 @@
 ::selection,
-::-moz-selection {
+::-mo
+/* A table caption is a heading in miniature like a column head, so it balances the same way and wraps an unbroken token instead of widening the table past its share; the caption's own position, padding and alignment are untouched. */
+caption {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+-selection {
 background: color-mix(in srgb, var(--gold) 22%, transparent);
 color: var(--text);
 text-shadow: none;
