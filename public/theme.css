@@ -471,6 +471,7 @@ line-height: var(--leading-base);
 -webkit-font-smoothing: antialiased;
 hyphens: auto;
 text-rendering: optimizeLegibility;
+hanging-punctuation: first last;
 background-image: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--surface-2) 50%, var(--bg)) 0%, transparent 70%);
 background-attachment: fixed;
 -webkit-tap-highlight-color: var(--surface-2);
