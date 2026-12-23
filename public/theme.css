@@ -91,6 +91,9 @@ background: color-mix(in srgb, var(--bg) 80%, transparent);
 ::placeholder {
 color: var(--text-mute);
 opacity: 1;
+/* A hint longer than its field is cut off at the edge with nothing to say it
+   ran on, so it ends in an ellipsis the way any other clipped label does. */
+text-overflow: ellipsis;
 }
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
