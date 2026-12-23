@@ -168,12 +168,33 @@ function openDatabase(): Promise<void> {
 // read-only deployment quick.
 const statements = new Map<string, import("sql.js/dist/sql-wasm-browser.js").Statement>();
 
+// L1 last-used pair: the read-only Worker's hottest routes (the duel counter,
+// the roster and history SELECTs) re-run the same handful of SQL texts over
+// and over, so a steady-state statementFor call pays one string compare and a
+// plain read instead of the Map lookup — the same slot src/db/index.ts keeps
+// for the writable server's handle. A miss falls through to the Map path
+// unchanged and refreshes the pair, so the first call per text still prepares
+// and caches the identical Statement the Map path always returned; every
+// caller receives the same statement object, so every row is unchanged.
+// The sentinel is impossible in real SQL text, so a degenerate empty-string
+// call still falls through to database.prepare("") exactly as before instead
+// of matching the initial slot and returning a null statement.
+const IMPOSSIBLE_SQL = "\u0000";
+let lastSql = IMPOSSIBLE_SQL;
+let lastStatement: import("sql.js/dist/sql-wasm-browser.js").Statement | null = null;
+
 function statementFor(sql: string) {
+  // The pair is written together (sentinel + null at start, sql + statement on
+  // every miss), so a matching SQL text implies a live statement — the hot hit
+  // drops the null test the old Map path never needed either.
+  if (sql === lastSql) return lastStatement!;
   let stmt = statements.get(sql);
   if (!stmt) {
     stmt = database!.prepare(sql);
     statements.set(sql, stmt);
   }
+  lastSql = sql;
+  lastStatement = stmt;
   return stmt;
 }
 

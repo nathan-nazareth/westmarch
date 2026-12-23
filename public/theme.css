@@ -1989,3 +1989,12 @@ sub {
   color: var(--gold);
   border-color: var(--gold-deep);
 }
+/* A disabled file input's button is still a control, so it drops the pointer
+   hand and the gold hover cue the way every other disabled control does. The
+   button sets its own cursor, so the input's not-allowed never reached it, and
+   its hover rule outranks the plain disabled block; this one outranks that. */
+input:disabled::file-selector-button {
+  cursor: not-allowed;
+  color: var(--text-mute);
+  border-color: var(--border);
+}
