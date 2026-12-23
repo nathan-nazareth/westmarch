@@ -790,15 +790,17 @@ ${placeholders}`,
   const q = (sql: string) => {
     if (sql === qL1Sql) return qL1Stmt!;
     if (sql === qL2Sql) {
-      // Promote the second slot so the next call on this statement is the
-      // one-compare L1 hit. Swapping keeps both slots holding live cached
-      // statements: nothing is evicted and the Map is not touched.
-      const promoted = qL2Stmt!;
-      qL2Sql = qL1Sql;
-      qL2Stmt = qL1Stmt;
-      qL1Sql = sql;
-      qL1Stmt = promoted;
-      return promoted;
+      // Serve the L2 hit with zero stores: the arena's steady-state request
+      // cycle strictly alternates the stats read with the fights backfill,
+      // so the old promote-on-hit swap made EVERY OTHER call pay four cell
+      // writes to move this statement to L1 — yet the hit rate was already
+      // 100% with both slots populated, so the swap bought nothing on the
+      // alternating pattern (it only helped a burst pinned to the L2 entry,
+      // where it saved one string compare per call at four stores once).
+      // Returning the slot's statement untouched keeps every returned object
+      // byte-identical, and the fall-through below still refreshes both slots
+      // on a genuine miss, so L1/L2 stay warm exactly as before.
+      return qL2Stmt!;
     }
     let statement = statements.get(sql);
     if (!statement) {
