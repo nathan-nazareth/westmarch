@@ -187,6 +187,19 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
     }
   }
   acceptsGzipCache.set(acceptEncoding, result);
+  // Same full four-slot rotation the Map-hit path above runs. The cold parse
+  // used to demote only the L1 value into L2, so the value leaving L2 was
+  // dropped on the floor while L3/L4 kept whatever they already held - a
+  // fifth distinct header then knocked a warm slot out of the chain and the
+  // next calls for it paid the Map probe that hashes the whole ~80-character
+  // Accept-Encoding string. Rotating identically keeps the four most recently
+  // seen values warm across a cold parse; every cell still mirrors a
+  // deterministic parse of its own exact header value, so the boolean is
+  // unchanged for every input.
+  fourthAcceptEncoding = thirdAcceptEncoding;
+  fourthAcceptsGzip = thirdAcceptsGzip;
+  thirdAcceptEncoding = prevAcceptEncoding;
+  thirdAcceptsGzip = prevAcceptsGzip;
   prevAcceptEncoding = lastAcceptEncoding;
   prevAcceptsGzip = lastAcceptsGzip;
   lastAcceptEncoding = acceptEncoding;
