@@ -2166,3 +2166,15 @@ select {
     outline-width: 3px;
   }
 }
+
+/* A table cell holding a line of prose is body text like a paragraph or a list
+   item, so it wraps the way the shared text block sets it - a calmer right edge
+   with no stranded word, and an unbroken token that wraps instead of pushing
+   the column past its share - rather than falling back to the browser's plain
+   defaults beside its balanced column head. Nothing about a cell's size,
+   padding, colour or alignment changes, and a cell of figures, which cannot
+   wrap, is left exactly as it was. */
+td {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
