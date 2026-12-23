@@ -94,6 +94,27 @@ function keepDraft(form) {
   });
 }
 
+// ── Sending from the keyboard ────────────────────────────────────────────
+// A report is written in the big note box, where Enter is a new line, so a
+// reader who finishes a sentence there has to leave the keys and go looking
+// for the button. Ctrl+Enter (⌘+Enter on a Mac) is the convention long-form
+// boxes use for exactly that: send without leaving the box. The shortcut goes
+// through the form's own submit button — the very path a click takes — so the
+// missing-field check still speaks and a send already in flight (the button is
+// disabled while the letter is sealed) is never doubled. One delegated
+// listener on the form; no inline handler, so the strict CSP holds.
+function sendShortcut(form) {
+  form.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
+    if (e.altKey || e.shiftKey || e.isComposing) return;
+    // Only the note box needs it: a single-line field already sends on Enter.
+    if (!(e.target instanceof HTMLTextAreaElement)) return;
+    e.preventDefault();
+    const btn = form.querySelector(".fb-submit");
+    if (btn && !btn.disabled) btn.click();
+  });
+}
+
 export function renderRequest(presetQuery = "", presetType = "other") {
   setTitle("Give Feedback");
   setDescription("Tell the keeper what the Red Book got wrong or left out — a suggestion, a correction, or a note on the stats.");
@@ -102,13 +123,16 @@ export function renderRequest(presetQuery = "", presetType = "other") {
     <div class="article request-page">
       <p class="kicker">the margins of the book</p>
       <h1>Give Feedback</h1>
-      <p class="desc intro">Is something wrong or missing from the Red Book? Tell the keeper — a suggestion, a correction, or feedback on stats/outcomes/images. Good feedback gets reviewed and the book is kept accurate.</p>
+      <p class="desc intro">Is something wrong or missing from the Red Book? Tell the keeper — a suggestion, a correction, or feedback on stats/outcomes/images. Good feedback gets reviewed and the book is kept accurate. Writing in the note box? Ctrl+Enter (⌘+Enter on a Mac) sends the report without leaving the keys.</p>
       ${feedbackForm({ name: presetQuery, kind: presetType })}
     </div>`;
 
   const form = content().querySelector(".fb-form");
   bindFeedback(form);
-  if (form) keepDraft(form);
+  if (form) {
+    keepDraft(form);
+    sendShortcut(form);
+  }
 
   // An SPA navigation leaves focus on the link that was clicked, so a
   // keyboard or screen-reader reader is stranded far from the new page.
