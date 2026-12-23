@@ -71,7 +71,9 @@ let selectOnClickWired = false;
 const wireSelectOnClick = () => {
   if (selectOnClickWired) return;
   selectOnClickWired = true;
-  document.addEventListener("mouseup", (e) => {
+  // pointerup, not mouseup: it also fires for touch and pen, so a tap on a
+  // filled slot selects the name there too and the next keystroke replaces it.
+  document.addEventListener("pointerup", (e) => {
     const el = e.target;
     if (!el || (el.id !== "input-a" && el.id !== "input-b")) return;
     const side = el.id === "input-a" ? "a" : "b";

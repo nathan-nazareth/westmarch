@@ -211,6 +211,8 @@ text-wrap: pretty;
 hanging-punctuation: first last;
 hyphens: auto;
 hyphenate-limit-chars: 6 3 3;
+orphans: 2;
+widows: 2;
 overflow-wrap: break-word;
 }
 a {
