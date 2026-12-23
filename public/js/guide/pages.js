@@ -80,7 +80,7 @@ export async function renderCharacter(slug) {
         <div class="desc">${paragraphs(d.desc_html || "")}</div>
         ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
         ${d.duellable === false
-        ? `<p class="hint">No duel record — the books never showed their strength, so the arena offers no verdict.</p>`
+        ? `<p class="hint">No duel record — the books never showed their strength, so the arena offers no verdict. <a href="/arena">Pick two fighters in the arena</a>.</p>`
         : `<a class="arena-cta" href="/arena?a=${d.slug}">⚔️ settle who would win, in the arena</a>`}
         ${akasLine}
         ${grouped || bane ? `<div class="rels">${grouped}${bane}</div>` : ""}
