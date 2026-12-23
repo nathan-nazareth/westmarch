@@ -51,6 +51,35 @@ const wireSelectOnFocus = () => {
 };
 wireSelectOnFocus();
 
+// The focus hand-off above deliberately stops short of the pointer: a mouse
+// click lands after focus and places its own caret, so a reader who clicked
+// into a filled slot to REPLACE the warrior still had to backspace the whole
+// name out (or drag across it) before the real query could start. Select the
+// picked name on the click as well — but only when the click left a bare
+// caret behind: a drag that already selected a range is the reader's own
+// choice and is left exactly as it landed. Same gates as the focus hand-off
+// (only a box holding exactly the picked warrior's name), and one delegated
+// listener on the document, so there is no per-input handler and no inline
+// attribute to trip the strict CSP.
+let selectOnClickWired = false;
+const wireSelectOnClick = () => {
+  if (selectOnClickWired) return;
+  selectOnClickWired = true;
+  document.addEventListener("mouseup", (e) => {
+    const el = e.target;
+    if (!el || (el.id !== "input-a" && el.id !== "input-b")) return;
+    const side = el.id === "input-a" ? "a" : "b";
+    const picked = state[side];
+    if (!picked || el.value !== picked.name) return;
+    try {
+      // A range the reader dragged out themselves stays theirs.
+      if (el.selectionStart !== el.selectionEnd) return;
+      el.select();
+    } catch { /* a non-text field cannot be selected */ }
+  });
+};
+wireSelectOnClick();
+
 // A pasted matchup names BOTH duelists, but the box it lands in can answer
 // only one slot: pasting "Gandalf vs Sauron" (copied out of a recap, a post
 // or a chat) scored the paste for the first name only — the scorer's
