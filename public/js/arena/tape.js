@@ -661,7 +661,14 @@ document.addEventListener("keydown", (e) => {
   // down (and, on a locked swap, re-pulses the locked button and re-scrolls to
   // it on every repeat). One press must mean one swap — ignore the echoes.
   if (e.repeat) return;
-  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey) return;
+  // A key a more specific handler already consumed belongs to that handler:
+  // every other arena shortcut ("t", "f", "n", "m", "w", "c", "/") bails on
+  // e.defaultPrevented, and without the same guard here a component that
+  // answers S itself would still be followed by the document-level swap —
+  // two swaps in one press, landing back on the lineup the reader started
+  // with, which reads as a dead key.
+  if (e.defaultPrevented) return;
+  if (typeof e.key !== "string" || e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
   // SELECT is skipped too: a keyboard reader resting on a native <select> presses S
   // to jump to an option starting with S, and the select would swallow the key
