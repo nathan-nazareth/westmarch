@@ -192,7 +192,7 @@ export async function renderVerse() {
       <h1>Riddles &amp; Chronicles</h1>
       <p class="desc intro">The Red Book keeps a few pages that grow of their own accord — riddles in the old manner, the bouts the arena has witnessed, portraits of the lands, the curator's chosen chapters, poems kept from the books, and an almanac of remembered deeds. All from the books alone.</p>
       <div class="verse-tabs" role="group" aria-label="Choose a page">
-        ${docs.map((d, i) => `<button type="button" class="verse-tab${i === 0 ? " on" : ""}" data-slug="${d.slug}">${esc(d.title)} <span class="n">${counts[d.slug]}</span></button>`).join("")}
+        ${docs.map((d, i) => `<button type="button" class="verse-tab${i === 0 ? " on" : ""}" data-slug="${d.slug}"${i === 0 ? ' aria-current="page"' : ""}>${esc(d.title)} <span class="n">${counts[d.slug]}</span></button>`).join("")}
       </div>
       <p id="verse-kicker" class="verse-kicker"></p>
       <div id="verse-body"></div>
@@ -218,12 +218,39 @@ export async function renderVerse() {
     bodyEl.scrollIntoView({ block: "nearest" });
   }
 
+  const tabsEl = document.querySelector(".verse-tabs");
+  const setTab = (btn) => {
+    for (const b of document.querySelectorAll(".verse-tab")) {
+      const on = b === btn;
+      b.classList.toggle("on", on);
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    }
+    show(btn.dataset.slug);
+  };
   for (const btn of document.querySelectorAll(".verse-tab")) {
-    btn.addEventListener("click", () => {
-      for (const b of document.querySelectorAll(".verse-tab")) b.classList.toggle("on", b === btn);
-      show(btn.dataset.slug);
-    });
+    btn.addEventListener("click", () => setTab(btn));
   }
+  // Left/Right (and Home/End) step the page the way a row of tabs does: a
+  // keyboard reader should not have to Tab across every page to reach the one
+  // they want. One delegated listener scoped to the tab row, inert elsewhere.
+  // The arrow both moves the focus and opens the page, so one keystroke does
+  // what a double click does — the reader lands on and sees the new page.
+  tabsEl?.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const list = [...tabsEl.querySelectorAll(".verse-tab")];
+    const i = list.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    let n = i;
+    if (e.key === "ArrowLeft") n = (i - 1 + list.length) % list.length;
+    else if (e.key === "ArrowRight") n = (i + 1) % list.length;
+    else if (e.key === "Home") n = 0;
+    else n = list.length - 1;
+    list[n].focus();
+    setTab(list[n]);
+  });
 
   function updateRiddleScore() {
     const scoreEl = $("riddles-score");
