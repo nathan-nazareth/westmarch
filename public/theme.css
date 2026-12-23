@@ -864,6 +864,7 @@ border-bottom: none;
 }
 code, pre {
 font-family: var(--font-mono);
+font-variant-ligatures: none;
 }
 code {
 font-size: 0.85em;
