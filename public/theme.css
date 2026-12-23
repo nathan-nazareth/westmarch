@@ -2074,3 +2074,15 @@ textarea {
 
 /* Inline code wraps like other text instead of overflowing its line box. */
 code { overflow-wrap: anywhere; }
+
+/* A range input's knob is the part the reader actually grabs, so it wears the
+   same gold accent the checkbox, radio and progress fill wear, with the radius
+   scale's corner and a hairline edge like the keycaps, instead of the browser's
+   own knob wherever accent-color cannot reach it. The track and the fill keep
+   their own colours, so nothing else about the control changes. */
+input[type="range"]::-webkit-slider-thumb,
+input[type="range"]::-moz-range-thumb {
+  background: var(--gold-deep);
+  border: var(--hairline) solid var(--surface-1);
+  border-radius: var(--r-sm);
+}
