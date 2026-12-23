@@ -1029,6 +1029,10 @@ hooks.loadMatchup = (wa, lb) => {
 };
 
 wireSearchBoxes();
+for (const id of ["input-a", "input-b"]) {
+  const el = $(id);
+  if (el) el.setAttribute("autocomplete", "off");
+}
 resolveMatchup();
 boot();
 
