@@ -1334,8 +1334,16 @@ document.addEventListener("keydown", (e) => {
     return !picked || input.value !== picked.name;
   };
   const target = [["input-a", "a"], ["input-b", "b"]].find(([id, side]) => needsName(slot(id), side));
-  if (!target) return;
-  const input = slot(target[0]);
+  // A full board left "/" a dead key: both slots held their picked names, the
+  // find came up empty and the keystroke fell through in silence — even though
+  // the mirror branch of the floater advertises "/ or f Replace" and its title
+  // promises the shortcut works there. Fall back to side A with its name
+  // selected so the next keystroke replaces warrior A — the same hand-off "f"
+  // gives side B when a mirror duel locks the Resolve button. On a settled
+  // board the same fallback hands the caret to the first box, so "/" opens the
+  // staging of the next duel instead of doing nothing.
+  const input = slot(target ? target[0] : "input-a");
+  if (!input) return;
   e.preventDefault();
   input.focus({ preventScroll: true });
   input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
