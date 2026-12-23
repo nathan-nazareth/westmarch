@@ -1949,3 +1949,11 @@ sub {
 :fullscreen::backdrop {
   background: var(--bg);
 }
+/* On high-density screens a full 1px hairline reads twice as heavy as at 1x,
+   the classic device-pixel overshoot; halving the token there keeps border
+   weight visually identical on every display. Standard screens are untouched. */
+@media (min-resolution: 2dppx) {
+:root {
+--hairline: 0.5px;
+}
+}

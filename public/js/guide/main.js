@@ -523,6 +523,16 @@ input.addEventListener("keydown", (e) => {
 // Screen readers and keyboard users are told the search's shortcuts up front:
 // "/" and Ctrl+K both jump into the box (see the document keydown below).
 input.setAttribute("aria-keyshortcuts", "/ Control+K");
+// ...and sighted readers are told in the box itself: aria-keyshortcuts is
+// announced only by assistive tech, so a reader reaching for the mouse had no
+// way to learn that "/" jumps into the box from anywhere in the book. The
+// placeholder is the one surface every reader sees before typing, so carry
+// the hint there — appended once, guarded so a placeholder that already
+// names the key (a future template edit) is never doubled.
+{
+  const ph = input.getAttribute("placeholder") || "";
+  if (!ph.includes("/")) input.setAttribute("placeholder", `${ph ? `${ph} — ` : ""}press / to search`);
+}
 // Sighted readers get the same hint as a tooltip, so the shortcut is discoverable
 // without a screen reader. Only fills in a title the markup does not already set.
 if (!input.title) input.title = "Search the book (press / or Ctrl+K; Esc clears)";
