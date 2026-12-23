@@ -127,9 +127,15 @@ function relTime(foughtAt) {
     return daysA === 1 ? "tomorrow" : daysA === 0 ? "today" : `in ${daysA} days`;
   }
   if (mins < 60) return `${mins} min${mins === 1 ? "" : "s"} ago`;
-  const hrs = Math.round(mins / 60);
+  // Floor the hour and day bands for the same reason the minute band above
+  // floors: a label must never claim that more time has passed than actually
+  // has. Rounding labelled a duel fought 90 minutes ago "2 hr ago" and a duel
+  // fought 23 and a half hours ago "yesterday", so the chronicle overstated
+  // the age of its own rows the moment they crossed a band. Flooring keeps a
+  // row in the smaller unit until a whole hour (or day) has genuinely elapsed.
+  const hrs = Math.floor(mins / 60);
   if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
-  const days = Math.round(hrs / 24);
+  const days = Math.floor(hrs / 24);
   if (days === 1) return "yesterday";
   if (days < 7) return `${days} days ago`;
   // "3 weeks ago" reads far better than "21 days ago" for the older rows:
