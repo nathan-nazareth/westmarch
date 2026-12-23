@@ -424,6 +424,20 @@ export const db: DbHandle = {
   },
 };
 
+// The schema latch: createSchema's single exec() re-parses the whole DDL
+// text — every CREATE TABLE IF NOT EXISTS statement the schema carries —
+// and takes the schema read on each call, but the tables it creates
+// persist in duels.db for the life of the process: no caller inside one
+// process can ever need a second run to make the schema exist. The latch
+// is set synchronously before the function returns (no await in between),
+// so even concurrent first callers cannot interleave two runs. Repeat
+// calls now answer at one boolean compare; the first call per process
+// runs the identical DDL exec the function always ran, so the tables
+// exist in every state exactly as before.
+let schemaEnsured = false;
+
 export async function ensureSeeded(): Promise<void> {
+  if (schemaEnsured) return;
   createSchema();
+  schemaEnsured = true;
 }
