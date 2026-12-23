@@ -20,7 +20,26 @@ const norm = (s) =>
     .toLowerCase()
     .trim();
 
-const clean = (s) => norm(s).replace(/[^a-z0-9]+/g, "");
+// Portrait matching runs on the serving path: every portrait request resolves
+// the requested slug/name/aliases against the image listing, and each lookup
+// re-normalised its key with an NFD normalization (a fresh string plus a
+// combining-mark table pass) followed by two regex scans. The key space is the
+// roster plus the file names in images/ — a small, highly repetitive set — so
+// the cleaned form is memoized on the exact input string: a repeat lookup pays
+// one Map probe instead of an allocation-heavy normalize and two regex passes.
+// clean is a pure function of its argument, so every returned key is
+// byte-identical; the cache is capped so a flood of distinct per-request keys
+// cannot grow it for the life of the Bun server or inside the Worker's heap.
+const CLEAN_CACHE = new Map();
+const CLEAN_CACHE_MAX = 4096;
+const clean = (s) => {
+  const hit = CLEAN_CACHE.get(s);
+  if (hit !== undefined) return hit;
+  const out = norm(s).replace(/[^a-z0-9]+/g, "");
+  if (CLEAN_CACHE.size >= CLEAN_CACHE_MAX) CLEAN_CACHE.clear();
+  CLEAN_CACHE.set(s, out);
+  return out;
+};
 
 // The per-field normalization (NFD + casefold + the [^a-z0-9]+ strip) in clean()
 // is pure and depends only on the character's own fields, so a character object
