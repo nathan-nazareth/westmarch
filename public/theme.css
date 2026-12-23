@@ -1998,3 +1998,28 @@ input:disabled::file-selector-button {
   color: var(--text-mute);
   border-color: var(--border);
 }
+
+/* The calendar affordance is chrome like the select's chevron, so it steps back
+   until its field is reached and then comes up to full strength, eased over the
+   same fast curve every other control uses instead of snapping; the
+   reduced-motion block still settles it instantly. */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  transition: opacity var(--t-fast) var(--ease);
+}
+input[type="date"]:hover::-webkit-calendar-picker-indicator,
+input[type="date"]:focus-visible::-webkit-calendar-picker-indicator,
+input[type="time"]:hover::-webkit-calendar-picker-indicator,
+input[type="time"]:focus-visible::-webkit-calendar-picker-indicator,
+input[type="month"]:hover::-webkit-calendar-picker-indicator,
+input[type="month"]:focus-visible::-webkit-calendar-picker-indicator,
+input[type="week"]:hover::-webkit-calendar-picker-indicator,
+input[type="week"]:focus-visible::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]:hover::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]:focus-visible::-webkit-calendar-picker-indicator {
+  opacity: 1;
+}
