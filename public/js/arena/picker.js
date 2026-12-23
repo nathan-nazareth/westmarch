@@ -21,6 +21,17 @@ const tuneSearchKeyboards = () => {
     el.setAttribute("aria-autocomplete", "list");
     el.setAttribute("aria-haspopup", "listbox");
     el.setAttribute("aria-expanded", "false");
+    // A combobox that never names its popup leaves a screen-reader user with a
+    // box that announces "has popup" and nothing to move to. Point it at this
+    // slot's own dropdown when the markup already carries it, and make sure
+    // that popup is announced as the listbox its options live in. Both are
+    // guarded, one-way additions: a trimmed build with no dropdown, or one
+    // that already declares a role, is left exactly as it was.
+    const drop = document.getElementById(id.replace("input-", "drop-"));
+    if (drop) {
+      el.setAttribute("aria-controls", drop.id);
+      if (!drop.hasAttribute("role")) drop.setAttribute("role", "listbox");
+    }
   }
 };
 // Module scripts are deferred, so the inputs normally exist already; the guard
