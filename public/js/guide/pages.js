@@ -63,7 +63,12 @@ export async function renderCharacter(slug) {
     ${hubBackLink()}
     <div class="profile">
       <div class="plate">
-        <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
+        <!-- The plate is the first thing a reader sees on a profile, so it must
+             not wait for lazy-load scheduling: "lazy" let the browser defer
+             the hero image until after layout, leaving a blank plate that
+             popped in a moment later. Eager + high priority fetches it with
+             the page itself. -->
+        <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="eager" fetchpriority="high" />
         <div class="caption">${esc(d.kind ?? d.species)}</div>
       </div>
       <div>
