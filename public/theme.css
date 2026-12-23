@@ -1101,6 +1101,18 @@ cursor: not-allowed;
 input[type="color"] {
 cursor: pointer;
 }
+/* The colour field's chip is chrome like the select's chevron, so it wears the
+   shared hairline edge and the radius scale's corner instead of the browser's
+   own border, and dropping the wrapper's padding lets the chip sit flush in
+   the field the way every other control's edge does. */
+input[type="color"]::-webkit-color-swatch-wrapper {
+padding: 0;
+}
+input[type="color"]::-webkit-color-swatch,
+input[type="color"]::-moz-color-swatch {
+border: var(--hairline) solid var(--border);
+border-radius: var(--r-xs);
+}
 input[type="file"]::file-selector-button {
 cursor: pointer;
 }
