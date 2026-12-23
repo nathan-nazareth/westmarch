@@ -204,8 +204,24 @@ const dataFs: DataFs = {
     // probe on every cold listing for nothing; an expired entry (a hit with a
     // stale stamp) still needs delete+set so insertion order tracks recency —
     // the same invariant readText above keeps.
-    if (hit) dirCache.delete(dir);
-    dirCache.set(dir, { at: now, entries });
+    // Re-stamp the loaded entry in place before the recency move — the same
+    // fix readText's TTL refresh already has: the old form allocated a fresh
+    // { at, entries } wrapper on every expired-hit refresh, so each hot
+    // directory (the verse index, the night-shift board — both re-listed on
+    // every request, refreshed at most once per CONTENT_TTL_MS) paid a
+    // throwaway object per refresh for a wrapper this closure and the Map
+    // already hold. The entry is referenced only by this closure and
+    // dirCache, so the two field stores are safe; a genuine miss still
+    // allocates the wrapper once on first insert, and every listing answer
+    // stays byte-identical.
+    if (hit) {
+      hit.at = now;
+      hit.entries = entries;
+      dirCache.delete(dir);
+      dirCache.set(dir, hit);
+    } else {
+      dirCache.set(dir, { at: now, entries });
+    }
     if (dirCache.size > 1024) {
       // Bound the directory-listing cache the same way readText bounds
       // contentCache: without a cap a long-lived server retains one entry per

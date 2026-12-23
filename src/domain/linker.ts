@@ -127,7 +127,7 @@ export function isLinkablePhrase(phrase: string, kind: "character" | "place"): b
   if (SKIP_AUTO_PHRASES.has(clean)) return false;
   // Avoid bare 3-letter names unless they are genuine proper names like "Mîm", "Eöl", "Óin".
   if (clean.length === 3 && !/[\u0080-\uffff]/.test(clean)) {
-    const ok3 = ["Eor", "Ham", "Dis"].some((n) => n.toLowerCase() === clean.toLowerCase());
+    const ok3 = ["Eor", "Ham", "Dis", "Dan"].some((n) => n.toLowerCase() === clean.toLowerCase());
     if (!ok3) {
       return false;
     }

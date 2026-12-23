@@ -1731,12 +1731,20 @@ input[type="file"]::file-selector-button:disabled {
 }
 /* A select's list belongs to the interface, so hovering or choosing an option
    lifts it to the same raised surface the rest of the controls use, keeping
-   the light text readable instead of sitting on the browser's own highlight. */
+   the light text readable instead of sitting on the browser's own highlight.
+   The option under the pointer then takes the same gold cue links, buttons,
+   disclosure triangles and the chevron take, so a hover reads as a hover and
+   never passes for a choice: the chosen option keeps the raised surface and
+   its gold-bright checkmark, and the two states stay told apart. */
 option:hover,
 option:focus-visible,
 option:checked {
   background-color: var(--surface-3);
   color: var(--text);
+}
+option:hover,
+option:focus-visible {
+  background-color: color-mix(in srgb, var(--gold) 16%, var(--surface-3));
 }
 
 /* A textarea scrolls inside its own box, so it takes the same quiet scrollbar

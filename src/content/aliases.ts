@@ -16,13 +16,13 @@ const BASE_ALIASES: Record<string, string> = {
   "amdir": "amdír,king of lórien,malgalad,lord of lothlórien",
   "voronwe": "voronwë the steadfast,the steadfast,mariner of gondolin,guide of tuor",
   "hador-lorindol": "hador,lórindol,goldenhead,hador the golden,lord of dor lómin,hador goldenhead",
-  "galdor-the-tall": "galdor,galdor of dor lómin,father of húrin,húrin's father",
+  "galdor-the-tall": "galdor,galdor of dor lómin,father of húrin,húrin's father,indor",
   "bor-the-faithful": "bor,the faithful,bor the faithful,easterling lord of the faithful",
   "ulfang-the-black": "ulfang,the black,ulfang the swart,easterling traitor",
   "uldor-the-accursed": "uldor,the accursed,the traitor,betrayer of the nirnaeth",
   "nienor": "nienor,níniel,nienor níniel,daughter of húrin,sister of túrin",
   "androg": "andróg the hunter,hunter of the gaurwaith,outlaw of túrins band,wolf man of the gaurwaith",
-  "finduilas": "finduilas of nargothrond,faelivrin,elf maiden of nargothrond,daughter of orodreth",
+  "finduilas": "finduilas of nargothrond,faelivrin,failivrin,elf maiden of nargothrond,daughter of orodreth",
   "saeros": "orgof,counselor of thingol",
   "halbarad": "halbarad the ranger,ranger of the north,leader of the grey company,the standard bearer,standard bearer",
   "theodred": "son of théoden,second marshal,second marshal of the mark,prince of rohan,théodred son of théoden",
@@ -56,7 +56,7 @@ const BASE_ALIASES: Record<string, string> = {
   "radagast": "radagast the brown,the brown,bird tamer,friend of beasts,radagast the bird tamer",
   "alatar": "morinehtar,blue wizard,the second blue wizard",
   "pallando": "rómestámo,blue wizard,the third blue wizard",
-  "gothmog": "gothmog the balrog,lord of balrogs,captain of balrogs,balrog lord",
+  "gothmog": "gothmog the balrog,lord of balrogs,captain of balrogs,balrog lord,gopmoge",
   "durins-bane": "durins bane,durin's bane,the balrog,balrog,balrog of moria,nameless terror,demon of might,flame of udûn",
 
   // Nazgûl & undead
@@ -82,11 +82,11 @@ const BASE_ALIASES: Record<string, string> = {
   "celegorm": "celegorm the fair,master of hounds,hound master",
   "caranthir": "caranthir the dark,the dark,morifinwe",
   "curufin": "curufin the crafty,the crafty",
-  "amrod": "pityafinwe,elder twin",
+  "amrod": "pityafinwe,elder twin,deormod",
   "amras": "telufinwe,younger twin",
   "fingon": "fingon the valiant,the valiant,friend of maedhros",
   "turgon": "turgon the wise,the hidden king,king of gondolin,turgon of gondolin",
-  "aredhel": "white lady,aredhel ar feiniel",
+  "aredhel": "white lady,aredhel ar feiniel,irith,isfin",
   "idril": "idril celebrindal,celebrindal,silverfoot,idril of gondolin",
   "glorfindel": "glorfindel of gondolin,glorfindel of imladris,golden warrior",
   "ecthelion": "ecthelion of the fountain,lord of the fountain,ecthelion the fair",
@@ -97,7 +97,7 @@ const BASE_ALIASES: Record<string, string> = {
 // own aliases; the shared bare key caused the ranger's portrait and links
 // to resolve to the wrong fighter.
 //
-  "thingol": "elwë,elwë singollo,greycloak,king of doriath,hidden king",
+  "thingol": "elwë,elwë singollo,greycloak,king of doriath,hidden king,elwes",
   "luthien": "lúthien tinúviel,tinúviel,nightingale,nightingale of doriath,lúthien of doriath,daughter of melian",
   "melian": "melian the maia,queen of doriath,melian the wise",
   "eol": "eöl the dark elf,the dark elf,eöl of nan elmoth,dark elf",
@@ -109,7 +109,7 @@ const BASE_ALIASES: Record<string, string> = {
   "aegnor": "aegnor the fell,aikanaro,the fell",
   "angrod": "angrod of dorthonion,elder brother of aegnor",
   "orodreth": "orodreth of nargothrond,king of nargothrond",
-  "gwindor": "gwindor of nargothrond,escaped thrall of angband",
+  "gwindor": "gwindor of nargothrond,escaped thrall of angband,flindirig,flinding",
 
   // Second & Third Age Elves
   "earendil": "eärendil the mariner,eärendil halfelven,star of eärendil,the star,star of high hope,most fair of stars,vingelot",
@@ -133,7 +133,7 @@ const BASE_ALIASES: Record<string, string> = {
   "hurin": "húrin thalion,thalion,the steadfast,húrin the steadfast,húrin of dor lómin,húrin the strong",
   "turin": "túrin turambar,turambar,mormegil,neithan,the black sword,black sword,túrin son of húrin,agarwaen",
   "tuor": "tuor of dor lómin,tuor the mighty,herald of ulmo",
-  "huor": "huor of dor lómin,brother of húrin",
+  "huor": "huor of dor lómin,brother of húrin,peleg",
   "barahir": "barahir of dorthonion,father of beren,barahir the goldenhanded",
   "beor": "bëor,balan,first of the edain,vassal of finrod",
   "haleth": "lady haleth,haleth the huntress,chief of the haladin",
@@ -152,7 +152,7 @@ const BASE_ALIASES: Record<string, string> = {
   "herumor": "herumor the black,black númenórean,lord of the harad",
   "beruthiel": "queen berúthiel,queen of cats,cat queen,berúthiel the cat queen",
   "aerin": "aerin of dor-lómin,kinswoman of húrin,wife of brodda",
-  "tar-miriel": "míriel,tar-miriel,ar-zimraphel,daughter of tar-palantir,fourth queen of númenor",
+  "tar-miriel": "míriel,tar-miriel,ar-zimraphel,daughter of tar-palantir,fourth queen of númenor,ilien,tar-ilien,iligen",
   "erendis": "erendis of númenor,lady of the westlands,wife of tar-aldarion",
   "lothiriel": "lothíriel of dol amroth,daughter of imrahil,queen of rohan",
   "finduilas-of-dol-amroth": "finduilas of dol amroth,denethor's wife,mother of boromir and faramir",
@@ -172,8 +172,8 @@ const BASE_ALIASES: Record<string, string> = {
   "denethor-ii": "denethor,steward denethor,steward of gondor,lord steward of gondor,lord of minas tirith",
   "theoden": "théoden king,king théoden,king of rohan,king of the mark,lord of the mark,théoden son of thengel",
   "eomer": "éomer son of éomund,marshal éomer,third marshal of the mark,third marshal of the riddermark,king éomer,éomer of rohan",
-  "eowyn": "lady éowyn,shieldmaiden,shieldmaiden of rohan,dernhelm,the white lady of rohan,sister of éomer",
-  "erkenbrand": "lord of the westfold,erkenbrand of the westfold",
+  "eowyn": "lady éowyn,shieldmaiden,shieldmaiden of rohan,dernhelm,the white lady of rohan,sister of éomer,grimhelm,cyneferth,derning",
+  "erkenbrand": "lord of the westfold,erkenbrand of the westfold,heorulf",
   "elfhelm": "marshal elfhelm,marshal of the east mark,elfhelm of rohan",
   "gamling": "gamling,gamling of the hornburg,old gamling",
   "hama": "háma the doorward,doorward of théoden,doorwarden,the kings doorward",
@@ -251,7 +251,7 @@ const BASE_ALIASES: Record<string, string> = {
   "azog": "the great orc,the great orc of moria,iron-clad head,the iron clad head,azog of moria",
   "bolg": "bolg son of azog,goblin chieftain,son of azog",
   "great-goblin": "great goblin,goblin king,the great goblin,king of the goblins,ruler of goblin town",
-  "golfimbul": "golfimbul of mount gram",
+  "golfimbul": "golfimbul of mount gram,gol-firnbul",
   "grishnakh": "grishnákh of mordor,orc captain of mordor",
   "ugluk": "uglúk of isengard,uruk captain,uruk hai captain",
   "mauhur": "mauhúr of isengard",
@@ -267,7 +267,7 @@ const BASE_ALIASES: Record<string, string> = {
   "mountain-troll-of-gorgoroth": "hammer troll,gorgoroth troll,the mountain troll,black gate troll,troll chieftain",
 
   // Dragons
-  "glaurung": "glaurung the great worm,father of dragons,first of dragons",
+  "glaurung": "glaurung the great worm,father of dragons,first of dragons,foaloke",
   "ancalagon": "ancalagon the black,black dragon,the mightiest dragon,mightiest of dragons",
   "smaug": "smaug the golden,smaug the magnificent,the dragon,dragon of erebor,dragon under the mountain,the great dragon,chiefest and greatest of calamities",
   "scatha": "scatha the worm,the worm,great worm of the grey mountains,worm of the grey mountains",
@@ -296,6 +296,25 @@ const BASE_ALIASES: Record<string, string> = {
   "leaflock": "sleepy ent,ent grown treeish",
   "great-huorn": "huorn,the great huorn,huorn of fangorn,half tree half ent",
   "old-man-willow": "old willow,the willow,spirit of the old forest,willow of the withywindle",
+
+  // Draft names folded into their canonical bearers. Each alias was a
+  // separate manuscript name of the same figure, resolved from the corpus
+  // (CT's own change-lists and notes in most cases); the variant rows were
+  // removed so one person cannot appear twice in a search.
+  "mahtan": "aulendur,aulendil,urundil",                       // first Aulendil, then Aulendur, best known as Urundil
+  "elenwe": "alaire",                                          // earliest name of Turgon's wife in the later Tale of Tuor
+  "lenwe": "dan",                                              // "Lenwë has replaced the long-standing name Dan"
+  "milo-burrows": "crassus burrows,crassus",                   // change-list: Crassus Burrows > Milo Burrows
+  "gorbadoc": "gorboduc,gorboduc brandybuck",                   // Gorboduc > Gormanac > Gorbadoc
+  "guthlaf": "guthwin,cuthlaf",                                // fair-copy B banner-bearer Guthwin, later Cuthlaf
+  "eomund": "jomund",                                         // 'Jomer son of Jomund' in the draft
+  "thengel": "eofored",                                       // draft Second Master of the Mark
+  "hyarmendacil-i": "hyarmendakil i,kiryahir",                 // born Kiryahir, took the name 'South-slayer'
+  "haldir-of-brethil": "hundar,hundor",                        // Hundor > Hundar > Haldir in the Hador tables
+  "gloredhel": "glorwendel,gredhel",                           // early-annal spelling of the same daughter of Hador
+  "aragorn-i": "arathir",                                      // fifth chieftain in the draft list
+  "blodrin": "blodren",                                       // the same Easterling traitor in the early drafts
+  "leod": "eofor,garman",                                      // Eorl's father: Eofor in the draft, Garman before Leod
 };
 
 /** Search aliases for every warrior: the hand-written set plus the packs'. */

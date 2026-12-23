@@ -1235,3 +1235,39 @@ document.addEventListener("click", (e) => {
     }
   }
 });
+
+// Ctrl/Cmd+Enter fights the staged duel from anywhere on the page — including
+// from inside a search box, where bare Enter keeps its own meaning (picking
+// the top result). A reader who arrived on a shared link, or just finished
+// naming both warriors, shouldn't have to hunt for the Resolve control first:
+// one chord starts the duel. The chord routes through the button's own click
+// path, so every guard the button owns — the resolving state, the mirror
+// lock, the half-staged board — still applies, and the focus + nearest-scroll
+// hand-off is the same one the "f" shortcut and the famous-link path give.
+document.addEventListener("keydown", (e) => {
+  // Key auto-repeat must not queue a second resolve behind the first.
+  if (e.repeat) return;
+  // Bare Enter keeps its per-context meanings (input: pick the top result;
+  // focused control: activate it) — only the modifier chord is ours. Alt is
+  // excluded so OS and screen-reader chords keep working untouched.
+  if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey) || e.altKey || e.defaultPrevented) return;
+  // The same gates the floater's branches apply: never interrupt a duel
+  // mid-resolve, and leave a settled verdict to its own rematch keys (M,
+  // Enter on the focused rematch button).
+  if (state.resolving) return;
+  const verdict = $("verdict");
+  if (verdict && !verdict.hidden) return;
+  const btn = $("fight-btn");
+  // A disabled Resolve covers both the half-staged board and the mirror lock.
+  if (!btn || btn.disabled) return;
+  // Already parked on Resolve: let the browser's native Enter activation fire
+  // the button exactly once — calling click() here as well would race a
+  // second resolve behind the native one.
+  if (e.target === btn) return;
+  // Cancel the focused control's own Enter activation (a reader sitting on a
+  // link or the floater) so the duel fires once, through the click path.
+  e.preventDefault();
+  btn.focus({ preventScroll: true });
+  btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+  btn.click();
+});
