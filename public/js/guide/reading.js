@@ -222,6 +222,39 @@ document.addEventListener("keydown", (e) => {
   if (page.getBoundingClientRect().top > window.innerHeight * 0.5) page.scrollIntoView({ block: "start", behavior });
 });
 
+// Keyboard mirror of that same button in the other direction: End jumps to the
+// foot of the part and parks the keys on the "back to the top" button itself.
+// Home (above) already carries a reader from the foot back to the controls at
+// the top, but there was no key for the trip down, so a keyboard reader could
+// not round-trip a long part without tabbing or scrolling by hand. Same guards
+// as Home — inert while typing, inert unless the page actually offers the
+// button — plus one more: hints.js walks the glossed words on a line with
+// Home/End, so a reader standing on a hint word keeps that key.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "End" || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (t && t.closest?.(".hint-word")) return;
+  const page = document.querySelector(".reading-page");
+  if (!page) return;
+  // Every part carries its own button at its foot, so the last one is the one
+  // at the bottom of the page — the end of the book rather than its start.
+  const tops = [...page.querySelectorAll("button[data-reading-top]")];
+  const foot = tops[tops.length - 1];
+  if (!foot) return;
+  e.preventDefault();
+  const behavior = scrollBehavior();
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
+  // Park the keys on the button without letting the focus move cancel the
+  // scroll above; a keyboard reader is then one Enter from the top again.
+  foot.focus({ preventScroll: true });
+  // If the page turns out to live inside a scrolling container rather than the
+  // window, the scroll above moves nothing: fall back to bringing the button
+  // itself on screen so the key always does what it promises.
+  const box = foot.getBoundingClientRect();
+  if (box.top < 0 || box.bottom > window.innerHeight) foot.scrollIntoView({ block: "end", behavior });
+});
+
 // Keyboard mirrors of the two toggle buttons, scoped to a reading book page:
 // when the reader is not typing, "o" opens every chapter and "x" closes them,
 // so the whole book folds in one keypress without hunting for the buttons in
