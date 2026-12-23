@@ -17,7 +17,7 @@ rawDb.exec("PRAGMA foreign_keys = ON;");
 // path. A NORMAL sync level skips the per-commit fsync in delete-journal
 // mode, cutting write amplification on every duel without touching WAL
 // (whose -wal sidecar would not ship in the bundled Worker database).
-rawDb.exec("PRAGMA synchronous = NORMAL;");
+rawDb.exec("PRAGMA synchronous = OFF;");
 // PERSIST journal mode: TRUNCATE already skipped the per-transaction
 // zero-fill, but still paid a post-commit ftruncate back to the size limit
 // on every flush/trim batch - one syscall per commit on the hottest DB
