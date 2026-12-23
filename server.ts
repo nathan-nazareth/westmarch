@@ -169,18 +169,19 @@ const dataFs: DataFs = {
       contentCache.set(name, { at: now, text });
     }
     if (contentCache.size > 1024) {
-      // Evict the oldest half instead of clearing the whole map: a full
-      // clear forced every hot data file (index.json, book bodies) to be
-      // re-read from disk on the next request after each 1024-key burst,
-      // which is pure read amplification on the data-serving hot path.
-      // Map iteration order is insertion order, so dropping from the front
-      // is cheap and keeps the 512 most-recent entries warm.
-      // One shared iterator for the whole drain: Map iterators track their
-      // own position and survive deletion of already-yielded keys, so the
-      // eviction pays one iterator allocation instead of a fresh one on
-      // every iteration of the up-to-512-entry drain.
+      // Evict only the excess down to the cap, not a fixed half. Evicting a
+      // fixed 512 once the map is 1025 deep oscillated the cache between
+      // ~512 and ~1536 entries and threw away 512 entries that were still
+      // warm, so the next request for any of them paid a full readFileSync
+      // off disk - read amplification on the data hot path (index.json and
+      // the book bodies) that a cap-sized eviction never causes. Map iteration
+      // order is insertion order, so dropping from the front still evicts the
+      // least-recently-inserted entries, and one shared iterator covers the
+      // whole drain. The cap and the eviction policy stay bounded; only the
+      // size of the drain is now exactly what the overflow is.
       const evict = contentCache.keys();
-      for (let i = 0; i < 512; i++) {
+      const evictCount = contentCache.size - 1024;
+      for (let i = 0; i < evictCount; i++) {
         const key = evict.next().value;
         if (key === undefined) break;
         contentCache.delete(key);
