@@ -2035,3 +2035,16 @@ input[type="datetime-local"]:hover::-webkit-calendar-picker-indicator,
 input[type="datetime-local"]:focus-visible::-webkit-calendar-picker-indicator {
   opacity: 1;
 }
+
+/* A ruby gloss is small print riding above its base word, so it steps back the
+   way the markers, keycaps and captions do: dimmer than the body text, and flat
+   with no inherited glow, so a gloss set inside a lit gold heading stays legible
+   instead of blooming. It is nudged a hair above the browser's own annotation
+   size so a short gloss survives the small step. The base word keeps its own
+   size, colour and line rhythm. */
+rt {
+  font-size: 0.6em;
+  line-height: 1.15;
+  color: var(--text-dim);
+  text-shadow: none;
+}
