@@ -45,9 +45,16 @@ const GT = 62; // >
 // callback — so the hot portrait path drops to a single linear pass over the
 // raw string. The rare escaped case still emits the identical entities.
 const xmlEscape = (s: string): string => {
+  // The loop bound is a fixed property of the input: hoist it into a local
+  // so the per-character scan reads one stack slot instead of re-loading the
+  // string's length property on every iteration. This scan runs on the hot
+  // portrait-serving path for every imageless fighter, and the roster's
+  // clean names walk the whole string here; the scan order, the emitted
+  // entities and the clean-case early return are unchanged.
+  const len = s.length;
   let out = "";
   let start = 0;
-  for (let j = 0; j < s.length; j++) {
+  for (let j = 0; j < len; j++) {
     const code = s.charCodeAt(j);
     let e: string;
     if (code === AMP) e = "&amp;";
