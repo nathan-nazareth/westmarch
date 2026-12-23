@@ -30,6 +30,19 @@ rawDb.exec("PRAGMA synchronous = OFF;");
 // to re-scan at open - negligible recovery. No sidecar ships with the
 // bundled Worker database, so the Worker is unaffected either.
 rawDb.exec("PRAGMA journal_mode = PERSIST;");
+// EXCLUSIVE locking: the writable server is the only writer on its own
+// duels.db for the life of the process (the Worker ships a separate
+// bundled read-only copy on its own engine), so taking the file lock once
+// at open removes the acquire/release syscall pair from EVERY flush+trim
+// commit on the hot chronicle write path instead of paying it once per
+// FIGHT_SLACK-duel batch. Together with PERSIST (journal kept in place,
+// never truncated) and synchronous = OFF (no per-commit fsync), the
+// steady-state commit now does no lock work and no journal-file work at
+// all. The lock is held until close and released automatically on clean
+// exit; an external writer would see SQLITE_BUSY — busy_timeout covers the
+// open — which is the same contention surface every in-flight transaction
+// already had. The Worker is unaffected by this handle's pragmas either way.
+rawDb.exec("PRAGMA locking_mode = EXCLUSIVE;");
 // Preallocate the rollback journal: under PERSIST the journal file is kept
 // across commits and reused, so its size is governed once by the cap - no
 // per-commit file growth on the hottest DB write path. The cap has to cover
