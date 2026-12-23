@@ -1296,6 +1296,18 @@ document.addEventListener("keydown", (e) => {
   input.focus({ preventScroll: true });
   input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   input.select();
+  // The same brief outline pulse every other hand-off in the arena gives ("f",
+  // the staged-duel link): a digit press moves the caret to a box that may sit
+  // at the very edge of the viewport, and without the pulse a sighted reader
+  // gets no confirmation that the keystroke landed on the slot they asked for.
+  // Skipped under reduced motion, like every other hand-off here.
+  if (!REDUCED) {
+    const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+    input.animate(
+      [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+      { duration: 500, easing: "ease-out" },
+    );
+  }
 });
 
 for (const [key, id] of [["1", "input-a"], ["2", "input-b"]]) {
