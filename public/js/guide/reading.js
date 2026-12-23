@@ -333,6 +333,14 @@ function restoreOpenChapters(slug, page) {
       if (firstOpen < 0) firstOpen = i;
     }
   });
+  // The folds were re-opened by script, so the status line under the two
+  // toggles — and the aggregate buttons' aria-expanded — still describe the
+  // page as it painted: every chapter shut. Sync both here instead of waiting
+  // on a queued toggle event (which not every engine fires for a scripted
+  // attribute change), so a reader coming Back from a glossary link lands on
+  // an honest "n of N chapters open" the moment the book paints.
+  updateFoldStatus(page);
+  syncToggleState(page);
   if (firstOpen < 0) return;
   const target = chapters[firstOpen];
   if (!target) return;

@@ -1890,3 +1890,26 @@ textarea,
 [contenteditable="true"] {
 caret-color: var(--gold-bright);
 }
+
+/* The super and sub vertical-align values are measured against each face's own
+   metrics, so a superscript sits at a different height in every font of the
+   stack and can be clipped by any box that clips its overflow. Anchoring both
+   to the baseline and lifting or dropping them by a fixed em gives one
+   placement across the whole type stack, and the zero line-height already
+   keeps them from opening a gap in the line rhythm. */
+sup {
+  line-height: 0;
+  font-size: 0.75em;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.45em;
+  white-space: nowrap;
+}
+sub {
+  line-height: 0;
+  font-size: 0.75em;
+  vertical-align: baseline;
+  position: relative;
+  top: 0.25em;
+  white-space: nowrap;
+}
