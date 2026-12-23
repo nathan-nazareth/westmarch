@@ -2086,3 +2086,15 @@ input[type="range"]::-moz-range-thumb {
   border: var(--hairline) solid var(--surface-1);
   border-radius: var(--r-sm);
 }
+
+/* A definition's body is body text like a paragraph or a list item, so it wraps,
+   hyphenates and hangs punctuation the same way the shared text block sets them,
+   instead of falling back to the browser's plain defaults beside its balanced
+   term. */
+dd {
+  text-wrap: pretty;
+  hanging-punctuation: first last;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  overflow-wrap: break-word;
+}
