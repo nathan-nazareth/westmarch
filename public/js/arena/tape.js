@@ -570,6 +570,21 @@ export function updateFightButton() {
   const swap = $("swap-btn");
   if (swap) {
     swap.toggleAttribute("disabled", !both || same || state.resolving);
+    // A locked Swap button keeps its boot-time "Press S to swap the two
+    // sides" title (main.js sets it once at load), which goes quiet the
+    // moment the button turns inert: a reader hovering a half-picked lineup
+    // is told a shortcut works while the button refuses it. Name the lock's
+    // reason on hover so a mouse reader learns what to do next — the same
+    // cue the S keydown handler gives keyboard readers as a pulse on the
+    // locked button — and keep the shortcut advertised whenever the swap is
+    // actually armed.
+    swap.title = !both
+      ? "Swap is unavailable — choose a warrior on both sides first"
+      : same
+        ? "Swap is unavailable — the same warrior stands on both sides"
+        : state.resolving
+          ? "Swap is unavailable — the duel is still unfolding"
+          : "Press S to swap the two sides";
     // Mirror the Resolve button's hover wording: a locked Swap otherwise
     // offers no explanation for why it is disabled.
     swap.title = state.resolving
