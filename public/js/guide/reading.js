@@ -299,8 +299,12 @@ document.addEventListener("keydown", (e) => {
   const line = window.innerHeight * 0.35;
   let at = -1;
   chapters.forEach((d, i) => { if (d.getBoundingClientRect().top <= line) at = i; });
+  // At the foot of the book there is nowhere to step to, so "j" hands the key
+  // back to the browser instead of swallowing it on a no-op jump to the
+  // chapter the reader is already on.
+  if (key === "j" && at === chapters.length - 1) return;
   const target = key === "j"
-    ? chapters[Math.min(at + 1, chapters.length - 1)]
+    ? chapters[at + 1]
     : chapters[at <= 0 ? 0 : at - 1];
   // A chapter is a <details>; its <summary> is the focusable heading. Falling
   // back to the chapter itself keeps the jump honest on markup that carries no

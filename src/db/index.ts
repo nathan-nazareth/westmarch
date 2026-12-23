@@ -46,22 +46,23 @@ rawDb.exec("PRAGMA locking_mode = EXCLUSIVE;");
 // Preallocate the rollback journal: under PERSIST the journal file is kept
 // across commits and reused, so its size is governed once by the cap - no
 // per-commit file growth on the hottest DB write path. The cap has to cover
-// the largest steady-state commit, and that commit grew when the chronicle's
-// batch did: a flush+trim transaction now inserts FIGHT_SLACK = 284 rows and
-// deletes 284 more, on a table holding at most FIGHT_CAP + FIGHT_SLACK = 292
-// rows. Every page that transaction touches is journalled as a full 4 KB
-// original page image plus a small record header, and a batch that rewrites
-// most of the table also dirties page 1 and the freelist trunk: that is up to
-// ~12 pages, roughly 50 KB worst case. The old 18 KB cap was sized for the
-// earlier 142-row batch, so a 284-row commit overflowed it and every commit
-// paid an ftruncate back to the limit plus a re-extension on the next batch -
-// exactly the per-commit journal-file work PERSIST is meant to remove. 64 KB
-// covers the worst case with headroom, so the steady-state commit again does
-// no journal-file work at all; the cost is one lingering <= 64 KB file while
-// the process is alive (deleted on clean close). The value only bounds the
-// writable server handle's journal; the Worker ships its own bundled
-// read-only copy on a separate engine and is unaffected.
-rawDb.exec("PRAGMA journal_size_limit = 65536;");
+// the largest steady-state commit, and that commit is not the 284-row batch
+// the chronicle's trim batch implies: the duel route's queue is
+// FIGHT_SLACK * 4 = 1136 rows, so a flush writes 1136 inserts and the same
+// transaction trims ~1128 older rows off a table holding ~1144. That rewrites
+// nearly every page of the table (page 1 and the freelist trunk included), so
+// the journal needs a few dozen full 4 KB page images - on the order of
+// ~150 KB, not the ~50 KB a 284-row batch needs. The old 64 KB cap was sized
+// for the 284-row batch and overflowed on the real 1136-row commit, so every
+// flush+trim paid an ftruncate back to the limit plus a re-extension on the
+// next batch - exactly the per-commit journal-file work PERSIST is meant to
+// remove. 1 MB covers the worst case with ~6x headroom, so the steady-state
+// commit again does no journal-file work at all; the cost is one lingering
+// <= 1 MB journal file while the process is alive (deleted on clean close).
+// The value only bounds the writable server handle's journal; the Worker
+// ships its own bundled read-only copy on a separate engine and is
+// unaffected.
+rawDb.exec("PRAGMA journal_size_limit = 1048576;");
 /* Page cache: SQLite's default is 2 MB, smaller than the seeded
    duels.db. 8 MB keeps the whole database — the bounded chronicle
    plus the read-only roster, place, glossary and relation tables —
