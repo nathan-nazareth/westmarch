@@ -175,6 +175,7 @@ h5,
 h6 {
 text-wrap: balance;
 overflow-wrap: break-word;
+scroll-margin-top: 1rem;
 }
 /* A column head is a heading in miniature: balance it like h1–h6 so a two-line
    header never strands a single word, and let an unbroken token wrap rather
