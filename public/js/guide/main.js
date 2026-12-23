@@ -602,6 +602,19 @@ document.addEventListener("keydown", (e) => {
   input.select();
 });
 
+// Escape clears the guide search box and closes its dropdown, so a reader
+// who opened the box by accident (or finished a query) can drop it with one
+// keystroke instead of reaching for Backspace or Ctrl+A. Only acts while the
+// box holds focus, so Escape keeps its normal meaning everywhere else.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented) return;
+  const box = document.getElementById("search-input");
+  if (!box || document.activeElement !== box) return;
+  if (box.value !== "") { box.value = ""; box.dispatchEvent(new Event("input")); }
+  if (typeof closeDrop === "function") closeDrop();
+  box.blur();
+});
+
 // ── Back to top ───────────────────────────────────────────────────────────
 // The book's long pages — a reading guide, a character with a whole life —
 // leave a reader who has scrolled far below the header with nothing but a
