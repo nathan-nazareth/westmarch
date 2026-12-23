@@ -2193,3 +2193,22 @@ select::picker(select) option:checked {
   background: color-mix(in srgb, var(--gold) 16%, transparent);
   color: var(--gold-bright);
 }
+/* A file picker's button is a control like any other, so it takes the same
+   hairline edge, corner and mono-free label the rest of the control set uses
+   instead of the browser's own grey block; the label stays plain body text
+   because it is a caption, not a value, and only the pressed state is told
+   apart from the rest by the shared gold cue. */
+input[type="file"]::file-selector-button {
+  font: inherit;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-xs);
+  padding: 0.3em 0.7em;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover,
+input[type="file"]::file-selector-button:focus-visible {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
