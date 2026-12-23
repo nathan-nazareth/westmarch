@@ -120,7 +120,13 @@ export async function renderTimeline() {
     }
     if (push) history.replaceState(null, "", era === "all" ? "/guide/timeline" : `/guide/timeline#${era}`);
   };
-  chips.forEach((chip) => chip.addEventListener("click", () => choose(chip.dataset.era || "all")));
+  // One delegated click on the bar chooses a chip: no chip is wired on its own,
+  // so re-rendering or adding a chip can never double-fire or miss one.
+  const chipBar = content().querySelector(".tl-chips");
+  chipBar?.addEventListener("click", (e) => {
+    const chip = e.target.closest(".tl-chip");
+    if (chip) choose(chip.dataset.era || "all");
+  });
   // A chip bar is a row of choices, so a keyboard reader should be able to walk
   // it with the arrow keys instead of tabbing past every chip to reach the next
   // age. Left/Right step along the row and wrap at the ends; Home/End jump to
@@ -129,9 +135,15 @@ export async function renderTimeline() {
   // reader's back. Up/Down are left alone on purpose: they keep scrolling the
   // page for a reader whose focus happens to rest on a chip. One delegated
   // listener on the bar, so no chip is wired twice.
-  const chipBar = content().querySelector(".tl-chips");
+  // (chipBar already declared above)
   chipBar?.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const active = document.activeElement;
+    if (e.key === "Escape" && active?.classList.contains("tl-chip") && active?.dataset.era && active.dataset.era !== "all") {
+      e.preventDefault();
+      choose("all");
+      return;
+    }
     const at = chips.indexOf(document.activeElement);
     if (at === -1 || chips.length === 0) return;
     const last = chips.length - 1;
