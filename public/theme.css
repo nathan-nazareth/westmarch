@@ -307,6 +307,13 @@ font: inherit;
 textarea {
 resize: vertical;
 max-width: 100%;
+caret-color: var(--gold);
+}
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"] {
+caret-color: var(--gold);
 }
 [aria-busy="true"] {
 cursor: progress;

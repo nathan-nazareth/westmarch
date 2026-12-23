@@ -61,7 +61,7 @@ let totalL1Stmt: ChronicleStatement | null = null;
  *  leaves FIGHT_CAP behind. FIGHT_SLACK (142, sized to the 284-fighter
  *  stress suite) stays the batch size, so the flush cadence is
  *  unchanged. */
-export const FIGHT_CAP = 4;
+export const FIGHT_CAP = 2;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
