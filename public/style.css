@@ -501,7 +501,9 @@ footer code { color: var(--gold); background: var(--panel-raised);  padding: var
 .verdict-canon-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid #241d16; }
 .verdict-canon { margin: 0; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.55; }
 .verdict-canon-src { display: block; margin-top: 5px; font-size: .7rem; letter-spacing: .08em; color: #6d6151; }
-details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
+/* Spacing and border width come from the shared scale, so the block panel
+   breathes with the rest of the arena instead of its own px rhythm. */
+details.block { margin-top: var(--space-4); background: var(--panel); border: var(--hairline) solid var(--panel-edge); border-radius: var(--radius-xl); padding: var(--space-3) var(--space-4); }
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; transition: color var(--duration-fast) var(--ease); }
 details.block summary::marker { color: var(--gold); }
 details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }

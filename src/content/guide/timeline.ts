@@ -47,7 +47,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "The Years of the Lamps",
         title: "The Isle of Almaren",
-        text: "The Valar dwelt for a while upon the Isle of [[almaren|Almaren]], set in the Great Lake in the midst of the lands, and the Spring of Arda was the fairest time the world ever knew: no hurt nor shadow yet, and all things growing in peace.",
+        text: "The Valar made the Isle of [[almaren|Almaren]] in the midst of the Great Lake, and it was their first dwelling in Arda - a green plain in the midst of the lands, and the Spring of Arda the fairest time the world ever knew. In that spring the Valar rose from the green plain of Almaren and walked abroad, and the hills and the forests and the waters were glad of their going: no hurt nor shadow yet, and all things growing as they were meant to grow (The Silmarillion, ch. 1, 'Of the Beginning of Days'; the Index of Names records Almaren as the first dwelling of the Valar in Arda). In answer to the prayer of the Valar [[tulkas|Tulkas]] came down into the world, and the noise of his going was like the wind over the deeps of the world. See also [[manwe|Manwë]], [[varda|Varda]], [[ulmo|Ulmo]], [[yavanna|Yavanna]] and [[aule|Aulë]].",
       },
       {
         year: "The Years of the Lamps",
