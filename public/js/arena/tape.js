@@ -70,6 +70,19 @@ export function updateCenter() {
   // picking too, so readers can watch the gaps close. aria-hidden must follow:
   // its static "true" from markup would hide a visible tape from readers
   // while its rows stay focusable (axe aria-hidden-focus).
+  // Focus rescue on the fold-away: a reader whose focus sits inside the
+  // comparison (or on its toggle) when a side is cleared from elsewhere —
+  // Safari, for one, does not move focus to a clicked button — would be
+  // dropped on <body> by the hidden attribute and lose their place in the tab
+  // order. Hand focus to the box that names the missing fighter instead, so
+  // the next keystroke lands where the duel is waiting for a pick.
+  if (!both) {
+    const active = document.activeElement;
+    if (active instanceof Element && (tape.contains(active) || (tapeToggle && tapeToggle.contains(active)))) {
+      const box = state.a ? $("input-b") : $("input-a");
+      if (box) box.focus();
+    }
+  }
   tape.hidden = !both;
   tape.setAttribute("aria-hidden", both ? "false" : "true");
   // The one transition from a half-picked duel (one side filled) into a full
