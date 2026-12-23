@@ -101,13 +101,15 @@ function syncFloater() {
   } else {
     // A fresh board needs both sides: the search shortcut is most useful, but
     // the dice door ("r") is the fastest way to a finished lineup, so the
-    // floater advertises it too. The keyset must match what this branch can
-    // actually do, and "r" is bound document-level (randomMatchup, no
-    // obstacle on an empty board), so it is honest here.
+    // floater advertises it too. The digit doors ("1" warrior A, "2" warrior B)
+    // are bound document-level as well and work on an empty board — the digits
+    // are not in the label or the keyset, so a reader who knows them never hears
+    // about them and a reader who sees "1 2" assumes a key that does nothing.
+    // Both working doors are named now, matching what the branch can actually do.
     btn.textContent = "/ Search · r Roll";
     btn.disabled = false;
-    keys = "/ F R";
-    btn.title = "Press / to search for a fighter, F to start with warrior A, or R to roll a random matchup";
+    keys = "/ F R 1 2";
+    btn.title = "Press / to search for a fighter, F to start with warrior A, R to roll a random matchup, or 1/2 to jump straight to the A/B search box";
   }
   // Keep the advertised keyset in step with the label: a screen reader
   // announcing the button hears exactly the shortcuts its own branch offers,
