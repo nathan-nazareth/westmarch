@@ -2,7 +2,7 @@
 // The book's growing pages: riddles with their answers hidden, the arena's
 // chronicled duels, place portraits, the anthology and the almanac. One fetch
 // of /api/guide/verse; the tabs are drawn from the files themselves.
-import { $, content, esc, setTitle, setDescription, getJson, errorPanel, saveHub } from "./core.js";
+import { $, content, esc, setTitle, setDescription, getJson, errorPanel, saveHub, scrollBehavior } from "./core.js";
 
 let verseCache = null;
 
@@ -344,6 +344,19 @@ export async function renderVerse() {
       markSolved(card);
       riddleRun.solved.add(idx);
       updateRiddleScore();
+      // The riddle is answered, so the reader's next step is the one the stage
+      // just unlocked: their hands are still in the guess input of a solved
+      // card, and the only thing left to type there is a wrong guess. Hand the
+      // focus to "Next riddle" (on the last card, "Start again") so one Enter
+      // advances instead of a mouse trip down to the nav — the same hand-off
+      // advance() gives the new card's input when the button does fire.
+      // The answer stays open on screen either way; a reader who wants to
+      // linger simply does not press the key.
+      const next = $("riddle-next");
+      if (next && !next.disabled) {
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      }
     } else {
       if (feedback) {
         feedback.className = "riddle-feedback incorrect";
