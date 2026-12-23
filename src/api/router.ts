@@ -780,15 +780,40 @@ ${placeholders}`,
   // refreshes the slot on the same paths that populate it, so a repeat miss
   // is byte-identical to a Map hit. Mirrors the single-slot L1 the
   // cross-site memo and the chronicle statement cache already use.
-  let qL1Sql = "";
+  // Two slots instead of one: the arena's request cycle alternates a small
+  // pair of statements (the stats read, then the fights backfill), so a single
+  // last-used slot missed on every call and paid the Map hash on the second
+  // statement of each pair. A second slot turns that alternate hit into one
+  // string compare plus two cell writes, and the fall-through still populates
+  // the Map exactly as before — the objects handed back are the identical
+  // cached prepared statements, so every query result is byte-identical and
+  // the STATEMENT_CACHE_LIMIT sealing behaviour is unchanged. Both slots start
+  // as null rather than the empty string so no real SQL text can ever match a
+  // cold slot and read a null statement.
+  let qL1Sql: string | null = null;
   let qL1Stmt: ReturnType<Db["prepare"]> | null = null;
+  let qL2Sql: string | null = null;
+  let qL2Stmt: ReturnType<Db["prepare"]> | null = null;
   const q = (sql: string) => {
     if (sql === qL1Sql) return qL1Stmt!;
+    if (sql === qL2Sql) {
+      // Promote the second slot so the next call on this statement is the
+      // one-compare L1 hit. Swapping keeps both slots holding live cached
+      // statements: nothing is evicted and the Map is not touched.
+      const promoted = qL2Stmt!;
+      qL2Sql = qL1Sql;
+      qL2Stmt = qL1Stmt;
+      qL1Sql = sql;
+      qL1Stmt = promoted;
+      return promoted;
+    }
     let statement = statements.get(sql);
     if (!statement) {
       statement = db.prepare(sql);
       if (statements.size < STATEMENT_CACHE_LIMIT) statements.set(sql, statement);
     }
+    qL2Sql = qL1Sql;
+    qL2Stmt = qL1Stmt;
     qL1Sql = sql;
     qL1Stmt = statement;
     return statement;
