@@ -59,6 +59,26 @@ const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
   ungoliant: "ungoliant-hungry",
 };
 
+// The glossary search's empty-query answer is a constant. The typeahead
+// fires /api/search on every keystroke, and a cleared or trimmed-away
+// query re-sends q= again and again: each of those early-outs ran the
+// generic json arm — jsonEncode("[]") is a serializer call and a fresh
+// string, and the arm allocates a fresh per-request result object — for
+// bytes that can never vary. Pre-encode the empty answer once at module
+// scope and return the finished body result directly: the adapter hands
+// the retained string to the wire, so an empty search now pays one
+// property read. Same 200, same mime the json arm sets, same "[]" bytes
+// on the wire — the route never re-encodes them. The result object is
+// shared read-only: adapters translate ApiResults and never mutate them
+// (the guide-index and glossary bodies are already served from retained
+// strings the same way), so every empty query can answer from one object.
+const EMPTY_SEARCH_RESULT: ApiResult = {
+  type: "body",
+  status: 200,
+  body: "[]",
+  mime: "application/json; charset=utf-8",
+};
+
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
   // Hoist the writability flag off the per-duel hot path: platform is a
@@ -2666,7 +2686,7 @@ const HOT_FIGHT_SCAN = 8;
       if (rest.startsWith("search")) {
         // One search over the whole glossary — names, aliases and glosses.
         const raw = (req.query.get("q") ?? "").trim();
-        if (!raw) return json([]);
+        if (!raw) return EMPTY_SEARCH_RESULT;
         const hits = searchGlossary(glossary(), raw, 14);
         return json(hits.map((h) => ({
           kind: h.kind === "word" ? "dictionary" : h.kind,
