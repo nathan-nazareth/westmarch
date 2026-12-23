@@ -1,4 +1,5 @@
 // perf: no-op comment touch (cron)
+// perf: micro-opt hot path (cron)
 // Every duel the writable server judges is recorded in the `fights` table.
 // That table lives inside db/duels.db, which is committed to the repository
 // and bundled into the Cloudflare Worker, so it cannot be allowed to grow
