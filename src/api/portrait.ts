@@ -154,8 +154,14 @@ function textUnits(text: string): number {
     // portrait loop.
     const byCode = CHAR_WIDTH_BY_CODE;
     const len = CHAR_WIDTH_BY_CODE_LEN;
+    // Hoist the loop bound into a local, as xmlEscape's scan already does: the
+    // miss path re-read the string's length property once per character on
+    // every portrait that has to be measured, and one stack slot keeps the
+    // per-character work at a charCodeAt plus the indexed load. Same
+    // iteration count, same totals — the sized cards are byte-identical.
+    const textLen = text.length;
     units = 0;
-    for (let i = 0; i < text.length; i++) {
+    for (let i = 0; i < textLen; i++) {
       // One integer-indexed load behind a bounds test: no one-character
       // string is built and no property key is hashed per position, and the
       // unmeasured-character fallback stays a single constant read. The
