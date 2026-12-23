@@ -147,6 +147,15 @@ select:hover::picker-icon,
 select:focus-visible::picker-icon {
 color: var(--gold);
 }
+/* The open list is a surface like the panel it drops from, so it takes the
+   same surface fill, hairline edge and corner of the radius scale the card
+   stack uses instead of a bare native panel, wherever ::picker can be styled
+   at all; the options keep their own fill on top of it. */
+select::picker(select) {
+background: var(--surface-1);
+border: var(--hairline) solid var(--border);
+border-radius: var(--r-sm);
+}
 h1,
 h2,
 h3,
