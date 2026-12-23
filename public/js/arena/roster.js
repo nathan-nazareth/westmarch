@@ -40,10 +40,28 @@ export function applyRoster(data) {
 }
 
 export async function boot() {
+  // The cached roster used to live in sessionStorage alone, so a reader who
+  // closed the tab - or whose browser discarded the session - and reopened
+  // the arena with no signal got a dead page: two empty search boxes and no
+  // ranks. Read the cache from whichever store still has one, session first
+  // so an open tab keeps the exact copy it already revalidated, and fall back
+  // to the localStorage mirror boot() writes below. A store the browser
+  // refuses outright (blocked site data) is simply skipped, never thrown.
+  const areas = [];
+  try { areas.push(sessionStorage); } catch { /* site data blocked */ }
+  try { areas.push(localStorage); } catch { /* site data blocked */ }
   let cached = null;
-  try { cached = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null"); } catch {}
   let etag = null;
-  try { etag = sessionStorage.getItem(ETAG_KEY); } catch {}
+  for (const area of areas) {
+    let c = null;
+    try { c = JSON.parse(area.getItem(STORE_KEY) || "null"); } catch {}
+    if (!c || !Array.isArray(c.characters) || !c.characters.length) continue;
+    cached = c;
+    // Take the ETag from the store the payload came from, so the pair that
+    // gets revalidated always describes the roster we are holding.
+    try { etag = area.getItem(ETAG_KEY); } catch {}
+    break;
+  }
   if (cached && Array.isArray(cached.characters) && cached.characters.length) applyRoster(cached);
 
   // The stale-roster notice both degraded paths below share: say in the live
@@ -88,7 +106,18 @@ export async function boot() {
       if (data && Array.isArray(data.characters) && data.characters.length) {
         if (!cached || cached.v !== data.v) { // the roster really moved
           applyRoster(data);
-          try { sessionStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {}
+          // Mirror the fresh payload into localStorage as well, so the next
+          // visit that finds no signal still has a roster to run on. The ETag
+          // is mirrored only once the payload it describes is safely stored:
+          // a newer ETag beside an older payload would make a stale roster
+          // answer 304 and look current, so that half-written pair is never
+          // written. A missed mirror costs one full fetch next time, nothing
+          // more.
+          const body = JSON.stringify(data);
+          try { sessionStorage.setItem(STORE_KEY, body); } catch {}
+          let mirrored = false;
+          try { localStorage.setItem(STORE_KEY, body); mirrored = true; } catch {}
+          if (mirrored && serverEtag) { try { localStorage.setItem(ETAG_KEY, serverEtag); } catch {} }
         }
       }
     }
