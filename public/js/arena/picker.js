@@ -19,6 +19,7 @@ const tuneSearchKeyboards = () => {
     el.setAttribute("spellcheck", "false");
     el.setAttribute("role", "combobox");
     el.setAttribute("aria-autocomplete", "list");
+    el.setAttribute("aria-haspopup", "listbox");
     el.setAttribute("aria-expanded", "false");
   }
 };
