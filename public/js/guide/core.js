@@ -155,3 +155,12 @@ export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DI
 // all the same thing: smooth by default, an instant jump for the
 // reduced-motion reader.
 export const scrollBehavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+// UX: pressing Escape hides any revealed ending, so a reader who opened one
+// by accident can dismiss it without hunting for the gate button.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !spoilersOn) return;
+  spoilersOn = false;
+  rememberSpoilerChoice(false);
+  paintToggle();
+});
