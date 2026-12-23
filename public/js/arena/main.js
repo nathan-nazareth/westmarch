@@ -1314,3 +1314,30 @@ for (const [key, id] of [["1", "input-a"], ["2", "input-b"]]) {
   const input = $(id);
   if (input && !input.hasAttribute("aria-keyshortcuts")) input.setAttribute("aria-keyshortcuts", key);
 }
+
+// "/" hands the caret to whichever slot still needs a warrior: the first box
+// that is empty or no longer holding its picked name, selected so the next
+// keystroke starts a fresh query instead of appending. "1"/"2" name a side
+// outright; this one just finds the side that needs a name, which is what a
+// reader staging a first duel usually wants. Bare "/" only - a focused field
+// keeps it for typing, and the modifier chords stay with the browser. One
+// delegated listener on the document, so there is no per-input handler and no
+// inline attribute to trip the strict CSP.
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  if (e.key !== "/") return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  const slot = (id) => $(id);
+  const needsName = (input, side) => {
+    const picked = state[side];
+    return !picked || input.value !== picked.name;
+  };
+  const target = [["input-a", "a"], ["input-b", "b"]].find(([id, side]) => needsName(slot(id), side));
+  if (!target) return;
+  const input = slot(target[0]);
+  e.preventDefault();
+  input.focus({ preventScroll: true });
+  input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+  input.select();
+});
