@@ -15,6 +15,8 @@ const tuneSearchKeyboards = () => {
     el.setAttribute("autocorrect", "off");
     el.setAttribute("autocapitalize", "none");
     el.setAttribute("enterkeyhint", "search");
+    el.setAttribute("inputmode", "search");
+    el.setAttribute("spellcheck", "false");
   }
 };
 // Module scripts are deferred, so the inputs normally exist already; the guard
