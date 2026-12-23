@@ -87,6 +87,14 @@ rawDb.exec("PRAGMA journal_size_limit = 1048576;");
 // ships its own bundled read-only copy on a separate engine and is
 // unaffected by this handle's pragmas either way.
 rawDb.exec("PRAGMA cache_size = -8192;");
+// Keep dirty pages resident until commit. The whole working set is already
+// resident under the cache size above, so there is nothing to spill and the
+// flush+trim commit writes each page once instead of writing it out and then
+// writing it back again on the way to commit - the mid-transaction spill
+// write is the remaining page-write amplification on the hottest DB write
+// path. The cap still bounds memory, so a larger future transaction falls
+// back to the same spill behaviour rather than growing the process heap.
+rawDb.exec("PRAGMA cache_spill = OFF;");
 // Keep temp tables (sorts, hash joins, materialized subqueries) in RAM so
 // the hot read path never faults a scratch file into the OS page cache.
 // Safe: the largest working set a single query can build is bounded by the

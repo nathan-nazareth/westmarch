@@ -76,6 +76,7 @@ text-decoration-color: var(--ember);
 -webkit-text-size-adjust: 100%;
 text-size-adjust: 100%;
 scrollbar-color: color-mix(in srgb, var(--text-mute) 55%, transparent) transparent;
+accent-color: var(--gold);
 scrollbar-width: thin;
 }
 ::-moz-grammar-error {

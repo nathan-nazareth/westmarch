@@ -267,10 +267,14 @@ document.addEventListener("keydown", (e) => {
     // third Escape hands focus back to the page — the same ending the
     // glossary and contents filters already give ("with nothing typed,
     // Escape hands focus back to the page") — instead of the key
-    // dead-ending in the field. A reader who wants the box again presses
-    // "/" or Ctrl+K, the shortcut the box's own tooltip already names.
+    // dead-ending in the field — and dropping focus to <body> would leave a
+    // screen reader with nothing announced at all. Hand the focus to the page
+    // heading instead, the same landing the book gives after a navigation, so
+    // the reader's next Tab carries on from where they are. A reader who wants
+    // the box again presses "/" or Ctrl+K, the shortcut the box's own tooltip
+    // already names.
     e.preventDefault();
-    e.target.blur();
+    focusThePage(document.getElementById("content"), null);
   }
 });
 
