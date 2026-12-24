@@ -2112,7 +2112,9 @@ rt {
 
 /* The text cursor is the reader's hand in a field, so it wears the gold accent the focus ring and the controls wear, instead of the browser's default blue/black caret. */
 input,
-textarea {
+textarea,
+[contenteditable]:not([readonly]),
+[role="textbox"] {
   caret-color: var(--gold);
 }
 
