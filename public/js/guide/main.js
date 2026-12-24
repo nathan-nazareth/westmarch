@@ -732,6 +732,32 @@ document.addEventListener("click", (e) => {
   }
 });
 
+// ── "/" jumps into the search box on whatever page is open ──────────────────
+// The arena and the dictionary agree on one thing: a bare "/" jumps into the
+// filter instead of making the reader tab through the page to find it. The
+// guide has the same boxes — the dictionary and glossary filters and the
+// contents filter on the home page — but no way to reach them by key. One
+// delegated listener, armed on every page the SPA paints, does it: it prefers
+// the box that already carries a query, then the first filter on the page,
+// and selects the text so a re-pick overtypes instead of appending. It stays
+// out of the way while a field has focus (so "/" still types inside one), while
+// a link or button owns the key, with any modifier held, and on key repeat.
+// No inline handler, so the strict CSP still holds.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  if (t && t.closest && t.closest("button, a")) return;
+  const boxes = [...document.querySelectorAll(
+    'input[type="search"], #dict-filter, #gloss-filter, #home-filter, input[placeholder*="Search" i], input[placeholder*="Filter" i]',
+  )].filter((el) => el.offsetParent !== null || el === document.activeElement);
+  if (!boxes.length) return;
+  const box = boxes.find((el) => el.value.trim()) || boxes[0];
+  e.preventDefault();
+  box.focus();
+  box.select();
+});
+
 // ── Start ─────────────────────────────────────────────────────────────────
 route();
 paintToggle();

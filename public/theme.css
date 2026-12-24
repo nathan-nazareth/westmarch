@@ -2281,3 +2281,15 @@ input[type="file"]::file-selector-button:active {
   background: color-mix(in srgb, var(--gold) 16%, transparent);
   color: var(--gold-bright);
 }
+
+/* A listbox the SPAs build out of a div holds its keyboard focus on the row
+   rather than on the box, so the ring above - which the container carries -
+   would sit one level above what the reader is actually choosing. The focused
+   row takes the same gold and the same offset as the other focusable parts of
+   the shared cue, so a keyboard reader sees a ring around the row they are on
+   and a pointer reader sees the wash they already have; :where() keeps
+   specificity at zero so a page can override either one. */
+:where([role="listbox"] [role="option"]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
