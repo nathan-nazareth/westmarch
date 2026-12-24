@@ -2366,3 +2366,10 @@ textarea:disabled,
 output {
   font-variant-numeric: tabular-nums;
 }
+/* WebKit draws its own inset decoration inside a search field, which fights the
+   shared field height and radius; the field keeps its own edge and the cancel
+   control stays a plain glyph the reader can still clear. */
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
