@@ -2455,6 +2455,13 @@ input[type="radio"]:not(:disabled) {
 input[type="color"]:not(:disabled) {
   cursor: pointer;
 }
+/* A picture or video inside prose must never push the column wider than its
+   measure, so it scales down to the column and keeps its own proportions. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
 /* A disclosure summary opens and closes its panel when pressed, so it shows the
    same pointer as the other enabled controls. Only the pointer changes. */
 summary {
