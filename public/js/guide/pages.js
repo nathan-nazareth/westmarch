@@ -11,6 +11,11 @@ export async function renderCharacter(slug) {
     // people, places and words, so offer a pre-filled search door as well
     // as the contents page.
     content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
+    // A dead deep link is a navigation, not a stop: hand the reader the header
+    // search pre-filled with the name they wanted, so the suggestions are one
+    // keystroke away instead of a second click on a link.
+    const _rescue = document.getElementById("search-input");
+    if (_rescue) { _rescue.value = slug.replace(/[-_]+/g, " ").trim(); _rescue.dispatchEvent(new Event("input", { bubbles: true })); _rescue.focus(); }
     return;
   }
   setTitle(d.name);
@@ -94,6 +99,10 @@ export async function renderPlace(slug) {
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.name) {
     content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
+    // Same rescue as the character dead end: pre-fill the header search so the
+    // reader gets live suggestions for the place they meant.
+    const _rescuePlace = document.getElementById("search-input");
+    if (_rescuePlace) { _rescuePlace.value = slug.replace(/[-_]+/g, " ").trim(); _rescuePlace.dispatchEvent(new Event("input", { bubbles: true })); _rescuePlace.focus(); }
     return;
   }
   setTitle(d.name);
@@ -121,6 +130,10 @@ export async function renderArticle(slug) {
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.title) {
     content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
+    // Same rescue as the character and place dead ends: pre-fill the header
+    // search so the reader gets live suggestions for the article they meant.
+    const _rescueArticle = document.getElementById("search-input");
+    if (_rescueArticle) { _rescueArticle.value = slug.replace(/[-_]+/g, " ").trim(); _rescueArticle.dispatchEvent(new Event("input", { bubbles: true })); _rescueArticle.focus(); }
     return;
   }
   setTitle(d.title);
