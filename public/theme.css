@@ -2323,3 +2323,14 @@ select::picker(select) option:disabled {
   color: var(--text-mute);
   cursor: not-allowed;
 }
+
+/* The paragraph measure at the top of this file asks for three lines at a
+   break, but the shared body block further down sets two for every paragraph,
+   so that first rule has never taken effect. Restating it here, after that
+   block, lets the documented measure stand for paragraphs alone; list items,
+   quotes and captions keep the two they already have. Nothing moves on screen
+   - it only decides where a page or column breaks. */
+p {
+  orphans: 3;
+  widows: 3;
+}
