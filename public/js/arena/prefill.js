@@ -142,7 +142,12 @@ export function prefill() {
       // only when A's is missing (a trimmed build), so the arrival is never
       // silent.
       const readySlot = document.getElementById("search-status-a") || document.getElementById("search-status-b");
-      if (readySlot) readySlot.textContent = readySlot.textContent ? `${readySlot.textContent} ${msg}` : msg;
+      // Append as HTML (with the ready line itself escaped), not textContent:
+      // a pick can leave its own one-click doors in this slot, and a text
+      // write read them back as flat text and wrote that back — the reader
+      // kept the words of the suggestion but lost the link, silently. The
+      // same reason the stand-in line below appends as HTML.
+      if (readySlot) readySlot.innerHTML = readySlot.innerHTML ? `${readySlot.innerHTML} ${esc(msg)}` : esc(msg);
       }
       // The ready line is in place, so the hand-off can measure the slots it
       // scrolls: keyboard readers land on Resolve with the confirmation still
