@@ -2293,3 +2293,13 @@ input[type="file"]::file-selector-button:active {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+
+/* Keep the shared high-contrast ring weight on listbox containers and their
+   focused options; the base rule above follows the main prefers-contrast block
+   with the same specificity, so without this it would drop back to 2px. */
+@media (prefers-contrast: more) {
+  :where([role="listbox"]):focus-visible,
+  :where([role="listbox"] [role="option"]):focus-visible {
+    outline-width: 3px;
+  }
+}
