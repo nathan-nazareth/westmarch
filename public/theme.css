@@ -2360,3 +2360,9 @@ textarea:disabled,
 :where([aria-busy="true"]) {
   cursor: progress;
 }
+/* A live output such as a duel tally or a count is read as numbers, so its
+   digits take tabular spacing and the figures stay put as they change. Only
+   the figure spacing moves; size, colour and layout stay as they are. */
+output {
+  font-variant-numeric: tabular-nums;
+}
