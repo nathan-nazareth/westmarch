@@ -758,6 +758,22 @@ document.addEventListener("keydown", (e) => {
   box.select();
 });
 
+// ── Escape clears a filter box ───────────────────────────────────────────
+// The contents, dictionary and glossary filters narrow their lists as the
+// reader types, but clearing one meant selecting the text and deleting it.
+// Escape inside one of those boxes now empties it and fires the same "input"
+// event a keystroke would, so the list resets with it. Boxes that are already
+// empty keep Escape for the browser. One delegated listener, no inline handler.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.isComposing) return;
+  const t = e.target;
+  if (!(t instanceof HTMLInputElement) || !t.value) return;
+  if (!t.matches("#dict-filter, #gloss-filter, #home-filter")) return;
+  e.preventDefault();
+  t.value = "";
+  t.dispatchEvent(new Event("input", { bubbles: true }));
+});
+
 // ── Start ─────────────────────────────────────────────────────────────────
 route();
 paintToggle();
