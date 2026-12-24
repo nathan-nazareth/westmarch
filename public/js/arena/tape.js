@@ -155,7 +155,9 @@ export function updateCenter() {
           ? `Show the tale of the tape — ${winnerName}`
           : `Hide the tale of the tape — ${winnerName}`)
       : `Show full comparison`;
-    // (aria-expanded is written once, guarded, in the aria block above.)
+    // aria-expanded is written once, guarded, in the aria block above — the
+    // collapsed state it reads is a const for the whole update, so that block
+    // already carries this call's value.
   }
   if (tapeLabel) tapeLabel.hidden = !both;
   updateFightButton();
