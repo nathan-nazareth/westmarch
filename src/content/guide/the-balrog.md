@@ -27,6 +27,10 @@ In **TA 2989**, [[Balin]] nevertheless led a company from Erebor to recolonize t
 
 ---
 
+## Names
+
+The texts never give the creature a personal name. The Dwarves called it **Durin's Bane**, after the king whose folk had dwelt beneath the mountain for centuries; the Hobbits and Men of the Third Age knew it only as a **Balrog of Morgoth**, and Gandalf named it aloud on the Bridge. His words "the dark fire will not avail you, flame of Udûn" name its fire, not itself — a description of what it was, not what it was called (*The Fellowship of the Ring*, Book II, Ch. V, "The Bridge of Khazad-dûm"; *The Return of the King*, Appendix A, III, "Durin's Folk").
+
 **Spoiler section — the confrontation at the Bridge of Khazad-dûm and the fate of the Balrog.** The following recounts events from *The Fellowship of the Ring* and *The Two Towers* and is kept out of the safe summary above.
 
 In January of **TA 3019**, the [[Fellowship of the Ring]] — having departed [[Rivendell]] on **25 December TA 3018** — entered [[Moria]] through the West-gate (the **Doors of Durin**, wrought by Narvi and inscribed in Sindarin *ithildin* by [[Celebrimbor]]) on **13 January** (*The Fellowship of the Ring*, Book II, Ch. IV, "A Journey in the Dark"; *The Return of the King*, Appendix B).
