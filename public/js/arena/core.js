@@ -283,7 +283,7 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
     // predated the rest. The longer list gets a longer lease than the
     // four-item toast carried, so a slower reader is not timed out of it.
     showToast(
-      "Keyboard shortcuts — <strong>/</strong> or <strong>Ctrl/Cmd+K</strong> jump to the empty fighter box · <strong>↑↓</strong> walk the suggestions · <strong>Enter</strong> take the highlighted pick · <strong>F</strong> resolve the ready duel or fill the open slot · <strong>S</strong>/<strong>W</strong> swap the sides · <strong>R</strong> roll a random matchup · <strong>M</strong> rematch the settled duel · <strong>C</strong> copy the duel link · <strong>N</strong> start a new duel · <strong>Esc</strong> clear the box or dismiss this. <strong>T</strong> folds or unfolds the tale of the tape",
+      "Keyboard shortcuts — <strong>/</strong> or <strong>Ctrl/Cmd+K</strong> jump to the empty fighter box · <strong>Arrow keys</strong> walk the suggestions · <strong>Enter</strong> take the highlighted pick · <strong>F</strong> resolve the ready duel or fill the open slot · <strong>S</strong>/<strong>W</strong> swap the sides · <strong>R</strong> roll a random matchup · <strong>M</strong> rematch the settled duel · <strong>C</strong> copy the duel link · <strong>N</strong> start a new duel · <strong>Esc</strong> clear the box or dismiss this. <strong>T</strong> folds or unfolds the tale of the tape",
       9000,
     );
   });
