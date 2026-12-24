@@ -280,21 +280,22 @@ export function showVerdict(result) {
   // Focus the rematch button, not the resolve button far above or the static
   // title — the rematch button sits inside the verdict panel that just scrolled
   // into view, so focus and viewport stay together and the most likely next
-  // action (fight again) is one Enter key away.
+  // action (fight again) is one Enter key away. Leave it in the native button
+  // tab order instead of forcing tabindex="-1", which permanently dropped
+  // Rematch from keyboard Tab navigation after the first verdict.
   const rematchBtn = $("rematch-btn");
   if (rematchBtn) {
-    rematchBtn.setAttribute("tabindex", "-1");
     rematchBtn.focus({ preventScroll: true });
     // The verdict can open below the fold on a short screen: preventScroll keeps
     // the focus hand-off from jumping a settled viewport, but it can also strand
     // the reader out of sight. "nearest" brings the panel into view only when it
     // is not already on screen, so a short viewport is never left stranded.
-    rematchBtn.scrollIntoView({ block: "nearest" });
+    rematchBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   } else {
     const verdictTitle = $("verdict-title");
     verdictTitle.setAttribute("tabindex", "-1");
     verdictTitle.focus({ preventScroll: true });
-    verdictTitle.scrollIntoView({ block: "nearest" });
+    verdictTitle.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   }
 
   const wCard = $(`card-${winnerSide}`), lCard = $(`card-${loserSide}`);
@@ -413,9 +414,9 @@ function showSong() {
   }
 
   // Keep keyboard and screen-reader users oriented after the duel resolves.
+  // Leave the native button in the tab order instead of setting tabindex="-1".
   const rematchBtn = $("rematch-btn");
   if (rematchBtn) {
-    rematchBtn.setAttribute("tabindex", "-1");
     rematchBtn.focus({ preventScroll: true });
     // The same nearest-block hop showVerdict gives its focused rematch button:
     // a short screen can hold the song panel below the fold, and the bare
