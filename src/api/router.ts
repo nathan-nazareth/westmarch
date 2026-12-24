@@ -1679,7 +1679,15 @@ const HOT_FIGHT_SCAN = 8;
     }
 
     if (path.startsWith("/api/portrait/")) {
-      const slug = decodeURIComponent(path.slice("/api/portrait/".length));
+      // decodeURIComponent is a runtime call paid on every portrait request —
+      // cache hit or miss — and it can only ever change a string that carries
+      // a percent-escape: a plain slug comes back byte-identical (and can
+      // never throw). One native indexOf scan answers "is there anything to
+      // decode?" for the whole roster, whose slugs are escape-free, so the
+      // common portrait request skips the decode call entirely while an
+      // escaped slug still decodes exactly as before.
+      const rawSlug = path.slice("/api/portrait/".length);
+      const slug = rawSlug.indexOf("%") === -1 ? rawSlug : decodeURIComponent(rawSlug);
       const c = portraitCharacter(slug);
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
