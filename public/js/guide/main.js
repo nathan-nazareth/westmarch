@@ -471,6 +471,12 @@ input.addEventListener("input", () => {
   }, 80);
 });
 input.addEventListener("keydown", (e) => {
+  // Keys pressed while an IME is composing text belong to the composition, not
+  // to the list: Enter commits a candidate, Escape cancels the candidate bar
+  // and the arrows walk it. Acting on them here opened the highlighted
+  // suggestion (or wiped the query) in the middle of a name the reader was
+  // still typing — the same guard the document-level shortcuts keep.
+  if (e.isComposing) return;
   const list = opts();
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     if (!list.length) {
