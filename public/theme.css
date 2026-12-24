@@ -2405,3 +2405,14 @@ meter {
   accent-color: var(--gold);
   border-radius: var(--r-xs);
 }
+/* A group label in that open list is a heading in miniature like a column head
+   or a caption, so it balances the same way and wraps an unbroken token instead
+   of widening the picker past its share, and it is not a row that can be
+   chosen, so it drops the pointer the choosable rows inherit from the select.
+   Its muted colour and weight stay as the optgroup rules above set them, and
+   where ::picker cannot be styled the rule drops out whole. */
+select::picker(select) optgroup {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  cursor: default;
+}
