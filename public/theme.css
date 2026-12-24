@@ -2416,3 +2416,11 @@ select::picker(select) optgroup {
   overflow-wrap: break-word;
   cursor: default;
 }
+
+/* The file button is a button, so pressing it takes the same darkening cue the
+   shared button rule gives every other button instead of nothing at all when
+   the pointer goes down on it. A file input that is disabled cannot be
+   pressed, so it keeps the flat keycap. Only the pressed frame changes. */
+input[type="file"]:not(:disabled)::file-selector-button:active {
+  filter: brightness(0.92);
+}
