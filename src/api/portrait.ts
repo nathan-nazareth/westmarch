@@ -414,7 +414,16 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   // per-slug card cache on a miss, retained in the Worker's heap, and sent over
   // the wire on every placeholder portrait response that misses the browser
   // cache. Same elements, same order, same effective geometry and colour stops.
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${dark}"/><stop offset="1" stop-color="${light}" stop-opacity="0.55"/></linearGradient><radialGradient id="glow" cy="0.38"><stop stop-color="${light}" stop-opacity="0.35"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient></defs><rect width="400" height="480" fill="#0d0b08"/><rect width="400" height="480" fill="url(#g)" transform="rotate(${hue} 200 240) scale(1.4)" transform-origin="200 240"/><rect width="400" height="480" fill="url(#glow)"/><circle cx="200" cy="210" r="105" fill="none" stroke="${light}" stroke-opacity="0.5" stroke-width="3"/><g text-anchor="middle" font-family="Georgia, serif"><text x="200" y="252" font-size="120" fill="${light}" fill-opacity="0.9">${initials}</text><text x="200" y="392" font-size="${sizes.name}" fill="#f0e6d2">${name}</text><text x="200" y="424" font-size="${sizes.faction}" font-style="italic" fill="${light}" fill-opacity="0.8">${kind} · ${faction}</text></g></svg>`;
+  // The two gradient ids are internal to this one document — nothing outside the
+// card references them (the card is served standalone, never inlined into a
+// page that carries its own defs) — so the longer descriptive "glow" id was
+// pure payload: it is written twice per card (the definition and its url(#…)
+// reference) and those bytes are copied into the router's per-slug card cache
+// on a miss, retained in the Worker's heap, and sent over the wire on every
+// placeholder portrait response that misses the browser cache. One-letter ids
+// name the same two gradients in the same document, so the drawing is
+// byte-for-byte the same picture.
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="${dark}"/><stop offset="1" stop-color="${light}" stop-opacity="0.55"/></linearGradient><radialGradient id="b" cy="0.38"><stop stop-color="${light}" stop-opacity="0.35"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient></defs><rect width="400" height="480" fill="#0d0b08"/><rect width="400" height="480" fill="url(#a)" transform="rotate(${hue} 200 240) scale(1.4)" transform-origin="200 240"/><rect width="400" height="480" fill="url(#b)"/><circle cx="200" cy="210" r="105" fill="none" stroke="${light}" stroke-opacity="0.5" stroke-width="3"/><g text-anchor="middle" font-family="Georgia, serif"><text x="200" y="252" font-size="120" fill="${light}" fill-opacity="0.9">${initials}</text><text x="200" y="392" font-size="${sizes.name}" fill="#f0e6d2">${name}</text><text x="200" y="424" font-size="${sizes.faction}" font-style="italic" fill="${light}" fill-opacity="0.8">${kind} · ${faction}</text></g></svg>`;
   SVG_CACHE.set(key, svg);
   // Refresh the L1 mirror on the store path: the next request for this slug
   // then answers at the identity compares above, before the Map probe.
