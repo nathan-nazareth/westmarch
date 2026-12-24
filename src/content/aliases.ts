@@ -315,6 +315,7 @@ const BASE_ALIASES: Record<string, string> = {
   "aragorn-i": "arathir",                                      // fifth chieftain in the draft list
   "blodrin": "blodren",                                       // the same Easterling traitor in the early drafts
   "leod": "eofor,garman",                                      // Eorl's father: Eofor in the draft, Garman before Leod
+  "brego": "bregu",                                            // draft name of the king in the early legend of the Door
 };
 
 /** Search aliases for every warrior: the hand-written set plus the packs'. */

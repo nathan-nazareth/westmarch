@@ -15,7 +15,7 @@ export const pack: Pack = {
     ["amon-ethir", "Amon Ethir (Hill of Spies)", "hill", "s",
       "A watch-hill raised with great labour by Finrod's folk a league before the doors of Nargothrond, from which the plain of the Narog could be watched for enemies. In Sindarin Amon Ethir, the Hill of Spies."],
     ["ard-galen", "Ard-galen", "plain", "s",
-      "The great plain that lay north of Dorthonion and south of the Shadowy Mountains, through which the upper Sirion flowed. It was the scene of the Dagor Aglareb and the Dagor Bragollach, where the hosts of Morgoth were broken and pursued by the Noldor. In the time of the Siege its green grass fed the horses of the Noldor; after the Battle of Sudden Flame it became a desolate waste, and Glaurung passed over it to the doors of Nargothrond."],
+      "The great plain that lay north of Dorthonion and south of the Shadowy Mountains, through which the upper Sirion flowed. It was the scene of the Dagor Aglareb and the Dagor Bragollach, where the hosts of Morgoth were broken and pursued by the Noldor. In the time of the Siege its green grass fed the horses of the Noldor; after the Battle of Sudden Flame it became a desolate waste, and Glaurung passed over it to the doors of Nargothrond. In the oldest Gnomish tales the plain was named Bladorion."],
   ],
 
   // Deep text for the new place, book-attested from The Fellowship of the Ring
@@ -41,6 +41,6 @@ export const pack: Pack = {
   placeAliases: {
     "narrow-hobbiton": ["the Narrow Hobbiton", "Hobbiton Hill", "the Hill above the Water"],
     "amon-ethir": ["Hill of Spies", "the Spyhill"],
-    "ard-galen": ["the Green Plain", "the plain of Ard-galen"],
+    "ard-galen": ["the Green Plain", "the plain of Ard-galen", "Bladorion"],
   },
 };
