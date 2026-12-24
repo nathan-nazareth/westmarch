@@ -2450,6 +2450,11 @@ input[type="checkbox"]:not(:disabled),
 input[type="radio"]:not(:disabled) {
   cursor: pointer;
 }
+/* A colour swatch the reader picks from is a control like the file picker, so it
+   shows the same enabled pointer; a disabled one keeps the not-allowed cue. */
+input[type="color"]:not(:disabled) {
+  cursor: pointer;
+}
 /* A disclosure summary opens and closes its panel when pressed, so it shows the
    same pointer as the other enabled controls. Only the pointer changes. */
 summary {
