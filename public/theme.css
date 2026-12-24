@@ -2378,3 +2378,10 @@ input[type="search"]::-webkit-search-decoration {
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
 }
+/* A progress bar or meter is a live readout of the same gold the controls use,
+   so its fill follows the shared accent instead of the browser's default blue
+   or green; only the fill colour changes. */
+progress,
+meter {
+  accent-color: var(--gold);
+}
