@@ -24,8 +24,11 @@ export interface ChronicleDb {
 type ChronicleStatement = ReturnType<ChronicleDb["prepare"]>;
 
 // Reuse statements across requests so frequent counter reads and periodic
-// trims do not pay SQLite's SQL preparation cost every time.
-const statementCache = new WeakMap<ChronicleDb, Map<string, ChronicleStatement>>();
+// trims do not pay SQLite's SQL preparation cost every time. Separate
+// WeakMaps per fixed SQL string avoid allocating a per-db Map and skip the
+// inner string-keyed lookup on every handle switch.
+const totalStmtCache = new WeakMap<ChronicleDb, ChronicleStatement>();
+const deleteStmtCache = new WeakMap<ChronicleDb, ChronicleStatement>();
 // Dedicated L1 pair for the hottest read: the arena's steady state
 // alternates the counter read with a trim, and a trim flips the shared
 // last-used pair to the DELETE statement, so the inline hit in
@@ -180,15 +183,10 @@ export function fightTotal(db: ChronicleDb): number {
   // the hot path — and refreshes both L1 pairs exactly as
   // cachedStatement would, so the statement and the mirrors stay
   // byte-identical.
-  let cache = statementCache.get(db);
-  if (!cache) {
-    cache = new Map();
-    statementCache.set(db, cache);
-  }
-  let stmt = cache.get(SELECT_TOTAL_SQL);
+  let stmt = totalStmtCache.get(db);
   if (!stmt) {
     stmt = db.prepare(SELECT_TOTAL_SQL);
-    cache.set(SELECT_TOTAL_SQL, stmt);
+    totalStmtCache.set(db, stmt);
   }
   // Demote the previous L1 handle into L2 so alternating two-handle callers
   // hit weakL1 instead of thrashing through the WeakMap on every switch.
@@ -357,15 +355,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   if (trimStmtL1Db === db) {
     delStmt = trimStmtL1Stmt!;
   } else {
-    let cache = statementCache.get(db);
-    if (!cache) {
-      cache = new Map();
-      statementCache.set(db, cache);
-    }
-    let stmt = cache.get(DELETE_OLD_SQL);
+    let stmt = deleteStmtCache.get(db);
     if (!stmt) {
       stmt = db.prepare(DELETE_OLD_SQL);
-      cache.set(DELETE_OLD_SQL, stmt);
+      deleteStmtCache.set(db, stmt);
     }
     delStmt = stmt;
     trimStmtL1Db = db;
