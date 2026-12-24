@@ -515,6 +515,13 @@ scroll-padding-top: var(--sp-6);
 scroll-padding-bottom: var(--sp-6);
 scroll-padding-inline: var(--sp-6);
 }
+/* Smooth jumps should not override a reader's reduced-motion setting; the plain
+   swap is the same destination without the travel. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 body {
 margin: 0;
 background: var(--bg);
