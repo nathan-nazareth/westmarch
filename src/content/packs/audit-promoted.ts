@@ -317,7 +317,7 @@ export const pack: Pack = {
   ["Rochallor", "", "Horse", "Hithlum", 56, 50, 20, 90, 50, 25, "Fingolfin's great horse, who bore him to Angband and died in Hithlum."],
   ["Roheryn", "", "Horse", "the North", 52, 45, 22, 82, 55, 15, "Aragorn's own horse, brought from the North by the Rangers; 'horse of the lady'."],
   ["Rollo Boffin", "Rollo", "Hobbit", "the Shire", 34, 45, 20, 28, 15, 55, "Boffin in the manuscript Shire tables whose descendants attended Bilbo's Farewell Party."],
-  ["Rorimac", "Rory Brandybuck,Rorimac Brandybuck,Rory", "Hobbit", "Buckland", 30, 58, 28, 28, 35, 96, "Master of Buckland called Old Rory at Bilbo's Farewell Party; draft name Sagramor."],
+  ["Rorimac", "Rory Brandybuck,Rorimac Brandybuck,Rory,Cadwalader,Sagramor", "Hobbit", "Buckland", 30, 58, 28, 28, 35, 96, "Master of Buckland called Old Rory at Bilbo's Farewell Party; draft names Cadwalader and Sagramor."],
   ["Rosa Baggins", "Rosa", "Hobbit", "the Shire", 24, 40, 14, 24, 10, 70, "Shire hobbit of the Baggins of Hobbiton; wife of Hildigrim Took, born 1256."],
   ["Rosamunda Took", "", "Hobbit", "the Shire", 25, 45, 18, 30, 15, 50, "Took of Great Smials; wife of Odovacar Bolger and mother of Fredegar and Estella."],
   ["Rowan", "", "Hobbit", "the Shire", 24, 42, 15, 28, 12, 60, "Hobbit of Hobbiton in the Gamgee genealogy; wife of Hob Gammidge, grandmother of Hamfast."],
