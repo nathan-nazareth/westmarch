@@ -286,6 +286,19 @@ const readingBanner = `
     )].slice(0, limit);
   };
   $("toc-filter")?.addEventListener("input", (e) => {
+    // Remember the raw query in the tab's own session store so a return to the
+    // contents page can restore the narrowed book (see the restore at the end
+    // of renderHome): a reader who filtered, opened a page and came back used
+    // to find the whole book again and had to retype the name. The raw,
+    // un-folded text is kept — the fold is a comparison artefact, not the
+    // reader's spelling — and an emptied box clears the key, so a deliberate
+    // reset stays reset. Guarded the way the reading guide's open-state store
+    // is: a context with no session storage simply filters without
+    // remembering, exactly as before.
+    try {
+      if (e.target.value) sessionStorage.setItem("toc-filter", e.target.value);
+      else sessionStorage.removeItem("toc-filter");
+    } catch { /* no session storage: filter live, remember nothing */ }
     const q = fold(
        e.target.value
          .replace(/[\u200B-\u200D\uFEFF]/g, "")
@@ -461,4 +474,23 @@ const readingBanner = `
     next.focus({ preventScroll: true });
     next.scrollIntoView({ block: "nearest" });
   });
+  // The contents page is the book's front door, and the filter is how it is
+  // used: narrow hundreds of names to the one being hunted, open its page —
+  // and the back button used to hand back the whole book again, query gone,
+  // to be retyped from memory. renderHome rebuilds the contents from scratch
+  // on every arrival, so restore the query the reader left behind (kept in
+  // the tab's own session store by the input listener above) and re-run it
+  // through that same listener: the book comes back narrowed, with the
+  // live-region count line in step. Focus is deliberately left alone — a
+  // back-arrival must never steal the keys — and an empty or missing key
+  // arrives exactly as before, the full book. Guarded the way the write is:
+  // no session storage, no restore, no error.
+  try {
+    const saved = sessionStorage.getItem("toc-filter");
+    const box = $("toc-filter");
+    if (saved && box) {
+      box.value = saved;
+      box.dispatchEvent(new Event("input"));
+    }
+  } catch { /* no session storage: arrive with the full book, as before */ }
 }
