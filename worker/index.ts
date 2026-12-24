@@ -388,11 +388,33 @@ interface RawResponse {
 }
 
 /** Merge the security headers and hand back the response. */
+// The security header names, resolved once at module scope: the merge below
+// walks this fixed 11-key list per response instead of re-deriving it with a
+// for-in enumeration (or a second object spread) on every answer the Worker
+// hands back.
+const SECURITY_KEYS = Object.keys(SECURITY_HEADERS);
 function secure(raw: RawResponse): Response {
+  // Write the security headers straight into the record the caller just
+  // built for this one response. Every RawResponse reaches here with a header
+  // object it owns outright — toResponse spreads result.headers into a fresh
+  // object on all four branches, and the error path in fetch builds a fresh
+  // literal — so no shared or caller-held record is ever mutated.
+  // The old form built a second object per response ({ ...raw.headers,
+  // ...SECURITY_HEADERS }) purely to hold the same merged set: one extra
+  // 11+-slot header record allocated, and then walked, on every API answer
+  // and every page request. The in-place stores produce exactly the record
+  // the spread produced — SECURITY_HEADERS still wins every collision, the
+  // `vary: Accept-Encoding` key included — so the wire output is
+  // byte-identical while the per-response allocation count drops by one.
+  const headers = raw.headers;
+  for (let i = 0; i < SECURITY_KEYS.length; i++) {
+    const key = SECURITY_KEYS[i];
+    headers[key] = SECURITY_HEADERS[key]!;
+  }
   return new Response(raw.body, {
     status: raw.status,
     statusText: raw.statusText,
-    headers: { ...raw.headers, ...SECURITY_HEADERS },
+    headers,
   });
 }
 
