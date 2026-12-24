@@ -130,7 +130,13 @@ const wirePasteMatchupFill = () => {
     // still demands that BOTH sides resolve to a real duellable warrior at
     // prefix strength, so "Gandalf & friends" and other prose keep falling
     // through to the native paste exactly as before.
-    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+/i);
+    // A comma is the other joiner readers paste out of a list, a forum post or
+    // a chat ("Gandalf, Sauron"), and the glued form ("Gandalf,Sauron") is the
+    // case the scorer already has to split by hand — so the same two-halves
+    // gate below now answers it too. It cannot occur inside a warrior's name,
+    // and a three-name list still splits into three parts and falls through
+    // to the native paste exactly as before.
+    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+|\s*,\s*/i);
     if (parts.length !== 2) return;
     const [rawA, rawB] = parts;
     // Both halves must name a real duellable warrior, or the paste is prose:

@@ -308,21 +308,21 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // handle re-reads the watermark every call (most calls bail at the guard),
   // so the hot handle pays two identity compares and one local read; a miss
   // falls through to the WeakMap mirror refresh exactly as before.
-  let nextDue: number;
+  // Fold the guard into the L1 branch: the hot handle's periodic probe — the
+  // dominant steady-state call, paid on every request — now compares `total`
+  // straight against the mirrored due total and returns, instead of copying
+  // that cell through a `nextDue` local first. The miss branch keeps the
+  // identical WeakMap read, pair refresh and compare order, so every
+  // keep/trim decision and both watermark cells stay byte-identical to the
+  // old form.
   if (db === trimWmL1Db) {
-    nextDue = trimWmL1Total;
+    if (total < trimWmL1Total) return 0;
   } else {
-    nextDue = lastTrimmedTotal.get(db) ?? TRIM_FIRST_DUE;
+    const seededDue = lastTrimmedTotal.get(db) ?? TRIM_FIRST_DUE;
     trimWmL1Db = db;
-    trimWmL1Total = nextDue;
+    trimWmL1Total = seededDue;
+    if (total < seededDue) return 0;
   }
-  // Guard two early-out: the WeakMap and the pair both hold the due total,
-  // so the compare the periodic trim pays on every request is a plain
-  // `total < nextDue` — the old form re-added slack to the watermark on
-  // every call; that add now happens once per trim batch, on the store.
-  // `slack - 1` seeds a never-trimmed handle with the boundary the old
-  // watermark -1 produced, so every keep/trim decision is identical.
-  if (total < nextDue) return 0;
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
