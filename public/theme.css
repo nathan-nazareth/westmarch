@@ -2373,3 +2373,8 @@ input[type="search"]::-webkit-search-decoration {
   -webkit-appearance: none;
   appearance: none;
 }
+/* The search field's clear glyph is a control the reader can press, so it shows
+   the same pointer as the other buttons; only the pointer changes. */
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
