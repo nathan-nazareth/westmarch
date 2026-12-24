@@ -259,10 +259,17 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
  * box still types) and with any modifier held — plus the Bun import guard
  * that keeps the module loadable where the document stub has no
  * addEventListener. The toast is role=status, so a screen reader hears the
- * list too, and the Esc-dismiss wired at its creation covers this one. */
+ * list too, and the Esc-dismiss wired at its creation covers this one.
+ *
+ * A held Shift+/ auto-repeats the keydown several times a second, and every
+ * repeat re-ran showToast: the innerHTML was rebuilt and the invisible
+ * trailing space flipped on each pass, so the polite live region saw a
+ * changed string and re-announced the whole shortcut list over and over for
+ * as long as the key stayed held. The guard is the one "/" and the floater
+ * keys already carry — only the first press of a hold acts. */
 if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
     e.preventDefault();
