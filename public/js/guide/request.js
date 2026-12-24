@@ -62,9 +62,31 @@ function keepDraft(form) {
   // Restore, but never overwrite: a deep link that presets a subject keeps its
   // preset, and a field the browser already autofilled is left alone.
   const saved = draftRead();
+  let restored = 0;
   for (const el of fields) {
     const value = saved[el.name];
-    if (typeof value === "string" && value && !el.value) el.value = value;
+    if (typeof value === "string" && value && !el.value) {
+      el.value = value;
+      restored++;
+    }
+  }
+  // A restored draft is invisible work: the fields simply arrive full, so a
+  // reader cannot tell that their half-written report survived the backlink,
+  // the Back button or the refresh — and may rewrite it from scratch, or
+  // wonder whether the text in the box is theirs. Say so once, above the form.
+  // The note is inserted empty and filled a tick later, so a screen reader
+  // sees a live region that changes rather than one that is born already
+  // speaking, and it stays silent when nothing was restored (a preset deep
+  // link, a fresh arrival). Class-based styling only: no inline style, so the
+  // strict CSP holds.
+  if (restored) {
+    const note = document.createElement("p");
+    note.className = "desc draft-note";
+    note.setAttribute("role", "status");
+    form.insertAdjacentElement("beforebegin", note);
+    setTimeout(() => {
+      note.textContent = "Your unfinished report was restored from this tab — nothing you had written was lost.";
+    }, 0);
   }
 
   // Delegated: one listener on the form covers every field, including any the
