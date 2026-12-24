@@ -354,6 +354,7 @@ function wireHistoryList(ul) {
     // the sharer was looking.
     const copyRow = target ? target.closest("button[data-copy-a]") : null;
     if (copyRow) {
+      if (copyRow.dataset.origText) return;
       const sp = new URLSearchParams();
       sp.set("a", copyRow.dataset.copyA);
       sp.set("b", copyRow.dataset.copyB);
@@ -362,7 +363,9 @@ function wireHistoryList(ul) {
       const flash = (ok) => {
         const orig = copyRow.dataset.origText ?? (copyRow.dataset.origText = copyRow.textContent);
         copyRow.textContent = ok ? "✓ Copied" : "✕";
-        copyRow.disabled = ok;
+        // Use aria-disabled instead of native disabled so keyboard focus stays
+        // on the row's Copy button rather than dropping back to <body> mid-flash.
+        if (ok) copyRow.setAttribute("aria-disabled", "true");
         if (ok) {
           const toast = document.getElementById("copy-toast");
           if (toast) {
@@ -375,7 +378,11 @@ function wireHistoryList(ul) {
             }, 1800);
           }
         }
-        setTimeout(() => { copyRow.textContent = orig; copyRow.disabled = false; delete copyRow.dataset.origText; }, 1500);
+        setTimeout(() => {
+          copyRow.textContent = orig;
+          copyRow.removeAttribute("aria-disabled");
+          delete copyRow.dataset.origText;
+        }, 1500);
       };
       const fallback = () => {
         const ta = document.createElement("textarea");
