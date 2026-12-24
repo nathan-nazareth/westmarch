@@ -155,10 +155,6 @@ export function fightTotal(db: ChronicleDb): number {
     // two-handle interleave. The store is rare (handle switch only), so the
     // hot read pays nothing and the mirror stays byte-identical.
     // Read the second handle's counter statement into one local: the switch
-    // path otherwise loads weakL1Stmt twice — once null-asserted for the
-    // totalL1 store and again null-asserted for the .get() — one local keeps
-    // the refresh store and the .get() on a single value, byte-identical.
-    // Read the second handle's counter statement into one local: the switch
     // path otherwise loads weakL1Stmt null-asserted, stores it into the
     // dedicated pair, and then reloads it for the .get() — one local keeps
     // the refresh store and the read on a single value, byte-identical.

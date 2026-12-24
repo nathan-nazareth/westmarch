@@ -2354,3 +2354,9 @@ textarea:disabled,
 [aria-disabled="true"] {
   cursor: not-allowed;
 }
+/* A control that is busy working on a request says so with the same wait
+   pointer the browser uses for a page load, so a reader never clicks a button
+   that is already doing its job. Only the pointer changes. */
+:where([aria-busy="true"]) {
+  cursor: progress;
+}
