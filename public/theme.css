@@ -2472,3 +2472,8 @@ summary {
 summary:focus-visible {
   border-radius: var(--r-xs);
 }
+/* A link that is switched off (aria-disabled) reads as inert, so it shows the
+   same not-allowed pointer the disabled controls do; nothing else about it moves. */
+:where(a[aria-disabled="true"]) {
+  cursor: not-allowed;
+}
