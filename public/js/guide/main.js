@@ -622,6 +622,11 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable) && !searchKey) return;
+  // A list drawn for the previous query would sit over the box the reader is
+  // about to type into, and it could still be navigated with the arrows, so
+  // drop it: the new session starts clean. The query itself is kept, so the
+  // reader does not have to retype what they already had.
+  if (typeof closeDrop === "function") closeDrop();
   e.preventDefault();
   input.focus();
   // Selecting existing text lets the user start typing over it instead of
