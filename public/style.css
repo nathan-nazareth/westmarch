@@ -177,7 +177,12 @@ box-shadow: inset 3px 0 0 var(--gold);
 .dropdown .opt:hover .who { color: var(--gold); }
 .dropdown .opt.active .who { color: var(--gold-bright); }
 .dropdown .opt .who { font-size: 1rem; transition: color var(--duration-fast) var(--ease); }
-.dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
+/* A species or faction line can run longer than the share its name leaves it,
+   so it ends in an ellipsis the way an over-long placeholder and a clipped
+   select label do, instead of running on past the dropdown's edge; overflow:
+   hidden also lets the line shrink to its share, so the name keeps its own
+   width and wraps as before. */
+.dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dropdown .faction-tag { background: var(--gold-soft); color: var(--bg); border-radius: var(--radius-hair); padding: 0 var(--space-1); margin-left: var(--space-1); font-size: .68rem; letter-spacing: .02em; }
 .dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: calc(-1 * var(--focus-width));  }
 .empty-hint {
