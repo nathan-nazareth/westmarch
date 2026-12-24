@@ -113,6 +113,17 @@ opacity: 1;
    ran on, so it ends in an ellipsis the way any other clipped label does. */
 text-overflow: ellipsis;
 }
+/* A tap on a control waits out the browser's double-tap window before it acts,
+   which on a phone makes every press in the arena land a beat late. Dropping
+   the double-tap zoom on the things that are pressed rather than read keeps
+   pans and pinch zoom exactly as they were and lets the press take at once. */
+button,
+input,
+select,
+textarea,
+summary {
+  touch-action: manipulation;
+}
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
