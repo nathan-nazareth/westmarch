@@ -644,7 +644,7 @@ ${placeholders}`,
     // Hoist the closure-captured duel counter into a plain local so the
     // two trim guards read a stack value instead of re-resolving the closure
     // binding on the hottest flush path; the trim update writes it back.
-    let total = totalFights;
+    let total: number;
     // Hoist the two module-scope caps into plain locals at the top of the
     // shared flush body: the post-flush trim guard, the inline DELETE bind and
     // the idle-flag refresh each read the CAP / SLACK closure cells on the
