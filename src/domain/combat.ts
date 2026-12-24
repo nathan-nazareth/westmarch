@@ -947,7 +947,11 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     if (typeof idB === "number") idB2 = idB;
     else idB2 = (WHY_SLUG_IDS[probeB] = WHY_SLUG_COUNT++);
     const intKey = (idA2 << 13) | idB2;
-    const cachedInt = WHY_INT_CACHE.get(intKey);
+    // Perf: hoist the module-scope cache binding once per branch, the same
+    // pattern the string-keyed path uses, so a steady-state hit pays a local
+    // load instead of a module cell read before the Map.get.
+    const whyIntCache = WHY_INT_CACHE;
+    const cachedInt = whyIntCache.get(intKey);
     if (cachedInt !== undefined) {
       why = cachedInt;
     } else {
