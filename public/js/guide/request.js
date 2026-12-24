@@ -101,14 +101,23 @@ function keepDraft(form) {
 // boxes use for exactly that: send without leaving the box. The shortcut goes
 // through the form's own submit button — the very path a click takes — so the
 // missing-field check still speaks and a send already in flight (the button is
-// disabled while the letter is sealed) is never doubled. One delegated
-// listener on the form; no inline handler, so the strict CSP holds.
+// disabled while the letter is sealed) is never doubled. It is offered in
+// every field, not only the note box: a reader who names the subject first
+// and then sends with the same chord should not have to move to the textarea
+// to do it, and in a single-line field the chord is otherwise an unbound key.
+// One delegated listener on the form; no inline handler, so the strict CSP
+// holds.
 function sendShortcut(form) {
   form.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
     if (e.altKey || e.shiftKey || e.isComposing) return;
-    // Only the note box needs it: a single-line field already sends on Enter.
-    if (!(e.target instanceof HTMLTextAreaElement)) return;
+    // A note box is the one field where a bare Enter means a new line, so the
+    // chord is the only way to send from it. A single-line field submits on
+    // Enter anyway, so there the chord just makes that path explicit. Both
+    // take the same submit button, so the missing-field check still speaks and
+    // a send already in flight (the button is disabled while the letter is
+    // sealed) is never doubled.
+    if (!(e.target instanceof HTMLTextAreaElement) && !(e.target instanceof HTMLInputElement)) return;
     e.preventDefault();
     const btn = form.querySelector(".fb-submit");
     if (btn && !btn.disabled) btn.click();
