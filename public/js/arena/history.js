@@ -1141,7 +1141,7 @@ export function renderRanks() {
     // beside the link, and the aria-label above still leads the accessible
     // name, so a screen reader's announcement is unchanged while a glance —
     // the only channel a touch reader has — now says which duel the tap opens.
-    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${pw}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${pw}${partner ? ` · vs ${esc(partner.name)}` : ""}</span>`;
+    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${pw}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p" aria-hidden="true">${kind} · ⚡${pw}${partner ? ` · vs ${esc(partner.name)}` : ""}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
