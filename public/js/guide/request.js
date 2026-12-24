@@ -83,10 +83,38 @@ function keepDraft(form) {
     const note = document.createElement("p");
     note.className = "desc draft-note";
     note.setAttribute("role", "status");
+    // The restored text is not always wanted: a reader who reopened the page
+    // to file a *different* report had to select everything in the note box
+    // and delete it by hand, and a long draft makes that slow. A small door
+    // beside the note empties the fields and drops the stored draft in one
+    // click, then hands the keys to the first field so the blank report can be
+    // started at once. The spoken text lives in its own span, so filling the
+    // live region a tick later still reads as a change rather than a region
+    // born already speaking.
+    const say = document.createElement("span");
+    const discard = document.createElement("button");
+    discard.type = "button";
+    discard.className = "draft-discard";
+    discard.textContent = "Start a blank report";
+    discard.title = "Clear the restored text and forget this tab's draft";
+    note.append(say, discard);
     form.insertAdjacentElement("beforebegin", note);
     setTimeout(() => {
-      note.textContent = "Your unfinished report was restored from this tab — nothing you had written was lost.";
+      say.textContent = "Your unfinished report was restored from this tab — nothing you had written was lost. ";
     }, 0);
+    // One delegated listener on the note; no inline handler, so the strict CSP
+    // still holds.
+    note.addEventListener("click", (e) => {
+      const door = e.target instanceof Element ? e.target.closest(".draft-discard") : null;
+      if (!door) return;
+      e.preventDefault();
+      // Empty the fields and forget the draft together, so a later render
+      // cannot bring the same text back from sessionStorage.
+      for (const el of fields) el.value = "";
+      draftClear();
+      note.remove();
+      if (fields[0]) fields[0].focus();
+    });
   }
 
   // Delegated: one listener on the form covers every field, including any the
