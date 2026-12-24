@@ -2348,6 +2348,9 @@ p {
    picker rows already show, so a button that cannot act never invites a click
    that does nothing. Only the pointer changes; colour and layout stay as they are. */
 button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
 [aria-disabled="true"] {
   cursor: not-allowed;
 }
