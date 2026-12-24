@@ -42,7 +42,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Before all ages",
         title: "The Valar enter the world",
-        text: "The mightiest of the Ainur came into Arda to shape and govern it, led by [[manwe|Manwë]], with [[varda|Varda]] lady of the stars and [[ulmo|Ulmo]] lord of waters. But [[melkor-prime|Melkor]], eldest and mightiest of all, had woven discord into the Music; he came not to govern but to master, and there was war in the deeps of the world.",
+        text: "The mightiest of the Ainur came into Arda to shape and govern it, led by [[manwe|Manwë]], with [[varda|Varda]] lady of the stars and [[ulmo|Ulmo]] lord of waters. But [[melkor-prime|Melkor]], mightiest of the Ainur and the one whose discord first divided the Choir, had woven discord into the Music; he came not to govern but to master, and there was war in the deeps of the world (The Silmarillion, ch. 1, 'Of the Beginning of Days'; the Ainulindalë).",
       },
       {
         year: "The Years of the Lamps",

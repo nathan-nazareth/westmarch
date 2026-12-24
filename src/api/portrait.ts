@@ -174,10 +174,17 @@ function textUnits(text: string): number {
     // which may be handed per-request text rather than roster names — an
     // unbounded map would then hold every distinct string for the life of the
     // Bun server and inside the Worker's heap. The roster's working set sits
-    // far below the cap, so the steady-state hit rate is unchanged; when a
+    // below the cap with headroom, so the steady-state hit rate is unchanged.
+    // A card miss measures two strings per fighter — the name and the
+    // faction line — so a full 284-fighter roster touches ~568 distinct
+    // keys: the old 512 cap overflowed on the roster's own working set, and
+    // the half-drain then evicted entries still in steady use, so the next
+    // miss for a just-measured name re-scanned it character by character.
+    // Doubling the cap to 1024 holds the whole roster working set and still
+    // leaves the guard in place; when a
     // caller does feed unbounded text the map now drops only its OLDEST HALF
     // instead of being wiped whole: Map iteration order is insertion order, so
-    // draining from the front keeps the 256 most recently measured names warm
+    // draining from the front keeps the 512 most recently measured names warm
     // — a burst of distinct per-request strings used to zero every learned
     // width, forcing the very next roster card miss to re-scan each name
     // character by character. An evicted entry that is measured again simply
@@ -186,9 +193,9 @@ function textUnits(text: string): number {
     // eviction shape acceptsGzipCache and the server's content caches use).
     // The scan is a pure function of the text, so every returned total — and
     // therefore every rendered card — stays byte-identical.
-    if (UNIT_CACHE.size >= 512) {
+    if (UNIT_CACHE.size >= 1024) {
       const evict = UNIT_CACHE.keys();
-      for (let i = 0; i < 256; i++) {
+      for (let i = 0; i < 512; i++) {
         const key = evict.next().value;
         if (key === undefined) break;
         UNIT_CACHE.delete(key);
