@@ -2263,3 +2263,14 @@ input[type="file"]::file-selector-button:active {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+
+/* A chosen row in a listbox the SPAs build out of a div is the state a reader
+   has to be able to see without moving the pointer onto it, exactly as a
+   checked row in a native picker's open list is, so it takes the same wash and
+   the same gold the hover and focus states there use - one cue for "chosen",
+   not a different colour per control. :where() keeps specificity at zero, so a
+   page that already paints its own chosen row keeps its own colours. */
+:where([role="listbox"] [role="option"][aria-selected="true"]) {
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+  color: var(--gold-bright);
+}
