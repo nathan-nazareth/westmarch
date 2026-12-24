@@ -531,6 +531,7 @@ details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 
 .history button.hist-copy:disabled { opacity: .55; cursor: default; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3);  border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: var(--panel-raised); }
+.history button.hist-row { transition: background var(--duration-fast) var(--ease); }
 .history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 .house-rules {
 margin: var(--space-4) auto 8px;
