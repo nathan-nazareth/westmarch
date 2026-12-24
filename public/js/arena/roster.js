@@ -64,6 +64,28 @@ export async function boot() {
   }
   if (cached && Array.isArray(cached.characters) && cached.characters.length) applyRoster(cached);
 
+  // A cold visit — no cache in either store — used to open on two empty search
+  // boxes and an empty rank table with no signal at all: for the whole length
+  // of the fetch the page looked exactly like the dead end the failure paths
+  // below work so hard to explain. Say that the arena is still fetching its
+  // company, in the same live status slots those failures use, so a screen
+  // reader announces it and a mouse reader sees why the fields are empty. The
+  // nodes are kept by reference and taken back out once the fetch settles, so
+  // nothing else that writes into the slot (prefill's arrival lines, the
+  // notices below) is clobbered on the way out.
+  const loadingNodes = [];
+  if (!store.roster) {
+    for (const side of ["a", "b"]) {
+      const st = document.getElementById(`search-status-${side}`);
+      if (!st) continue;
+      if (!st.hasAttribute("role")) st.setAttribute("role", "status");
+      if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
+      const node = document.createTextNode("Loading the roster…");
+      loadingNodes.push(node);
+      st.append(node);
+    }
+  }
+
   // The stale-roster notice both degraded paths below share: say in the live
   // status slots prefill writes into that this is a cached run, so a screen
   // reader hears it and a mouse reader sees why the data may be stale,
@@ -214,5 +236,10 @@ export async function boot() {
       location.reload();
     });
   }
+  // The cold-visit loading line has done its job by now — the roster arrived,
+  // or a failure notice has taken its place — so take those exact nodes back
+  // out rather than clearing the slot, which would flatten anything prefill or
+  // the notices above appended while the fetch was still in flight.
+  for (const node of loadingNodes) node.remove();
   refreshFooter(); // the fight count is no longer part of the roster payload
 }
