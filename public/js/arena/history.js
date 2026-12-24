@@ -913,6 +913,7 @@ document.addEventListener("click", (e) => {
     const sp = new URLSearchParams(location.search);
     sp.set("hist-asc", historyAsc ? "1" : "0");
     if (historyOffset > 0) sp.set("hist-offset", String(historyOffset));
+    else sp.delete("hist-offset");
     const href = `${location.pathname}?${sp}${location.hash}`;
     const done = () => {
       copyBtn.textContent = "Link copied";
