@@ -551,6 +551,11 @@ input.addEventListener("keydown", (e) => {
 // Screen readers and keyboard users are told the search's shortcuts up front:
 // "/" and Ctrl+K both jump into the box (see the document keydown below).
 input.setAttribute("aria-keyshortcuts", "/ Control+K");
+  // Tell mobile keyboards to present a dedicated Search key instead of the
+  // default Go/return key, so the header box submits with one tap rather than
+  // requiring an extra tap on an on-screen "search" button. Purely a hint to
+  // the OS; desktop keyboards and screen readers are unaffected.
+  input.setAttribute("enterkeyhint", "search");
 // ...and sighted readers are told in the box itself: aria-keyshortcuts is
 // announced only by assistive tech, so a reader reaching for the mouse had no
 // way to learn that "/" jumps into the box from anywhere in the book. The
