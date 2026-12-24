@@ -2216,3 +2216,13 @@ input[type="file"]::file-selector-button:focus-visible {
   color: var(--gold-bright);
   border-color: var(--gold);
 }
+
+/* A listbox the SPAs build out of a div carries its part in a role rather than a
+   tag, and that role is not in the shared cue list above, so a keyboard reader
+   who tabs into one would get no ring at all. It joins the list here with the
+   same gold and the same offset, and :where() keeps specificity at zero so a
+   page that wants its own focus colour can still override it. */
+:where([role="listbox"]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
