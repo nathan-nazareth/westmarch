@@ -84,6 +84,10 @@ text-decoration-color: var(--ember);
 text-size-adjust: 100%;
 scrollbar-color: color-mix(in srgb, var(--text-mute) 55%, transparent) transparent;
 accent-color: var(--gold);
+/* The text caret follows the same gold as the control accents, so a field being
+   typed in reads as part of the same instrument rather than a browser default;
+   it changes no layout, contrast or radius. */
+caret-color: var(--gold);
 scrollbar-width: thin;
 /* A page that grows a scrollbar should not reflow its content to make room for
    it, so the gutter is reserved from the first paint and the layout stays put
