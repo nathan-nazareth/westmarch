@@ -2306,3 +2306,14 @@ input[type="file"]::file-selector-button:active {
     outline-width: 3px;
   }
 }
+
+/* A row in that open list that cannot be chosen is a control too, so it says
+   so the way every other disabled part of the set does - the shared muted text
+   and a not-allowed pointer - instead of wearing whatever grey the browser
+   falls back to beside the styled picker. The hover and checked rules above
+   already skip disabled rows, so nothing here paints over a state the reader
+   can act on, and where ::picker cannot be styled the rule drops out whole. */
+select::picker(select) option:disabled {
+  color: var(--text-mute);
+  cursor: not-allowed;
+}
