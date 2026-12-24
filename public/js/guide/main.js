@@ -747,7 +747,11 @@ document.addEventListener("click", (e) => {
 // a link or button owns the key, with any modifier held, and on key repeat.
 // No inline handler, so the strict CSP still holds.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  // Ctrl/Cmd+K is accepted too, matching the arena's shortcut, so a reader who
+  // learned it there gets the same jump in the book.
+  const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+  const ctrlK = e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey;
+  if (!(slash || ctrlK) || e.repeat) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
   if (t && t.closest && t.closest("button, a")) return;
