@@ -2334,3 +2334,13 @@ p {
   orphans: 3;
   widows: 3;
 }
+/* A textarea that grows with what the reader types keeps a long request or
+   note in view instead of making them claw at a fixed box; only textareas
+   change, an empty one keeps its control height, and a reader on an older
+   browser keeps the resizable fixed height they already have - nothing
+   outside the box resizes. */
+@supports (field-sizing: content) {
+  textarea {
+    field-sizing: content;
+  }
+}
