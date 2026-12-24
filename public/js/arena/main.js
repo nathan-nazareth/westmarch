@@ -53,8 +53,13 @@ function syncFloater() {
     // listener to learn the one-key rematch already works.
     btn.textContent = "m Rematch · w Swap · c Copy · n New";
     btn.disabled = false;
-    keys = "M W C N ENTER";
-    btn.title = "Press M or Enter to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
+    // Space completes the advertised set: the shared Enter/Space rematch
+    // listener refights a settled pair from anywhere on the page, but the
+    // keys still read "M W C N ENTER" and the title named only "M or
+    // Enter" — a reader who reaches for the spacebar, the most familiar
+    // key on the board, had no way to learn it works here too.
+    keys = "M W C N ENTER SPACE";
+    btn.title = "Press M, Enter or Space to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
   } else if (state.a && state.b && state.resolving) {
     // A duel mid-resolve neither reads as "ready" nor as a mirror lock: the
     // floater used to fall through to the "/ Replace" mirror branch and tell a
