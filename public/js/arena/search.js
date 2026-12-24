@@ -261,6 +261,18 @@ function normaliseQuery(q) {
       // the underscore fix above is widened to hyphens: a hyphenated paste
       // now searches exactly like the typed name.
       .replace(/[_-]+/g, " ")
+      // A name copied out of a markdown source, a chat message or a wiki edit
+      // box arrives wrapped in emphasis markers — "*Gandalf*", "**Sauron**",
+      // "`Gandalf the Grey`" or "~~Gandalf~~". No roster name or alias spells
+      // itself with an asterisk, backtick or tilde, so the marker rode into the
+      // scorer as token glue and the paste fell through to the near-miss list.
+      // Turn a run of them into a space — never delete, so "Gandalf*the*Grey"
+      // stays three words instead of gluing into one unmatchable token — and
+      // trim the space an edge marker leaves behind, so an emphasised paste
+      // searches exactly like the typed name. It only removes characters no
+      // fighter carries, so nothing that matched before can rank lower now.
+      .replace(/[*`~]+/g, " ")
+      .trim()
       // A name copied out of a markdown source arrives wrapped in link syntax —
       // "[Gandalf](/guide/gandalf)" or a bare "[Gandalf]" — which the wrapper
       // edge-strips below would mangle into a glued, unmatchable token ("gandalf](…").
