@@ -127,7 +127,17 @@ export function updateCenter() {
     // screen-reader reader tabbing onto the button hears it instead of having
     // to go looking for the arena's keyboard help. Re-stamped on every update,
     // so a toggle that rewrites the button cannot quietly drop it.
-    tapeToggle.setAttribute("aria-keyshortcuts", "T");
+    // These three attributes are a pure function of the current state, and
+    // updateCenter re-runs on every lineup change. Writing them unconditionally
+    // still marks the attribute dirty and costs a style recalc for a DOM value
+    // that did not move, so each is written only when it actually differs.
+    const ariaExpanded = String(!collapsed);
+    if (tapeToggle.getAttribute("aria-expanded") !== ariaExpanded) {
+      tapeToggle.setAttribute("aria-expanded", ariaExpanded);
+    }
+    if (tapeToggle.getAttribute("aria-keyshortcuts") !== "T") {
+      tapeToggle.setAttribute("aria-keyshortcuts", "T");
+    }
     // Point assistive tech at the region this button folds and unfolds: a
     // screen-reader reader tabbing onto the toggle hears only "expanded" or
     // "collapsed" with no programmatic tie to the comparison rows it governs,
