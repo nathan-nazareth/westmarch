@@ -259,6 +259,12 @@ dt {
 text-wrap: balance;
 overflow-wrap: break-word;
 }
+/* The definition beside that term is body text like a paragraph, so an unbroken
+   token in it wraps the same way instead of widening the row past its share;
+   nothing about its size, spacing or colour changes. */
+dd {
+overflow-wrap: break-word;
+}
 p,
 li,
 blockquote,
