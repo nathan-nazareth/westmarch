@@ -77,6 +77,10 @@ text-size-adjust: 100%;
 scrollbar-color: color-mix(in srgb, var(--text-mute) 55%, transparent) transparent;
 accent-color: var(--gold);
 scrollbar-width: thin;
+/* A page that grows a scrollbar should not reflow its content to make room for
+   it, so the gutter is reserved from the first paint and the layout stays put
+   when the reader's window widens or the content lengthens. */
+scrollbar-gutter: stable;
 }
 ::-moz-grammar-error {
 text-decoration-color: var(--ember);

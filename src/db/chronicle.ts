@@ -388,13 +388,15 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Reuse the guard's own binding: `nextDue` was declared for the guard read
   // above and its old value is dead on every path that reaches here (the
   // guard already returned on `total < nextDue`), so reassigning it adds no
-  // new binding to the function's scope.
-  nextDue = total + FIGHT_SLACK;
-  lastTrimmedTotal.set(db, nextDue);
+  // new binding to the function's scope. Store the due total once into a
+  // single local so both cells take one value and the add is paid once; the
+  // stored level is bit-identical to the old form.
+  const due = total + FIGHT_SLACK;
+  lastTrimmedTotal.set(db, due);
   // The guard read's refresh above moved the dedicated due-total pair to this
   // handle (hit or miss alike), so the write path only moves the due total —
   // the pair stays in lockstep with the WeakMap, so a later hot-handle guard
   // read never sees a stale level.
-  trimWmL1Total = nextDue;
+  trimWmL1Total = due;
   return res.changes;
 }
