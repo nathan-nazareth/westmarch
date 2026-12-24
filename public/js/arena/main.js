@@ -711,6 +711,12 @@ document.addEventListener("keydown", (e) => {
 const swapBtn = $("swap-btn");
 if (swapBtn) {
   swapBtn.setAttribute("aria-keyshortcuts", "s");
+  // The arena's other shortcut buttons (Random duel, the verdict's Swap) name
+  // their key in a hover title; the centre Swap button was the only one with no
+  // standing cue, so the S shortcut stayed invisible to every mouse and touch
+  // reader who had not already stumbled on it. Stamped here, beside the
+  // accessible name it shares, so the two can never drift apart.
+  swapBtn.title = "Press S to swap the two sides";
   swapBtn.title = "Press S to swap the two sides";
 }
 document.addEventListener("click", (e) => {
