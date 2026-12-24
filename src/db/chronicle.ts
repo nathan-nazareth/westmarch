@@ -317,9 +317,11 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
     if (total < trimWmL1Total) return 0;
   } else {
     const seededDue = lastTrimmedTotal.get(db) ?? TRIM_FIRST_DUE;
-    trimWmL1Db = db;
-    trimWmL1Total = seededDue;
-    if (total < seededDue) return 0;
+    if (total < seededDue) {
+      trimWmL1Db = db;
+      trimWmL1Total = seededDue;
+      return 0;
+    }
   }
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
