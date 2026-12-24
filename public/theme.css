@@ -640,7 +640,6 @@ border-radius: var(--r-xs);
 transition: background var(--t-fast) var(--ease);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
-::-webkit-scrollbar-corner { background: var(--bg); }
 ::-webkit-scrollbar-thumb:active { background: var(--text-mute); }
 ::-webkit-scrollbar-corner { background: transparent; }
 ::-webkit-scrollbar-button { background: transparent; }
