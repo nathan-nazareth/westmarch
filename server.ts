@@ -1229,7 +1229,13 @@ app.use((req, res, next) => {
   // this guard runs on every text GET that reaches the static mount.
   if (pathname.includes("\\") || pathname.includes("\0") || pathname.includes("..")) return next();
   try {
-    const filePath = join(PUBLIC, pathname);
+    // Defer the path join to the cold path: a warm document inside the
+    // freshness horizon answers entirely from the cached entry below, so
+    // building filePath - a string allocation plus path normalization - on
+    // every page request bought nothing. Only the stat and the rebuild read
+    // it, and both now join the path where they use it. The dominant HTML
+    // answer (a warm 200 or a warm 304 revalidation) pays no join at all,
+    // and the rare rebuild path pays one extra join it can afford.
     let cached = htmlGzCache.get(pathname);
     // A warm document used to pay a statSync on EVERY request, including the
     // dominant ETag revalidation, just to prove the file had not changed.
@@ -1242,9 +1248,9 @@ app.use((req, res, next) => {
     // stat refreshes the stamp), never a sliding one.
     const now = Date.now();
     const st: { mtimeMs: number; size: number } =
-      cached !== undefined && now - cached.checkedAt < HTML_GZ_FRESH_MS ? cached : statSync(filePath);
+      cached !== undefined && now - cached.checkedAt < HTML_GZ_FRESH_MS ? cached : statSync(join(PUBLIC, pathname));
     if (!cached || cached.mtimeMs !== st.mtimeMs) {
-      const gz = gzipSync(readFileSync(filePath), GZIP_OPTS);
+      const gz = gzipSync(readFileSync(join(PUBLIC, pathname)), GZIP_OPTS);
       const etag = `"${st.size}-${Math.round(st.mtimeMs)}-gz"`;
       cached = {
         mtimeMs: st.mtimeMs,
