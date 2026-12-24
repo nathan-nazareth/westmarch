@@ -99,7 +99,7 @@ export function showToast(html, ms = 3000) {
     el.style.cursor = "pointer";
     // Sighted mouse users had no hint that a toast could be dismissed early;
     // a tooltip names the click action without changing the toast's text.
-    el.title = "Click to dismiss";
+    el.title = "Click or press Esc to dismiss";
     el.addEventListener("click", () => hideToast(el));
     // Keyboard parity with the pointer: a toast could be held or dismissed by
     // hover and tap but not from the keyboard, so a keyboard user had to wait
