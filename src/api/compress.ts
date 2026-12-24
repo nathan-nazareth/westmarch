@@ -80,6 +80,20 @@ let thirdAcceptsGzip = false;
 // header value — the boolean is unchanged for every input.
 let fourthAcceptEncoding: string | null = null;
 let fourthAcceptsGzip = false;
+// L5 slot for the fifth-hottest read: the poller-heavy steady state — the
+// nightshift board's poller and an uptime probe beside two browser families
+// and a plain visitor — sends five recurring Accept-Encoding values at once,
+// and the four slots above can never hold a strict five-way alternation: the
+// rotation rescues the value leaving third into the fourth, but the value
+// leaving the fourth is dropped on the floor, so every call of the five pays
+// the Map probe that hashes the whole ~80-character header string. A fifth
+// slot, rescued the same way the fourth is rescued from the third, keeps the
+// five most recent rotations warm so each of the five answers in one string
+// compare and zero module-scope writes. Like L3/L4 it is filled only from the
+// rotation paths below, so it always mirrors a deterministic parse of its
+// own exact header value — the boolean is unchanged for every input.
+let fifthAcceptEncoding: string | null = null;
+let fifthAcceptsGzip = false;
 export function acceptsGzip(acceptEncoding: string | null | undefined): boolean {
   if (!acceptEncoding) return false;
   if (acceptEncoding === lastAcceptEncoding) return lastAcceptsGzip;
@@ -98,18 +112,28 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
   if (acceptEncoding === thirdAcceptEncoding) return thirdAcceptsGzip;
   // Fourth slot, no rotation either, for the same reason once more: a
   // four-visitor alternation then pays one string compare and zero stores,
-  // and only a fifth-or-colder value reaches the Map probe below, which
+  // and only a sixth-or-colder value reaches the Map probe below, which
   // still rotates the slots and still rescues the evicted third value into
-  // this slot, so the four most recent rotations stay warm.
+  // this slot, so the five most recent rotations stay warm.
   if (acceptEncoding === fourthAcceptEncoding) return fourthAcceptsGzip;
+  // Fifth slot, no rotation either, the same shape once more: a five-visitor
+  // alternation then pays one string compare and zero stores, and only a
+  // sixth-or-colder value reaches the Map probe below, which still rotates
+  // the slots and still rescues the evicted fourth value into this slot, so
+  // the five most recent rotations stay warm.
+  if (acceptEncoding === fifthAcceptEncoding) return fifthAcceptsGzip;
   const cached = acceptsGzipCache.get(acceptEncoding);
   if (cached !== undefined) {
-    // Rescue the evicted third slot into the fourth before overwriting it:
-    // the rotation used to drop the value leaving third, which is exactly
-    // why a four-value alternation could never warm past three slots and
-    // paid a Map probe on every call. Storing it keeps the four most recent
-    // rotations memoized; both cells mirror deterministic parses of their
-    // own exact header values, so every returned boolean is unchanged.
+    // Rescue the evicted third slot into the fourth and the evicted fourth
+    // into the fifth before overwriting them: the rotation used to drop the
+    // value leaving third (and, one slot deeper, the one leaving fourth),
+    // which is exactly why a five-value alternation could never warm past
+    // four slots and paid a Map probe on every call. Storing both keeps the
+    // five most recent rotations memoized; every cell mirrors a
+    // deterministic parse of its own exact header value, so every returned
+    // boolean is unchanged.
+    fifthAcceptEncoding = fourthAcceptEncoding;
+    fifthAcceptsGzip = fourthAcceptsGzip;
     fourthAcceptEncoding = thirdAcceptEncoding;
     fourthAcceptsGzip = thirdAcceptsGzip;
     thirdAcceptEncoding = prevAcceptEncoding;
@@ -187,15 +211,17 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
     }
   }
   acceptsGzipCache.set(acceptEncoding, result);
-  // Same full four-slot rotation the Map-hit path above runs. The cold parse
+  // Same full five-slot rotation the Map-hit path above runs. The cold parse
   // used to demote only the L1 value into L2, so the value leaving L2 was
   // dropped on the floor while L3/L4 kept whatever they already held - a
   // fifth distinct header then knocked a warm slot out of the chain and the
   // next calls for it paid the Map probe that hashes the whole ~80-character
-  // Accept-Encoding string. Rotating identically keeps the four most recently
+  // Accept-Encoding string. Rotating identically keeps the five most recently
   // seen values warm across a cold parse; every cell still mirrors a
   // deterministic parse of its own exact header value, so the boolean is
   // unchanged for every input.
+  fifthAcceptEncoding = fourthAcceptEncoding;
+  fifthAcceptsGzip = fourthAcceptsGzip;
   fourthAcceptEncoding = thirdAcceptEncoding;
   fourthAcceptsGzip = thirdAcceptsGzip;
   thirdAcceptEncoding = prevAcceptEncoding;
