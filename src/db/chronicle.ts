@@ -388,10 +388,9 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // stored level is bit-identical to the old form.
   const due = total + FIGHT_SLACK;
   lastTrimmedTotal.set(db, due);
-  // The guard read's refresh above moved the dedicated due-total pair to this
-  // handle (hit or miss alike), so the write path only moves the due total —
-  // the pair stays in lockstep with the WeakMap, so a later hot-handle guard
-  // read never sees a stale level.
+  // Write both L1 cells together on the trim path so the miss branch does not
+  // pay a dead store of `seededDue` right before overwriting it with `due`.
+  trimWmL1Db = db;
   trimWmL1Total = due;
   return res.changes;
 }
