@@ -2344,3 +2344,10 @@ p {
     field-sizing: content;
   }
 }
+/* A disabled control says so with the same not-allowed pointer the disabled
+   picker rows already show, so a button that cannot act never invites a click
+   that does nothing. Only the pointer changes; colour and layout stay as they are. */
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
