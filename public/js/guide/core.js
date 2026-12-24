@@ -157,9 +157,19 @@ export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DI
 export const scrollBehavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
 // UX: pressing Escape hides any revealed ending, so a reader who opened one
-// by accident can dismiss it without hunting for the gate button.
+// by accident can dismiss it without hunting for the gate button. Two guards
+// keep that promise from swallowing Escape presses that meant something
+// else. A reader typing in the search box or the request form presses Escape
+// to dismiss their own suggestions or field, and must not have a deep ending
+// they were re-reading vanish under them. And on a page with no revealed
+// ending there is nothing to dismiss, so the key must not quietly flip the
+// stored spoiler choice that the next page will inherit - a reader who only
+// closed a search dropdown would find every later ending hidden again.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || !spoilersOn) return;
+  const el = e.target;
+  if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+  if (!document.querySelector(".deep-body.open")) return;
   spoilersOn = false;
   rememberSpoilerChoice(false);
   paintToggle();
