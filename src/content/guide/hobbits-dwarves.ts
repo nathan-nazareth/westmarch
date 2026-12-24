@@ -53,7 +53,7 @@ export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
 
   "ted-sandyman": ["l",
     "Ted Sandyman — the miller's son of Hobbiton who told Sam in the Green Dragon that the only dragon in Bywater was Green, and who later cleaned wheels for the Boss in his father's rebuilt mill.",
-    "He jeered at Sam's talk of Elves — 'Garn!' — and when Sam came to settle the Shire's accounts, Ted sneered, 'You can't touch me. I'm a friend o' the Boss's.' The mill was Pimple's by then, rebuilt bigger by dirty-looking Men, and Ted was pleased with that. The Red Book does not say what became of him in the Scouring. At the Ivy Bush he had his own version of Drogo's boat ready when Old Noakes pronounced on it, and the Gaffer told him not to go talking of causes."],
+    "He jeered at Sam's talk of Elves — 'Garn!' — and when Sam came to settle the Shire's accounts, Ted sneered, 'You can't touch me. I'm a friend o' the Boss's.' The mill was rebuilt bigger by dirty-looking Men under Lotho's regime, and Ted was pleased with that (*The Return of the King*, Book VI, chapter 8, 'The Scouring of the Shire'). The Red Book does not say what became of him after the Battle of Bywater. At the Ivy Bush he had his own version of [[drogo-baggins]]'s boat ready when [[old-noakes]] pronounced on it, and the Gaffer told him not to go talking of causes (*The Fellowship of the Ring*, Book I, chapter 3, 'Three is Company')."],
 
   // ── Dwarves ──
   "durin-the-deathless": ["l,s",
