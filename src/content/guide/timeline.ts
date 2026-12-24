@@ -57,7 +57,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "The Years of the Lamps",
         title: "The Lamps are overthrown",
-        text: "[[melkor-prime|Melkor]] crept back while the Valar rested from their labours, and struck down the Two Lamps. Their falling broke the lands and swallowed the Isle; the Spring of Arda was marred, and the first shapes of every living thing were bent by the ruin.",
+        text: "[[melkor-prime|Melkor]] came down at the hour of the Valar's feasting on the green plain of [[almaren|Almaren]], and struck the Two Lamps down: Illuin in the north and Ormal in the south. The pillars were broken and the land itself was torn, the seas heaved, and the Isle of Almaren was drowned beneath the waters; the Spring of Arda was ended, and the first shapes of every living thing were bent by the ruin (The Silmarillion, ch. 1, 'Of the Beginning of Days'). It was the first great marring of the world, and it could not be unmade: the Valar might rebuild, but they could not restore the Spring. Melkor fled back to the North, and for a long while the Valar sought him in vain, though [[tulkas|Tulkas]] alone had the strength to face him. So the fairest time the world ever knew closed, and what followed was the long labour of the Valar in [[valinor|Valinor]]. See also [[yavanna|Yavanna]], [[aule|Aulë]] and [[manwe|Manwë]].",
       },
       {
         year: "The Years of the Lamps",
