@@ -24,8 +24,38 @@ const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&
 const escRepl = (m) => ESC_MAP[m];
 export const esc = (s) => String(s).replace(/[&<>"']/g, escRepl);
 
-export const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-export const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
+// Both helpers are pure. The arena calls them on every keystroke with the
+// same short strings (the live query and the two names already on the board),
+// so a bounded cache removes the NFD pass, the accent strip, the lower-case
+// and the trim from the steady state. The cache is capped and cleared on
+// overflow, so a long session of distinct inputs cannot grow it without
+// bound; a non-string takes the original expression untouched, so both still
+// throw exactly as they did before.
+const NORM_CACHE_MAX = 4096;
+const normalizeCache = new Map();
+const cleanCache = new Map();
+const normalizeRaw = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const cleanRaw = (s) => s.replace(/[^a-z0-9]+/g, "");
+
+export function normalize(s) {
+  if (typeof s !== "string") return normalizeRaw(s);
+  const hit = normalizeCache.get(s);
+  if (hit !== undefined) return hit;
+  const value = normalizeRaw(s);
+  if (normalizeCache.size >= NORM_CACHE_MAX) normalizeCache.clear();
+  normalizeCache.set(s, value);
+  return value;
+}
+
+export function clean(s) {
+  if (typeof s !== "string") return cleanRaw(s);
+  const hit = cleanCache.get(s);
+  if (hit !== undefined) return hit;
+  const value = cleanRaw(s);
+  if (cleanCache.size >= NORM_CACHE_MAX) cleanCache.clear();
+  cleanCache.set(s, value);
+  return value;
+}
 
 // Simple toast notification for transient messages (visible to all users).
 // The toast used to run on a fixed timer with no way to hold or dismiss it: a
