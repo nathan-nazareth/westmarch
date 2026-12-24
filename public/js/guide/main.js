@@ -768,7 +768,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.isComposing) return;
   const t = e.target;
   if (!(t instanceof HTMLInputElement) || !t.value) return;
-  if (!t.matches("#dict-filter, #gloss-filter, #home-filter")) return;
+  if (!t.matches('#dict-filter, #gloss-filter, #home-filter, input[type="search"]')) return;
   e.preventDefault();
   t.value = "";
   t.dispatchEvent(new Event("input", { bubbles: true }));
