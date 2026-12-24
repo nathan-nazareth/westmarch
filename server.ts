@@ -1066,7 +1066,26 @@ app.use((req, res, next) => {
   // stops parsing an accept-encoding header at all.
   const pathname = req.path;
   if (pathname.includes("\\") || pathname.includes("\0")) return next();
-  const type = GZ_ASSET_TYPES.get(extname(pathname).toLowerCase());
+  // Extension probe without the per-request lowercase allocation: the old form
+  // ran extname() and then .toLowerCase() on every JS/CSS/JSON/SVG GET this
+  // middleware claims, and the second call allocated a fresh string even when
+  // the extension was already lower case - which is every real asset URL. The
+  // map is probed with the raw extension first, so the dominant request pays
+  // one slice and one lookup; only a miss scans the (at most five) code units
+  // for an upper-case letter and, if it finds one, retries with the lowercased
+  // form. The claimed set is identical: a lower-case extension hits the same
+  // entry, and an upper-case one still resolves through the same retry.
+  const ext = extname(pathname);
+  let type = GZ_ASSET_TYPES.get(ext);
+  if (type === undefined) {
+    for (let i = 0; i < ext.length; i++) {
+      const code = ext.charCodeAt(i);
+      if (code > 64 && code < 91) {
+        type = GZ_ASSET_TYPES.get(ext.toLowerCase());
+        break;
+      }
+    }
+  }
   if (!type) return next();
   if (!acceptsGzip(req.headers["accept-encoding"] as string | undefined)) return next();
   // Refuse a `..` segment outright — join() would happily walk out of PUBLIC.

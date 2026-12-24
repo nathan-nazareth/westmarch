@@ -2424,3 +2424,16 @@ select::picker(select) optgroup {
 input[type="file"]:not(:disabled)::file-selector-button:active {
   filter: brightness(0.92);
 }
+/* A link's underline is a mark under the words rather than part of them, so it
+   is drawn a little lighter than the link's own colour and comes up to full
+   strength when the pointer or the keyboard reaches the link - the same cue the
+   disclosure triangles and the picker rows already give. It introduces no new
+   colour, and the underline's thickness, offset and position stay as they are;
+   a page that sets its own underline colour still wins over this. */
+a {
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+a:hover,
+a:focus-visible {
+  text-decoration-color: currentColor;
+}
