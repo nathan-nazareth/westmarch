@@ -2439,3 +2439,8 @@ input[type="file"]:not(:disabled)::file-selector-button:active {
 :where(a):focus-visible {
   text-decoration-color: currentColor;
 }
+/* An enabled range slider is a control the reader drags, so it shows the same
+   pointer as the enabled selects; a disabled one keeps the not-allowed cue. */
+input[type="range"]:not(:disabled) {
+  cursor: pointer;
+}
