@@ -60,14 +60,9 @@
   </div>
   <link rel="modulepreload" href="/js/guide/core.js" />
   <link rel="modulepreload" href="/js/guide/home.js" />
-  <link rel="modulepreload" href="/js/guide/glossary.js" />
-  <link rel="modulepreload" href="/js/guide/verse.js" />
-  <link rel="modulepreload" href="/js/guide/reading.js" />
-  <link rel="modulepreload" href="/js/guide/timeline.js" />
-  <link rel="modulepreload" href="/js/guide/dictionary.js" />
-  <link rel="modulepreload" href="/js/guide/request.js" />
   <link rel="modulepreload" href="/js/guide/hints.js" />
-  <script type="module" src="/js/guide/main.js"></script>
+  <!-- The route modules are loaded by main.js through dynamic import() on demand, so they are deliberately NOT modulepreloaded here: preloading them made every first view fetch the glossary, verse, reading, timeline, dictionary and request modules that a one-page visit never executes. core.js and hints.js are in the static graph, and pages.js / home.js stay preloaded for the common routes. -->
+<script type="module" src="/js/guide/main.js"></script>
   <script type="module" src="/js/feedback.js"></script>
 </body>
 </html>

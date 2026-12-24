@@ -2482,3 +2482,15 @@ summary:focus-visible {
 :where([aria-busy="true"]:not(:disabled)) {
   cursor: progress;
 }
+/* The body-prose group earlier in this file settles every block - paragraph,
+   list item, quote, caption - at two orphan and widow lines, and because it
+   comes after the paragraph rule at the top of this file it has been quietly
+   holding paragraphs to two as well. A paragraph is the one block where a
+   stranded line shows most, so it keeps the three-line measure its own rule
+   asks for; restating it here, after the group, lets that measure stand.
+   Nothing on screen moves: orphans and widows only govern where a page or
+   column break may fall. */
+p {
+  orphans: 3;
+  widows: 3;
+}
