@@ -35,6 +35,9 @@ color: HighlightText;
 background: Highlight;
 color: HighlightText;
 }
+a {
+text-decoration: underline;
+}
 }
 ::target-text {
 background: color-mix(in srgb, var(--gold) 22%, transparent);
