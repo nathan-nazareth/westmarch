@@ -2378,6 +2378,25 @@ input[type="search"]::-webkit-search-decoration {
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
 }
+/* A file picker's browse button is a control like any other, so it takes the
+   shared keycap surface, hairline edge and radius, and the same gold hover cue
+   the links and buttons use, instead of the browser's grey default. Only the
+   button's own look changes; the field and its layout stay as they are. */
+input[type="file"]::file-selector-button {
+  font: inherit;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-xs);
+  padding: 0.3em 0.8em;
+  margin-inline-end: 0.6em;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+input[type="file"]::file-selector-button:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
 /* A progress bar or meter is a live readout of the same gold the controls use,
    so its fill follows the shared accent instead of the browser's default blue
    or green; only the fill colour changes. */
