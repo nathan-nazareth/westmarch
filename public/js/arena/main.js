@@ -1350,4 +1350,20 @@ document.addEventListener("keydown", (e) => {
   input.focus({ preventScroll: true });
   input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   input.select();
+  // The same brief outline pulse every other hand-off in the arena gives ("f",
+  // "1"/"2", the prefill and swap paths): "/" can land the caret on a box that
+  // sits at the very edge of the viewport — or below the floater the reader was
+  // just reading — and without the pulse a sighted reader gets no confirmation
+  // the keystroke landed on the slot it named. The target is never already
+  // focused (a focused field bails above), so the pulse always marks a real
+  // move. Skipped under reduced motion, like every other hand-off here, and it
+  // rides the shared --focus-width token so a focus-width refresh re-tunes it
+  // beside every other ring.
+  if (!REDUCED) {
+    const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+    input.animate(
+      [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+      { duration: 500, easing: "ease-out" },
+    );
+  }
 });
