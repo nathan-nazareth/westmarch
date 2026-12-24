@@ -118,7 +118,17 @@ export async function renderPlace(slug) {
       <div class="desc">${paragraphs(d.desc_html || "")}</div>
       ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
       ${(d.notables && d.notables.length)
-        ? `<div class="notables"><h2>In the arena</h2><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
+        ? `<div class="notables"><h2>In the arena</h2><p class="chips">${d.notables.map((n) => {
+          // The chip's power mark printed the roster's raw value: an unrounded
+          // float read "⚡87.23456" beside the name, and a row whose power is
+          // missing or non-numeric read "⚡NaN" — a broken label next to the
+          // warrior it names. Print one decimal, the shape the arena's ladder
+          // already shows, and drop the mark entirely when there is no usable
+          // number so the chip stays a clean name.
+          const pwNum = n.power == null || n.power === "" ? NaN : Number(n.power);
+          const pw = Number.isFinite(pwNum) ? pwNum.toFixed(1) : "";
+          return `<a href="/guide/character/${n.slug}">${esc(n.name)}${pw ? ` <span class="pw">⚡${pw}</span>` : ""}</a>`;
+        }).join("")}</p></div>`
         : ""}
       <a class="arena-cta" href="${(d.notables && d.notables.length) ? `/arena?a=${d.notables[0].slug}` : "/arena"}">⚔️ settle a duel in the arena${(d.notables && d.notables.length) ? ` — ${esc(d.notables[0].name)} is waiting in the first corner` : ""}</a><!-- A place with two or more locals sent the reader to the arena with one corner filled and the other to be retyped by hand. Offer the obvious pairing as a second door: the two strongest notables, both named and both pre-filled, so a reader who came to see who would win at this place gets a verdict in one tap. -->${(d.notables && d.notables.length > 1 && d.notables[1].slug !== d.notables[0].slug) ? `<a class="arena-cta" href="/arena?a=${d.notables[0].slug}&amp;b=${d.notables[1].slug}">⚔️ or pit ${esc(d.notables[0].name)} against ${esc(d.notables[1].name)} — both already in their corners</a>` : ""}
     </div>
