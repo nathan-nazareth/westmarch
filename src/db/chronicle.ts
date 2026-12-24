@@ -164,6 +164,11 @@ export function fightTotal(db: ChronicleDb): number {
     // this path's own refresh, so a single null-assert replaces the two redundant
     // ones the old form paid — one on the store and one on the .get().
     const stmt = weakL1Stmt!;
+    // Swap L1 and L2 so the displaced handle stays warm in weakL1 rather than
+    // leaving both slots pointing at `db` (which caused two-handle interleaves
+    // to miss both caches and fall through to the WeakMap on every switch).
+    weakL1Db = totalL1Db;
+    weakL1Stmt = totalL1Stmt;
     totalL1Db = db;
     totalL1Stmt = stmt;
     return stmt.get().n as number;
@@ -185,15 +190,10 @@ export function fightTotal(db: ChronicleDb): number {
     stmt = db.prepare(SELECT_TOTAL_SQL);
     cache.set(SELECT_TOTAL_SQL, stmt);
   }
-  weakL1Db = db;
-  weakL1Stmt = stmt;
-  // The fall-through is only reachable after branch one failed, i.e. with
-  // db !== totalL1Db, so the pair refresh below is unconditional: the old
-  // `if (totalL1Db !== db)` guard re-compared the same identity that
-  // branch one's failure already established and could never skip the
-  // stores, so it was dead code on every fall-through. Refreshing both
-  // cells unconditionally keeps the (db, SELECT) mirror invariant — a
-  // .get() afterwards reads the identical prepared statement either way.
+  // Demote the previous L1 handle into L2 so alternating two-handle callers
+  // hit weakL1 instead of thrashing through the WeakMap on every switch.
+  weakL1Db = totalL1Db;
+  weakL1Stmt = totalL1Stmt;
   totalL1Db = db;
   totalL1Stmt = stmt;
   return stmt.get().n as number;
