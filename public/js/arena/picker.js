@@ -136,7 +136,14 @@ const wirePasteMatchupFill = () => {
     // gate below now answers it too. It cannot occur inside a warrior's name,
     // and a three-name list still splits into three parts and falls through
     // to the native paste exactly as before.
-    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+|\s*,\s*/i);
+    // A slash is the glued joiner readers paste out of a matchup graphic, a
+    // bracket post or a forum signature ("Gandalf/Sauron"), and like the comma
+    // above it needs no surrounding spaces to count — so it rides the same
+    // alternative. No warrior's name carries one, and the two-halves gate
+    // below still demands that BOTH sides resolve to a real duellable warrior
+    // at prefix strength, so anything else (a path, a URL fragment, prose)
+    // falls through to the native paste exactly as before.
+    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+|\s*[,/]\s*/i);
     if (parts.length !== 2) return;
     const [rawA, rawB] = parts;
     // Both halves must name a real duellable warrior, or the paste is prose:
