@@ -248,7 +248,10 @@ document.getElementById("search-form")?.addEventListener("submit", (e) => e.prev
 // hands focus back to the page — the reader never tabs away to leave the
 // search. One delegated listener, no inline handler.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || e.target?.id !== "search-input") return;
+  // The box's own Escape handler (below) has already cleared the query or
+  // closed the list and called preventDefault; skip it here so one Escape
+  // does not also hand focus away from the box that was just cleared.
+  if (e.key !== "Escape" || e.defaultPrevented || e.target?.id !== "search-input") return;
   const list = document.getElementById("search-drop");
   if (list && !list.hidden && list.innerHTML) {
     e.preventDefault();
