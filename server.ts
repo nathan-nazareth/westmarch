@@ -889,8 +889,16 @@ function servePortrait(req: express.Request, res: express.Response, file: string
       // on a 304, so answer it with that single header before paying the
       // three other setHeader calls the full-body path needs.
       if (req.headers["if-none-match"] === entry.etag) {
-        res.setHeader("etag", entry.etag);
-        res.status(304).end();
+        // One header pass instead of two: the setHeader-plus-status pair paid a
+        // separate validation pass for the header entry and a second store for
+        // the status code before the bodyless end, on the steady-state portrait
+        // revalidation. res.writeHead(304, …) takes the status and the one
+        // header RFC 9110 requires a 304 to carry in a single call and merges
+        // with the security headers set earlier, so the answer on the wire is
+        // byte-identical: same 304, same etag, same bodyless end — the same
+        // retained-304 pattern the HTML-document and asset handlers already use.
+        res.writeHead(304, { etag: entry.etag });
+        res.end();
         return;
       }
       // One header pass instead of four: the retained entry carries its full
