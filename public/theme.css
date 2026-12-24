@@ -2477,3 +2477,8 @@ summary:focus-visible {
 :where(a[aria-disabled="true"]) {
   cursor: not-allowed;
 }
+/* A control that is busy (aria-busy) is still waiting on its answer, so it shows
+   the progress pointer instead of the plain hand; nothing else about it moves. */
+:where([aria-busy="true"]:not(:disabled)) {
+  cursor: progress;
+}
