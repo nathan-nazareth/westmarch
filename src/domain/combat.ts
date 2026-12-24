@@ -707,8 +707,16 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // all — one fewer frame per duel side on the arena's hottest route, every
   // pa/pb value bit-identical.
   // The old local alias cost a module-cell store on every duel - including the memoised repeats that never call it - so both sides below read the module binding directly.
-  const pa = typeof a.power === "number" ? a.power : powerScore(a);
-  const pb = typeof b.power === "number" ? b.power : powerScore(b);
+  // Read each side's memo into a local before the typeof guard: the test and
+  // the value now share one index-signature load instead of two, so a
+  // memoised repeat duel pays two property reads in total rather than four -
+  // the last duplicate loads left on the arena's hottest route. The cold miss
+  // still falls to powerScore, which writes the memo back, so every pa/pb
+  // value stays bit-identical.
+  const paMemo = a.power;
+  const pa = typeof paMemo === "number" ? paMemo : powerScore(a);
+  const pbMemo = b.power;
+  const pb = typeof pbMemo === "number" ? pbMemo : powerScore(b);
   // Read slug once per fighter: the old body re-dispatched .slug on the index
   // signature four times (tie-breaker, firstSlug, secondSlug, winnerIsFirst)
   // and .name four times more for the returned FightSide objects — plain
