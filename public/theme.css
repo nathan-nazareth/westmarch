@@ -2497,3 +2497,10 @@ p {
   orphans: 3;
   widows: 3;
 }
+/* A data cell is body text like the definition beside a term, so an unbroken
+   token in it wraps the same way the column head and the term already wrap
+   instead of widening the table past its share; nothing about its size,
+   padding, alignment or colour changes. */
+td {
+  overflow-wrap: break-word;
+}
