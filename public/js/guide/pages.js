@@ -120,7 +120,7 @@ export async function renderPlace(slug) {
       ${(d.notables && d.notables.length)
         ? `<div class="notables"><h2>In the arena</h2><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
         : ""}
-      <a class="arena-cta" href="${(d.notables && d.notables.length) ? `/arena?a=${d.notables[0].slug}` : "/arena"}">⚔️ settle a duel in the arena${(d.notables && d.notables.length) ? ` — ${esc(d.notables[0].name)} is waiting in the first corner` : ""}</a>
+      <a class="arena-cta" href="${(d.notables && d.notables.length) ? `/arena?a=${d.notables[0].slug}` : "/arena"}">⚔️ settle a duel in the arena${(d.notables && d.notables.length) ? ` — ${esc(d.notables[0].name)} is waiting in the first corner` : ""}</a><!-- A place with two or more locals sent the reader to the arena with one corner filled and the other to be retyped by hand. Offer the obvious pairing as a second door: the two strongest notables, both named and both pre-filled, so a reader who came to see who would win at this place gets a verdict in one tap. -->${(d.notables && d.notables.length > 1 && d.notables[1].slug !== d.notables[0].slug) ? `<a class="arena-cta" href="/arena?a=${d.notables[0].slug}&amp;b=${d.notables[1].slug}">⚔️ or pit ${esc(d.notables[0].name)} against ${esc(d.notables[1].name)} — both already in their corners</a>` : ""}
     </div>
     <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a></p>`;
 }
