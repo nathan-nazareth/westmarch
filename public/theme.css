@@ -2467,3 +2467,8 @@ video {
 summary {
   cursor: pointer;
 }
+/* A disclosure summary's keyboard ring follows the shared radius scale, so the
+   focus outline sits on the same small corner as the keycaps and tags around it. */
+summary:focus-visible {
+  border-radius: var(--r-xs);
+}
