@@ -786,6 +786,7 @@ pointer-events: none;
 .copy-toast { transition: none; }
 .fight-btn.is-resolving { animation: none; }
 .dropdown { animation: none; scroll-behavior: auto; }
+.empty-hint { animation: none; }
 }
 @media (forced-colors: active) {
 .card { border-width: 2px; box-shadow: none; }
