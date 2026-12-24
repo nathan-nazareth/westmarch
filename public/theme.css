@@ -2384,4 +2384,5 @@ input[type="search"]::-webkit-search-cancel-button {
 progress,
 meter {
   accent-color: var(--gold);
+  border-radius: var(--r-xs);
 }
