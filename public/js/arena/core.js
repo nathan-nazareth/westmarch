@@ -294,23 +294,29 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
    markup already sets wins, and the guards keep the module importable outside
    a browser (the unit tests load it under Bun, where the document stub may be
    missing pieces). */
-(function markSlashShortcut() {
+/* The "?" toast names two keys that reach the fighter boxes, but the hint on
+   the boxes themselves only carried "/": a screen-reader reader was never told
+   that the Ctrl/Cmd+K they already know from every other search box works here
+   (it is wired in main.js), and the tooltip hid it from sighted readers too.
+   aria-keyshortcuts takes a space-separated list, so both keys fit in the one
+   attribute; the title names them the same way. Purely additive: anything the
+   markup already sets wins, and the guards keep the module importable outside
+   a browser (the unit tests load it under Bun, where the document stub may be
+   missing pieces). */
+const BOX_SHORTCUTS = "/ Control+K Meta+K";
+const BOX_TITLE = "Search warriors (press / or Ctrl/Cmd+K to jump here; Esc cancels)";
+function markSlashShortcut() {
   if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
   for (const id of ["input-a", "input-b"]) {
     const box = document.getElementById(id);
     if (!box || typeof box.setAttribute !== "function") continue;
-    if (!box.getAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", "/");
-    if (!box.title) box.title = "Search warriors (press / to jump here; Esc cancels)";
+    if (!box.getAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", BOX_SHORTCUTS);
+    if (!box.title) box.title = BOX_TITLE;
   }
-})();
+}
+markSlashShortcut();
 if (typeof document !== "undefined" && typeof document.addEventListener === "function" && document.readyState === "loading") {
-  // Boxes rendered after this module loads still get the hint.
-  document.addEventListener("DOMContentLoaded", () => {
-    for (const id of ["input-a", "input-b"]) {
-      const box = document.getElementById(id);
-      if (!box || typeof box.setAttribute !== "function") continue;
-      if (!box.getAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", "/");
-      if (!box.title) box.title = "Search warriors (press / to jump here; Esc cancels)";
-    }
-  }, { once: true });
+  // Boxes rendered after this module loads still get the hint. The pass is
+  // idempotent (it only fills what is missing), so the same function serves.
+  document.addEventListener("DOMContentLoaded", markSlashShortcut, { once: true });
 }
