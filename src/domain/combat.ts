@@ -964,7 +964,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       why = cachedInt;
     } else {
       why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
-      if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, why);
+      if (whyIntCache.size < WHY_INT_CACHE_CAP) whyIntCache.set(intKey, why);
     }
     // Build the result here, in scope for intKey, and mirror it into the
     // int-keyed L1 slots plus the bounded result cache exactly as the hot
