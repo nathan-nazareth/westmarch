@@ -155,7 +155,7 @@ export function updateCenter() {
           ? `Show the tale of the tape — ${winnerName}`
           : `Hide the tale of the tape — ${winnerName}`)
       : `Show full comparison`;
-    tapeToggle.setAttribute("aria-expanded", String(!collapsed));
+    // (aria-expanded is written once, guarded, in the aria block above.)
   }
   if (tapeLabel) tapeLabel.hidden = !both;
   updateFightButton();
