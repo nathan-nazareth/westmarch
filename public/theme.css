@@ -1954,6 +1954,12 @@ abbr[title]:hover {
    column head and a caption are, so it balances like h1–h6: a two-line label
    never strands its last word, and an unbroken token still wraps rather than
    widening its box. */
+/* A button label is a label in miniature the same way a summary or a legend
+   is, and a button the SPAs build out of a div carries its part in a role, so
+   both join the list: a two-line label never strands its last word, and an
+   unbroken token wraps rather than widening the button. */
+button,
+[role="button"],
 summary,
 label,
 legend,
