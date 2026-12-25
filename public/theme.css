@@ -2537,3 +2537,8 @@ td {
 :where(time) {
   font-variant-numeric: tabular-nums;
 }
+
+/* A footnote mark or subscript sits beside a line of prose, so it takes no line height of its own: a superscript never pushes its line apart from the next, and the face, size and colour stay as the browser sets them. */
+:where(sup, sub) {
+  line-height: 0;
+}
