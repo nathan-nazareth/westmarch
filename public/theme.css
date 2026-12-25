@@ -2559,3 +2559,9 @@ td {
   font-family: var(--font-mono);
   font-size: 0.9em;
 }
+/* An inline quotation is set in the same curly quote marks the prose uses for
+   its own dialogue, so a quoted phrase reads as part of the page's typography;
+   only the marks change, the face, size and line box stay as they are. */
+:where(q) {
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
