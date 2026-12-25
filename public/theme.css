@@ -42,6 +42,14 @@ color: HighlightText;
 background: Highlight;
 color: HighlightText;
 }
+/* The selection wash is a gold mix like the others, so it joins them on the
+   system pair rather than keeping a colour the reader's own palette has
+   replaced; outside forced colors nothing about a selection changes. */
+::selection,
+::-moz-selection {
+background: Highlight;
+color: HighlightText;
+}
 /* The gold washes a find-in-page hit or a deep-link's target text use are not
    system colours, so in forced colors those two highlights join mark and the
    cue track in taking Highlight on HighlightText, and the words under them
