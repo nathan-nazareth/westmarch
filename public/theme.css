@@ -2633,6 +2633,10 @@ font-family: inherit;
   overflow-wrap: break-word;
   scroll-margin-top: 1rem;
 }
+/* A bidirectional override is set apart from the text around it, so an overridden run keeps its own direction and never bleeds into the line beside it; the face, size and colour stay as they are. */
+:where(bdo) {
+  unicode-bidi: isolate-override;
+}
 /* A fine-print aside sits under the prose it qualifies, so it wraps the way body text does rather than leaving a single word on its last line; its face, size and colour stay as they are. */
 :where(small) {
   text-wrap: pretty;
