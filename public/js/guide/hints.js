@@ -347,7 +347,12 @@ const mo = new MutationObserver(() => {
   queueMicrotask(() => {
     queued = false;
     if (decorating) return;
-    decorate(content());
+    decorating = true;
+    try {
+      decorate(content());
+    } finally {
+      decorating = false;
+    }
   });
 });
 
@@ -356,7 +361,10 @@ export function startHints() {
     if (!m) return;
     mo.observe(content(), { childList: true, subtree: true });
     decorating = true;
-    decorate(content());
-    decorating = false;
+    try {
+      decorate(content());
+    } finally {
+      decorating = false;
+    }
   });
 }
