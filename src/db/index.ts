@@ -30,6 +30,20 @@ rawDb.exec("PRAGMA synchronous = OFF;");
 // to re-scan at open - negligible recovery. No sidecar ships with the
 // bundled Worker database, so the Worker is unaffected either.
 rawDb.exec("PRAGMA journal_mode = PERSIST;");
+// secure_delete = OFF: the chronicle's trim is the database's dominant write
+// — every flush+trim batch DELETEs roughly the whole bounded table (a flush
+// queues FIGHT_SLACK * 4 = 1136 inserts and trims ~1128 older rows off a
+// table holding ~1144). With secure_delete on (the compile-time default in
+// some SQLite builds, and a pragma this handle never pinned), every one of
+// those deleted cells is overwritten with zeros before the page is journaled
+// and written back, so the trim pays a zeroing pass plus extra page images on
+// the hottest write path. With it off, freed cells are simply unlinked and
+// the pages are reused by the next batch's inserts, so the same DELETE does
+// strictly less page work. No query result changes — the flag only decides
+// whether deleted bytes are scrubbed in place — and the rows are never read
+// back after the trim, so nothing observable differs. Per-connection, like
+// every other pragma here: the Worker's bundled read-only copy is untouched.
+rawDb.exec("PRAGMA secure_delete = OFF;");
 // EXCLUSIVE locking: the writable server is the only writer on its own
 // duels.db for the life of the process (the Worker ships a separate
 // bundled read-only copy on its own engine), so taking the file lock once
