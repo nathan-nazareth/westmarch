@@ -2694,3 +2694,11 @@ font-variant-numeric: tabular-nums;
 :where(ruby) {
   text-wrap: pretty;
 }
+/* An inserted passage is marked in the shared gold wash the highlights use, with a gold underline in place of a plain one, so an edit reads as part of the page's own palette; its face, size and spacing stay as they are. */
+:where(ins) {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-shadow: none;
+}
