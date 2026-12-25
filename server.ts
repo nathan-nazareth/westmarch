@@ -127,7 +127,7 @@ function imageHas(file: string): boolean {
 /** The data/ directory, read live off disk. */
 const dataNow = Date.now;
 const CONTENT_TTL_MS = 60_000;
-const contentCache = new Map<string, { at: number; text: string | null }>();
+const contentCache = new Map<string, { at: number; text: string | null; mtime: number; size: number }>();
 const dirCache = new Map<string, { at: number; entries: string[] }>();
 const dataFs: DataFs = {
   readText: (name) => {
@@ -138,11 +138,55 @@ const dataFs: DataFs = {
     const hit = contentCache.get(name);
     if (hit && now - hit.at < CONTENT_TTL_MS) return hit.text;
     const p = join(DATA, name);
+    // On TTL expiry of a previously-present file, stat before reading so an
+    // unchanged file (the steady-state case) skips readFileSync, UTF-8 decode
+    // and string allocation — matching imageFiles()'s mtime check above.
+    let mtime = -1;
+    let size = -1;
+    if (hit && hit.mtime !== -1) {
+      try {
+        const st = statSync(p);
+        mtime = st.mtimeMs;
+        size = st.size;
+      } catch {
+        // File vanished since last read: cache the negative result directly
+        // without issuing a doomed readFileSync.
+        hit.at = now;
+        hit.text = null;
+        hit.mtime = -1;
+        hit.size = -1;
+        contentCache.delete(name);
+        contentCache.set(name, hit);
+        return null;
+      }
+      if (mtime === hit.mtime && size === hit.size) {
+        hit.at = now;
+        contentCache.delete(name);
+        contentCache.set(name, hit);
+        return hit.text;
+      }
+    }
     // A single readFileSync is enough: a missing file throws and is caught
     // below, so the separate existsSync stat before the read was a redundant
     // syscall on every cache-miss. The read itself is the existence check.
     let text: string | null;
-    try { text = readFileSync(p, "utf-8"); } catch { text = null; }
+    try {
+      text = readFileSync(p, "utf-8");
+      if (mtime === -1) {
+        try {
+          const st = statSync(p);
+          mtime = st.mtimeMs;
+          size = st.size;
+        } catch {
+          mtime = -1;
+          size = -1;
+        }
+      }
+    } catch {
+      text = null;
+      mtime = -1;
+      size = -1;
+    }
     // Re-set by delete+set so the Map's insertion order tracks recency:
     // the old set-in-place left hot files at their first-insertion slot, so
     // a size-capped evict would drop the hottest entries first. The cache is
@@ -163,10 +207,12 @@ const dataFs: DataFs = {
     if (hit) {
       hit.at = now;
       hit.text = text;
+      hit.mtime = mtime;
+      hit.size = size;
       contentCache.delete(name);
       contentCache.set(name, hit);
     } else {
-      contentCache.set(name, { at: now, text });
+      contentCache.set(name, { at: now, text, mtime, size });
     }
     if (contentCache.size > 1024) {
       // Evict only the excess down to the cap, not a fixed half. Evicting a
