@@ -2686,3 +2686,7 @@ font-variant-numeric: tabular-nums;
   font-family: var(--font-mono);
   font-style: normal;
 }
+/* A dialog's prose is body text too, so it takes the same last-line care a paragraph gets and never closes a modal on a stranded word; its face, size and surface stay as they are. */
+:where(dialog) {
+  text-wrap: pretty;
+}
