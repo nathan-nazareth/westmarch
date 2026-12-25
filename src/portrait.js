@@ -222,11 +222,17 @@ export function matchPortraitFile(files, keys) {
   // to share. The best-of-union choice over the per-key winners applies
   // the scan's exact (rank, filename) order, so the answer is identical.
   if (keys instanceof Set) {
+    // One WeakMap probe on the dominant path. Every entry in matchMemo was
+    // written by the store below, which is guarded by `owned`, so a memo hit
+    // already proves the set is ours and the ownedKeys probe is only needed
+    // on the miss path - where it still decides whether the walk's answer may
+    // be stored. The arena's roster and the guide's portrait cards resolve
+    // ~284 characters against one snapshot per request, and almost all of
+    // them are memo hits, so this drops one WeakSet hash per character per
+    // page with the answer and the ownership rule byte-identical.
+    const memo = matchMemo.get(keys);
+    if (memo !== undefined && memo.files === files) return memo.result;
     const owned = ownedKeys.has(keys);
-    if (owned) {
-      const memo = matchMemo.get(keys);
-      if (memo !== undefined && memo.files === files) return memo.result;
-    }
     const index = indexOf(files);
     let best = null;
     let bestRank = Infinity;
