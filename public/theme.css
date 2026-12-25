@@ -7,6 +7,12 @@ orphans: 3;
 widows: 3;
 text-wrap: pretty;
 }
+/* A list item is body text too, so it gets the paragraph's last-line care: a
+   help list or a glossary entry no longer closes on a stranded word. Nothing
+   else about a list moves - markers, indents and rhythm are untouched. */
+li {
+  text-wrap: pretty;
+}
 ::selection,
 ::-moz-selection {
 background: color-mix(in srgb, var(--gold) 22%, transparent);
