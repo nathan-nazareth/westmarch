@@ -1273,7 +1273,7 @@ app.use((req, res, next) => {
     // document can go unseen at 30 s, the same bound the warm asset and
     // portrait caches already accept, and it is a fixed window (only a real
     // stat refreshes the stamp), never a sliding one.
-    const now = Date.now();
+    const now = assetNow();
     const st: { mtimeMs: number; size: number } =
       cached !== undefined && now - cached.checkedAt < HTML_GZ_FRESH_MS ? cached : statSync(join(PUBLIC, pathname));
     if (!cached || cached.mtimeMs !== st.mtimeMs) {
