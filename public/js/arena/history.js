@@ -751,6 +751,12 @@ export async function loadHistory() {
   if (!historyClockStarted) {
     historyClockStarted = true;
     setInterval(() => {
+      // A hidden tab cannot show the ticking labels, so the tick would only
+      // rewrite textContent on nodes nobody can read — and browsers throttle
+      // background timers anyway, so a hidden tab's ticks are already sparse.
+      // Skip them outright: the next tick after the tab is visible again
+      // re-stamps every label, exactly as a visible tab's tick always did.
+      if (document.hidden) return;
       // Walk the render-cached node list instead of re-querying the DOM on
       // each tick; empty after a list that had no .when rows.
       const nodes = loadHistory.__wmClockNodes;
