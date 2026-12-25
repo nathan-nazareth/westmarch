@@ -2762,3 +2762,8 @@ font-variant-numeric: tabular-nums;
 :where(bdi) {
   unicode-bidi: isolate;
 }
+/* A defined term is a short label like a definition term, so it balances its lines and wraps an unbroken token rather than pushing the sentence past its column; its face, size and colour stay as they are. */
+:where(dfn) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
