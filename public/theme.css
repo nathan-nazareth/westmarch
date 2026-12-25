@@ -2607,6 +2607,11 @@ td {
   max-width: 100%;
 }
 
+/* A table header cell is a column head, so it wraps an unbroken token the same way the other column heads do instead of widening its column past its share; its face, alignment and colour stay as they are. */
+:where(th) {
+  overflow-wrap: break-word;
+}
+
 /* A heading the SPAs build out of a div carries its part in a role rather than a tag, so it joins h1-h6 in the same measure: a two-line heading never strands a single word, an unbroken token wraps instead of pushing the column past its share, and a deep link to it stops the same rem clear of the top edge. :where() keeps the specificity at zero, so any page that gives its own role="heading" block a measure still wins. */
 :where([role="heading"]) {
   text-wrap: balance;
