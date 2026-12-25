@@ -59,7 +59,7 @@ let totalL1Stmt: ChronicleStatement | null = null;
  *  dirtied the same trailing pages on every steady-state flush/trim.
  *  Dropping the cap to 8 trims that dead tail without changing the
  *  per-batch DELETE work: a trim still removes FIGHT_SLACK rows and
- *  leaves FIGHT_CAP behind. FIGHT_SLACK (142, sized to the 284-fighter
+ *  leaves FIGHT_CAP behind. FIGHT_SLACK (284, sized to the 284-fighter
  *  stress suite) stays the batch size, so the flush cadence is
  *  unchanged. */
 export const FIGHT_CAP = 8;
