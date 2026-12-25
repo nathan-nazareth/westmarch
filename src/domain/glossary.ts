@@ -159,7 +159,16 @@ export function buildGlossary(input: GlossaryInput): GlossaryEntry[] {
   }
 
   // A–Z by the name a reader would look under, accents folded.
-  out.sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+  // One Intl.Collator per sort instead of one per comparison: localeCompare()
+  // with an options bag builds a fresh collator inside every call, and a
+  // glossary sort pays two of those per comparison — the dominant cost of
+  // ordering the whole glossary. A single collator built with the same locale
+  // and options orders identically (String.prototype.localeCompare is specified
+  // as a collator created from exactly these arguments, usage "sort"), so every
+  // entry stays in the same position; only the per-comparison collator
+  // construction is gone.
+  const glossCollator = new Intl.Collator("en", { sensitivity: "base" });
+  out.sort((a, b) => glossCollator.compare(glossNorm(a.name), glossNorm(b.name)));
   return out;
 }
 
