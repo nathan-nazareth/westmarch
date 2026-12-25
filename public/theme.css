@@ -2690,3 +2690,7 @@ font-variant-numeric: tabular-nums;
 :where(dialog) {
   text-wrap: pretty;
 }
+/* A ruby annotation's base text takes the same last-line care body text gets, so a reading gloss never closes a line on a stranded word; its face, size and colour stay as they are. */
+:where(ruby) {
+  text-wrap: pretty;
+}
