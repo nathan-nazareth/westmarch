@@ -2726,3 +2726,16 @@ font-variant-numeric: tabular-nums;
 :where(fieldset) {
   min-inline-size: 0;
 }
+
+/* A reader who asks their system for less transparency should not be shown the
+   page through a wash: the shared backdrop behind a dialog or popover settles
+   on the solid background it already mixes from, so the surface in front of it
+   stands clear. Only that preference changes anything - outside it the backdrop
+   keeps its 80% mix, and the dialog's own surface, edge and radius are
+   untouched. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop,
+  [popover]::backdrop {
+    background: var(--bg);
+  }
+}

@@ -99,5 +99,28 @@ export function placeJoin(places: PlaceRef[], chars: PlaceChar[]): {
 }
 
 export function topNotables<T extends { power: number }>(list: T[], limit = 12): T[] {
-  return [...list].sort((a, b) => b.power - a.power).slice(0, limit);
+  // Bounded top-k selection instead of copy + full sort + slice: one pass over
+  // the cast with a sorted buffer of at most `limit` entries, so a place page
+  // no longer copies and sorts every fighter of a large faction just to show
+  // the strongest dozen. Most cast members fail the "weaker than the current
+  // worst kept entry" test in a single comparison. Equal powers keep their
+  // original order (the old comparator sort was stable and the buffer inserts
+  // after ties), so the output is identical to sort+slice.
+  if (limit <= 0) return [];
+  const top: T[] = [];
+  for (const item of list) {
+    const p = item.power;
+    const n = top.length;
+    // Full buffer: anything not strictly stronger than the weakest kept entry
+    // is dropped, which is exactly what stable sort + slice would have done.
+    if (n === limit && p <= top[n - 1].power) continue;
+    // Full buffer: the weakest entry is overwritten by the first shift.
+    let i = n < limit ? n : n - 1;
+    while (i > 0 && top[i - 1].power < p) {
+      top[i] = top[i - 1];
+      i--;
+    }
+    top[i] = item;
+  }
+  return top;
 }
