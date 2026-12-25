@@ -512,7 +512,7 @@ footer code { color: var(--gold); background: var(--panel-raised);  padding: var
 details.block { margin-top: var(--space-4); background: var(--panel); border: var(--hairline) solid var(--panel-edge); border-radius: var(--radius-xl); padding: var(--space-3) var(--space-4); }
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; transition: color var(--duration-fast) var(--ease); }
 details.block summary::marker { color: var(--gold); }
-details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }
+details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }
 details.block summary:hover { color: var(--gold-bright); }
 details.block[open] summary { margin-bottom: 8px; }
 details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 80%, var(--panel)); line-height: var(--leading-base); margin: var(--space-2) 0; }
