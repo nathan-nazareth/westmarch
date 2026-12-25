@@ -793,7 +793,7 @@ pointer-events: none;
 @media (forced-colors: active) {
 .card { border-width: 2px; box-shadow: none; }
 .arena { border-width: 2px; box-shadow: none; }
-.searchbox input { border-width: 2px; background: Canvas; }
+.searchbox input { border-width: 2px; background: Canvas; color: CanvasText; }
 .tape-row .tbar { background: ButtonBorder; }
 .badge.win { color: HighlightText; background: Highlight; }
 .badge.loss { color: LinkText; background: Canvas; border-color: LinkText; }
