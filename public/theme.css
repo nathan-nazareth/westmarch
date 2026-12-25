@@ -2612,6 +2612,11 @@ td {
   overflow-wrap: break-word;
 }
 
+/* A figure caption is a line of commentary set under a picture, so it balances its lines the same way a table caption does instead of leaving one word alone on the last line; its face, size and colour stay as they are. */
+:where(figcaption) {
+  text-wrap: balance;
+}
+
 /* A heading the SPAs build out of a div carries its part in a role rather than a tag, so it joins h1-h6 in the same measure: a two-line heading never strands a single word, an unbroken token wraps instead of pushing the column past its share, and a deep link to it stops the same rem clear of the top edge. :where() keeps the specificity at zero, so any page that gives its own role="heading" block a measure still wins. */
 :where([role="heading"]) {
   text-wrap: balance;
