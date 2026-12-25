@@ -36,6 +36,16 @@ color: HighlightText;
 background: Highlight;
 color: HighlightText;
 }
+/* The gold washes a find-in-page hit or a deep-link's target text use are not
+   system colours, so in forced colors those two highlights join mark and the
+   cue track in taking Highlight on HighlightText, and the words under them
+   stay readable whatever palette the reader's system forces; outside forced
+   colors nothing about either highlight changes. */
+::target-text,
+::search-text {
+background: Highlight;
+color: HighlightText;
+}
 a {
 text-decoration: underline;
 }
