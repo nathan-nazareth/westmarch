@@ -2706,3 +2706,7 @@ font-variant-numeric: tabular-nums;
   text-decoration-color: var(--gold);
   text-shadow: none;
 }
+/* A computed result is a figure like a time stamp or a progress label, so its digits set in tabular width and a column of results lines up; the face, size and colour stay as they are. */
+:where(output) {
+  font-variant-numeric: tabular-nums;
+}
