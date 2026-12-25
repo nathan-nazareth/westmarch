@@ -56,7 +56,7 @@ export async function renderGlossary(presetQuery = "") {
       <div class="gloss-controls">
         <div class="searchbox" id="gloss-searchbox">
           <input id="gloss-filter" type="text" aria-label="Filter the glossary" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
-          <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
+          <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search (Esc)">✕</button>
         </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
           <span class="gloss-kinds-hint quiet-small">keys 0–4</span>
