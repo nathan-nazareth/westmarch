@@ -79,6 +79,16 @@ const EMPTY_SEARCH_RESULT: ApiResult = {
   mime: "application/json; charset=utf-8",
 };
 
+// The reading index — the three book cards, without the chapter bodies — is a
+// pure function of the compiled guide content: nothing it reads can change
+// while the process runs. The route still rebuilt the structure and had it
+// serialized on every visit to the reading tab, and the deployed adapter
+// encoded the same payload a second time on the way out. Hold the encoded
+// bytes at module scope and answer from them: the first request pays the
+// encode, every later one hands the retained string straight to the wire.
+// Same 200, same mime, same headers, same bytes the json arm produced.
+let readingIndexBody: string | null = null;
+
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
   // Hoist the writability flag off the per-duel hot path: platform is a
@@ -2699,7 +2709,16 @@ const HOT_FIGHT_SCAN = 8;
 
       if (rest === "reading") {
         // Reading guides: the three book cards, without the chapter bodies.
-        return json(readingIndex(), 200, cache);
+        // The payload cannot vary, so encode it once and serve the retained
+        // string as a body result — the adapter no longer re-serializes it.
+        if (readingIndexBody === null) readingIndexBody = jsonEncode(readingIndex());
+        return {
+          type: "body",
+          status: 200,
+          body: readingIndexBody,
+          mime: "application/json; charset=utf-8",
+          headers: cache,
+        };
       }
 
       if (rest.startsWith("reading/")) {
