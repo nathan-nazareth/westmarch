@@ -2565,3 +2565,7 @@ td {
 :where(q) {
   quotes: "\201C" "\201D" "\2018" "\2019";
 }
+/* A calculated result, such as a combat power or a duel score, is a figure like any other, so it sets in tabular width and its digits line up down a column; the face, size and colour stay as they are. */
+:where(output) {
+  font-variant-numeric: tabular-nums;
+}
