@@ -2657,6 +2657,10 @@ font-family: inherit;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* A date or time stamp is a figure like any other, so its digits set in tabular width and line up down a column of dated entries; the face, size and colour stay as they are. */
+:where(time) {
+  font-variant-numeric: tabular-nums;
+}
 /* A fine-print aside sits under the prose it qualifies, so it wraps the way body text does rather than leaving a single word on its last line; its face, size and colour stay as they are. */
 :where(small) {
   text-wrap: pretty;
