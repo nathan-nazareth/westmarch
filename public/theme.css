@@ -2633,3 +2633,7 @@ font-family: inherit;
   overflow-wrap: break-word;
   scroll-margin-top: 1rem;
 }
+/* A fine-print aside sits under the prose it qualifies, so it wraps the way body text does rather than leaving a single word on its last line; its face, size and colour stay as they are. */
+:where(small) {
+  text-wrap: pretty;
+}
