@@ -2757,3 +2757,8 @@ font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+
+/* A bidi-isolated span (a name or a foreign word inside an English line) keeps its own direction, so it never reorders the punctuation around it; its face, size and colour stay as they are. */
+:where(bdi) {
+  unicode-bidi: isolate;
+}
