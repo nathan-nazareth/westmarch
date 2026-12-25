@@ -523,7 +523,8 @@ else wireQuickFocus();
 //    inline handlers, so the strict CSP still holds).
 function wireEscapeClear() {
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
+    // An Escape pressed while an IME is composing belongs to the composition: it cancels the half-built name, and clearing the box underneath it would drop the reader text on the floor. The arena slash and Ctrl+K shortcuts guard the same way.
+    if (e.key !== "Escape" || e.isComposing) return;
     const input = e.target;
     if (!input || !input.matches || !input.matches("input[id^='input-']")) return;
     const side = input.id === "input-a" ? "a" : "b";
