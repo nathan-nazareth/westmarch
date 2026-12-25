@@ -1001,44 +1001,34 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // object is bit-identical to the one the miss path builds, so every
     // printed word stays unchanged and the cap mirrors WHY_CACHE.
     const whyKey = probeA + "|" + probeB;
-// Perf: function-local cache bindings avoid module-scope property loads
-const resultCache = RESULT_STR_CACHE;
-const whyCache = WHY_CACHE;
-    // The string-keyed result cache gets its own L1 pair, kept in lockstep
-    // with RESULT_STR_CACHE on every miss so the two never disagree: a
-    // steady-state repeat of a cached exotic pair reads the stored result in
-    // two property reads instead of the Map.get probe.
-    let cachedRes: FightResult | undefined;
-    if (l1ResultStrKey === whyKey) {
-      cachedRes = l1ResultStr;
+    if (l1ResultStrKey === whyKey && l1ResultStr !== undefined) {
+      l0A = a;
+      l0B = b;
+      l0Result = l1ResultStr;
+      return l1ResultStr;
     }
-    if (cachedRes === undefined) {
-      cachedRes = resultCache.get(whyKey);
+    const resultCache = RESULT_STR_CACHE;
+    const cachedRes = resultCache.get(whyKey);
+    if (cachedRes !== undefined) {
       l1ResultStrKey = whyKey;
       l1ResultStr = cachedRes;
-    }
-    if (cachedRes !== undefined) {
-      // Same L0 adoption as the int-keyed hit: a repeat POST of this exact
-      // ordered pair then answers in two identity compares.
       l0A = a;
       l0B = b;
       l0Result = cachedRes;
       return cachedRes;
     }
-    let cachedStr: string | undefined;
-    if (l1WhyStrKey === whyKey) {
-      cachedStr = l1WhyStr;
-    }
-    if (cachedStr === undefined) {
-      cachedStr = whyCache.get(whyKey);
-      l1WhyStrKey = whyKey;
-      l1WhyStr = cachedStr;
-    }
-    if (cachedStr !== undefined) {
-      why = cachedStr;
+    const whyCache = WHY_CACHE;
+    if (l1WhyStrKey === whyKey && l1WhyStr !== undefined) {
+      why = l1WhyStr;
     } else {
-      why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
-      if (WHY_CACHE.size < WHY_CACHE_CAP) WHY_CACHE.set(whyKey, why);
+      const cachedStr = whyCache.get(whyKey);
+      if (cachedStr !== undefined) {
+        why = cachedStr;
+      } else {
+        why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
+        if (whyCache.size < WHY_CACHE_CAP) whyCache.set(whyKey, why);
+      }
+      l1WhyStrKey = whyKey;
       l1WhyStr = why;
     }
     // Lazy canon probe — first reader on the string-keyed exotic path,
