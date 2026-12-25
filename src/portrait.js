@@ -84,6 +84,12 @@ export function portraitKeys(c) {
       if (bySlug) return bySlug;
     }
     keys = new Set();
+    // Mark the set as ours: portraitKeys() shares it across callers on the
+    // contract that it is only ever read, so matchPortraitFile may memoize
+    // this set's answer per files snapshot (see ownedKeys/matchMemo below).
+    // A set a caller built itself is never marked and keeps the uncached
+    // walk, so the memo can never answer for contents its owner may change.
+    ownedKeys.add(keys);
     if (c.slug) keys.add(clean(c.slug));
     if (c.name) keys.add(clean(c.name));
     const rawAliases = c.aliases_norm || c.aliases || "";
@@ -194,6 +200,19 @@ function indexOf(files) {
   return index;
 }
 
+// The key sets portraitKeys() built, and the per-set resolution memo the hot
+// path below reads. The arena's roster and the guide's portrait cards resolve
+// the same ~284 characters against the same files snapshot on every request,
+// and each repeat re-walked that character's keys with a Map probe and a
+// string compare per key. The walk is a pure function of (files identity, key
+// set contents), and neither can change under a set we built - indexOf
+// already relies on the same invariant that a snapshot is replaced rather
+// than mutated in place - so one WeakMap read plus one identity compare
+// answers a repeat. The memo is keyed on the set, so entries die with it,
+// and holds only the last snapshot that set was resolved against.
+const ownedKeys = new WeakSet();
+const matchMemo = new WeakMap();
+
 /** Pick the matching image filename from `files` for `keys`, or null. */
 export function matchPortraitFile(files, keys) {
   if (!files || !keys || keys.size === 0) return null;
@@ -203,6 +222,11 @@ export function matchPortraitFile(files, keys) {
   // to share. The best-of-union choice over the per-key winners applies
   // the scan's exact (rank, filename) order, so the answer is identical.
   if (keys instanceof Set) {
+    const owned = ownedKeys.has(keys);
+    if (owned) {
+      const memo = matchMemo.get(keys);
+      if (memo !== undefined && memo.files === files) return memo.result;
+    }
     const index = indexOf(files);
     let best = null;
     let bestRank = Infinity;
@@ -214,6 +238,10 @@ export function matchPortraitFile(files, keys) {
         bestRank = hit.rank;
       }
     }
+    // Store on the walk that just produced the answer: a rotated snapshot
+    // misses above and re-walks once, then memoizes again, so the stored
+    // value is always the one the uncached walk would return.
+    if (owned) matchMemo.set(keys, { files, result: best });
     return best;
   }
   // An exotic key object (not a Set) keeps the original full scan: it may

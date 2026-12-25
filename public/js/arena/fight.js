@@ -49,7 +49,12 @@ function wireDuelKey() {
     if (!isEnter && !isRematchKey) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target;
-    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    // A focused <select> owns its letters natively: its type-ahead jumps to
+    // the option starting with the typed character, so a bare "r" there is a
+    // lookup, not a rematch request. Firing the shortcut would swap the
+    // reader's choice out from under them mid-type, so hand the key back to
+    // the control the same way a search box already gets its letters back.
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     // A focused control owns Enter natively: the rematch, share and replay
     // buttons (and the clickable "closest match" suggestion links) each
     // activate on Enter, and letting the global shortcut fire the Resolve
