@@ -2569,3 +2569,7 @@ td {
 :where(output) {
   font-variant-numeric: tabular-nums;
 }
+/* A struck-through phrase keeps its line in the reader's own text tone rather than the browser's default, so the strike reads as part of the page's ink; the face, size and the strike itself stay as they are. */
+:where(s, strike) {
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+}
