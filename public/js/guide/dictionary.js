@@ -167,6 +167,21 @@ export async function renderDictionary(presetQuery = "") {
       filterInput.focus();
       return;
     }
+    // Home / End jump straight to the first or last door in a single press: a
+    // broad query can leave dozens of "read the rest" buttons on the list, and
+    // walking them one ArrowDown at a time is the slow way to the far end.
+    // Ctrl/Cmd/Alt combos stay with the browser (Ctrl+Home still scrolls the
+    // page to the top), so only the bare keys walk the doors.
+    if (e.key === "Home" || e.key === "End") {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const ends = [...listEl.querySelectorAll(".dict-more, .dict-add-link")];
+      const edge = e.key === "Home" ? ends[0] : ends[ends.length - 1];
+      if (!edge) return;
+      e.preventDefault();
+      edge.focus({ preventScroll: true });
+      edge.scrollIntoView({ block: "nearest" });
+      return;
+    }
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const doors = [...listEl.querySelectorAll(".dict-more, .dict-add-link")];
     const idx = doors.indexOf(target);
