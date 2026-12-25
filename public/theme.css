@@ -2649,6 +2649,9 @@ font-family: inherit;
 :where(abbr[title]) {
   text-decoration-color: var(--text-mute);
 }
+:where(abbr[title]) {
+  cursor: help;
+}
 :where(bdo) {
   unicode-bidi: isolate-override;
 }
