@@ -104,13 +104,6 @@ export async function renderGlossary(presetQuery = "") {
     paint();
     syncClear();
   });
-  // Escape in the filter box clears it, the same as the ✕ door - a reader
-  // who typed a query can reset the glossary without reaching for the mouse.
-  filterInput.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || !filterInput.value) return;
-    e.preventDefault();
-    clearBtn.click();
-  });
   // Scrolling the reshuffled list into view when the reader picks a kind —
   // a deliberate button tap snaps them to the top of the new list. Honors
   // reduced motion the same way the letter-rail jumps do.

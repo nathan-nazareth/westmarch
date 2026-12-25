@@ -2664,6 +2664,10 @@ font-family: inherit;
 :where(time) {
   font-variant-numeric: tabular-nums;
 }
+/* A subscript or superscript lifts or drops its digits without pushing the line box apart, so a footnote marker or a chemical-style figure never stretches the line it sits on; its face, size and colour stay as they are. */
+:where(sub, sup) {
+  line-height: 0;
+}
 /* A fine-print aside sits under the prose it qualifies, so it wraps the way body text does rather than leaving a single word on its last line; its face, size and colour stay as they are. */
 :where(small) {
   text-wrap: pretty;
