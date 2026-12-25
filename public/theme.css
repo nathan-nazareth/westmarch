@@ -2680,3 +2680,9 @@ font-variant-numeric: tabular-nums;
 :where(small) {
   text-wrap: pretty;
 }
+
+/* A variable name in running text is machine text like a code sample, so it sets in the same mono face the keycaps and samples use, upright rather than italic; its size and colour stay as they are. */
+:where(var) {
+  font-family: var(--font-mono);
+  font-style: normal;
+}
