@@ -2718,6 +2718,10 @@ font-variant-numeric: tabular-nums;
 :where(output) {
   font-variant-numeric: tabular-nums;
 }
+/* A machine-readable value tagged with data is a figure like a time stamp, so its digits set in tabular width and a column of values lines up; the face, size and colour stay as they are. */
+:where(data) {
+  font-variant-numeric: tabular-nums;
+}
 /* A thematic break is a hairline in the shared border colour rather than the browser's inset grey groove, so a section rule matches the cards and keycaps around it; its margins and width stay as they are. */
 :where(hr) {
   border: 0;
