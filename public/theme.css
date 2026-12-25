@@ -2572,6 +2572,11 @@ td {
 :where(del) {
   text-decoration-color: var(--ember);
 }
+/* A variable in a formula or a placeholder name is set in italic prose, not the mono face of code, so it reads as a name the way the browser intends; its size and colour stay as they are. */
+:where(var) {
+font-style: italic;
+font-family: inherit;
+}
 /* A code sample or program output is set in the mono face the keycaps use, so it
    reads as machine text beside the prose; only the face and size change, and the
    line box stays as the browser sets it. */
