@@ -91,7 +91,10 @@ export async function renderCharacter(slug) {
         ${grouped || bane ? `<div class="rels">${grouped}${bane}</div>` : ""}
       </div>
     </div>
-    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a></p>`;
+    <!-- The hub door repeats at the foot: a reader who finishes a long profile
+         has scrolled the head link out of sight, and without it the only road
+         back the way they came is a scroll to the top or the browser's Back. -->
+    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a>${hubBackLink() ? ` · ${hubBackLink()}` : ""}</p>`;
 }
 
 export async function renderPlace(slug) {
@@ -132,7 +135,10 @@ export async function renderPlace(slug) {
         : ""}
       <a class="arena-cta" href="${(d.notables && d.notables.length) ? `/arena?a=${d.notables[0].slug}` : "/arena"}">⚔️ settle a duel in the arena${(d.notables && d.notables.length) ? ` — ${esc(d.notables[0].name)} is waiting in the first corner` : ""}</a><!-- A place with two or more locals sent the reader to the arena with one corner filled and the other to be retyped by hand. Offer the obvious pairing as a second door: the two strongest notables, both named and both pre-filled, so a reader who came to see who would win at this place gets a verdict in one tap. -->${(d.notables && d.notables.length > 1 && d.notables[1].slug !== d.notables[0].slug) ? `<a class="arena-cta" href="/arena?a=${d.notables[0].slug}&amp;b=${d.notables[1].slug}">⚔️ or pit ${esc(d.notables[0].name)} against ${esc(d.notables[1].name)} — both already in their corners</a>` : ""}
     </div>
-    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a></p>`;
+    <!-- Same foot door as the profile pages: a place page can be long, so the
+         head's "back to ..." link is out of sight by the time the reader
+         reaches the bottom. -->
+    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a>${hubBackLink() ? ` · ${hubBackLink()}` : ""}</p>`;
 }
 
 export async function renderArticle(slug) {
@@ -164,5 +170,9 @@ export async function renderArticle(slug) {
       <h1>${esc(d.title)}</h1>
       <div class="body">${d.html}</div>
     </div>
-    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a></p>`;
+    <!-- The hub door the head already prints, repeated at the foot for the
+         reader who finished the article: back is the hub read BEFORE this
+         page saved itself over it, so the foot points where they came from
+         and never back to the article they are reading. -->
+    <p class="foot-back quiet"><a class="backlink" href="/guide">← back to contents</a>${back ? ` · ${back}` : ""}</p>`;
 }
