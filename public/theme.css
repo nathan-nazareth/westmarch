@@ -2668,11 +2668,6 @@ font-family: inherit;
 :where(sub, sup) {
   line-height: 0;
 }
-/* An inserted passage is set apart by a hairline gold underline rather than the browser's default, so an amendment reads as part of the page's ink; its face, size and colour stay as they are. */
-:where(ins) {
-  text-decoration-color: color-mix(in srgb, var(--gold) 70%, transparent);
-  text-decoration-thickness: var(--hairline, 1px);
-}
 /* A fine-print aside sits under the prose it qualifies, so it wraps the way body text does rather than leaving a single word on its last line; its face, size and colour stay as they are. */
 :where(small) {
   text-wrap: pretty;
