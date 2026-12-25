@@ -111,6 +111,15 @@ export async function boot() {
     }
   };
 
+  // A hanging connection (a captive portal, a half-open mobile link, a proxy
+  // that accepts the request and never answers) never rejects, so without a
+  // deadline a cold reader sat on "Loading the roster…" indefinitely — no
+  // failure line, no "Reload now" door, and no cached-roster notice for a
+  // reader who had one. Bound the fetch so the degraded paths below always
+  // arrive; a browser with no AbortController simply keeps the old behaviour.
+  const ROSTER_TIMEOUT_MS = 15000;
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const deadline = ctl ? setTimeout(() => ctl.abort(), ROSTER_TIMEOUT_MS) : null;
   try {
     // The roster payload is ~100 kB of JSON for the whole company. The server
     // already stamps it with an ETag and answers If-None-Match with 304, so
@@ -118,6 +127,7 @@ export async function boot() {
     // then costs no body, no JSON parse and no re-render of the tables.
     const res = await fetch("/api/roster", {
       headers: etag ? { "if-none-match": etag } : {},
+      ...(ctl ? { signal: ctl.signal } : {}),
     });
     const serverEtag = res.headers.get("etag");
     // 304 means our copy is current; a matching ETag on a cached response
@@ -174,6 +184,10 @@ export async function boot() {
     } else {
       console.warn("Westmarch arena: live roster fetch failed and no cached roster is available — the arena is running with no data.");
     }
+  } finally {
+    // A settled fetch must not be aborted after the fact: once the response
+    // (or the failure) has landed, the deadline has nothing left to guard.
+    if (deadline) clearTimeout(deadline);
   }
   // A reader with no roster at all used to get the only signal there is: empty
   // search boxes and no ranks, with the reason buried in the console — and not
