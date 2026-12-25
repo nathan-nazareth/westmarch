@@ -2506,3 +2506,13 @@ p {
 td {
   overflow-wrap: break-word;
 }
+/* A deep link can land on more than a heading - a glossary term, a table row,
+   a list item, a section, a figure - and every one of those targets should
+   stop the same rem short of the top edge the headings already ask for, so a
+   jump never parks its target flush against the viewport while a heading
+   lands clear of it. :where() keeps the specificity at zero, so any page that
+   gives a target its own scroll margin still wins, and nothing on screen
+   moves until a link is followed. */
+:where([id]) {
+  scroll-margin-top: 1rem;
+}
