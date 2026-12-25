@@ -181,6 +181,18 @@ document.addEventListener("click", (e) => {
   if (sibling) { btn.parentElement.insertBefore(btn, sibling.nextSibling); }
 });
 
+// The control the "back to the top" hand-off parks the keys on: the first fold
+// toggle the reader can actually see. The plain first match can sit inside a
+// part that is folded away or otherwise not drawn, and focus landing on an
+// invisible control reads as the press having done nothing at all — so take
+// the first toggle that is really on the page, falling back to the plain first
+// match when the page offers nothing visible.
+const firstVisibleToggle = (page) => {
+  const all = [...page.querySelectorAll("button[data-action]")];
+  const drawn = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  return all.find(drawn) ?? all[0] ?? null;
+};
+
 // One delegated listener covers the "back to the top" button at the foot of
 // every part, on any book page, and survives navigation the same way the fold
 // listeners do. It matches data-reading-top rather than data-action, so the
@@ -194,7 +206,9 @@ document.addEventListener("click", (e) => {
   // Park the keys on the top toggles first, with preventScroll so the focus
   // move does not cancel the scroll below; a keyboard reader is then one
   // Enter from folding the book instead of stranded at the foot of a part.
-  page.querySelector("button[data-action]")?.focus({ preventScroll: true });
+  // The toggle chosen is one the reader can see, so the ring the hand-off
+  // leaves behind is always somewhere they can act on.
+  firstVisibleToggle(page)?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior });
   // If the page turns out to live inside a scrolling container rather than the
   // window, the scroll above moves nothing: fall back to scrolling the page
@@ -217,7 +231,7 @@ document.addEventListener("keydown", (e) => {
   if (!page || !page.querySelector("button[data-reading-top]")) return;
   e.preventDefault();
   const behavior = scrollBehavior();
-  page.querySelector("button[data-action]")?.focus({ preventScroll: true });
+  firstVisibleToggle(page)?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior });
   if (page.getBoundingClientRect().top > window.innerHeight * 0.5) page.scrollIntoView({ block: "start", behavior });
 });
