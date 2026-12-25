@@ -630,6 +630,23 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable) && !searchKey) return;
+  // On a page that paints its own filter box (the glossary, the dictionary,
+  // the contents), a bare "/" belongs to THAT box - the page-aware listener
+  // further down focuses it. This listener used to grab the key first and
+  // focus the header search, so the reader saw the page jump to the header
+  // and then snap back to the filter they asked for. Defer instead: close any
+  // stale suggestion list (a keystroke is not a mousedown, so nothing else
+  // would drop it) and leave the key to the page filter. Ctrl/Cmd+K still
+  // always means the site-wide search, which is the wider thing to ask for.
+  if (slash && !searchKey) {
+    const pageBox = [...document.querySelectorAll(
+      'input[type="search"], #dict-filter, #gloss-filter, #home-filter, #toc-filter, input[placeholder*="Search" i], input[placeholder*="Filter" i]',
+    )].find((el) => el !== input && (el.offsetParent !== null || el === document.activeElement));
+    if (pageBox) {
+      if (typeof closeDrop === "function") closeDrop();
+      return;
+    }
+  }
   // A list drawn for the previous query would sit over the box the reader is
   // about to type into, and it could still be navigated with the arrows, so
   // drop it: the new session starts clean. The query itself is kept, so the
