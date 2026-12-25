@@ -2524,3 +2524,10 @@ td {
   text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent);
   text-underline-offset: 0.2em;
 }
+
+/* A time stamp sets its figures in tabular width, so a column of dates lines up
+   down the page instead of shifting with each digit's own width; the face, size
+   and colour stay as they are. */
+:where(time) {
+  font-variant-numeric: tabular-nums;
+}
