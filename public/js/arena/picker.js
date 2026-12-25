@@ -1502,6 +1502,9 @@ export function wireSearchBoxes() {
 
     // Prevent mousedown from blurring the input before click fires, and clear
     // all pending search/auto-pick/blur timers so stale matches never pop back.
+    // Give the × a tooltip and accessible name from the start, so a reader
+    // hovering it before the first pick still sees what it will clear.
+    if (!clearBtn.title) clearBtn.title = `Clear ${side === "a" ? "first" : "second"} fighter search`;
     clearBtn.addEventListener("mousedown", (e) => {
       e.preventDefault();
     });
