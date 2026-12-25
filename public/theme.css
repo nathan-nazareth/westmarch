@@ -2645,6 +2645,10 @@ font-family: inherit;
   overflow-wrap: break-word;
   scroll-margin-top: 1rem;
 }
+/* A cited title is set in running text like any other, so a long unbroken work name wraps inside its column instead of widening the line past its share; its face, style and colour stay as they are. */
+:where(cite) {
+  overflow-wrap: break-word;
+}
 /* A bidirectional override is set apart from the text around it, so an overridden run keeps its own direction and never bleeds into the line beside it; the face, size and colour stay as they are. */
 :where(abbr[title]) {
   text-decoration-color: var(--text-mute);
