@@ -131,7 +131,7 @@ export function prefill() {
       // ready hint the pick left behind survives, mirroring the mirror-swap
       // line below. The URL rewrite at the end means a refresh re-shows the
       // same line, which is correct: the link still names the duel.
-      const msg = `The link named this duel — ${a.name} vs ${b.name}. Press Resolve to start it, or pick another warrior to change the field.`;
+      const msg = `The link named this duel — ${a.name} vs ${b.name}. Press Resolve (or just press Enter) to start it, or pick another warrior to change the field.`;
       // One copy, in side A's slot. Writing it into both slots announced the
       // same sentence twice: prefill promotes both status slots to polite live
       // regions up front, so a screen reader read the whole line once per side
