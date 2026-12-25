@@ -695,7 +695,11 @@ randomBtn.title = "Press R to roll a random matchup";
 // A verdict in flight is no obstacle: clear it first so "r" always starts
 // fresh dice instead of silently doing nothing when the board looks ready.
 document.addEventListener("keydown", (e) => {
-  if ((e.key !== "r" && e.key !== "R") || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  // A held R key auto-repeats, and every echo rolled another random matchup:
+  // the board flickered through a burst of dice the reader never asked for,
+  // each one resetting the duel in flight. One press must mean one roll — the
+  // same repeat guard the S, N, F, "/" and T shortcuts already keep.
+  if ((e.key !== "r" && e.key !== "R") || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (state.resolving) return;
