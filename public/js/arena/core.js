@@ -272,7 +272,9 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
  * keys already carry — only the first press of a hold acts. */
 if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    // An IME composition in progress owns its keystrokes: "?" typed mid-composition
+    // must not pop the shortcut toast over a half-built name.
+    if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
     e.preventDefault();
