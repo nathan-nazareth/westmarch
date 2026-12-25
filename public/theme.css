@@ -2516,3 +2516,11 @@ td {
 :where([id]) {
   scroll-margin-top: 1rem;
 }
+/* An abbreviation that carries a title explains itself on hover, so it shows the
+   help pointer and a dotted underline in the link's own muted tone; the text,
+   size and spacing around it do not move. */
+:where(abbr[title]) {
+  cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 0.2em;
+}

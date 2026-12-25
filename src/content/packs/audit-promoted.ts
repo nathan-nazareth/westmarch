@@ -225,7 +225,7 @@ export const pack: Pack = {
   ["Isumbras III", "", "Hobbit", "the Shire", 30, 50, 25, 30, 20, 93, "Took Thain (1066-1159); his second son is Bandobras 'Bullroarer' of the Greenfields."],
   ["Ivriniel", "", "Dúnedain", "Dol Amroth", 20, 70, 8, 38, 14, 60, "Member of the draft Dol Amroth genealogical table; recorded only in HoME 20."],
   ["Jago", "", "Hobbit", "the Shire", 18, 50, 10, 38, 22, 80, "Draft-era Boffin; son of Hugo Boffin and Donnamira Took and father of Fosco Boffin"],
-  ["Jessamine", "", "Hobbit", "the Shire", 30, 45, 20, 35, 10, 50, "Final manuscript name of Fredegar Bolger's wife in the draft Shire genealogies."],
+  ["Jessamine", "Jessamine Boffin,Diamanda", "Hobbit", "the Shire", 30, 45, 20, 35, 10, 50, "Final manuscript name of Fredegar Bolger's wife in the draft Shire genealogies."],
   ["Jo Button", "", "Hobbit", "the Shire", 38, 35, 20, 40, 15, 45, "Draft Shire hobbit; saw 'tree-men' beyond the North Moors; judged to be Fosco Boffin."],
   ["Jothain", "", "Man", "Rohan", 54, 44, 56, 57, 40, 33, "Man of the Mark under Jomer; the only one to speak when a horse was lent to a Dwarf."],
   ["Kalimmakil", "", "Dúnedain", "Gondor", 56, 58, 57, 52, 45, 55, "Prince of the royal house of Gondor; his line, through Siriondil, reaches King Eärnil II."],
