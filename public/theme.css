@@ -2668,6 +2668,10 @@ font-family: inherit;
 :where(sub, sup) {
   line-height: 0;
 }
+/* A progress bar or meter reads a figure, so its percentage label sets in tabular width and stays put as it counts up; the face, size and colour stay as they are. */
+:where(progress, meter) {
+font-variant-numeric: tabular-nums;
+}
 /* A fine-print aside sits under the prose it qualifies, so it wraps the way body text does rather than leaving a single word on its last line; its face, size and colour stay as they are. */
 :where(small) {
   text-wrap: pretty;
