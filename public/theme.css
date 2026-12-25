@@ -2588,6 +2588,15 @@ td {
   text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
 }
 
+/* A control is capped to the column it sits in the way the media rules above cap
+   a picture: a select whose longest option, or a button whose label, runs wider
+   than a narrow screen shrinks to its column instead of pushing the page
+   sideways. A control that already fits is left exactly as it is, and :where()
+   keeps the specificity at zero, so any page that sizes a control itself wins. */
+:where(input, select, button) {
+  max-width: 100%;
+}
+
 /* A heading the SPAs build out of a div carries its part in a role rather than a tag, so it joins h1-h6 in the same measure: a two-line heading never strands a single word, an unbroken token wraps instead of pushing the column past its share, and a deep link to it stops the same rem clear of the top edge. :where() keeps the specificity at zero, so any page that gives its own role="heading" block a measure still wins. */
 :where([role="heading"]) {
   text-wrap: balance;
