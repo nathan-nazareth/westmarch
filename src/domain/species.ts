@@ -135,6 +135,38 @@ export function normalize(s: string): string {
 // memory stays capped at 512 entries. A cache miss never changes slugify's
 // output, so this strictly improves the hot path at zero risk.
 const slugCache = new Map<string, string>();
+// Fused slug fast lane: one pass over the code units answers whether the
+// input is already slug-shaped — every character [a-z0-9], any hyphen single
+// and strictly interior, nothing else. For such an input normalize() is the
+// identity (pure ASCII, already lower-case, no edge whitespace to trim) and
+// all three replace passes below are no-ops: there is no apostrophe to strip,
+// every [^a-z0-9]+ run is exactly one interior hyphen that re-replaces to
+// itself, and there is no edge hyphen for the trim pass. The output is then
+// the key itself, so a cache miss for the slug-shaped strings the matcher and
+// portrait paths actually pass skips the normalize call plus three regex
+// scans and the three intermediate strings they allocate. Anything that fails
+// the scan — upper-case, an apostrophe, whitespace, a hyphen run, an edge
+// hyphen, a non-ASCII unit — falls through to the unchanged slow path, so
+// every output stays byte-identical.
+function isSlugShaped(s: string): boolean {
+  const len = s.length;
+  if (len === 0) return false;
+  let prevHyphen = false;
+  for (let i = 0; i < len; i++) {
+    const c = s.charCodeAt(i);
+    if ((c >= 0x61 && c <= 0x7a) || (c >= 0x30 && c <= 0x39)) {
+      prevHyphen = false;
+    } else if (c !== 0x2d || i === 0 || i === len - 1 || prevHyphen) {
+      // Not a lower-case letter or digit, so it is either an edge/duplicate
+      // hyphen (which the class + trim passes would rewrite) or a character
+      // the slow path must shape: leave the fast lane on the first one.
+      return false;
+    } else {
+      prevHyphen = true;
+    }
+  }
+  return true;
+}
 export function slugify(s: string): string {
   // Same hot-path fast lane as normalize: a plain-string input skips the
   // String(s ?? "") wrap; a non-string input resolves to the identical key,
@@ -142,10 +174,12 @@ export function slugify(s: string): string {
   const key = typeof s === "string" ? s : String(s ?? "");
   const hit = slugCache.get(key);
   if (hit !== undefined) return hit;
-  const out = normalize(key)
-    .replace(SLUG_STRIP_RE, "")
-    .replace(SLUG_CLASS_RE, "-")
-    .replace(SLUG_TRIM_RE, "");
+  const out = isSlugShaped(key)
+    ? key
+    : normalize(key)
+        .replace(SLUG_STRIP_RE, "")
+        .replace(SLUG_CLASS_RE, "-")
+        .replace(SLUG_TRIM_RE, "");
   if (slugCache.size >= 512) {
     const oldest = slugCache.keys().next().value;
     if (oldest !== undefined) slugCache.delete(oldest);
