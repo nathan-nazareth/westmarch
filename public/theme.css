@@ -227,7 +227,10 @@ scroll-margin-top: 1rem;
    that wants its own focus colour can override it without extra rules. A
    control the SPAs build out of a div carries its part in a role rather than
    a tag - a search row, a verse tab, a menu entry - so those roles join the
-   list and take the same ring without each page restating it. */
+   list and take the same ring without each page restating it. A text-entry or
+   list control built the same way carries its part in a role too - a search
+   box, a radio, a tree row, a grid cell - so it takes the same ring rather
+   than showing the browser's own default outline. */
 :where(
   a,
   button,
@@ -244,7 +247,13 @@ scroll-margin-top: 1rem;
   [role="switch"],
   [role="combobox"],
   [role="slider"],
-  [role="spinbutton"]
+  [role="spinbutton"],
+  [role="radio"],
+  [role="textbox"],
+  [role="searchbox"],
+  [role="listbox"],
+  [role="treeitem"],
+  [role="gridcell"]
 ):focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
