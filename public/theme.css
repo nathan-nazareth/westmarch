@@ -2751,3 +2751,9 @@ font-variant-numeric: tabular-nums;
     background: var(--bg);
   }
 }
+
+/* A definition term is a short label like a column head, so it balances its lines and wraps an unbroken token instead of pushing the definition past its column; its face, size and colour stay as they are. */
+:where(dt) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
