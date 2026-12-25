@@ -2577,6 +2577,11 @@ td {
 font-style: italic;
 font-family: inherit;
 }
+/* A defining term is set in italic prose the way a variable is, so the word being defined reads as the page's own voice rather than a browser default; its face, size and colour stay as they are. */
+:where(dfn) {
+font-style: italic;
+font-family: inherit;
+}
 /* A code sample or program output is set in the mono face the keycaps use, so it
    reads as machine text beside the prose; only the face and size change, and the
    line box stays as the browser sets it. */
