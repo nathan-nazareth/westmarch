@@ -165,12 +165,15 @@ export async function renderGlossary(presetQuery = "") {
     // arena's results lists give, so a reader who wants to walk the list in
     // reverse (or is parked at the top and wants the end) has a key for it.
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
       clearTimeout(debounceTimer);
       paint();
       syncClear();
       const links = listEl.querySelectorAll("a.gloss-name, a[data-gloss-suggest], a[href]");
-      links[e.key === "ArrowUp" ? links.length - 1 : 0]?.focus();
+      // An empty result list has nothing to hand focus to: leave the arrow keys
+      // to the caret instead of swallowing them into a dead press.
+      if (!links.length) return;
+      e.preventDefault();
+      links[e.key === "ArrowUp" ? links.length - 1 : 0].focus();
       return;
     }
     if (e.key !== "Escape") return;
