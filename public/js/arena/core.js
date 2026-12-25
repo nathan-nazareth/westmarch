@@ -278,6 +278,20 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
     e.preventDefault();
+    // The same key that opened the list closes it again. "?" was a one-way
+    // door: a reader who tapped it out of curiosity - or who dismissed the
+    // list with a stray click and wanted it back - had only Esc or the toast's
+    // nine-second lease to get rid of a panel covering the fighter boxes,
+    // while every other shortcut in the arena toggles. Identify the help toast
+    // by its own opening words rather than by a flag, so a toast that replaced
+    // it in the meantime (the copy confirmation, a pick reminder) is never
+    // hidden by a key that means "show the shortcuts".
+    const open = document.getElementById("arena-toast");
+    if (open && !open.hidden && open.classList.contains("show") &&
+        open.textContent.trim().startsWith("Keyboard shortcuts")) {
+      hideToast(open);
+      return;
+    }
     // The help toast now names the full document-level key set the floater
     // advertises state by state — F resolve, S/W swap, R roll, M rematch,
     // C copy, N new — beside the search-box keys, so "?" stays the one place
