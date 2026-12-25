@@ -335,12 +335,21 @@ export async function renderGlossary(presetQuery = "") {
   // without hunting for the control that owns it. Focus (not scrollIntoView)
   // does the scrolling, so the walked-to entry is always the one on screen.
   listEl.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const links = [...listEl.querySelectorAll("a[href]")];
     if (!links.length) return;
     e.preventDefault(); // the arrows scroll the page by default; here they walk
     const i = links.indexOf(document.activeElement);
+    // Home and End leap to the first and last entry. A single letter of the
+    // glossary can run to hundreds of entries, and ArrowDown deliberately
+    // stops at the last one, so a keyboard reader after the far end (or back
+    // at the top again) had no key for it short of tabbing the whole way
+    // round. Home/End are the keys a list already teaches, and they are taken
+    // only while focus sits inside the results — the page's own Home/End
+    // scrolling, and the filter box's text-editing Home/End, are untouched.
+    if (e.key === "Home") { links[0].focus(); return; }
+    if (e.key === "End") { links[links.length - 1].focus(); return; }
     if (e.key === "ArrowUp") {
       if (i <= 0) { filterInput.focus(); return; }
       links[i - 1].focus();
