@@ -154,14 +154,6 @@ export function fightTotal(db: ChronicleDb): number {
     // branch one and run the first handle's statement - wrong table on a
     // two-handle interleave. The store is rare (handle switch only), so the
     // hot read pays nothing and the mirror stays byte-identical.
-    // Read the second handle's counter statement into one local: the switch
-    // path otherwise loads weakL1Stmt null-asserted, stores it into the
-    // dedicated pair, and then reloads it for the .get() — one local keeps
-    // the refresh store and the read on a single value, byte-identical.
-    // Reaching this branch proves weakL1Stmt live: weakL1Sql === SELECT_TOTAL_SQL
-    // is only ever stored together with its statement by cachedStatement and by
-    // this path's own refresh, so a single null-assert replaces the two redundant
-    // ones the old form paid — one on the store and one on the .get().
     const stmt = weakL1Stmt!;
     // Swap L1 and L2 so the displaced handle stays warm in weakL1 rather than
     // leaving both slots pointing at `db` (which caused two-handle interleaves
