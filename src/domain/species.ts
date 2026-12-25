@@ -66,11 +66,23 @@ const DIACRITICS_RE = /[\u0300-\u036f]/g;
 const SLUG_STRIP_RE = /['’]/g;
 const SLUG_CLASS_RE = /[^a-z0-9]+/g;
 const SLUG_TRIM_RE = /^-|-$/g;
-function isAsciiOnly(s: string): boolean {
+// One pass answers both questions the ASCII lane asks: whether the string is
+// pure ASCII (no code unit with the high bit set) and whether it carries any
+// A–Z. 0 = ASCII and already lower-case, 1 = ASCII with an upper-case letter,
+// 2 = non-ASCII, which falls through to the unchanged full path. Fusing the
+// two walks into one loop lets an already-lower ASCII input skip the
+// toLowerCase() allocation entirely on a cache miss - the arena's queries and
+// slugs are overwhelmingly lower-case ASCII - and for a pure-ASCII string
+// carrying no A–Z, toLowerCase() is the identity, so every output stays
+// byte-identical to the old form.
+function scanAsciiLane(s: string): number {
+  let upper = false;
   for (let i = 0; i < s.length; i++) {
-    if (s.charCodeAt(i) & 0x80) return false;
+    const c = s.charCodeAt(i);
+    if (c & 0x80) return 2;
+    if (c >= 0x41 && c <= 0x5a) upper = true;
   }
-  return true;
+  return upper ? 1 : 0;
 }
 export function normalize(s: string): string {
   // String hot-path fast lane: every recurring caller passes a plain string,
@@ -88,8 +100,14 @@ export function normalize(s: string): string {
   // reads NaN from charCodeAt, every compare is false, and "" stays,
   // which is exactly what trim would have returned. The non-ASCII lane
   // keeps the full trim.
-  const ascii = isAsciiOnly(key);
-  const lower = ascii ? key.toLowerCase() : key.normalize("NFD").replace(DIACRITICS_RE, "").toLowerCase();
+  const lane = scanAsciiLane(key);
+  const ascii = lane !== 2;
+  const lower =
+    lane === 2
+      ? key.normalize("NFD").replace(DIACRITICS_RE, "").toLowerCase()
+      : lane === 1
+        ? key.toLowerCase()
+        : key;
   const c0 = lower.charCodeAt(0);
   const c1 = lower.charCodeAt(lower.length - 1);
   const out = ascii
