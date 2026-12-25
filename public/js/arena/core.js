@@ -239,7 +239,7 @@ export const UNKNOWN = "?";
  * it under Bun, where the document stub has no addEventListener). */
 if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""))) return;
     const a = document.getElementById("input-a");
