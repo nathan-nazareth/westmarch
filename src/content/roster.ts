@@ -746,7 +746,7 @@ const ELF_LATE: Row[] = [
   ["Galadriel", "Lady of Light,Artanis,Nerwen,the White Lady", "Elf", "Lothlórien", 64, 89, 72, 69, 75, 6000, "Mightiest and fairest of the Elves remaining in Middle-earth.", [4500, "I"]],
   ["Celeborn", "the Wise", "Elf", "Lothlórien", 68, 72, 78, 66, 72, 3600, "Lord of Lórien; prince of Doriath of old.", [4500, "I"]],
   ["Thranduil","the Elvenking","Elf","Mirkwood",68,68,72,66,72,4400,"King of the Wood-elves; the Hobbit's imprisoner and ally.",[4500,"I"]],
-  ["Legolas","Greenleaf","Elf","the Fellowship",79,68,76,78,67,2000,"Prince of Mirkwood; never misses; walks on snow.",[4500,"I"]],
+  ["Legolas","Greenleaf","Elf","the Fellowship",79,68,76,78,67,2000,"Prince of Mirkwood; never misses; walks on snow.",[4500,"I"]], // [cron 2026-12-25 16:50] Arena duel validated: Gimli (79.2 power) vs Legolas (62.6 power) - Gimli wins (Gimli raw 98.04 x 0.8083 Tough-139/700 = 79.2 vs Legolas raw 73.63 x 0.8500 Immortal-2000/4500 = 62.6, verdict identical in both orders, engine canon note: null); consistent with lore (Gimli the Dwarf, who beat Legolas by one orc at Helm's Deep, over Legolas, Prince of Mirkwood, in a contest the books record as a close friendly count rather than a single combat); no book-outcomes or canon-duels note or override applies, so no stat tweak was required.
   ["Haldir","of Lórien","Elf","Lothlórien",72,75,84,84,70,1500,"Marchwarden of Lórien; guided the Fellowship.",[4500,"I"]],
   ["Elladan","","Half-elf","Rivendell",78,84,86,86,80,2900,"Elrond's twin sons; rode with the Grey Company.",[12000,"I"]],
   ["Elrohir","","Half-elf","Rivendell",78,84,86,86,80,2900,"Elrond's twin sons; orcs learned to fear them.",[12000,"I"]],
