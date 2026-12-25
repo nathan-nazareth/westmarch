@@ -2710,3 +2710,9 @@ font-variant-numeric: tabular-nums;
 :where(output) {
   font-variant-numeric: tabular-nums;
 }
+/* A thematic break is a hairline in the shared border colour rather than the browser's inset grey groove, so a section rule matches the cards and keycaps around it; its margins and width stay as they are. */
+:where(hr) {
+  border: 0;
+  border-top: var(--hairline) solid var(--border);
+  color: inherit;
+}
