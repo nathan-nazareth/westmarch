@@ -2672,6 +2672,10 @@ font-family: inherit;
 :where(progress, meter) {
 font-variant-numeric: tabular-nums;
 }
+/* A quoted passage sets its last line the way body text does, so a block quotation never closes on a single stranded word; its indent, face, size and colour stay as they are. */
+:where(blockquote) {
+  text-wrap: pretty;
+}
 /* A fine-print aside sits under the prose it qualifies, so it wraps the way body text does rather than leaving a single word on its last line; its face, size and colour stay as they are. */
 :where(small) {
   text-wrap: pretty;
