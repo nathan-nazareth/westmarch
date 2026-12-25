@@ -99,6 +99,21 @@ const wireSelectOnClick = () => {
 };
 wireSelectOnClick();
 
+// Keyboard parity with the pointer: tabbing into a filled duelist box selects
+// its name, so the next keystroke replaces it just as a click or tap does.
+// focusin (not focus) bubbles, so one document listener covers both boxes.
+document.addEventListener("focusin", (e) => {
+  const el = e.target;
+  if (!el || (el.id !== "input-a" && el.id !== "input-b")) return;
+  const side = el.id === "input-a" ? "a" : "b";
+  const picked = state[side];
+  if (!picked || el.value !== picked.name) return;
+  try {
+    if (el.selectionStart !== el.selectionEnd) return;
+    el.select();
+  } catch { /* a non-text field cannot be selected */ }
+});
+
 // A pasted matchup names BOTH duelists, but the box it lands in can answer
 // only one slot: pasting "Gandalf vs Sauron" (copied out of a recap, a post
 // or a chat) scored the paste for the first name only — the scorer's
