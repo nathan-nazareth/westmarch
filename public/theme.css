@@ -2542,3 +2542,13 @@ td {
 :where(sup, sub) {
   line-height: 0;
 }
+
+/* Inserted and deleted text in a revised passage takes the palette's own accents -
+   gold for an addition, ember for a removal - so an edit reads at a glance; the
+   face, size and the strike or underline itself stay as the browser draws them. */
+:where(ins) {
+  text-decoration-color: var(--gold);
+}
+:where(del) {
+  text-decoration-color: var(--ember);
+}
