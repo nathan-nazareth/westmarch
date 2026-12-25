@@ -2062,3 +2062,26 @@ const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).sl
     });
   }
 }
+
+// ── Naming each slot's status line to its own box ─────────────────────────
+// Every fighter box already has a live status line beside it (search-status-a
+// / search-status-b) carrying the "No warrior exactly named…", "keeping X" and
+// "…already stands on the other side" advice — but nothing ties the two
+// together, so a screen-reader reader who tabs back into a box hears only the
+// field while the advice waits silently beside it. Point each box at its own
+// line with aria-describedby, so the advice is announced on re-entry as well
+// as when it changes. One-way and guarded, like the keyboard tuning at the top
+// of this file: a build with no status element, or a box that already declares
+// its own description, is left exactly as it was.
+const nameStatusLines = () => {
+  for (const id of ["input-a", "input-b"]) {
+    const el = document.getElementById(id);
+    if (!el || el.hasAttribute("aria-describedby")) continue;
+    const status = document.getElementById(id.replace("input-", "search-status-"));
+    if (!status) continue;
+    if (!status.id) status.id = `${id}-status`;
+    el.setAttribute("aria-describedby", status.id);
+  }
+};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", nameStatusLines);
+else nameStatusLines();
