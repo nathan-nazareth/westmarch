@@ -2716,3 +2716,13 @@ font-variant-numeric: tabular-nums;
   border-top: var(--hairline) solid var(--border);
   color: inherit;
 }
+/* A fieldset is a box in a column like any other, but the browser floors it at
+   its content's narrowest width, so a group holding a long label or a wide
+   control keeps a narrow screen scrolling sideways instead of wrapping into
+   the column it was given. Lifting that floor lets the group shrink to its
+   share, the way the control cap above does for the fields inside it; its
+   border, padding, legend and rhythm are untouched, and :where() keeps the
+   specificity at zero so any page that sizes a group itself still wins. */
+:where(fieldset) {
+  min-inline-size: 0;
+}
