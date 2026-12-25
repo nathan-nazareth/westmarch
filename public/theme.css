@@ -2525,6 +2525,12 @@ td {
   text-underline-offset: 0.2em;
 }
 
+/* A progress bar or meter is a gauge the reader reads at a glance, so it takes
+   the same gold as the other accents instead of the browser's default blue;
+   its size, shape and track stay as they are. */
+:where(progress, meter) {
+  accent-color: var(--gold);
+}
 /* A time stamp sets its figures in tabular width, so a column of dates lines up
    down the page instead of shifting with each digit's own width; the face, size
    and colour stay as they are. */
