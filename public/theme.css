@@ -5,6 +5,7 @@
 p {
 orphans: 3;
 widows: 3;
+text-wrap: pretty;
 }
 ::selection,
 ::-moz-selection {
