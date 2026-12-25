@@ -117,9 +117,6 @@ export function fightTotal(db: ChronicleDb): number {
   // (db, sql) is byte-identical to before and the value is the same plain
   // number for every state of the bounded table.
   if (db === totalL1Db) {
-    // Read the hot counter statement into one local: the steady-state read
-    // otherwise reloads the module-scope cell and then dereferences it - the
-    // local keeps the .get() on one value, byte-identical.
     const stmt = totalL1Stmt!;
     return stmt.get().n as number;
   }
