@@ -2552,3 +2552,10 @@ td {
 :where(del) {
   text-decoration-color: var(--ember);
 }
+/* A code sample or program output is set in the mono face the keycaps use, so it
+   reads as machine text beside the prose; only the face and size change, and the
+   line box stays as the browser sets it. */
+:where(samp) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
