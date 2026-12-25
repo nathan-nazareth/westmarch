@@ -133,7 +133,15 @@ rawDb.exec("PRAGMA temp_store = MEMORY;");
 // duel path's page traffic resolves in the process address space with no
 // read() fallback. Virtual address reservation only; no new file, no new
 // fsync, and the Worker's bundled read-only copy is unaffected.
-rawDb.exec("PRAGMA mmap_size = 4194304;");
+// Re-sized to 8 MB, matching the page cache above: mmap_size is a virtual
+// address reservation, not committed memory, so a window twice the current
+// file costs nothing and guarantees that no page of a growing duels.db ever
+// falls outside the mapping onto the read() fallback the pragma exists to
+// eliminate. Re-sizing on every growth step was the expensive way to keep
+// the hot guide-read and duel paths fully mapped; one window with real
+// headroom keeps them there. The Worker ships its own bundled read-only
+// copy on a separate engine and is unaffected.
+rawDb.exec("PRAGMA mmap_size = 8388608;");
 
 const stmtCache = new Map<string, StatementSync>();
 
