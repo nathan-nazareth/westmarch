@@ -720,7 +720,6 @@ if (swapBtn) {
   // reader who had not already stumbled on it. Stamped here, beside the
   // accessible name it shares, so the two can never drift apart.
   swapBtn.title = "Press S to swap the two sides";
-  swapBtn.title = "Press S to swap the two sides";
 }
 document.addEventListener("click", (e) => {
   const target = e.target instanceof Element ? e.target.closest("#swap-btn") : null;
