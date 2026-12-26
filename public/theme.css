@@ -2796,3 +2796,8 @@ font-variant-numeric: tabular-nums;
 :where(dd) {
   text-wrap: pretty;
 }
+/* A option group's label is a quiet heading over its options, so it sets in the muted text tone the list markers and placeholders use rather than the browser's default black; its face and size stay as they are. */
+:where(optgroup) {
+  color: var(--text-mute);
+  font-style: normal;
+}
