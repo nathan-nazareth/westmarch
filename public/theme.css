@@ -2772,3 +2772,7 @@ font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* A figure's caption is running prose in miniature, so it wraps the way body text does and never leaves a single word alone on its last line; its face, size and colour stay as they are. */
+:where(figcaption) {
+  text-wrap: pretty;
+}
