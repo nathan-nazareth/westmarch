@@ -2752,6 +2752,11 @@ font-variant-numeric: tabular-nums;
   }
 }
 
+/* A machine-readable time stamp sets its digits in tabular width so a column of dates and durations lines up as the figures change; its face, size and colour stay as they are. */
+:where(time) {
+  font-variant-numeric: tabular-nums;
+}
+
 /* A definition term is a short label like a column head, so it balances its lines and wraps an unbroken token instead of pushing the definition past its column; its face, size and colour stay as they are. */
 :where(dt) {
   text-wrap: balance;
