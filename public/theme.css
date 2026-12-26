@@ -2782,6 +2782,11 @@ font-variant-numeric: tabular-nums;
 :where(sub, sup) {
   line-height: 0;
 }
+/* A heading group is a title and its subtitle read as one heading, so the pair balances its lines the way a lone heading does and never leaves a subtitle with a stranded word; its face, size and spacing stay as they are. */
+:where(hgroup) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
 /* A ruby annotation's gloss is a short label over its base text, so it balances its lines and wraps an unbroken token instead of pushing the gloss past its character; its face, size and colour stay as they are. */
 :where(rt) {
   text-wrap: balance;
