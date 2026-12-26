@@ -2792,3 +2792,7 @@ font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* A definition's description is running prose like body text, so it takes the same last-line care a paragraph gets and never closes on a stranded word; its face, size and indent stay as they are. */
+:where(dd) {
+  text-wrap: pretty;
+}
