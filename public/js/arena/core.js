@@ -111,7 +111,10 @@ export function showToast(html, ms = 3000) {
     // whatever toast is on screen. Attached once, with no inline handlers, and
     // it only acts while a toast is actually showing.
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || el.hidden || !el.classList.contains("show")) return;
+      if (e.key !== "Escape" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (el.hidden || !el.classList.contains("show")) return;
+      // A held Esc auto-repeats and a modified Esc belongs to something else;
+      // neither should dismiss a toast the reader is still reading.
       hideToast(el);
     });
     el.addEventListener("pointerenter", () => {
