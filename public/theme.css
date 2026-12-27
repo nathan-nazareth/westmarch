@@ -2898,3 +2898,8 @@ font-variant-numeric: tabular-nums;
 :where(rp) {
   color: var(--text-mute);
 }
+/* A definition term is a short label above its definition, so it balances its lines and wraps an unbroken token instead of widening the list past its column; its face, size and colour stay as they are. */
+:where(dt) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
