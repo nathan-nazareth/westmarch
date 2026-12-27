@@ -2889,3 +2889,8 @@ font-variant-numeric: tabular-nums;
 :where(iframe, embed, object) {
   max-width: 100%;
 }
+/* A heading group stacks a title over its subtitle, so both lines balance the same way a heading does and an unbroken token wraps instead of widening the group; its face, size and colour stay as they are. */
+:where(hgroup) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
