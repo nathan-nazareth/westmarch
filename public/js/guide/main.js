@@ -325,6 +325,12 @@ input.setAttribute("autocomplete", "off");
 // The book is full of invented names (Gil-galad, Ungoliant...). Stop the browser
 // underlining every one of them with a spelling squiggle while the reader types.
 input.setAttribute("spellcheck", "false");
+// A keyboard reader who tabs back into the search box finds the last query
+// still there; select it so the next keystroke replaces it instead of being
+// appended to it. Mouse focus is left alone, so a click still places the caret.
+input.addEventListener("focus", () => {
+  if (input.value && input.matches(":focus-visible")) input.select();
+});
 drop.id = drop.id || "search-drop";
 input.setAttribute("aria-controls", drop.id);
 input.setAttribute("aria-expanded", "false");
