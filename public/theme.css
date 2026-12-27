@@ -2894,3 +2894,7 @@ font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* A ruby fallback parenthesis is a reading aid for browsers without ruby, so it sets in the muted text tone the list markers use rather than the body colour; its face and size stay as they are. */
+:where(rp) {
+  color: var(--text-mute);
+}
