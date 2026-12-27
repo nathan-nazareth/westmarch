@@ -101,7 +101,7 @@ export function showToast(html, ms = 3000) {
     el.style.cursor = "pointer";
     // Sighted mouse users had no hint that a toast could be dismissed early;
     // a tooltip names the click action without changing the toast's text.
-    el.title = "Click or press Esc to dismiss";
+    el.title = "Click, tap or press Esc to dismiss";
     // Screen-reader users get the same dismiss hint the tooltip gives sighted users.
     el.setAttribute("aria-keyshortcuts", "Escape");
     el.addEventListener("click", () => hideToast(el));
