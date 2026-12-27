@@ -2827,3 +2827,7 @@ font-variant-numeric: tabular-nums;
 :where(bdo) {
   unicode-bidi: isolate-override;
 }
+/* A deleted passage is an edit mark rather than a style, so it sets in the muted text tone the list markers use instead of a second, competing colour; its strike, face and size stay as they are. */
+:where(del) {
+  color: var(--text-mute);
+}
