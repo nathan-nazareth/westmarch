@@ -2881,3 +2881,7 @@ font-variant-numeric: tabular-nums;
 :where(s, strike) {
   text-decoration-color: var(--text-mute);
 }
+/* A subscript or superscript is a small figure inside a line, so it keeps its own baseline shift without stretching the line box above or below it; its face, size and colour stay as they are. */
+:where(sub, sup) {
+  line-height: 0;
+}

@@ -256,19 +256,9 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // b-tree (no secondary index needed): the walk touches only the rows
   // actually removed, so a trim batch of ≤ FIGHT_SLACK rows costs
   // O(log n + k) page reads — O(1) amortised per duel in steady state.
-  // The cheaper guard first: in steady state most trims find fewer than
-  // FIGHT_SLACK new duels since the last trimmed total and bail here,
-  // so defer the cutoff math to the rare path that actually trims.
-  // The former below-cap early-out (total <= cap) is subsumed by this
-  // guard and dropped: every due total this module can hold exceeds the
-  // cap — a never-trimmed handle seeds at slack - 1 = 283 > cap = 8, and
-  // a stored level is trimTotal + slack, written only after total reached
-  // a due level, so every level is ≥ the seed — hence any total the old
-  // guard caught fails `total < nextDue` below and still returns 0 before
-  // a write transaction is opened. The guard runs on every request, so
-  // the steady state pays one compare fewer; the only extra work is the
-  // watermark L1 read on the transient young-table totals the old guard
-  // caught first — the same two identity compares the steady state pays.
+  // Cheap guard first: fewer than FIGHT_SLACK new duels since the last
+  // trimmed total means no write transaction is opened (the former
+  // below-cap early-out is subsumed, since every due level exceeds the cap).
   // Defer the watermark read past the two cheap early-outs: in steady state
   // a periodic trim either finds the total still within the cap (guard one)
   // or finds fewer than FIGHT_SLACK new duels since the last trimmed total
