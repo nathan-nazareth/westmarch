@@ -2848,3 +2848,7 @@ font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* A sample of program output can run on as one unbroken token, so it may break anywhere rather than widen its column past the card; its face, size and colour stay as they are. */
+:where(samp) {
+  overflow-wrap: anywhere;
+}
