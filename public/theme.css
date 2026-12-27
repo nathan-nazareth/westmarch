@@ -2885,3 +2885,7 @@ font-variant-numeric: tabular-nums;
 :where(sub, sup) {
   line-height: 0;
 }
+/* An embedded frame or object is a figure like an image, so it never runs wider than the column that holds it; its size ratio, border and colour stay as they are. */
+:where(iframe, embed, object) {
+  max-width: 100%;
+}
