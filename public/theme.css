@@ -2714,6 +2714,9 @@ font-variant-numeric: tabular-nums;
   text-decoration: underline;
   text-decoration-color: var(--gold);
   text-shadow: none;
+  border-radius: var(--r-xs);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 /* A computed result is a figure like a time stamp or a progress label, so its digits set in tabular width and a column of results lines up; the face, size and colour stay as they are. */
 :where(output) {
