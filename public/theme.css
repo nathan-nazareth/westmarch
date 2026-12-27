@@ -2861,6 +2861,10 @@ font-variant-numeric: tabular-nums;
 :where(abbr, cite, dfn) {
   text-decoration-skip-ink: auto;
 }
+/* A time stamp reads as a figure, so its digits take tabular spacing and line up down a column of dates; its face, size and colour stay as they are. */
+:where(time) {
+font-variant-numeric: tabular-nums;
+}
 /* A form output shows a computed figure, so its digits take tabular spacing and stay aligned as the value changes; its face, size and colour stay as they are. */
 :where(output) {
   font-variant-numeric: tabular-nums;
