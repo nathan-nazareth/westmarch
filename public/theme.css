@@ -2853,6 +2853,10 @@ font-variant-numeric: tabular-nums;
 :where(samp) {
   overflow-wrap: anywhere;
 }
+/* A dialog that scrolls keeps its wheel and touch scroll to itself, so a long panel never drags the page behind it along; its face, size and surface stay as they are. */
+:where(dialog) {
+  overscroll-behavior: contain;
+}
 /* An underlined abbreviation or citation keeps its underline clear of descenders, so a dotted or solid rule never cuts through a letter like g, j or p; its face, size and colour stay as they are. */
 :where(abbr, cite, dfn) {
   text-decoration-skip-ink: auto;
