@@ -1169,3 +1169,17 @@ export function renderRanks() {
   if (bottomN > 0) sorted.slice(-bottomN).forEach((c, i) => bottom.appendChild(row(c, sorted.length - bottomN + 1 + i, strongest)));
 
 }
+
+// "Choose two warriors" in the empty chronicle jumps to the fighter pickers.
+// A plain #input-a fragment scrolls there but does not reliably move focus, so
+// a reader who clicked it had to Tab to the box. Delegated on document because
+// the empty-state <li> is rebuilt by innerHTML on every render.
+document.addEventListener("click", (e) => {
+  const link = e.target instanceof Element ? e.target.closest('.quiet a[href="#input-a"]') : null;
+  if (!link) return;
+  const input = document.getElementById("input-a");
+  if (!input) return;
+  e.preventDefault();
+  input.scrollIntoView({ block: "center", behavior: "smooth" });
+  input.focus({ preventScroll: true });
+});
