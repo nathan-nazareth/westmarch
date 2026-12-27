@@ -2911,3 +2911,7 @@ font-variant-numeric: tabular-nums;
 :where(dd) {
   text-wrap: pretty;
 }
+/* A definition list wraps its unbroken tokens inside its column rather than pushing a term or its definition past the card; its spacing, indent and face stay as they are. */
+:where(dl) {
+  overflow-wrap: break-word;
+}
