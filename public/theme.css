@@ -2877,3 +2877,7 @@ font-variant-numeric: tabular-nums;
 :where(ins) {
   text-decoration-color: var(--gold);
 }
+/* A struck-through passage is retired text, so its strike takes the muted text tone the deletion mark uses rather than the body colour; its face, size and spacing stay as they are. */
+:where(s, strike) {
+  text-decoration-color: var(--text-mute);
+}
