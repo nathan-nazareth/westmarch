@@ -426,6 +426,13 @@ input.addEventListener("input", () => {
       glossary.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
       glossary.innerHTML = `<span class="sub">search the glossary for “${esc(q)}”</span>`;
       drop.appendChild(glossary);
+      // The dictionary holds the book's own words (Quenya, Sindarin, and so
+      // on), so a reader who typed one of those is offered it here too.
+      const dictionary = document.createElement("div");
+      dictionary.className = "opt";
+      dictionary.dataset.guideHref = `/guide/dictionary?q=${encodeURIComponent(q)}`;
+      dictionary.innerHTML = `<span class="sub">search the dictionary for “${esc(q)}”</span>`;
+      drop.appendChild(dictionary);
       // And a reader who finds nothing can ask for it to be added to the book.
       const request = document.createElement("div");
       request.className = "opt";

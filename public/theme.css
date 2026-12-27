@@ -2637,8 +2637,9 @@ font-family: inherit;
   max-width: 100%;
 }
 
-/* A table header cell is a column head, so it wraps an unbroken token the same way the other column heads do instead of widening its column past its share; its face, alignment and colour stay as they are. */
+/* A table header cell is a column head, so it balances its lines and wraps an unbroken token the same way the other column heads do instead of widening its column past its share; its face, alignment and colour stay as they are. */
 :where(th) {
+  text-wrap: balance;
   overflow-wrap: break-word;
 }
 
