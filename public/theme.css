@@ -2758,6 +2758,11 @@ font-variant-numeric: tabular-nums;
   font-variant-numeric: tabular-nums;
 }
 
+/* A machine-readable data value sets its digits in tabular width the same way a time stamp does, so a column of codes and counts lines up; its face, size and colour stay as they are. */
+:where(data) {
+  font-variant-numeric: tabular-nums;
+}
+
 /* A definition term is a short label like a column head, so it balances its lines and wraps an unbroken token instead of pushing the definition past its column; its face, size and colour stay as they are. */
 :where(dt) {
   text-wrap: balance;
