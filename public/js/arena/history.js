@@ -1180,6 +1180,6 @@ document.addEventListener("click", (e) => {
   const input = document.getElementById("input-a");
   if (!input) return;
   e.preventDefault();
-  input.scrollIntoView({ block: "center", behavior: "smooth" });
+  input.scrollIntoView({ block: "center", behavior: scrollBehavior() });
   input.focus({ preventScroll: true });
 });
