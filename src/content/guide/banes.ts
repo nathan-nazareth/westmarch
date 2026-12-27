@@ -141,7 +141,7 @@ export const BANES: Record<string, string> = {
   "dain-ironfoot": "fell before the Gate of Erebor in the War of the Ring, the battle fought over the Lonely Mountain for the sake of the treasure that [[thorin-oakenshield|Thorin]] had died defending — 'The Lord of the Rings', Appendix A, III, 'Durin's Folk'",
   azog: "slain by [[dain-ironfoot|Dáin Ironfoot]] at Nanduhirion (Azanulbizar), the battle before the east-gate of Moria in T.A. 2799, where Azog had come to fight for the murder of [[thror|Thrór]] and where [[nain|Nain]] fell; Dáin, still a young dwarf, hewed the orc-chief's head from his shoulders at the gate, and the orc-host broke — 'The Lord of the Rings', Appendix A, III, 'Durin's Folk'; Appendix B, T.A. 2799",
   bolg: "slain by [[beorn|Beorn]] at the Battle of Five Armies, the battle that broke out in the valley of Dale when the goblin-host and the Wargs came against the camp of the Dwarves, Elves and Men; Bolg, son of Azog, had led the Pale Orcs and Wargs there, and Beorn, come in bear-shape, met him in the battle — 'The Hobbit', ch. 17, 'The Clouds Burst'",
-  "great-goblin": "slain by Gandalf in Goblin-town",
+  "great-goblin": "slain by [[gandalf|Gandalf]] in the goblin-caves beneath the Misty Mountains, where the Great Goblin, king of the goblins, was struck down with the sword Glamdring as the company fled through the tunnels after the goblin-host had caught them — 'The Hobbit', ch. 4, 'Over Hill and Under Hill'",
   golfimbul: "slain by Bandobras Took, called Bullroarer, at the Battle of Greenfields, where the goblin-chief's band was broken by the Took-hobbits of the Shire — 'The Lord of the Rings', Prologue, 'Concerning Hobbits'",
 
   // ── Beasts, orcs and other fell folk ──
