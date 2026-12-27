@@ -2834,3 +2834,8 @@ font-variant-numeric: tabular-nums;
 :where(del) {
   color: var(--text-mute);
 }
+/* A ruby base is a short annotated word, so it balances its lines and wraps an unbroken token rather than pushing the gloss past its column; its face, size and colour stay as they are. */
+:where(ruby) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
