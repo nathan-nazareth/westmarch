@@ -2823,3 +2823,7 @@ font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* A bidi override span is a direction cue rather than a style, so it isolates its run and never lets the override bleed into the words around it; its face, size and colour stay as they are. */
+:where(bdo) {
+  unicode-bidi: isolate-override;
+}
