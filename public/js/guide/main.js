@@ -673,6 +673,9 @@ document.addEventListener("keydown", (e) => {
 // box holds focus, so Escape keeps its normal meaning everywhere else.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.defaultPrevented) return;
+  // An Escape pressed mid-composition (IME) cancels the composition, not the
+  // query: clearing the box there would drop what the reader was typing.
+  if (e.isComposing) return;
   const box = document.getElementById("search-input");
   if (!box || document.activeElement !== box) return;
   if (box.value !== "") { box.value = ""; box.dispatchEvent(new Event("input")); }
