@@ -30,6 +30,8 @@ import { createRateLimiter, clientAddress } from "./rate-limit.js";
 import type { Platform, ApiRequest, ApiResult, Db } from "./platform.js";
 
 const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
+// Pinned 404 for unknown character slugs (built on first miss, then reused).
+let characterNotFound: ApiResult | undefined;
 
 // Fight explanations are comparatively large. Keep the duel-result cache
 // bounded so a long-running server cannot retain every pair it has ever seen.
@@ -1684,7 +1686,9 @@ const HOT_FIGHT_SCAN = 8;
         } else entry = null;
         if (entry || cache.rows.size < 1024) cache.rows.set(slug, entry);
       }
-      if (!entry) return json({ error: "No such warrior." }, 404);
+      // The 404 for a pinned negative is the same object every time: build it
+      // once instead of allocating a fresh JSON result on each repeat probe.
+      if (!entry) return (characterNotFound ??= json({ error: "No such warrior." }, 404));
       return req.headers["if-none-match"] === entry.etag ? entry.r304 : entry.r200;
     }
 

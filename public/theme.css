@@ -929,6 +929,7 @@ border-left: var(--focus-width) solid var(--border);
 color: var(--text-dim);
 }
 blockquote p:last-child { margin-bottom: 0; }
+blockquote p:first-child { margin-top: 0; }
 blockquote cite {
 font-style: normal;
 font-size: 0.85rem;
