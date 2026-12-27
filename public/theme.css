@@ -2801,3 +2801,10 @@ font-variant-numeric: tabular-nums;
   color: var(--text-mute);
   font-style: normal;
 }
+/* An abbreviation that carries its expansion in a title is a small help cue, so it gets a fine dotted underline and the help pointer rather than sitting as plain text; its face, size and colour stay as they are. */
+:where(abbr[title]) {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--text-mute);
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
