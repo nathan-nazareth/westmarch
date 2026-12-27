@@ -96,6 +96,8 @@ export function showToast(html, ms = 3000) {
     el.className = "arena-toast";
     el.setAttribute("role", "status");
     el.setAttribute("aria-live", "polite");
+    // Announce the whole toast message each time, not just the changed fragment.
+    el.setAttribute("aria-atomic", "true");
     el.style.cursor = "pointer";
     // Sighted mouse users had no hint that a toast could be dismissed early;
     // a tooltip names the click action without changing the toast's text.

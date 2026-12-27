@@ -2852,3 +2852,7 @@ font-variant-numeric: tabular-nums;
 :where(samp) {
   overflow-wrap: anywhere;
 }
+/* An underlined abbreviation or citation keeps its underline clear of descenders, so a dotted or solid rule never cuts through a letter like g, j or p; its face, size and colour stay as they are. */
+:where(abbr, cite, dfn) {
+  text-decoration-skip-ink: auto;
+}
