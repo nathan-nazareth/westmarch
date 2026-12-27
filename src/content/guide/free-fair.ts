@@ -49,7 +49,7 @@ They do not say why the Fair was called **free**: the Prologue names it only as 
 
 Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[bilbo-baggins]], [[elrond]], [[gandalf]], [[galadriel]], [[michel-delving]], [[took-family]], [[peregrin-took]], [[meriadoc-brandybuck]], [[buckland]], [[isengrim-took]], [[bucca]], [[aragorn]], [[saruman]], [[yule]], [[lithess]], [[alfa-dur]], [[thainship]]
 
-**Sources.** *The Fellowship of the Ring*, Prologue ("Of the Ordering of the Shire", "Of the Shire-Records") and the map "A Part of the Shire"; *The Return of the King*, "The Scouring of the Shire", "The Grey Havens"; Appendix B, "The Tale of Years", "Later Events Concerning the Members of the Fellowship of the Ring" and "The Fourth Age".
+**Sources.** *The Fellowship of the Ring*, Prologue ("Of the Ordering of the Shire", "Of the Shire-Records", "Of the Calendar") and the map "A Part of the Shire"; *The Return of the King*, "The Scouring of the Shire", "The Grey Havens"; Appendix B, "The Tale of Years", "Later Events Concerning the Members of the Fellowship of the Ring" and "The Fourth Age".
 `,
 };
 

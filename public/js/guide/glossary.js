@@ -169,7 +169,9 @@ export async function renderGlossary(presetQuery = "") {
       links[e.key === "ArrowUp" ? links.length - 1 : 0].focus();
       return;
     }
-    if (e.key !== "Escape") return;
+    // An IME still cancelling its own candidate bar with an empty box must not
+    // be read as "leave the filter": the blur below would steal focus mid-compose.
+    if (e.key !== "Escape" || e.isComposing) return;
     e.preventDefault();
     // With nothing typed, Escape hands focus back to the page (as the home
     // contents filter does) so a keyboard reader is never trapped in the box.
