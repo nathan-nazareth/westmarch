@@ -354,12 +354,8 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // paying the add plus the `total`/`slack` loads once per store on the
   // trim's write path. One local feeds both cells, so the stored level is
   // bit-identical in both and the write pays the add once.
-  // Reuse the guard's own binding: `nextDue` was declared for the guard read
-  // above and its old value is dead on every path that reaches here (the
-  // guard already returned on `total < nextDue`), so reassigning it adds no
-  // new binding to the function's scope. Store the due total once into a
-  // single local so both cells take one value and the add is paid once; the
-  // stored level is bit-identical to the old form.
+  // Store the due total once into a single local so both watermark cells take
+  // one value and the add is paid once per trim batch.
   const due = total + FIGHT_SLACK;
   lastTrimmedTotal.set(db, due);
   // Write both L1 cells together on the trim path so the miss branch does not

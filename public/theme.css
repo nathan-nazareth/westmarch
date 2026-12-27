@@ -2915,3 +2915,8 @@ font-variant-numeric: tabular-nums;
 :where(dl) {
   overflow-wrap: break-word;
 }
+/* A figure caption is a short label under its figure, so it balances its lines and wraps an unbroken token instead of widening the figure past its column; its face, size and colour stay as they are. */
+:where(figcaption) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
