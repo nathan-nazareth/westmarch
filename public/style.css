@@ -144,6 +144,7 @@ animation: dropdownIn var(--duration-fast) var(--ease);
 scroll-behavior: smooth;
 }
 .dropdown { scrollbar-width: thin; scrollbar-color: var(--panel-edge) transparent; }
+.dropdown:hover { scrollbar-color: var(--gold) transparent; }
 .dropdown::-webkit-scrollbar { width: 6px; }
 .dropdown::-webkit-scrollbar-track { background: transparent; }
 .dropdown::-webkit-scrollbar-thumb {

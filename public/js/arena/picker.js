@@ -158,7 +158,12 @@ const wirePasteMatchupFill = () => {
     // below still demands that BOTH sides resolve to a real duellable warrior
     // at prefix strength, so anything else (a path, a URL fragment, prose)
     // falls through to the native paste exactly as before.
-    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+|\s*[,/]\s*/i);
+    // A pipe or multiplication sign is the other glued joiner readers paste
+    // out of a table, bracket graphic or matchup post ("Gandalf | Sauron",
+    // "Gandalf×Sauron"); neither can appear in a warrior's name, and the
+    // two-halves prefix gate below keeps unrelated text falling through to the
+    // native paste untouched.
+    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+|\s*[,/|×]\s*/i);
     if (parts.length !== 2) return;
     const [rawA, rawB] = parts;
     // Both halves must name a real duellable warrior, or the paste is prose:

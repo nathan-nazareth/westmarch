@@ -80,7 +80,7 @@ function partHtml(part, numbered) {
   // quiet button at the foot of each part returns the reader to the top in a
   // single click — or Enter/Space when the button has focus. It carries
   // data-reading-top (not data-action) so the fold listeners never claim it.
-  const top = `<p class="reading-part-top"><button class="details-toggle" type="button" data-reading-top title="Back to the top of this book">↑ back to the top</button></p>`;
+  const top = `<p class="reading-part-top"><button class="details-toggle" type="button" data-reading-top aria-keyshortcuts="Home" title="Back to the top of this book (or press Home)">↑ back to the top</button></p>`;
   return `<section class="reading-part"><h2>${esc(part.title)}</h2>${lede}${chapters}${top}</section>`;
 }
 
@@ -136,16 +136,18 @@ export async function renderReadingBook(slug) {
       <p class="desc intro">${esc(book.tagline)}</p>
       ${soon}
       <nav class="reading-toggles" aria-label="chapter visibility">
-        <button class="details-toggle" data-action="open-all" type="button" title="Press O to open all chapters">Open all chapters</button>
-        <button class="details-toggle" data-action="close-all" type="button" title="Press X to close all chapters">Close all chapters</button>
+        <button class="details-toggle" data-action="open-all" type="button" aria-keyshortcuts="O" title="Press O to open all chapters">Open all chapters</button>
+        <button class="details-toggle" data-action="close-all" type="button" aria-keyshortcuts="X" title="Press X to close all chapters">Close all chapters</button>
       </nav>
       <p class="desc reading-fold-status" role="status" aria-live="polite"></p>
       ${book.parts.map((p) => partHtml(p, numbered)).join("")}
     </div>`;
   // Hand the freshly painted page back its own folds: whichever chapters this
   // reader left open the last time they were on this book open again now.
-  restoreOpenChapters(slug, content().querySelector(".reading-page"));
-  updateFoldStatus(content().querySelector(".reading-page"));
+  const page = content().querySelector(".reading-page");
+  restoreOpenChapters(slug, page);
+  updateFoldStatus(page);
+  syncToggleState(page);
 }
 
 /** Write the receipt for a fold into the status line under the two toggle

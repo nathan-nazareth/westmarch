@@ -1044,6 +1044,7 @@ export function renderRanks() {
     if (ul.dataset.wired) continue;
     ul.dataset.wired = "";
     ul.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target instanceof Element ? e.target.closest(".rank-link") : null;
       if (!link) return;
       const qs = new URL(link.getAttribute("href"), location.origin).searchParams;

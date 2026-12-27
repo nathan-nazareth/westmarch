@@ -26,8 +26,13 @@ export function createRateLimiter(limit: number, windowMs: number): RateLimiter 
       }
 
       const bucket = buckets.get(key);
-      if (!bucket || now - bucket.start >= windowMs) {
+      if (!bucket) {
         buckets.set(key, { start: now, count: 1 });
+        return true;
+      }
+      if (now - bucket.start >= windowMs) {
+        bucket.start = now;
+        bucket.count = 1;
         return true;
       }
       bucket.count += 1;
@@ -49,6 +54,9 @@ export function clientAddress(headers: Record<string, string | undefined>): stri
   const cf = headers["cf-connecting-ip"];
   if (cf) return cf.trim();
   const forwarded = headers["x-forwarded-for"];
-  if (forwarded) return forwarded.split(",")[0].trim();
+  if (forwarded) {
+    const comma = forwarded.indexOf(",");
+    return (comma === -1 ? forwarded : forwarded.slice(0, comma)).trim();
+  }
   return (headers["x-real-ip"] || "").trim();
 }
