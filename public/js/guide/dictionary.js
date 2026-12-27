@@ -149,6 +149,9 @@ export async function renderDictionary(presetQuery = "") {
     }
   });
   clearBtn.addEventListener("click", () => {
+    // Drop any still-pending debounced filter so it cannot fire a stale query
+    // after the reader has already cleared the box (same fix as the glossary).
+    clearTimeout(timer);
     filterInput.value = "";
     paint();
     syncClear();
