@@ -2869,3 +2869,7 @@ font-variant-numeric: tabular-nums;
 :where(output) {
   font-variant-numeric: tabular-nums;
 }
+/* A menu list is a list like any other, so its entries take the same last-line care a list item gets and never close on a stranded word; its markers, indents and colour stay as they are. */
+:where(menu li) {
+  text-wrap: pretty;
+}
