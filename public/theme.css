@@ -2873,3 +2873,7 @@ font-variant-numeric: tabular-nums;
 :where(menu li) {
   text-wrap: pretty;
 }
+/* An inserted passage is an edit mark like a deletion, so its underline takes the gold accent the links use rather than the text colour; its face, size and background stay as they are. */
+:where(ins) {
+  text-decoration-color: var(--gold);
+}
