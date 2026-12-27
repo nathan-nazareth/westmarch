@@ -697,6 +697,8 @@ function ensureTopDoor() {
   topDoor.type = "button";
   topDoor.id = "back-to-top";
   topDoor.className = "back-to-top";
+  // Sighted readers on a mouse get the same label as screen readers do.
+  if (!topDoor.title) topDoor.title = "Back to top";
   topDoor.textContent = "↑ Top";
   // The visible "↑ Top" is enough for a sighted reader; a screen reader would
   // otherwise announce a bare arrow character, so name the action in full.
