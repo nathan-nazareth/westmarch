@@ -2915,3 +2915,8 @@ font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
+/* A picture or clip is a figure too, so it scales down to its column rather than running past the card, keeping its own aspect ratio; its size ceiling and colour stay as they are. */
+:where(img, video) {
+  max-width: 100%;
+  height: auto;
+}
