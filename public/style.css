@@ -13,8 +13,8 @@
 }
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):visited:hover,
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):visited:focus-visible {
-  color: var(--gold-deep);
-  border-bottom-color: var(--gold-deep);
+  color: var(--gold-soft);
+  border-bottom-color: var(--gold-soft);
 }
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):hover,
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):focus-visible {
