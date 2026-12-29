@@ -109,7 +109,7 @@ outline-offset: var(--focus-offset);
    sheets. */
 @media print {
   .guide-search, #search-drop, .spoiler-toggle, .reading-toggles,
-  .deep-gate, .retry-btn, .backlink, .arena-cta { display: none; }
+  .deep-gate, .retry-btn, .backlink, .arena-cta, .back-to-top { display: none; }
   .toc-group, .reading-chapter { break-inside: avoid; }
 }
 /* Feedback form: add accent border radius to input fields for visual clarity */
