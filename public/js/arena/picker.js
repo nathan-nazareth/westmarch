@@ -1776,6 +1776,41 @@ export function wireSearchBoxes() {
         pick(side, list[Number(e.key) === 0 ? list.length - 1 : Number(e.key) - 1], { setInput: true });
         advanceFocus(side);
       }
+      else if (e.key === "Enter" && state.a && state.b && !list.length && state[side] && input.value === state[side].name) {
+        // The status line promises "press Space or Enter to start the duel",
+        // and the Space branch above keeps that promise — but Enter from
+        // inside the box never did: it fell through to the search branch
+        // below, which re-picked the very warrior already standing in the
+        // slot (a no-op) and only handed the keys onward, so a reader who
+        // took the status line at its word pressed Enter twice — once to
+        // re-confirm a pick that never changed, and once more on the
+        // Resolve button — while Space resolved at once. Keep the promise
+        // the same way Space does. The gate mirrors the Space branch (both
+        // slots filled, no dropdown open) and adds the one guard Space never
+        // needed: the box must hold exactly the picked warrior's own name,
+        // not a half-typed new query — a reader mid-search still falls
+        // through to the Enter branch below, where Enter picks what they
+        // typed. One delegated listener on the input, no inline attributes,
+        // so the strict CSP holds.
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        const btn = $("fight-btn");
+        if (state.resolving) {
+          const status = document.getElementById(`search-status-${side}`);
+          if (status) status.textContent = "The duel is unfolding — hold on…";
+        } else if (state.a.slug === state.b.slug) {
+          const status = document.getElementById(`search-status-${side}`);
+          if (status) status.textContent = `${state.a.name} stands on both sides — no warrior duels himself. Clear one side to choose a new opponent.`;
+          // The same hand-off the Space branch gives: the other side's input
+          // takes the keys with its standing name selected, one keystroke
+          // from a new opponent instead of a stranded box.
+          const other = $(`input-${side === "a" ? "b" : "a"}`);
+          if (other) other.focus({ preventScroll: true });
+          other?.select();
+        } else if (btn && !btn.disabled) {
+          btn.click();
+        }
+      }
       else if (e.key === "Enter") {
         e.preventDefault();
         // Cancel any pending debounced search so choosing a quick matchup does not reopen the results.

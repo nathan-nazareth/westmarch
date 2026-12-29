@@ -36,7 +36,24 @@ const clean = (s) => {
   const hit = CLEAN_CACHE.get(s);
   if (hit !== undefined) return hit;
   const out = norm(s).replace(/[^a-z0-9]+/g, "");
-  if (CLEAN_CACHE.size >= CLEAN_CACHE_MAX) CLEAN_CACHE.clear();
+  // Evict only the OLDEST HALF at the cap, the same drain shape the
+  // keysBySlug mirror below uses: a full clear() here dropped the entire
+  // warm key set — every roster slug/name/alias and every image filename —
+  // the moment a burst of distinct per-request strings crossed the cap, so
+  // the next portrait request re-paid an NFD normalization plus two regex
+  // passes for keys that had been warm all along, right on the serving
+  // path. Map iteration order is insertion order, so dropping the first
+  // CLEAN_CACHE_MAX / 2 keys keeps the most recently inserted half and one
+  // shared iterator covers the drain. clean() is pure, so every cached
+  // value and every returned key stays byte-identical.
+  if (CLEAN_CACHE.size >= CLEAN_CACHE_MAX) {
+    const evict = CLEAN_CACHE.keys();
+    for (let i = 0; i < CLEAN_CACHE_MAX / 2; i++) {
+      const key = evict.next().value;
+      if (key === undefined) break;
+      CLEAN_CACHE.delete(key);
+    }
+  }
   CLEAN_CACHE.set(s, out);
   return out;
 };
