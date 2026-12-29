@@ -3232,3 +3232,12 @@ input[type="file"]:not(:disabled)::file-selector-button:hover {
   font-weight: 600;
   text-wrap: pretty;
 }
+/* A disclosure's panel is a surface like the card stack, so it takes a hairline
+   edge, a small corner of the radius scale and a quiet surface fill instead of
+   the browser's plain default; its padding, spacing and the summary's look stay
+   as they are. */
+:where(details) {
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-xs);
+  background: var(--surface-1);
+}
