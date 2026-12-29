@@ -113,7 +113,7 @@ function syncFloater() {
     // are not in the label or the keyset, so a reader who knows them never hears
     // about them and a reader who sees "1 2" assumes a key that does nothing.
     // Both working doors are named now, matching what the branch can actually do.
-    btn.textContent = "/ Search · r Roll";
+    btn.textContent = "/ Search · r Roll · 1 A · 2 B";
     btn.disabled = false;
     keys = "/ F R 1 2";
     btn.title = "Press / to search for a fighter, F to start with warrior A, R to roll a random matchup, or 1/2 to jump straight to the A/B search box";
