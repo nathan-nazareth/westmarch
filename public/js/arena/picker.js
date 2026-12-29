@@ -1706,6 +1706,21 @@ export function wireSearchBoxes() {
         input.value = input.value.replace(/\S+$/, "");
         input.dispatchEvent(new Event("input", { bubbles: true }));
       }
+      // The status line under an open match list promises "press Enter to
+      // choose", but a plain Enter on the box itself did nothing: the key only
+      // landed after the reader had arrowed onto an option. Take the
+      // highlighted row the way Tab adoption and the option's own Enter door
+      // already do, so one keystroke — no arrow, no mouse, no Tab — turns the
+      // top match into the pick. The fight-btn Enter door below only runs when
+      // the list is closed (!list.length), so the two doors never overlap.
+      else if (e.key === "Enter" && list.length && activeIdx[side] >= 0) {
+        e.preventDefault();
+        const chosen = list[activeIdx[side]];
+        pick(side, chosen, { setInput: true });
+        closeDrop(side);
+        if (state[side] && state[side].slug === chosen.slug) advanceFocus(side);
+        return;
+      }
       else if (e.key === "Enter" && state.a && state.b && !list.length) {
         e.preventDefault();
         clearTimeout(searchTimer);
