@@ -99,7 +99,7 @@ outline-offset: var(--focus-offset);
 .back-to-top:hover { background: var(--rubric); border-color: var(--rubric); color: var(--paper); transform: translateY(-1px); }
 .back-to-top:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); }
 .back-to-top:active { transform: translateY(1px); }
-@media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } .arena-link:hover, .arena-link:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } .back-to-top:hover { transform: none; } .arena-link:hover, .arena-link:active { transform: none; } }
 
 /* A reader who prints a chapter should get the page, not the app: the search
    field, the spoiler lamp, the disclosure gates, the back links and the arena
