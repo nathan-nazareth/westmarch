@@ -340,7 +340,9 @@ let shownFor = -1; // the query whose results are on screen
 let warmed = false;
 let enterPending = false; // Enter pressed while results for the query were still loading
 let highlight = -1;
-const opts = () => [...drop.querySelectorAll(".opt")];
+// Only actionable rows belong in keyboard navigation and the listbox options;
+// static status rows (.opt.none) should never be highlighted or announced as selectable.
+const opts = () => [...drop.querySelectorAll(".opt[data-guide-href]")];
 function paintHighlight() {
   const list = opts();
   list.forEach((el, i) => {
