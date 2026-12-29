@@ -63,6 +63,12 @@ const TRIM_FIRST_DUE = FIGHT_SLACK - 1;
 // Last-used (db, due total) pair for the guard read.
 let trimWmL1Db: ChronicleDb | null = null;
 let trimWmL1Total = TRIM_FIRST_DUE;
+// Last-used (db, total trimmed up to) pair for the same guard. The common
+// path is "nothing new since the last trim": one integer compare, no WeakMap
+// read and no statement lookup, and the answer (nothing to drop) is the same
+// one the guard below would produce, because the due total is always more
+// than the total the last trim ran at.
+let trimWmL1Last = -1;
 // Last-used (db, prepared DELETE) pair.
 let trimStmtL1Db: ChronicleDb | null = null;
 let trimStmtL1Stmt: ChronicleStatement | null = null;
@@ -84,12 +90,17 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Guard: fewer than FIGHT_SLACK new duels since the last trim means no
   // write transaction is opened.
   if (db === trimWmL1Db) {
+    // Nothing has been judged since the trim this mirror remembers: the
+    // guard below would refuse too (the due total is past every total at or
+    // below the last trim), so answer with the one compare.
+    if (total <= trimWmL1Last) return 0;
     if (total < trimWmL1Total) return 0;
   } else {
     const seededDue = lastTrimmedTotal.get(db) ?? TRIM_FIRST_DUE;
     if (total < seededDue) {
       trimWmL1Db = db;
       trimWmL1Total = seededDue;
+      trimWmL1Last = seededDue - FIGHT_SLACK;
       return 0;
     }
   }
@@ -115,5 +126,6 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   lastTrimmedTotal.set(db, due);
   trimWmL1Db = db;
   trimWmL1Total = due;
+  trimWmL1Last = total;
   return res.changes;
 }
