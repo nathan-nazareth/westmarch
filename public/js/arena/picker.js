@@ -617,6 +617,34 @@ function wireEscapeClear() {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEscapeClear, { once: true });
 else wireEscapeClear();
 
+// ── Clicking outside a fighter's open list closes it ──────────────────────
+// A reader who changes their mind about a search — or who just wants the
+// results out of the way — has to hunt for Escape or pick a match to make an
+// open dropdown go away today. Dismissing it on a click anywhere else on the
+// page is the behaviour every autocomplete on the web does, and it costs no
+// keys. One delegated listener on the document serves both slots (no
+// per-input handler, no inline attribute, so the strict CSP still holds). A
+// click that lands on a slot's own input or result list is left to that slot's
+// existing pick / escape / clear doors, so this can only ever close a list the
+// reader has stepped away from. closeDrop is idempotent, so a list already
+// closed is simply left alone.
+let clickOutsideCloseWired = false;
+const wireClickOutsideClose = () => {
+  if (clickOutsideCloseWired) return;
+  clickOutsideCloseWired = true;
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest("#input-a, #drop-a, #input-b, #drop-b")) return;
+    for (const s of ["a", "b"]) {
+      const drop = $(`drop-${s}`);
+      if (drop && drop.innerHTML) closeDrop(s);
+    }
+  });
+};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireClickOutsideClose, { once: true });
+else wireClickOutsideClose();
+
 /* When the closest match differs from the typed name only by alias, name the
    alias the user actually typed — e.g. "Morgoth" → "Melkor — also known as
    morgoth" — so a hit that reads as a miss is not one. */
