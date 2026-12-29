@@ -731,7 +731,14 @@ dl dt { color: var(--text-dim); font-weight: 600; }
 dl dt:not(:first-child) { margin-top: var(--sp-2); }
 ul li:last-child, ol li:last-child, dl dd:last-child { margin-bottom: 0; }
 ul li::marker, ol li::marker, details summary::marker { color: var(--gold-deep); }
-details summary { cursor: pointer; touch-action: manipulation; }
+details summary {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--t-fast) var(--ease);
+}
+details summary:hover {
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+}
 input, textarea {
 cursor: text;
 caret-color: var(--gold-bright);
