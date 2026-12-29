@@ -125,3 +125,12 @@ outline-offset: var(--focus-offset);
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--focus-offset);
 }
+/* Ensure the guide's link focus ring uses the page's rubric tone and clear offset
+   for reliable keyboard navigation across light and dark paper modes. */
+.guide-main a:focus-visible,
+.backlink:focus-visible,
+.guide-footer .quiet-link:focus-visible {
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-hair);
+}
