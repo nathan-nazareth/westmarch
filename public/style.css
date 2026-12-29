@@ -1,4 +1,3 @@
-
 /* Subtle gold underline effect on links for clarity and feedback */
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link) {
   color: var(--gold-soft);
@@ -19,9 +18,30 @@
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):hover,
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):focus-visible {
   color: var(--gold-bright);
-  border-bottom-color: var(--gold-bright);
 }
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):active {
   color: var(--gold-deep);
   border-bottom-color: var(--gold-deep);
+}
+
+/* NEW: Smooth underline animation for .page a links */
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link) {
+  position: relative; /* establish stacking context */
+  overflow: hidden;
+}
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link)::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1.5px; height: 2px;
+  background: var(--gold-bright);
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    opacity var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):hover::after,
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
 }

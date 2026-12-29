@@ -936,34 +936,6 @@ function reset() {
   syncFloater();
 }
 
-// "c" copies the duel link - only when a verdict is on the board.
-// Modifiers are excluded so Ctrl/Cmd+C keeps doing its native copy.
-document.addEventListener("keydown", (e) => {
-  if ((e.key !== "c" && e.key !== "C") || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (state.a && state.b) {
-    e.preventDefault();
-    copyPermalink($("copy-btn"));
-  } else {
-    // A half-picked duel cannot be linked yet: instead of silently doing
-    // nothing, send the keyboard to the slot that still needs a warrior so
-    // the user can finish the duel with one more keystroke.
-    const side = !state.a ? "a" : "b";
-    const input = $(`input-${side}`);
-    if (input) {
-      e.preventDefault();
-      // Land the caret exactly where the missing name goes, like the "/" and
-      // Enter handoffs: select any stale text and bring the box into view.
-      // preventScroll keeps the jump smooth instead of an immediate focus
-      // lurch, matching the "n" handoff and the reduced-motion guard.
-      input.focus({ preventScroll: true });
-      input.select();
-      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
-    }
-  }
-});
-
 // "/" focuses the search from anywhere on the board, matching the guide's
 // shortcut. When one side is still open it lands on that slot — the next
 // useful place to type — and only on a fresh or full board does it open the
