@@ -1383,3 +1383,18 @@ document.addEventListener("keydown", (e) => {
     );
   }
 });
+
+// A search box that already holds a picked warrior's name is replaceable:
+// focusing it (Tab or click) selects the name so the next keystroke starts a
+// fresh query instead of appending — the same "next keystroke replaces"
+// hand-off the "1"/"2" and "/" shortcuts already give. One delegated focusin
+// listener covers both boxes, no per-input handler, no inline attribute, so
+// the strict CSP holds.
+document.addEventListener("focusin", (e) => {
+  const input = e.target;
+  if (!input || !input.matches || !input.matches("input[id^='input-']")) return;
+  const side = input.id === "input-a" ? "a" : "b";
+  const picked = state[side];
+  if (!picked || input.value !== picked.name) return;
+  input.select();
+});
