@@ -163,7 +163,11 @@ const wirePasteMatchupFill = () => {
     // "Gandalf×Sauron"); neither can appear in a warrior's name, and the
     // two-halves prefix gate below keeps unrelated text falling through to the
     // native paste untouched.
-    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|&|-|–|—)\.?\s+|\s*[,/|×]\s*/i);
+    // A spaced "x" is the ASCII cousin of the multiplication sign readers paste
+    // out of matchup posts and chats ("Gandalf x Sauron"); no warrior's name
+    // contains a standalone "x", and the two-halves prefix gate below keeps
+    // unrelated prose falling through to the native paste untouched.
+    const parts = text.trim().split(/\s+(?:vs\.?|versus|against|and|v|x|&|-|–|—)\.?\s+|\s*[,/|×]\s*/i);
     if (parts.length !== 2) return;
     const [rawA, rawB] = parts;
     // Both halves must name a real duellable warrior, or the paste is prose:
