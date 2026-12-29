@@ -116,3 +116,12 @@ outline-offset: var(--focus-offset);
 .fb-input, .fb-select, .fb-text {
   border-radius: var(--radius-md);
 }
+/* The feedback form's fields are controls too, so they take the same gold focus
+   ring every other control wears instead of the browser's default; zero
+   specificity keeps a page's own ring able to override. */
+.fb-input:focus-visible,
+.fb-select:focus-visible,
+.fb-text:focus-visible {
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: var(--focus-offset);
+}
