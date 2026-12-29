@@ -25,8 +25,19 @@ export function applyRoster(data) {
     // so the search box's hot path never re-runs the clean() regex per token.
     // Also cache the regex-split words up front: scoreTokens uses the split
     // list for the whole-word check instead of compiling /[^a-z0-9]+/ per match.
-    const cwords = tokens.map((t) => t.split(/[^a-z0-9]+/));
-    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, ctokens: tokens.map(clean), cwords });
+    // One pass builds both derived lists: the old form walked tokens twice —
+    // a map for the cleaned forms plus a second map for the split words — so
+    // every roster bootstrap paid two iterations, two closure frames and two
+    // fresh arrays per fighter. The fused loop writes the same values in the
+    // same order, so every ctokens/cwords entry is byte-identical to the maps'
+    // output and the search index the rest of the app reads is unchanged.
+    const ctokens = [];
+    const cwords = [];
+    for (let i = 0; i < tokens.length; i++) {
+      ctokens.push(clean(tokens[i]));
+      cwords.push(tokens[i].split(/[^a-z0-9]+/));
+    }
+    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, ctokens, cwords });
   }
   // A name and an alias both name a fighter, the same rule the API uses.
   for (const [key, slug] of buildNameIndex(data.characters)) store.nameToSlug.set(key, slug);

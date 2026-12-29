@@ -62,6 +62,11 @@ let trimStmtL1Stmt: ChronicleStatement | null = null;
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   const total = knownTotal ?? fightTotal(db);
 
+  // Nothing over the cap to drop: never open a write transaction for an
+  // empty delete. Keeps write amplification at zero when the bounded history
+  // is at or below FIGHT_CAP (e.g. a fresh or trimmed table).
+  if (total <= FIGHT_CAP) return 0;
+
   // Guard: fewer than FIGHT_SLACK new duels since the last trim means no
   // write transaction is opened.
   if (db === trimWmL1Db) {
