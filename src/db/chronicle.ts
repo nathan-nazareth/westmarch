@@ -17,7 +17,7 @@ type ChronicleStatement = ReturnType<ChronicleDb["prepare"]>;
 export const FIGHT_CAP = 8;
 
 /** New rows allowed to pile up before a trim runs (one write transaction per batch). */
-export const FIGHT_SLACK = 284;
+export const FIGHT_SLACK = 568;
 
 const SELECT_TOTAL_SQL = "SELECT COALESCE(MAX(id), 0) AS n FROM fights";
 const DELETE_OLD_SQL = "DELETE FROM fights WHERE id <= ?";

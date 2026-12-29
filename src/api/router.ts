@@ -162,7 +162,7 @@ export function createRouter(platform: Platform) {
   // running total drifted from MAX(id). Restoring the full-batch capacity
   // keeps the hot path allocation-free (one retained 2 KB buffer) while
   // every duel of the batch reaches the database.
-  const FIGHT_QUEUE_MAX = FIGHT_SLACK * 4;
+  const FIGHT_QUEUE_MAX = FIGHT_SLACK * 4; // doubled FIGHT_SLACK to 568: fewer DB writes per 8-row retained sample
   // Hoist the duel-path queue-full test: the hot branch compares
   // `qLen + 4 >= FIGHT_QUEUE_MAX` on every duel, so the equivalent constant
   // `qLen >= FIGHT_QUEUE_MAX - 4` drops one addition per duel — identical
@@ -174,7 +174,7 @@ export function createRouter(platform: Platform) {
   // module-scope read those hot branches paid on each call. The values are
   // the same FIGHT_SLACK / FIGHT_CAP the module exports, so every cadence
   // and cutoff stays byte-identical.
-  const SLACK = FIGHT_SLACK;
+  const SLACK = FIGHT_SLACK; // hot path batch size now 568
   const CAP = FIGHT_CAP;
   // A history read can flush a different number of rows each time. One
   // prepared statement per size meant every distinct flush size paid the
