@@ -1,6 +1,14 @@
 // ── The three page kinds: a person, a place, an article ───────────────────
 import { content, esc, setTitle, setDescription, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
 
+// Convert a URL slug from a missing guide route into a readable search query,
+// decoding percent-encoding (spaces, accents) before turning separators into spaces.
+function slugToQuery(slug) {
+  let decoded = slug;
+  try { decoded = decodeURIComponent(slug); } catch { /* keep raw slug on malformed escapes */ }
+  return decoded.replace(/[-_]+/g, " ").trim();
+}
+
 // Each page kind ends with a foot link back to the contents, so a reader who
 // finishes a long article or profile can leave it without scrolling to the top.
 export async function renderCharacter(slug) {
@@ -10,12 +18,13 @@ export async function renderCharacter(slug) {
     // A dead deep link is not a dead end: the glossary's index covers
     // people, places and words, so offer a pre-filled search door as well
     // as the contents page.
-    content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
+    const q = slugToQuery(slug);
+    content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(q)}">search the glossary</a>.</p>`;
     // A dead deep link is a navigation, not a stop: hand the reader the header
     // search pre-filled with the name they wanted, so the suggestions are one
     // keystroke away instead of a second click on a link.
     const _rescue = document.getElementById("search-input");
-    if (_rescue) { _rescue.value = slug.replace(/[-_]+/g, " ").trim(); _rescue.dispatchEvent(new Event("input", { bubbles: true })); _rescue.focus(); }
+    if (_rescue) { _rescue.value = q; _rescue.dispatchEvent(new Event("input", { bubbles: true })); _rescue.focus(); }
     return;
   }
   setTitle(d.name);
@@ -101,11 +110,12 @@ export async function renderPlace(slug) {
   const d = await getJson(`/api/guide/place/${slug}`);
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.name) {
-    content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
+    const q = slugToQuery(slug);
+    content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(q)}">search the glossary</a>.</p>`;
     // Same rescue as the character dead end: pre-fill the header search so the
     // reader gets live suggestions for the place they meant.
     const _rescuePlace = document.getElementById("search-input");
-    if (_rescuePlace) { _rescuePlace.value = slug.replace(/[-_]+/g, " ").trim(); _rescuePlace.dispatchEvent(new Event("input", { bubbles: true })); _rescuePlace.focus(); }
+    if (_rescuePlace) { _rescuePlace.value = q; _rescuePlace.dispatchEvent(new Event("input", { bubbles: true })); _rescuePlace.focus(); }
     return;
   }
   setTitle(d.name);
@@ -145,11 +155,12 @@ export async function renderArticle(slug) {
   const d = await getJson(`/api/guide/article/${slug}`);
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.title) {
-    content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
+    const q = slugToQuery(slug);
+    content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(q)}">search the glossary</a>.</p>`;
     // Same rescue as the character and place dead ends: pre-fill the header
     // search so the reader gets live suggestions for the article they meant.
     const _rescueArticle = document.getElementById("search-input");
-    if (_rescueArticle) { _rescueArticle.value = slug.replace(/[-_]+/g, " ").trim(); _rescueArticle.dispatchEvent(new Event("input", { bubbles: true })); _rescueArticle.focus(); }
+    if (_rescueArticle) { _rescueArticle.value = q; _rescueArticle.dispatchEvent(new Event("input", { bubbles: true })); _rescueArticle.focus(); }
     return;
   }
   setTitle(d.title);

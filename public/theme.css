@@ -13,6 +13,11 @@ text-wrap: pretty;
 li {
   text-wrap: pretty;
 }
+/* A definition description carries prose just like a paragraph or list item, so
+   it keeps the same last-line care instead of stranding a lone word. */
+dd {
+  text-wrap: pretty;
+}
 ::selection,
 ::-moz-selection {
 background: color-mix(in srgb, var(--gold) 22%, transparent);
