@@ -19,7 +19,17 @@ export const FIGHT_CAP = 8;
 /** New rows allowed to pile up before a trim runs (one write transaction per batch). */
 export const FIGHT_SLACK = 568;
 
-const SELECT_TOTAL_SQL = "SELECT COALESCE(MAX(id), 0) AS n FROM fights";
+// Bare MAX(id): SQLite only applies the min/max optimization (a single seek
+// to the last entry of the rowid B-tree — the equivalent of
+// SELECT id FROM fights ORDER BY id DESC LIMIT 1) when the aggregate is the
+// entire result expression. The old COALESCE(MAX(id), 0) wrapper defeated
+// that rewrite, so every fightTotal call degraded to a full scan of the
+// bounded fights table (up to ~FIGHT_CAP + FIGHT_SLACK rows between flushes)
+// to compute a maximum the B-tree answers with one seek. The empty-table
+// NULL the COALESCE guarded against is coalesced in JS instead (?? 0 — ids
+// start at 1, so 0 is unambiguous), which returns the identical total in
+// every state: 0 on a fresh database, MAX(id) otherwise.
+const SELECT_TOTAL_SQL = "SELECT MAX(id) AS n FROM fights";
 const DELETE_OLD_SQL = "DELETE FROM fights WHERE id <= ?";
 
 const totalStmtCache = new WeakMap<ChronicleDb, ChronicleStatement>();
@@ -32,7 +42,7 @@ let totalL1Stmt: ChronicleStatement | null = null;
 export function fightTotal(db: ChronicleDb): number {
   // Hot path: the same handle as the previous call reuses its statement.
   if (db === totalL1Db) {
-    return totalL1Stmt!.get().n as number;
+    return (totalL1Stmt!.get().n ?? 0) as number;
   }
   let stmt = totalStmtCache.get(db);
   if (!stmt) {
@@ -41,7 +51,7 @@ export function fightTotal(db: ChronicleDb): number {
   }
   totalL1Db = db;
   totalL1Stmt = stmt;
-  return stmt.get().n as number;
+  return (stmt.get().n ?? 0) as number;
 }
 
 // Trims are monotonic. For each database, remember the total at which the
