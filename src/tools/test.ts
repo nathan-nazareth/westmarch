@@ -508,13 +508,19 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
     "chronicle: the production fights table keeps no AUTOINCREMENT sequence");
   const memDb = { prepare: (sql: string) => mem.query(sql) as any };
   ok(fightTotal(memDb) === 0, "chronicle: an empty table judges no duels");
-  for (let i = 0; i < FIGHT_CAP + 500; i++) {
+  // The first trim falls due only once MAX(id) crosses FIGHT_SLACK - 1 (the
+  // never-trimmed guard), so the seeded run must pile up a full slack batch
+  // past the cap before trimFights fires: FIGHT_CAP + FIGHT_SLACK rows put
+  // the total over the guard, the trim drops exactly the FIGHT_SLACK oldest
+  // rows, and the newest FIGHT_CAP survive. Hard-coding the old 500-row seed
+  // silently went stale when FIGHT_SLACK grew past it.
+  for (let i = 0; i < FIGHT_CAP + FIGHT_SLACK; i++) {
     mem.query("INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (1,2,50,40)").run();
   }
   const before = fightTotal(memDb);
   const trimmed = trimFights(memDb);
-  ok(before === FIGHT_CAP + 500, "chronicle: the counter counts every duel ever judged");
-  ok(trimmed === 500, `chronicle: the trim drops the 500 oldest rows (dropped ${trimmed})`);
+  ok(before === FIGHT_CAP + FIGHT_SLACK, "chronicle: the counter counts every duel ever judged");
+  ok(trimmed === FIGHT_SLACK, `chronicle: the trim drops the oldest slack batch (dropped ${trimmed})`);
   ok((mem.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n === FIGHT_CAP,
     "chronicle: the newest rows are kept");
   ok(fightTotal(memDb) === before, "chronicle: the counter survives the trim");

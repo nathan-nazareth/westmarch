@@ -8,6 +8,14 @@
     color var(--duration-fast) var(--ease),
     border-bottom-color var(--duration-fast) var(--ease);
 }
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):visited {
+  color: var(--gold-deep);
+}
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):visited:hover,
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):visited:focus-visible {
+  color: var(--gold-deep);
+  border-bottom-color: var(--gold-deep);
+}
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):hover,
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):focus-visible {
   color: var(--gold-bright);
