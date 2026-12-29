@@ -17,7 +17,7 @@ type ChronicleStatement = ReturnType<ChronicleDb["prepare"]>;
 export const FIGHT_CAP = 8;
 
 /** New rows allowed to pile up before a trim runs (one write transaction per batch). */
-export const FIGHT_SLACK = 568;
+export const FIGHT_SLACK = 584;
 
 // Bare MAX(id): SQLite only applies the min/max optimization (a single seek
 // to the last entry of the rowid B-tree — the equivalent of
