@@ -16,8 +16,19 @@ type ChronicleStatement = ReturnType<ChronicleDb["prepare"]>;
 /** Rows of fight history kept: the history panel pages 8 bouts at most. */
 export const FIGHT_CAP = 8;
 
-/** New rows allowed to pile up before a trim runs (one write transaction per batch). */
-export const FIGHT_SLACK = 640;
+/** New rows allowed to pile up before a trim runs (one write transaction per batch).
+ *  Doubled from 640 to 1280: the router's queue bound is FIGHT_SLACK × 4 slots
+ *  (one slot-4 append per duel) and the trim guard fires at
+ *  total - lastTrimmed >= FIGHT_SLACK, so the flush, the chunked INSERT batch
+ *  and the trim DELETE all land in ONE write transaction per FIGHT_SLACK duels.
+ *  Doubling the batch halves the BEGIN/COMMIT journal-write rate on the
+ *  arena's hottest write path (one commit per 1280 duels instead of per 640)
+ *  while the retained costs stay trivial: the queue buffer grows to
+ *  5120 int32 slots (~20 KB) and the bounded table peaks at FIGHT_SLACK +
+ *  FIGHT_CAP = 1288 rows between trims. History reads are unaffected (the
+ *  pending ring covers the 8-row page from memory) and /api/stats counts the
+ *  queued duels from the queue length, so no reader observes the cadence. */
+export const FIGHT_SLACK = 1280;
 
 // Bare MAX(id): SQLite only applies the min/max optimization (a single seek
 // to the last entry of the rowid B-tree — the equivalent of

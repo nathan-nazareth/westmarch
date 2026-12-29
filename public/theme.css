@@ -3144,8 +3144,10 @@ font-variant-numeric: tabular-nums;
   text-decoration-thickness: var(--hairline, 1px);
   text-underline-offset: 0.2em;
 }
-/* An embedded frame or object sits in a column like a picture does, so it scales down to its column rather than pushing the page wider; its size attributes and border stay as they are. */
-:where(iframe, embed, object) {
+/* An embedded frame, object or video sits in a column like a picture does,
+   so it scales down to its column rather than pushing the page wider; its
+   size attributes and border stay as they are. */
+:where(iframe, embed, object, video) {
   max-width: 100%;
 }
 /* A preformatted block keeps its tabs at two columns, so a pasted snippet or a
