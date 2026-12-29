@@ -624,6 +624,11 @@ document.addEventListener("mousedown", (e) => {
   if (drop.innerHTML) closeDrop();
 });
 
+// Screen readers announce a field's shortcuts only when it advertises them, so
+// the header search says which keys jump to it (the same hint the arena toast
+// gives). Set once, and only if the markup has not already supplied one.
+if (input && !input.hasAttribute("aria-keyshortcuts")) input.setAttribute("aria-keyshortcuts", "/ Control+K");
+
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {
   const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
@@ -809,9 +814,13 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.isComposing) return;
   const t = e.target;
-  if (!(t instanceof HTMLInputElement) || !t.value) return;
-  if (!t.matches('#dict-filter, #gloss-filter, #home-filter, input[type="search"]')) return;
+  if (!(t instanceof HTMLInputElement)) return;
+  // Same boxes the "/" shortcut reaches, so anything "/" can focus, Escape can clear.
+  if (!t.matches('#dict-filter, #gloss-filter, #home-filter, input[type="search"], input[placeholder*="Search" i], input[placeholder*="Filter" i], input[aria-keyshortcuts="Escape"]')) return;
   e.preventDefault();
+  // An empty box has nothing to clear, so Escape hands focus back to the page
+  // instead of leaving a keyboard reader stranded in the field.
+  if (!t.value) { t.blur(); return; }
   t.value = "";
   t.dispatchEvent(new Event("input", { bubbles: true }));
 });

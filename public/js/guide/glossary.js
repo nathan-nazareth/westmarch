@@ -55,7 +55,7 @@ export async function renderGlossary(presetQuery = "") {
 
       <div class="gloss-controls">
         <div class="searchbox" id="gloss-searchbox">
-          <input id="gloss-filter" type="text" title="Press Esc to clear the filter" aria-keyshortcuts="Escape" aria-label="Filter the glossary" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <input id="gloss-filter" type="search" enterkeyhint="search" title="Press Esc to clear the filter; Esc on an empty box leaves the box" aria-keyshortcuts="Escape" aria-label="Filter the glossary" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
           <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search (Esc)">✕</button>
         </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
@@ -63,7 +63,7 @@ export async function renderGlossary(presetQuery = "") {
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
       </div>
-      <p id="gloss-count" class="quiet"></p>
+      <p id="gloss-count" class="quiet" role="status" aria-live="polite"></p>
       <nav id="gloss-letters" class="gloss-letters" aria-label="Jump to letter"></nav>
       <div id="gloss-list"></div>
 
@@ -136,12 +136,6 @@ export async function renderGlossary(presetQuery = "") {
   // still cancelling its own candidate bar (isComposing) is never
   // mistaken for a clear.
   filterInput.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !e.isComposing && filterInput.value) {
-      e.preventDefault();
-      filterInput.value = "";
-      filterInput.dispatchEvent(new Event("input", { bubbles: true }));
-      return;
-    }
     if (e.key === "Enter") {
       e.preventDefault();
       clearTimeout(debounceTimer);
@@ -169,13 +163,16 @@ export async function renderGlossary(presetQuery = "") {
       links[e.key === "ArrowUp" ? links.length - 1 : 0].focus();
       return;
     }
-    // An IME still cancelling its own candidate bar with an empty box must not
-    // be read as "leave the filter": the blur below would steal focus mid-compose.
+    // An IME still cancelling its own candidate bar must not be read as a clear
+    // or "leave the filter": neither wipe nor blur should interrupt composing.
     if (e.key !== "Escape" || e.isComposing) return;
     e.preventDefault();
     // With nothing typed, Escape hands focus back to the page (as the home
     // contents filter does) so a keyboard reader is never trapped in the box.
     if (!filterInput.value) { filterInput.blur(); return; }
+    // Clear immediately instead of going through the 150 ms debounced input
+    // event, matching the ✕ button so Escape restores the full list at once.
+    clearTimeout(debounceTimer);
     filterInput.value = "";
     paint();
     syncClear();
@@ -249,7 +246,7 @@ export async function renderGlossary(presetQuery = "") {
       // name instead of forcing the reader to retype. The delegated handler
       // below wires .sug[data-gloss-suggest] on listEl; without JS the native
       // ?q= navigation still covers the door.
-      let emptyHtml = `<p class="quiet">Nothing under that name. <a href="${askHref}">Ask the book-keepers for it.</a></p>`;
+      let emptyHtml = `<p class="quiet">Nothing under that name. <a href="${askHref}" title="Send a request to the book-keepers to add this term">Ask the book-keepers for it.</a></p>`;
       const qN = glossNorm(q);
       if (q && qN) {
         const close = all

@@ -121,7 +121,7 @@ function riddleHtml(riddle, idx) {
     <p class="riddle-verse">${riddle.stanzas}</p>
     <form class="riddle-guess-form">
       <div class="riddle-input-group">
-        <input type="text" class="riddle-input" aria-label="Your guess at the riddle" maxlength="120" placeholder="What is it, precious? Type your guess..." autocomplete="off" spellcheck="false" />
+        <input type="text" class="riddle-input" enterkeyhint="send" aria-label="Your guess at the riddle" maxlength="120" placeholder="What is it, precious? Type your guess..." autocomplete="off" spellcheck="false" />
         <button type="submit" class="riddle-check-btn">Guess</button>
         <button type="button" class="riddle-gate">🕯️ Reveal</button>
       </div>
@@ -360,7 +360,15 @@ export async function renderVerse() {
     const feedback = form.querySelector(".riddle-feedback");
     const guess = input.value.trim();
 
-    if (!guess) return;
+    if (!guess) {
+      // An empty submit used to do nothing at all; say what is wanted and put the cursor back.
+      if (feedback) {
+        feedback.className = "riddle-feedback";
+        feedback.textContent = "Type a guess first, precious — then press Guess.";
+      }
+      input.focus();
+      return;
+    }
 
     const idx = Number(card.dataset.idx);
     riddleRun.guesses.set(idx, guess);

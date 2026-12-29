@@ -158,6 +158,12 @@ function keepDraft(form) {
 // One delegated listener on the form; no inline handler, so the strict CSP
 // holds.
 function sendShortcut(form) {
+  // Screen-reader users were never told the chord exists. Advertise it on the
+  // submit button (set once, and only if the markup has not supplied one).
+  const submitBtn = form.querySelector(".fb-submit");
+  if (submitBtn && !submitBtn.hasAttribute("aria-keyshortcuts")) {
+    submitBtn.setAttribute("aria-keyshortcuts", "Control+Enter Meta+Enter");
+  }
   form.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
     if (e.altKey || e.shiftKey || e.isComposing) return;

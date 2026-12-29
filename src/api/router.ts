@@ -2074,7 +2074,6 @@ const HOT_FIGHT_SCAN = 8;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
-        // Trim in batches so the duel path stays cheap. MAX(id) still counts them all.
         // The flush boundary rides the monotonic trim watermark instead of its own
         // batch counter: flushAndTrimInTx trims exactly when
         // totalFights - lastInlineTrimTotal >= FIGHT_SLACK, and at every flush

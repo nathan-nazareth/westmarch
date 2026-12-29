@@ -209,7 +209,10 @@ window.addEventListener(
 // touch reader, who has no hover to leave, cannot do at all. Escape, or a
 // press anywhere that is not a hint word, dismisses it.
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") hideTip();
+  // An Escape that cancels an IME composition belongs to the composition, not
+  // to the tip: dismissing the gloss mid-composition would hide it under a
+  // reader who is still typing.
+  if (e.key === "Escape" && !e.isComposing) hideTip();
 });
 document.addEventListener("pointerdown", (e) => {
   // Tapping the word itself keeps the tip: hideTip() takes it off, then the

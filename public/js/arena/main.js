@@ -31,6 +31,9 @@ function syncFloater() {
   // aria-live a keyboard or SR reader parking on the button never hears the
   // new next-action cue until they refocus it manually.
   if (btn.getAttribute("aria-live") !== "polite") btn.setAttribute("aria-live", "polite");
+  // Mark the floater busy while a duel unfolds so assistive tech reads the
+  // "Fighting…" label as a wait, not a button the reader can act on.
+  btn.toggleAttribute("aria-busy", !!state.resolving);
   // Advertise the keys the floater names so assistive tech users can discover
   // the same shortcuts sighted keyboard users see on the button label. The
   // advertised set must match the branch that just ran: an empty board can

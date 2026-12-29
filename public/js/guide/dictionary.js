@@ -20,7 +20,7 @@ export async function renderDictionary(presetQuery = "") {
       <h1>Dictionary of Middle-earth</h1>
       <p class="desc intro">Every name here is Tolkien's own coinage — things, peoples, languages, plants and sayings that exist in no other book. Persons and places have their own pages (find them all in the <a href="/guide/glossary">Glossary</a>); this is for the rest of the vocabulary. And like any good dictionary, it can grow: add a word of the books below.</p>
       <div class="dict-filter-wrap">
-        <input id="dict-filter" type="text" title="Press Esc to clear the search" aria-keyshortcuts="Escape" aria-label="Search the dictionary" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <input id="dict-filter" type="text" enterkeyhint="search" title="Press Esc to clear the search; Esc on an empty box leaves the box" aria-keyshortcuts="Escape" aria-label="Search the dictionary" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" title="Clear search (Esc)" hidden>✕</button>
       </div>
       <p id="dict-count" class="quiet" role="status" aria-live="polite"></p>
@@ -138,11 +138,16 @@ export async function renderDictionary(presetQuery = "") {
       e.preventDefault();
       clearTimeout(timer);
       load();
-    } else if (e.key === "Escape") {
+    } else if (e.key === "Escape" && !e.isComposing) {
+      // An Escape that cancels an IME composition belongs to the composition,
+      // not the query: clearing here would drop what the reader was typing.
       // An empty box has nothing to clear: hand focus back to the page so a
       // keyboard reader is never trapped in the filter (same quick-exit as
       // the home contents filter and the glossary box).
       if (!filterInput.value) { filterInput.blur(); return; }
+      // Drop any pending debounced search first, as the ✕ button does, so a
+      // stale query cannot repaint over the freshly cleared box.
+      clearTimeout(timer);
       filterInput.value = "";
       syncClear();
       paint();

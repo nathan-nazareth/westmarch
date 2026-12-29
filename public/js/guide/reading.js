@@ -57,7 +57,7 @@ function chapterHtml(ch, n) {
   const num = n != null ? `<span class="reading-ch-num">${n}</span>` : "";
   const paras = ch.paras.length
     ? ch.paras.map((p) => `<p>${esc(p)}</p>`).join("")
-    : `<p class="quiet">Summary coming soon.</p>`;
+    : `<p class="quiet">No summary for this chapter yet. The analysis, if present, is below.</p>`;
   const analysis = ch.analysis?.length
     ? `<div class="reading-analysis"><span class="reading-analysis-tag">what it means</span>${ch.analysis.map((p) => `<p>${esc(p)}</p>`).join("")}</div>`
     : "";

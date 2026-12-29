@@ -253,46 +253,20 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   // unchanged, so every returned pair stays bit-identical. The override case
   // still never consults the memos.
   if (overridePower === undefined) {
-    const hit = f._scored as { raw: number; power: number } | undefined;
-    if (hit !== undefined && hit.raw === f.raw && hit.power === f.power) return hit;
-  }
-  let raw = f.raw;
-  if (typeof raw !== "number") {
-    // Delegate the weighted sum to rawScore — the single source of truth —
-    // instead of re-typing the five-clamp expression. The value is
-    // bit-identical; rawScore writes f.raw on its miss path, so no second
-    // store here (a redundant write would be pure per-miss amplification).
-    raw = rawScore(s);
-  }
-  // A fighter that already carries a finished power memo on its own field
-  // (powerScore's write-back) also necessarily carries a written raw memo, so
-  // when the power memo is present both values are already stored: the hot
-  // repeat path (standings builds, every duel resolve that re-scores a side)
-  // re-shares one stored Scored for the fighter's memoized life instead of
-  // delegating to powerScore and paying its memo check, age destructure, raw
-  // re-read, bounds test, table read and round. The guard re-stores only when
-  // the memos have shifted under us (a stale pair from an earlier power
-  // memo); otherwise the returned pair's fields are the bit-identical stored
-  // values, so every downstream comparison is unchanged. The rare override
-  // case never consults or writes the fighter's power memo: a caller-supplied
-  // power skips the memo reads and the _scored sharing and returns a fresh
-  // pair — the same { raw, power: overridePower } a trailing branch built.
-  if (overridePower === undefined) {
+    // Read each memo cell once across both the steady-state hit check and the
+    // miss/re-sync path (previously a stale or missing `_scored` re-read
+    // `f.raw`, `f.power`, and `f._scored` a second time). The override path
+    // skips `_scored` and `f.power` completely.
+    const raw = f.raw;
     const memoPower = f.power;
-    if (typeof memoPower === "number") {
-      const scored = f._scored as { raw: number; power: number } | undefined;
-      if (scored && scored.raw === raw && scored.power === memoPower) return scored;
-      return (f._scored = { raw, power: memoPower });
-    }
-    // Genuine power cache-miss: powerScore is the single source of truth for
-    // the in-band / out-of-band math and writes its power memo back, so the
-    // next hot call re-shares this one stored object.
-    const power = powerScore(s);
-    const scored = { raw, power };
-    f._scored = scored;
-    return scored;
+    const hit = f._scored as { raw: number; power: number } | undefined;
+    if (hit !== undefined && hit.raw === raw && hit.power === memoPower) return hit;
+    const resolvedRaw = typeof raw === "number" ? raw : rawScore(s);
+    const resolvedPower = typeof memoPower === "number" ? memoPower : powerScore(s);
+    return (f._scored = { raw: resolvedRaw, power: resolvedPower });
   }
-  return { raw, power: overridePower };
+  const raw = f.raw;
+  return { raw: typeof raw === "number" ? raw : rawScore(s), power: overridePower };
 }
 
 /** Computes power for callers that don't need the raw score. Inlines the

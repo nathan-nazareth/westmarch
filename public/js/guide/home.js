@@ -171,7 +171,7 @@ const readingBanner = `
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
-      <input id="toc-filter" type="search" class="toc-filter" title="Press Esc to clear the filter" aria-keyshortcuts="Escape" placeholder="Filter the book — type a name, place or article" aria-label="Filter the book's entries by name" autocomplete="off" spellcheck="false" />
+      <input id="toc-filter" type="search" class="toc-filter" title="Press Esc to clear the filter; ArrowUp/ArrowDown walk the matches; Enter opens the first" aria-keyshortcuts="Escape ArrowDown ArrowUp Enter" placeholder="Filter the book — type a name, place or article" aria-label="Filter the book's entries by name" autocomplete="off" spellcheck="false" />
         <p id="toc-filter-status" class="quiet quiet-small" hidden>Nothing in the grouped entries answers that — try a shorter or better-spelled name.</p>
         <p>
           <a href="/guide/character/turin">Túrin</a> ·
@@ -399,7 +399,9 @@ const readingBanner = `
     // can go straight to its page from the keyboard instead of hunting for the
     // row with the mouse. With nothing typed, or nothing matching, Enter does
     // nothing — the status line above already says a miss is a miss.
-    if (e.key === "Enter") {
+    // An IME composition confirms with Enter too: Enter mid-composition must
+    // finish the candidate, not jump the reader to the first page.
+    if (e.key === "Enter" && !e.isComposing) {
       // Pasted names smuggle in the same wrapper junk the arena's query
      // normaliser already handles — zero-width spaces, wrapping quotes, parens,
      // brackets or emphasis marks ("`Gandalf`", "(Minas Tirith)") — which would

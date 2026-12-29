@@ -69,6 +69,12 @@ background: color-mix(in srgb, var(--gold) 22%, transparent);
 color: var(--text);
 text-shadow: none;
 }
+/* A disclosure summary is a tap target and a keyboard stop, so it gets the same
+   focus ring the other controls use; its look and layout are otherwise untouched. */
+summary:focus-visible {
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: var(--focus-offset);
+}
 /* A page-to-page hop - guide into the arena, arena back into the guide, a jump
    to the night-shift board - is a surface change like any other, so it fades
    the old page into the new one the way the in-page surfaces crossfade,
@@ -860,7 +866,7 @@ transition: border-color var(--t-fast) var(--ease),
 color var(--t-fast) var(--ease);
 }
 a:hover, a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
-a:focus-visible { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
+a:focus-visible { color: var(--gold-deep); border-bottom-color: var(--gold-deep); text-underline-offset: 0.15em; }
 a:visited { color: var(--text-dim); }
 a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 a:visited:focus-visible { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
@@ -2616,6 +2622,15 @@ font-family: inherit;
 :where(q) {
   quotes: "\201C" "\201D" "\2018" "\2019";
 }
+/* A progress bar or meter is a gauge the reader reads at a glance, so it takes the same gold accent the controls use rather than the browser's default blue; its size, track and radius stay as they are. */
+:where(progress, meter) {
+  accent-color: var(--gold);
+}
+/* A video or canvas sits in a column like a picture does, so it scales down to its column rather than pushing the page wider; its size attributes and face stay as they are. */
+:where(video, canvas) {
+  max-width: 100%;
+  height: auto;
+}
 /* A calculated result, such as a combat power or a duel score, is a figure like any other, so it sets in tabular width and its digits line up down a column; the face, size and colour stay as they are. */
 :where(output) {
   font-variant-numeric: tabular-nums;
@@ -2919,4 +2934,294 @@ font-variant-numeric: tabular-nums;
 :where(img, video) {
   max-width: 100%;
   height: auto;
+}
+/* A thematic break is a divider between passages, so its rule takes the shared hairline border tone the cards use rather than the browser's grey; its thickness, margins and layout stay as they are. */
+:where(hr) {
+  border-color: var(--border);
+}
+/* A disclosure panel holds running text that can carry an unbroken token, so its body wraps inside the card instead of widening it when opened; its face, size and summary stay as they are. */
+:where(details) {
+  overflow-wrap: break-word;
+}
+/* A contact block carries addresses and links that can run on as one unbroken token, so it wraps inside its card rather than widening it; its font style, face and colour stay as they are. */
+:where(address) {
+  overflow-wrap: break-word;
+}
+/* A navigation block holds links that can run on as one unbroken token, so it wraps inside its column rather than widening the page past its share; its link face, spacing and colour stay as they are. */
+:where(nav) {
+  overflow-wrap: break-word;
+}
+/* A page's header, footer, main column and aside hold running text and links that can carry an unbroken token, so each wraps inside its region rather than widening the page past its share; its spacing, face and colour stay as they are. */
+:where(header, footer, main, aside, article) {
+  overflow-wrap: break-word;
+}
+/* A fieldset legend is a short label on its group's border, so it balances its lines and wraps an unbroken token instead of pushing the frame wider than its column; its face, size and colour stay as they are. */
+:where(legend) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* An open disclosure's summary is the part the reader is looking at, so it lifts to the bright gold the open picker option uses while its panel is showing; its face, size and marker stay as they are. */
+:where(details[open] > summary) {
+  color: var(--gold-bright);
+}
+/* A ruby annotation sits centred over its base text rather than hugging one edge, so a reading aid over a word lines up with the word it glosses; its face, size and colour stay as they are. */
+:where(ruby) {
+  ruby-align: center;
+}
+/* A ruby reading is a small gloss above its base text, so it sets in the same muted tone the fallback parenthesis uses rather than the body colour; its size and position stay as they are. */
+:where(rt) {
+  color: var(--text-mute);
+}
+/* A time stamp is a figure like a count, so its digits line up in tabular widths and a column of dates reads straight down; its face, size and colour stay as they are. */
+:where(time) {
+  font-variant-numeric: tabular-nums;
+}
+/* A form label is a short caption over its field, so it balances its lines and wraps an unbroken token instead of widening the form past its column; its face, weight and colour stay as they are. */
+:where(label) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* A dialog holds running text and links that can carry an unbroken token, so its body wraps inside the panel rather than widening it; its face, size and colour stay as they are. */
+:where(dialog) {
+  overflow-wrap: break-word;
+}
+/* A fieldset is a bordered group that sits inside a grid or flex column, so it may shrink to its column rather than forcing its widest field to push the form wider; its border, padding and face stay as they are. */
+:where(fieldset) {
+  min-width: 0;
+}
+/* A disclosure's summary is a control the reader presses to open its panel, so it shows the pointer hand the way links and buttons do; its face, size and marker stay as they are. */
+:where(summary) {
+  cursor: pointer;
+}
+/* A table footer holds totals and counts, so its figures take tabular width and line up under the column they sum; its face, size and colour stay as they are. */
+:where(tfoot) {
+  font-variant-numeric: tabular-nums;
+}
+/* A menu list holds entries that can carry an unbroken token, so it wraps inside its column rather than widening the page past its share; its markers, indent and face stay as they are. */
+:where(menu) {
+  overflow-wrap: break-word;
+}
+/* A definition term is a short heading for its entry, so it balances its lines the way a heading does instead of leaving a lone word on the last line; its face, weight and colour stay as they are. */
+:where(dt) {
+  text-wrap: balance;
+}
+/* A deleted or inserted passage is a revision mark, so its strike and underline take the hairline weight the rest of the page uses rather than the browser's heavier default; its colours and face stay as they are. */
+:where(del, ins) {
+  text-decoration-thickness: var(--hairline, 1px);
+}
+/* A section is a passage inside a page, so it wraps an unbroken token inside its column rather than widening the page past its share; its spacing, face and colour stay as they are. */
+:where(section) {
+  overflow-wrap: break-word;
+}
+/* A sample output or variable name is a short run of monospace text that can carry an unbroken token, so it wraps inside its column rather than widening the page past its share; its face, size and colour stay as they are. */
+:where(samp, var) {
+  overflow-wrap: break-word;
+}
+/* A figure with a caption is a media block that may sit inside a narrow column, so it shrinks to fit and never pushes the page wider; its spacing, border and face stay as they are. */
+:where(figure) {
+  min-width: 0;
+  max-width: 100%;
+}
+/* A subscript or superscript is a small note inside a line, so it lifts or drops without stretching the line box above and below it; its face, size and colour stay as they are. */
+:where(sub, sup) {
+  line-height: 0;
+}
+/* A definition description is running text under its term, so it wraps an unbroken token inside its column rather than widening the entry past its share; its indent, face and colour stay as they are. */
+:where(dd) {
+  overflow-wrap: break-word;
+}
+/* A select's option group label is a caption over its list, so it sets in the same muted tone the list's own markers use rather than the body colour; its face, size and spacing stay as they are. */
+:where(optgroup) {
+  color: var(--text-mute);
+}
+/* An abbreviation with a title is a term the reader can hover for its meaning, so it shows the help pointer and a hairline dotted edge the way a glossary term does; its face, size and colour stay as they are. */
+:where(abbr[title]) {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: var(--hairline, 1px);
+  text-underline-offset: 0.2em;
+}
+/* A figure caption is a short line under its picture, so it balances its lines rather than leaving a lone word on the last line; its face, size and colour stay as they are. */
+:where(figcaption) {
+  text-wrap: balance;
+}
+/* A fieldset legend is a caption on a bordered group, so it balances its lines and wraps an unbroken token inside the group rather than widening the form past its column; its face, weight and colour stay as they are. */
+:where(legend) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* A form output is a computed readout beside its field, so a long value wraps inside its column rather than widening the form past its share; its face, size and colour stay as they are. */
+:where(output) {
+  overflow-wrap: break-word;
+}
+/* A search landmark wraps its form and results like any other passage, so an unbroken query or result token stays inside its column rather than widening the page; its spacing, face and colour stay as they are. */
+:where(search) {
+  display: block;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+/* A meter or progress bar is a readout of a fight or a reading, so its fill takes the same gold accent the controls use rather than the browser's default blue; its track, size and shape stay as they are. */
+:where(meter, progress) {
+  accent-color: var(--gold);
+}
+/* A data element carries a machine value such as a strength or a count, so its figures take tabular width and line up when they sit in a run; its face, size and colour stay as they are. */
+:where(data) {
+  font-variant-numeric: tabular-nums;
+}
+/* A heading group is a title with its subtitle beneath, so the two lines share one balanced measure and an unbroken token wraps inside the column; its face, size and colour stay as they are. */
+:where(hgroup) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* An address block is a contact or byline, set upright rather than in the browser's default italic, and it wraps an unbroken token inside its column; its size and colour stay as they are. */
+:where(address) {
+  font-style: normal;
+  overflow-wrap: break-word;
+}
+/* A label that wraps a checkbox or radio is part of that control, so hovering its text shows the same pointer the control does; its face, size and spacing stay as they are. */
+:where(label:has(> input[type="checkbox"]), label:has(> input[type="radio"]), label:has(> select)) {
+  cursor: pointer;
+}
+/* A bidi isolate or override is a short run of text set in the other direction, so it keeps its own line-breaking inside a column rather than widening the page; its face, size and colour stay as they are. */
+:where(bdi, bdo) {
+  overflow-wrap: break-word;
+}
+/* A picture or video inside a column is a media block, so it scales down to its column rather than pushing the page wider; its size attributes and aspect ratio stay as they are. */
+:where(img, video, canvas) {
+  max-width: 100%;
+}
+/* A table footer is a summary row under the body, so it sets in the same muted tone the caption and legend use rather than the body colour; its face, size and spacing stay as they are. */
+:where(tfoot) {
+  color: var(--text-mute);
+}
+/* An inline quotation is a short passage inside a line, so it keeps its last words off a lone line and wraps an unbroken token inside its column; its quote marks, face and colour stay as they are. */
+:where(q) {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+/* A strikethrough is a struck-out passage the reader still needs to see, so its line takes the same hairline weight the other text rules use rather than the browser's heavier default; its face, size and colour stay as they are. */
+:where(s, strike) {
+  text-decoration-thickness: var(--hairline, 1px);
+}
+/* A time stamp reads as a figure, so its digits take tabular width and a column of dates lines up; its face, size and colour stay as they are. */
+:where(time) {
+  font-variant-numeric: tabular-nums;
+}
+/* An underlined passage keeps its line at the hairline weight and sits a little
+   lower under the letters, so the rule reads as a quiet edge rather than a heavy
+   bar; its face, size and colour stay as they are. */
+:where(u) {
+  text-decoration-thickness: var(--hairline, 1px);
+  text-underline-offset: 0.2em;
+}
+/* A ruby annotation is a small reading aid over a character, so its gloss sets in the muted tone the list markers use and keeps its own line rather than crowding the base text; its face and size stay as they are. */
+:where(rt) {
+  color: var(--text-mute);
+  overflow-wrap: break-word;
+}
+/* A deleted passage is the counterpart of a strikethrough, so its line takes the same hairline weight rather than the browser's heavier default; its face, size and colour stay as they are. */
+:where(del) {
+  text-decoration-thickness: var(--hairline, 1px);
+}
+/* A ruby fallback parenthesis shows only where ruby is unsupported, and there it sits beside its gloss, so it takes the same muted tone rather than the body colour; it is never selected, so a copied passage carries no stray brackets; its face and size stay as they are. */
+:where(rp) {
+  color: var(--text-mute);
+  user-select: none;
+}
+/* A sample output is a short run of machine text, so it sets in the same mono face the keycaps use and an unbroken token wraps inside its column rather than widening the page; its colour and spacing stay as they are. */
+:where(samp) {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+/* An inserted passage is the counterpart of a deletion, so its underline takes the same hairline weight and the gold accent the other inline marks use; its face, size and colour stay as they are. */
+:where(ins) {
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: var(--hairline, 1px);
+  text-underline-offset: 0.2em;
+}
+/* An embedded frame or object sits in a column like a picture does, so it scales down to its column rather than pushing the page wider; its size attributes and border stay as they are. */
+:where(iframe, embed, object) {
+  max-width: 100%;
+}
+/* A preformatted block keeps its tabs at two columns, so a pasted snippet or a
+   program output reads the same width in every browser; its face, size and
+   colour stay as they are. */
+:where(pre, code, samp, kbd) {
+  tab-size: 2;
+}
+/* A figure's caption is a note beside its picture, so it sets in the muted tone the captions and legends use and keeps its last words off a lone line; its face, size and spacing stay as they are. */
+:where(figcaption) {
+  color: var(--text-mute);
+  text-wrap: pretty;
+}
+/* A calculator's result is a figure read against the inputs above it, so its digits take tabular width and a long result wraps inside its column rather than widening the page; its face, size and colour stay as they are. */
+:where(output) {
+  /* A result set beside its inputs keeps its digits in one column, so the figures line up down a page. */
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+/* A subtitle under a heading is a line of its title, so it balances the same way the heading does rather than leaving a short orphan word on its own line; its face, size and colour stay as they are. */
+:where(hgroup > p) {
+  text-wrap: balance;
+}
+/* A definition's body is running prose under its term, so an unbroken token such as a long name or path wraps inside its column rather than widening the page; its face, size and colour stay as they are. */
+:where(dd) {
+  overflow-wrap: break-word;
+}
+/* A definition's term is a short label above its body, so it keeps its own line rather than running on into the body's first words, and an unbroken token wraps inside its column; its face, size and colour stay as they are. */
+:where(dt) {
+  overflow-wrap: break-word;
+  break-after: avoid;
+}
+/* A second definition under the same term is a sibling body, so it takes a little air above it to read as its own entry; its face, size and colour stay as they are. */
+:where(dd + dd) {
+  margin-top: var(--space-2, 0.5rem);
+}
+/* A postal or contact block is set upright rather than in the browser's default italic, so an address reads as plain text like the body around it; its size, colour and spacing stay as they are. */
+:where(address) {
+  font-style: normal;
+}
+/* A fieldset's legend is a short label on the frame, so an unbroken token such as a long name or path wraps inside the frame rather than pushing the field wider; its face, size and colour stay as they are. */
+:where(legend) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* An inline quotation takes the typographic double quotes rather than the straight ones a browser may fall back to, so a quoted phrase sets like the printed text around it; its face, size and colour stay as they are. */
+:where(q) {
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+/* A variable name in running text is a short token like a long path, so an unbroken name wraps inside its column rather than widening the page; its italic face, size and colour stay as they are. */
+:where(var) {
+  overflow-wrap: anywhere;
+}
+/* A file picker's button is a control like any other button, so it takes the same surface fill, hairline edge and small corner of the radius scale, and its gold hover cue, instead of the browser's flat default; its label and size stay as they are. */
+input[type="file"]::file-selector-button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-xs);
+  padding: 0.25em 0.7em;
+  margin-inline-end: 0.6em;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+input[type="file"]:not(:disabled)::file-selector-button:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+/* A small print note is a short aside under the text, so its last words stay off a lone line the way body text's do; its face, size and colour stay as they are. */
+:where(small) {
+  text-wrap: pretty;
+}
+/* A glossed abbreviation hints that its expansion is one hover away: a dotted underline in the muted tone and a help cursor. Zero specificity, so a page's own rule still wins; its face and size stay as they are. */
+:where(abbr[title]) {
+  text-decoration: underline dotted var(--text-mute);
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+/* A defined term in running text keeps the body's upright face and its own weight, and its last words stay off a lone line the way body text's do, so a definition reads as a term rather than a link; its size and colour stay as they are. */
+:where(dfn) {
+  font-style: normal;
+  font-weight: 600;
+  text-wrap: pretty;
 }

@@ -287,6 +287,16 @@ function wireHistoryList(ul) {
         clearBtn.dataset.armed = "";
         clearBtn.textContent = "Clear all?";
         clearBtn.setAttribute("aria-label", "Confirm clearing all history");
+        // Screen-reader hint: pressing Escape cancels this confirmation.
+        let escTip = document.getElementById("clear-esc-tip");
+        if (!escTip) {
+          escTip = document.createElement("span");
+          escTip.id = "clear-esc-tip";
+          escTip.className = "visually-hidden";
+          escTip.textContent = "Press Escape to cancel.";
+          clearBtn.parentNode.insertBefore(escTip, clearBtn.nextSibling);
+        }
+        clearBtn.setAttribute("aria-describedby", "clear-esc-tip");
         // A brief outline pulse marks the transition to the armed state, so a
         // reader who just clicked "Clear" sees the button confirm the arming
         // instead of only the label quietly changing — the same visible
@@ -309,6 +319,8 @@ function wireHistoryList(ul) {
           delete clearBtn.dataset.armed;
           clearBtn.textContent = "Clear";
           clearBtn.removeAttribute("aria-label");
+          clearBtn.removeAttribute("aria-describedby");
+          document.getElementById("clear-esc-tip")?.remove();
         }, 4000);
       }
       return;
