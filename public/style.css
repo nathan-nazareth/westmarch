@@ -21,3 +21,7 @@
   color: var(--gold-bright);
   border-bottom-color: var(--gold-bright);
 }
+.page a:not(.ghost-btn):not(.fight-btn):not(.arena-link):active {
+  color: var(--gold-deep);
+  border-bottom-color: var(--gold-deep);
+}
