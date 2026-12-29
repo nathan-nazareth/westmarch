@@ -3248,3 +3248,10 @@ input[type="file"]:not(:disabled)::file-selector-button:hover {
   border-radius: var(--r-xs);
   background: var(--surface-1);
 }
+/* A link is set with a clear underline offset, so the rule stays visible under
+   descenders and the words beneath read as text rather than as a struck line;
+   its thickness follows the face and its colour stays the body's. Nothing else
+   about a link - its colour, weight or hover cue - moves. */
+:where(a) {
+  text-underline-offset: 0.18em;
+}
