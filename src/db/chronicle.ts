@@ -70,6 +70,10 @@ let trimStmtL1Stmt: ChronicleStatement | null = null;
 /** Drop every fight row older than the newest FIGHT_CAP. Idempotent.
  *  Passing knownTotal (the MAX(id) the caller already holds) skips a read. */
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
+  // Hot path: when the caller already holds the total and it is at or below
+  // the cap, nothing can be older than the newest rows, so skip the MAX(id)
+  // seek entirely - the answer (nothing to drop) is already known.
+  if (knownTotal !== undefined && knownTotal <= FIGHT_CAP) return 0;
   const total = knownTotal ?? fightTotal(db);
 
   // Nothing over the cap to drop: never open a write transaction for an
