@@ -24,6 +24,13 @@ button:hover:not(:disabled),
   filter: brightness(1.09);
   transition: filter 0.18s var(--ease, ease-out);
 }
+/* A pressed button gives tactile feedback without moving anything - no layout
+   shift, no size change, just a darker gold tone under the finger or cursor. */
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]) {
+  filter: brightness(0.92);
+  transition: none;
+}
 
 /* A blockquote carries prose like a paragraph, so it keeps the same
    last-line care instead of stranding a lone word. */
