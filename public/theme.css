@@ -7,6 +7,11 @@ html {
   html {
     scroll-behavior: auto;
   }
+  button:hover:not(:disabled),
+  [role="button"]:hover:not([aria-disabled="true"]) {
+    filter: none;
+    transition: none;
+  }
 }
 /* Subtle focus ring for keyboard navigation, consistent with shared palette */
 :focus-visible {
