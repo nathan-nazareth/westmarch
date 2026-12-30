@@ -1,6 +1,13 @@
 html {
   scroll-behavior: smooth;
 }
+/* Honour reduced-motion preferences: instant navigation jumps instead of
+   smooth scrolling, no layout change for those who don't opt in. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 /* Subtle focus ring for keyboard navigation, consistent with shared palette */
 :focus-visible {
   outline: 2px solid var(--gold);
