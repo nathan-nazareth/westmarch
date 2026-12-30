@@ -487,6 +487,21 @@ const readingBanner = `
   // back-arrival must never steal the keys — and an empty or missing key
   // arrives exactly as before, the full book. Guarded the way the write is:
   // no session storage, no restore, no error.
+  // "/" jumps into the filter from anywhere on the contents page — the one-key
+  // way in — without stealing a keystroke from a control the reader is already
+  // typing in or interacting with (input, textarea, select, link or button).
+  // A ctrl/meta/alt modifier, Shift or a key repeat is left alone so browser and
+  // OS shortcuts still win. Delegated, so it survives re-renders.
+  content()?.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat) return;
+    if (e.target instanceof Element && e.target.closest("input, textarea, select, a, button")) return;
+    const box = $("toc-filter");
+    if (!box) return;
+    e.preventDefault();
+    box.focus();
+    box.select();
+  });
+
   try {
     const saved = sessionStorage.getItem("toc-filter");
     const box = $("toc-filter");
