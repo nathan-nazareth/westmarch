@@ -75,6 +75,11 @@ box-decoration-break: clone;
 text-shadow: none;
 }
 
+/* Headings balance their lines like the miniature headings above, so a short title
+   never trails a lone word onto its own line; their size, weight and colour stay untouched. */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
 /* Input and textarea highlight on focus for clarity, keyboard aid */
 input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid var(--gold);
