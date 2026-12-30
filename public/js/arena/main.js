@@ -1380,9 +1380,10 @@ document.addEventListener("focusin", (e) => {
 // CSP holds. Only when a duel actually stands (at least one side filled) does
 // it act, so an idle page is untouched.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.repeat || e.defaultPrevented || e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
-  if (t && t.matches && t.matches("input[id^='input-'], textarea")) return;
-  if (!state.a && !state.b) return;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  if (state.resolving || (!state.a && !state.b)) return;
+  e.preventDefault();
   reset();
 });
