@@ -1370,3 +1370,19 @@ document.addEventListener("focusin", (e) => {
   if (!picked || input.value !== picked.name) return;
   input.select();
 });
+
+// Escape with the focus parked outside both search boxes (no dropdown open,
+// no field being edited) clears the whole board and parks the cursor on the
+// first slot. The key only reaches this handler when nothing else consumed it:
+// a box keeps its own single-side Escape clear (picker.js) and is guarded out
+// here, so editing a name can never be undone by a stray Escape. One delegated
+// document listener covers the whole page, no inline attribute — the strict
+// CSP holds. Only when a duel actually stands (at least one side filled) does
+// it act, so an idle page is untouched.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t && t.matches && t.matches("input[id^='input-'], textarea")) return;
+  if (!state.a && !state.b) return;
+  reset();
+});
