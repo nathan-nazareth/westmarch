@@ -307,7 +307,9 @@ document.addEventListener("keydown", (e) => {
   const chapters = [...page.querySelectorAll(".reading-chapter")];
   if (!chapters.length) return;
   const key = e.key.toLowerCase();
-  if (key !== "j" && key !== "k") return;
+  const isDown = key === "j" || key === "arrowdown";
+  const isUp = key === "k" || key === "arrowup";
+  if (!isDown && !isUp) return;
   // The chapter the reader is "on" is the last one whose top has already
   // passed the upper third of the viewport. A reader still standing above the
   // first chapter has none yet, so both keys land on the first one — "j" from
@@ -318,8 +320,8 @@ document.addEventListener("keydown", (e) => {
   // At the foot of the book there is nowhere to step to, so "j" hands the key
   // back to the browser instead of swallowing it on a no-op jump to the
   // chapter the reader is already on.
-  if (key === "j" && at === chapters.length - 1) return;
-  const target = key === "j"
+  if (isDown && at === chapters.length - 1) return;
+  const target = isDown
     ? chapters[at + 1]
     : chapters[at <= 0 ? 0 : at - 1];
   // A chapter is a <details>; its <summary> is the focusable heading. Falling
