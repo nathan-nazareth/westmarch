@@ -1542,7 +1542,7 @@ export function wireSearchBoxes() {
     // all pending search/auto-pick/blur timers so stale matches never pop back.
     // Give the × a tooltip and accessible name from the start, so a reader
     // hovering it before the first pick still sees what it will clear.
-    if (!clearBtn.title) clearBtn.title = `Clear ${side === "a" ? "first" : "second"} fighter search`;
+    if (!clearBtn.title) clearBtn.title = `Clear ${side === "a" ? "first" : "second"} fighter search (Esc)`;
     // The × alone reads as "times" to a screen reader; name it with the same text as the tooltip.
     if (!clearBtn.getAttribute("aria-label")) clearBtn.setAttribute("aria-label", clearBtn.title);
     clearBtn.addEventListener("mousedown", (e) => {
