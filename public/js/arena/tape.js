@@ -540,6 +540,10 @@ export function updateFightButton() {
     // animation, a gentle travel otherwise — so the button never jolks into
     // view for a motion-sensitive reader.
     btn?.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+    // Land the reader's hands on it: a keyboard user who just named the last
+    // fighter can press Enter or Space to start the duel at once instead of
+    // tabbing across the board to find the now-armed button.
+    btn?.focus({ preventScroll: true });
     // The one armed edge: a reader who just typed the last fighter's name — or
     // arrived on a fully-prefilled shared URL — is parked out of sight of the
     // board. The same outline pulse a suggestion pick draws, so a mouse reader
