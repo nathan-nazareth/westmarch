@@ -24,16 +24,16 @@
   border-bottom-color: var(--gold-deep);
 }
 
-/* NEW: Smooth underline animation for .page a links */
+/* Smooth underline animation for .page a links */
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link) {
   position: relative; /* establish stacking context */
-  overflow: hidden;
 }
 .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link)::after {
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: -1.5px; height: 2px;
   background: var(--gold-bright);
+  pointer-events: none;
   opacity: 0;
   transform: scaleX(0);
   transition:
