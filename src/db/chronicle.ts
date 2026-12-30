@@ -22,14 +22,14 @@ export const FIGHT_CAP = 8;
  *  so the slack can never exceed that count — the roster seeds ~946 warriors,
  *  and the old 2000 made the batch unpairable and the stress test red. 128
  *  keeps generous headroom under the roster while shrinking the bounded
- *  table's worst case from FIGHT_CAP + 2000 rows to FIGHT_CAP + 256: the
+ *  table's worst case from FIGHT_CAP + 2000 rows to FIGHT_CAP + 128: the
  *  flush+trim commit — the database's dominant write — rewrites roughly the
  *  whole table, so the smaller bound means ~4x fewer page images per batch
  *  on the hot chronicle write path, and the bounded table the Worker bundles
  *  stays smaller too. The per-commit fixed costs are already gone (PERSIST
  *  journal, EXCLUSIVE lock, synchronous = OFF), so the smaller, more frequent
  *  batches cost nothing extra per duel and strictly less page churn each. */
-export const FIGHT_SLACK = 128;
+export const FIGHT_SLACK = 64;
 
 // Bare MAX(id): SQLite only applies the min/max optimization (a single seek
 // to the last entry of the rowid B-tree — the equivalent of
