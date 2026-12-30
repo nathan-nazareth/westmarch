@@ -79,6 +79,7 @@ text-shadow: none;
    never trails a lone word onto its own line; their size, weight and colour stay untouched. */
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 /* Input and textarea highlight on focus for clarity, keyboard aid */
 input:focus-visible, textarea:focus-visible, select:focus-visible {
