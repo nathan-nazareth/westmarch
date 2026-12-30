@@ -29,7 +29,7 @@ export const FIGHT_CAP = 8;
  *  stays smaller too. The per-commit fixed costs are already gone (PERSIST
  *  journal, EXCLUSIVE lock, synchronous = OFF), so the smaller, more frequent
  *  batches cost nothing extra per duel and strictly less page churn each. */
-export const FIGHT_SLACK = 512;
+export const FIGHT_SLACK = 256;
 
 // Bare MAX(id): SQLite only applies the min/max optimization (a single seek
 // to the last entry of the rowid B-tree — the equivalent of
