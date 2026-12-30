@@ -126,7 +126,7 @@ function imageHas(file: string): boolean {
 
 /** The data/ directory, read live off disk. */
 const dataNow = Date.now;
-const CONTENT_TTL_MS = 60_000;
+const CONTENT_TTL_MS = 120_000;
 const contentCache = new Map<string, { at: number; text: string | null; mtime: number; size: number }>();
 const dirCache = new Map<string, { at: number; entries: string[] }>();
 const dataFs: DataFs = {

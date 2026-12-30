@@ -154,8 +154,17 @@ function mount() {
   // A click on the backdrop lands on the dialog itself.
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   // Keys typed in the box belong to the box: the arena's duel shortcuts must
-  // not fire while a reader is writing a report.
-  dialog.addEventListener("keydown", (e) => e.stopPropagation());
+  // not fire while a reader is writing a report. Escape closes the box here
+  // too — where showModal() is unavailable the dialog is a plain open element
+  // and the key otherwise does nothing — and however the box closes (×,
+  // backdrop, or Escape), the keys go back to the launcher so a keyboard
+  // reader is not left stranded on the page.
+  dialog.addEventListener("keydown", (e) => {
+    e.stopPropagation();
+    if (e.isComposing) return;
+    if (e.key === "Escape") dialog.close();
+  });
+  dialog.addEventListener("close", () => launcher.focus());
 }
 
 mount();
