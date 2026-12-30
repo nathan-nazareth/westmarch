@@ -42,6 +42,7 @@ p {
 orphans: 3;
 widows: 3;
 text-wrap: pretty;
+overflow-wrap: break-word;
 }
 /* A list item is body text too, so it gets the paragraph's last-line care: a
    help list or a glossary entry no longer closes on a stranded word. Nothing
