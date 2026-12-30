@@ -805,6 +805,18 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   box.focus();
   box.select();
+  // The same brief outline pulse the arena gives its "/" hand-off: the caret
+  // can land in a search box at the far edge of the viewport, and without a
+  // sign a sighted keyboard reader presses "/" and sees nothing move. Skipped
+  // under reduced motion, and it rides the shared --focus-width token (with a
+  // fallback) so a focus-ring refresh re-tunes it beside every other ring.
+  // Web Animations only — no inline style, so the strict CSP still holds.
+  if (!box.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+  box.animate(
+    [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+    { duration: 500, easing: "ease-out" },
+  );
 });
 
 // ── Escape clears a filter box ───────────────────────────────────────────
