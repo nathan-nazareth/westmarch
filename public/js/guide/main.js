@@ -805,6 +805,11 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   box.focus();
   box.select();
+  // Bring the box into view when "/" reaches it from a scrolled-down page — a
+  // focus on an off-screen field is invisible, so a sighted keyboard reader
+  // presses "/" and sees nothing move. "nearest" leaves a settled viewport
+  // alone, the way the other hand-offs in the guide do.
+  box.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   // The same brief outline pulse the arena gives its "/" hand-off: the caret
   // can land in a search box at the far edge of the viewport, and without a
   // sign a sighted keyboard reader presses "/" and sees nothing move. Skipped
