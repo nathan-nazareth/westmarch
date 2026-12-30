@@ -12,6 +12,9 @@ html {
     filter: none;
     transition: none;
   }
+  .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link)::after {
+    transition: none;
+  }
 }
 /* Subtle focus ring for keyboard navigation, consistent with shared palette */
 :focus-visible {
