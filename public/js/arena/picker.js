@@ -607,6 +607,20 @@ function wireEscapeClear() {
     input.focus({ preventScroll: true });
     input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     input.select();
+    // The same brief outline pulse every other hand-off in the arena gives
+    // ("/", "f", "1"/"2", swap): an Esc that clears a box can land on a field
+    // at the very edge of the viewport, and without the pulse a sighted reader
+    // gets no on-screen confirmation the keystroke cleared anything — the text
+    // just vanishes. Skipped under reduced motion, like every other pulse
+    // here, and it rides the shared --focus-width token so a focus-width
+    // refresh re-tunes it beside every other ring.
+    if (!REDUCED) {
+      const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+      input.animate(
+        [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
+    }
     // The side's status line (a miss message, a stand-in hint, or the
     // just-corrected matchup) can sit just off-screen on a long, settled
     // page: bring it into view too, the same guard the rejected-pick path
