@@ -70,6 +70,12 @@ tmp-*
 # These must never be committed: the full text of the novels lives here.
 .tmp-books/
 .tmpwork/
+
+# The raw corpus may also sit beside the chapter companions for reference
+# while writing. Chapter companions are .ts only — never commit the raw texts.
+src/content/reading/chapters/*.txt
+src/content/reading/chapters/*.epub
+src/content/reading/chapters/*.pdf
 _after/
 _baseline/
 Python/
