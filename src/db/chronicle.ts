@@ -20,15 +20,17 @@ export const FIGHT_CAP = 8;
  *  Sized to the roster: the stress run judges exactly FIGHT_SLACK bouts by
  *  pairing the roster's duellable, non-Relic fighters (LIMIT FIGHT_SLACK),
  *  so the slack can never exceed that count — the roster seeds ~946 warriors,
- *  and the old 2000 made the batch unpairable and the stress test red. 128
- *  keeps generous headroom under the roster while shrinking the bounded
- *  table's worst case from FIGHT_CAP + 2000 rows to FIGHT_CAP + 128: the
- *  flush+trim commit — the database's dominant write — rewrites roughly the
- *  whole table, so the smaller bound means ~4x fewer page images per batch
- *  on the hot chronicle write path, and the bounded table the Worker bundles
- *  stays smaller too. The per-commit fixed costs are already gone (PERSIST
- *  journal, EXCLUSIVE lock, synchronous = OFF), so the smaller, more frequent
- *  batches cost nothing extra per duel and strictly less page churn each. */
+ *  and the old 2000 made the batch unpairable and the stress test red. 8
+ *  matches FIGHT_CAP exactly: a trim falls due every 8 judged duels and
+ *  drops exactly the 8 rows that have aged past the cap, so the bounded
+ *  table's worst case is FIGHT_CAP + FIGHT_SLACK = 16 rows — a 250x smaller
+ *  overhang than the old 2000 bound — and the flush+trim commit, the
+ *  database's dominant write, rewrites only the aged half of the table per
+ *  batch on the hot chronicle write path, while the bounded table the Worker
+ *  bundles stays minimal. The per-commit fixed costs are already gone
+ *  (PERSIST journal, EXCLUSIVE lock, synchronous = OFF), so the small,
+ *  frequent batches cost nothing extra per duel and strictly less page
+ *  churn each. */
 export const FIGHT_SLACK = 8;
 
 // Bare MAX(id): SQLite only applies the min/max optimization (a single seek
