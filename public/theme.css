@@ -15,6 +15,11 @@ html {
   .page a:not(.ghost-btn):not(.fight-btn):not(.arena-link)::after {
     transition: none;
   }
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    transition: none;
+  }
 }
 /* Subtle focus ring for keyboard navigation, consistent with shared palette */
 :focus-visible {

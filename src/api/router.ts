@@ -2639,10 +2639,10 @@ const HOT_FIGHT_SCAN = 8;
           books: bookTags(d.books),
           source: d.source,
           // A word that matches by name shows its head; one that matches
-          // inside its definition shows the match itself. The term's
-          // normalization is the needle computed above, so the per-word path
-          // pays no second glossNorm(term) call.
-          excerpt: term && !glossNorm(d.word).includes(needle)
+          // inside its definition shows the match itself. Both the term's
+          // normalization (`needle`) and each row's normalized word
+          // (`normMemo`) were already computed during bucketing above.
+          excerpt: term && !normMemo.get(d)!.includes(needle)
             ? snippetAround(d.gloss, term)
             : firstLine(d.gloss, 240),
         })), 200, cache);
