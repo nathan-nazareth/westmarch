@@ -83,8 +83,8 @@ function checkOlderSection(deep: string) {
 // ── Kind: character or place → validate the worker's deep/ pack file ────────
 const manifest = JSON.parse(readFileSync("/tmp/opencode/deep-read/manifest.json", "utf8"));
 const manifestEntry = manifest.find((m) => m.slug === slug && m.kind === kind);
-if (!manifestEntry?.out) { console.error(`FAIL ${slug}: not a known ${kind} entity`); process.exit(1); }
-const file = join(ROOT, manifestEntry.out);
+if (kind !== "folk" && !manifestEntry?.out) { console.error(`FAIL ${slug}: not a known ${kind} entity`); process.exit(1); }
+const file = kind !== "folk" && manifestEntry?.out ? join(ROOT, manifestEntry.out) : "";
 if (kind === "character" || kind === "place") {
   if (!existsSync(file)) { console.error(`FAIL ${slug}: file not found: ${manifestEntry.out}`); process.exit(1); }
   let pack: any;
