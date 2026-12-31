@@ -6,7 +6,7 @@
 // /tmp/opencode/deep-read/pending.json (kinds+slugs still to spawn).
 // Run: bun scripts/deep-read/status.ts
 import { join } from "node:path";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const ROOT = join(import.meta.dir, "..", "..");
 const OUT = "/tmp/opencode/deep-read";

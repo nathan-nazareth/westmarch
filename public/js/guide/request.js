@@ -164,6 +164,16 @@ function sendShortcut(form) {
   if (submitBtn && !submitBtn.hasAttribute("aria-keyshortcuts")) {
     submitBtn.setAttribute("aria-keyshortcuts", "Control+Enter Meta+Enter");
   }
+  // aria-keyshortcuts speaks only to assistive tech: a sighted reader who
+  // reaches for the mouse never hears it, and the chord's one visible mention
+  // sits in the intro paragraph far above the form, where a reader already
+  // deep in the note box has long stopped looking. Carry the same hint on the
+  // button's hover tooltip — the place the pointer already sits at the moment
+  // of sending — set only when the markup has not supplied a title, so a form
+  // that words its own tooltip keeps it.
+  if (submitBtn && !submitBtn.title) {
+    submitBtn.title = "Send the report — or press Ctrl+Enter (⌘+Enter on a Mac) from any field";
+  }
   form.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
     if (e.altKey || e.shiftKey || e.isComposing) return;

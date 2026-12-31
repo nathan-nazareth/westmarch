@@ -2,8 +2,16 @@
 // One file per Red-Book entity, written by one deep-read worker each; this
 // index is regenerated from the directory, so workers never share a file.
 import type { Pack } from "../types.js";
+import { pack as d__beorn } from "./beorn.js";
+import { pack as d__esgaroth } from "./esgaroth.js";
+import { pack as d__nimrodel } from "./nimrodel.js";
+import { pack as d__place_nimrodel } from "./place-nimrodel.js";
 import { pack as d__roac } from "./roac.js";
 
 export const DEEP_PACKS: Pack[] = [
+  d__beorn,
+  d__esgaroth,
+  d__nimrodel,
+  d__place_nimrodel,
   d__roac,
 ];
