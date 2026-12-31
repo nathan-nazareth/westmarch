@@ -201,6 +201,16 @@ const wirePasteMatchupFill = () => {
       if (btn && !btn.disabled) {
         btn.focus({ preventScroll: true });
         btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        // Match the F-key hand-off in main.js: a brief outline pulse signals
+        // to pointer and touch readers that both slots filled and Resolve is
+        // ready to run, skipped under reduced motion.
+        if (!REDUCED) {
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+          btn.animate(
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
+        }
       }
     }
   });

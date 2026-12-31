@@ -1187,6 +1187,7 @@ export function renderRanks() {
 // a reader who clicked it had to Tab to the box. Delegated on document because
 // the empty-state <li> is rebuilt by innerHTML on every render.
 document.addEventListener("click", (e) => {
+  if (e.defaultPrevented) return;
   const link = e.target instanceof Element ? e.target.closest('.quiet a[href="#input-a"]') : null;
   if (!link) return;
   const input = document.getElementById("input-a");
@@ -1194,4 +1195,5 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   input.scrollIntoView({ block: "center", behavior: scrollBehavior() });
   input.focus({ preventScroll: true });
+  input.select();
 });
