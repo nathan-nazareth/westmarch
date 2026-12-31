@@ -3375,3 +3375,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 :where(sup, sub) {
   line-height: 0;
 }
+/* A reader who asks the system for less transparency keeps the veils solid: the
+   ground a dialog or popover sits on takes the page's own colour instead of a
+   translucent wash, so the dimmed page beneath stops showing through it.
+   Readers who do not ask keep the gentle wash exactly as it was; the veil's
+   coverage and the panel above it are untouched either way. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop,
+  [popover]::backdrop {
+    background: var(--bg);
+  }
+}
