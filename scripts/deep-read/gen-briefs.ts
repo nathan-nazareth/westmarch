@@ -2,7 +2,7 @@
 // Generates one task brief per Red Book entity (character, folk, place) into
 // /tmp/opencode/deep-read/briefs/<slug>.md, plus manifest.json (the spawn
 // queue), baseline.json (today's text, for change detection) and queue.json
-// (flat spawn order). Run: `bun scripts/deep-read/gen-briefs.mjs`
+// (flat spawn order). Run: `bun scripts/deep-read/gen-briefs.ts`
 //
 // The briefs are the complete job description for the per-entity subagents:
 // which books to search, the priority rule, the exact output file shape and
@@ -89,6 +89,19 @@ for (const [slug, p] of placeBySlug) {
     deep: DEEP_PLACES[slug] ?? "", aliases: PLACE_LINK_ALIASES[slug] ?? [],
   });
 }
+// ── Output paths ─────────────────────────────────────────────────────────────
+// One file per entity under src/content/packs/deep/. A place whose slug is
+// also a character's slug (nimrodel is both an Elf and her stream) writes
+// place-<slug>.ts, so the two workers never share a file.
+const charSlugs = new Set(entities.filter((e) => e.kind === "character").map((e) => e.slug));
+for (const e of entities) {
+  const collides = e.kind === "place" && charSlugs.has(e.slug);
+  e.out = e.kind === "folk" ? null
+    : collides ? `src/content/packs/deep/place-${e.slug}.ts`
+    : `src/content/packs/deep/${e.slug}.ts`;
+  e.briefFile = collides ? `place-${e.slug}.md` : `${e.slug}.md`;
+}
+
 // Deterministic order: characters, folk, places — each alphabetical.
 const RANK = { character: 0, folk: 1, place: 2 };
 entities.sort((a, b) => RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug));
@@ -127,7 +140,7 @@ Rules for both texts:
 const kindText = {
   character: (e) => `
 ## 6. Where to write it
-Create EXACTLY this file — src/content/packs/deep/${e.slug}.ts — and nothing else:
+Create EXACTLY this file — ${e.out} — and nothing else:
 (keep the shape byte-for-byte; fill the three strings; the books tag is comma-separated letters from h,l,s,c,g,m,t, e.g. "h,l,s")
 
 // Deep-read: ${e.name} — rewritten from the books.
@@ -147,9 +160,9 @@ export { pack };
 Do NOT edit src/content/roster.ts, the guide files under src/content/guide/, or any other pack — your pack overrides the existing page when the packs merge. Do not add any other character key.`,
   folk: (e) => `
 ## 6. Where to write it
-Your subject is a folk row — a Red Book character with no duel record — that lives in src/content/packs/${e.file}. The row is one long line beginning:
+Your subject is a folk row — a Red Book character with no duel record — that lives in ${e.file}. The row is one long line beginning:
   ["${e.name}", ...
-Find it with: grep -n '"${e.name.replace(/"/g, '\\"')}"' src/content/packs/${e.file}
+Find it with: grep -n '"${e.name.replace(/"/g, '\\"')}"' ${e.file}
 Update that row IN PLACE with the edit tool:
 - Keep the first four fields EXACTLY as they are: name, aliases, species, faction — do not change one byte of them.
 - Rewrite the last four fields: the books tag (letters from h,l,s,c,g,m,t), the blurb (one short line, shown in search), the safe summary, and the ending behind the lamp (+ Older versions if any).
@@ -158,7 +171,7 @@ Update that row IN PLACE with the edit tool:
 Do not create a deep/ pack file for this slug. Do not run the seed.`,
   place: (e) => `
 ## 6. Where to write it
-Create EXACTLY this file — src/content/packs/deep/${e.slug}.ts — and nothing else:
+Create EXACTLY this file — ${e.out} — and nothing else:
 (keep the shape byte-for-byte; name and type must be EXACTLY the current values given above; the books tag for places uses only letters h, l, s)
 
 // Deep-read: ${e.name} — rewritten from the books.
@@ -226,17 +239,17 @@ const manifest = [];
 const baseline = {};
 let n = 0;
 for (const e of entities) {
-  writeFileSync(join(BRIEFS, `${e.slug}.md`), brief(e));
+  writeFileSync(join(BRIEFS, e.briefFile), brief(e));
   baseline[e.slug] = {
     kind: e.kind, books: e.books, blurb: e.blurb ?? "", desc: e.desc, deep: e.deep,
     name: e.name, aliases: e.aliases, aliasesRaw: e.aliasesRaw ?? String(e.aliases.join(",")),
     species: e.species ?? "", faction: e.faction ?? "", type: e.type ?? "",
   };
-  manifest.push({ slug: e.slug, kind: e.kind, name: e.name, file: e.file ?? null });
+  manifest.push({ slug: e.slug, kind: e.kind, name: e.name, file: e.file ?? null, out: e.out, brief: `briefs/${e.briefFile}` });
   n++;
 }
 
-// ── The link snapshot for validate-entry.mjs ───────────────────────────────
+// ── The link snapshot for validate-entry.ts ───────────────────────────────
 // Built from the seeded DB exactly as src/tools/guide-qa.ts builds its
 // entities: every character (name + aliases ≥3 chars) and every place (name +
 // link aliases), plus the article slugs. The validator imports NO pack files,

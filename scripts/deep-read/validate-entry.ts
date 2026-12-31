@@ -1,5 +1,5 @@
 // ─── Deep-read entry validator ──────────────────────────────────────────────
-// Usage: bun scripts/deep-read/validate-entry.mjs <slug> <kind>
+// Usage: bun scripts/deep-read/validate-entry.ts <slug> <kind>
 // kind: character | folk | place
 //
 // Validates ONE worker's output in isolation:
@@ -10,7 +10,7 @@
 // It deliberately imports ONLY the worker's own file (plus domain/linker and
 // the snapshot /tmp/opencode/deep-read/entities.json). Never the whole pack
 // tree: one worker's broken syntax must not fail another worker's validation.
-// The link/entity snapshot is written by gen-briefs.mjs from the seeded DB,
+// The link/entity snapshot is written by gen-briefs.ts from the seeded DB,
 // byte-compatible with the checks in src/tools/guide-qa.ts.
 import { join } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
@@ -20,7 +20,7 @@ const SNAP = "/tmp/opencode/deep-read/entities.json";
 
 const [slug, kind] = process.argv.slice(2) as [string, string];
 if (!slug || !kind || !["character", "folk", "place"].includes(kind)) {
-  console.error("usage: bun scripts/deep-read/validate-entry.mjs <slug> <character|folk|place>");
+  console.error("usage: bun scripts/deep-read/validate-entry.ts <slug> <character|folk|place>");
   process.exit(2);
 }
 
@@ -31,7 +31,7 @@ const warn = (m: string) => warns.push(m);
 
 // ── The link snapshot: slugs + phrases the guide knows ──────────────────────
 if (!existsSync(SNAP)) {
-  console.error("FAIL: link snapshot missing — run `bun scripts/deep-read/gen-briefs.mjs` first");
+  console.error("FAIL: link snapshot missing — run `bun scripts/deep-read/gen-briefs.ts` first");
   process.exit(1);
 }
 const snap = JSON.parse(readFileSync(SNAP, "utf8"));
@@ -80,10 +80,13 @@ function checkOlderSection(deep: string) {
     warn(`deep text cites older books but has no "Older versions" section`);
 }
 
-// ── Kind: character or place → validate src/content/packs/deep/<slug>.ts ───
-const file = join(ROOT, "src/content/packs/deep", `${slug}.ts`);
+// ── Kind: character or place → validate the worker's deep/ pack file ────────
+const manifest = JSON.parse(readFileSync("/tmp/opencode/deep-read/manifest.json", "utf8"));
+const manifestEntry = manifest.find((m) => m.slug === slug && m.kind === kind);
+if (!manifestEntry?.out) { console.error(`FAIL ${slug}: not a known ${kind} entity`); process.exit(1); }
+const file = join(ROOT, manifestEntry.out);
 if (kind === "character" || kind === "place") {
-  if (!existsSync(file)) { console.error(`FAIL ${slug}: file not found: src/content/packs/deep/${slug}.ts`); process.exit(1); }
+  if (!existsSync(file)) { console.error(`FAIL ${slug}: file not found: ${manifestEntry.out}`); process.exit(1); }
   let pack: any;
   try {
     const mod = await import(file);
@@ -147,7 +150,6 @@ if (kind === "character" || kind === "place") {
 
 // ── Kind: folk → the row edited in place in its pack file ───────────────────
 if (kind === "folk") {
-  const manifest = JSON.parse(readFileSync("/tmp/opencode/deep-read/manifest.json", "utf8"));
   const entry = manifest.find((m: any) => m.slug === slug && m.kind === "folk");
   if (!entry?.file) { console.error(`FAIL ${slug}: not a known folk row`); process.exit(1); }
   const packFile = join(ROOT, entry.file);
@@ -191,7 +193,7 @@ if (kind === "folk") {
 for (const w of warns) console.log(`WARN ${slug}: ${w}`);
 if (fails.length) {
   for (const f of fails) console.log(`FAIL ${slug}: ${f}`);
-  console.log(`\n${fails.length} problem(s). Fix them, then re-run:\n  bun scripts/deep-read/validate-entry.mjs ${slug} ${kind}`);
+  console.log(`\n${fails.length} problem(s). Fix them, then re-run:\n  bun scripts/deep-read/validate-entry.ts ${slug} ${kind}`);
   process.exit(1);
 }
 console.log(`OK ${slug} (${kind})${warns.length ? ` — ${warns.length} warning(s)` : ""}`);

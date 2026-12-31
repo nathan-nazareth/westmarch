@@ -4,7 +4,7 @@
 //   folk             → the row in its pack file changed vs baseline.json
 // Prints DONE / INVALID / MISSING / UNCHANGED per kind plus totals, and writes
 // /tmp/opencode/deep-read/pending.json (kinds+slugs still to spawn).
-// Run: bun scripts/deep-read/status.mjs
+// Run: bun scripts/deep-read/status.ts
 import { join } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 
@@ -86,7 +86,7 @@ for (const m of manifest) {
     else bucket.done.push(m.slug);
     continue;
   }
-  const file = join(ROOT, "src/content/packs/deep", `${m.slug}.ts`);
+  const file = join(ROOT, m.out ?? `src/content/packs/deep/${m.slug}.ts`);
   if (!existsSync(file)) { bucket.missing.push(m.slug); continue; }
   try {
     const mod = await import(file);
