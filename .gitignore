@@ -76,6 +76,30 @@ tmp-*
 src/content/reading/chapters/*.txt
 src/content/reading/chapters/*.epub
 src/content/reading/chapters/*.pdf
+
+# The six source books, whole or split — ignored by name in ANY directory they
+# may sit (chapters/, .tmp-books/, sources/, or any fresh drop), so a copy in a
+# new place can never be committed by accident. The chapter companions under
+# the-hobbit/, the-lord-of-the-rings/ and the-silmarillion/ are original
+# written summaries, not book text — the one deliberate exception.
+**/hobbit.txt
+**/loTR_full.txt
+**/silmarillion.txt
+**/*Letters-of-J-R-R-tolkien*.txt
+**/*History-of-Middle-Earth*.txt
+**/*Fall-of-Gondolin*.txt
+**/*Children of Hurin*.epub
+**/hobbit-english-book-full-scribd*.txt
+**/history-of-middle-earth*.txt
+**/tolkien-letters*.txt
+**/*.epub
+**/*.pdf
+
+# Verbatim chapter splits of the books (extracted while writing companions),
+# e.g. ch1.txt, ch2.txt, ch3.txt at the root. Never commit book text, whole
+# or broken into chapters.
+ch[0-9]*.txt
+chapter[0-9]*.txt
 _after/
 _baseline/
 Python/
