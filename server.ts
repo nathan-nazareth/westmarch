@@ -1756,6 +1756,15 @@ app.use((_req, res) => {
   }
 });
 
+// Express's init middleware stamps X-Powered-By: Express on every response
+// the server writes — one enabled() check plus one setHeader per request,
+// and ~20 bytes of header on the wire for every asset, portrait and API
+// poll, never compressed (headers travel plain). The header carries no
+// function for the arena or the Red Book; disabling the setting removes
+// both the per-request write and the bytes. Status lines, bodies and every
+// other header are unchanged.
+app.disable("x-powered-by");
+
 const httpServer = app.listen(PORT, "0.0.0.0", () => {
   console.log(`⚔️📖 Westmarch — arena & Red Book — http://0.0.0.0:${PORT}`);
   console.log(`   Drop fighter pictures into images/ (e.g. images/gandalf.jpg)`);
