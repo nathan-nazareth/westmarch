@@ -1,0 +1,15 @@
+// Deep-read: Andvir — rewritten from the books.
+import type { Pack } from "../types.js";
+
+const pack: Pack = {
+  id: "deep/andvir",
+  title: "Deep-read: Andvir",
+  scope: "Rewritten from the books: everything the sources say about Andvir.",
+  characters: {
+    "andvir": ["m",
+      "Andvir is named once in all the books, in a single sentence of the earliest surviving introduction to the tale of [[turin|Túrin]], the Narn i Chîn Húrin. There the lay is said to be the work of a Mannish poet, [[dirhavel|Dirhavel]], who lived at [[havens-of-sirion|the Havens of Sirion]] in the days of [[earendil|Eärendil]], gathering there all the tidings and lore of the House of Hador that he could, whether among Men or Elves, from the remnants and fugitives of Dor-lómin, [[nargothrond|Nargothrond]] and [[doriath|Doriath]]; from Mablung he learned much. \"By fortune also\", says the text, \"he found a man named Andvir, and he was very old, but was the son of that [[androg|Andróg]] who was in the outlaw-band of Túrin, and alone survived the battle on the summit of [[amon-rudh|Amon Rûdh]]\" (*The History of Middle-earth*, The War of the Jewels, \"Ælfwine and Dirhaval\"). Without him all that time between Túrin's flight from Doriath and his coming to Nargothrond, and the deeds Túrin did in those days, would have remained hidden, save the little that was remembered at Nargothrond of what Gwindor or Túrin ever revealed; and in this way also the matter of [[mim|Mîm]] and his later dealings with [[hurin|Húrin]] was made clear.",
+      "The one sentence that names Andvir is all there is: no tale is told of him, and the shorter, later version of the same introduction drops him altogether, saying only that Dirhavel gathered tidings and lore at the Havens in the last days of Beleriand (*The History of Middle-earth*, The War of the Jewels, \"Ælfwine and Dirhaval\"). In his commentary Christopher Tolkien notes that \"Andvir son of Andróg appears nowhere else\" in all his father's writings; to him the name matters chiefly as evidence that the story of Túrin and Beleg in Mîm's hidden dwelling on Amon Rûdh — the short-lived \"Land of Bow and Helm\", Dor-Cúarthol — was already fully in being when the earlier text was written, so that the text most likely belongs to the very time his father was working on that story. Nothing is recorded of Andvir's own fate: he stands in the tale as a very old man at the Havens, the living link by which the outlaw years were saved from being lost.\n\nOlder versions: The older texts disagree about Andvir's kin. The introduction plainly makes his father Andróg the one who \"alone survived the battle on the summit of Amon Rûdh\", but a plot-outline of that same part of the Narn, as Christopher Tolkien observes in a note, expressly has Andróg dying in that battle, and the wording \"can hardly be taken to mean that it was Andvir (also a member of the outlaw-band) who alone survived\". The single text that names Andvir thus carries a contradiction no other writing ever took up, and no fate is recorded for him anywhere."],
+  },
+};
+
+export { pack };

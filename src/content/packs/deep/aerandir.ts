@@ -1,0 +1,16 @@
+// Deep-read: Aerandir — rewritten from the books.
+import type { Pack } from "../types.js";
+
+const pack: Pack = {
+  id: "deep/aerandir",
+  title: "Deep-read: Aerandir",
+  scope: "Rewritten from the books: everything the sources say about Aerandir.",
+  characters: {
+    "aerandir": ["s,m",
+      "Aerandir was one of the three mariners who had sailed all the seas beside [[earendil|Eärendil]] in the ship Vingilot; [[falathar|Falathar]] and [[erellont|Erellont]] were the others (*The Silmarillion*, \"Of the Voyage of Eärendil and the War of Wrath\"). The index to *The Silmarillion* glosses his name 'Sea-wanderer', and its word-list derives it from the Elvish root ran-, 'wander, stray', seen also in Mithrandir and in Rána, the Moon. When Eärendil came at last to the immortal shores of the West, he spoke there to [[elwing|Elwing]] and to the three, and bade them stay behind: none but himself might set foot there, lest they fall under the wrath of the Valar — a peril he would take on himself alone, for the sake of the Two Kindreds.",
+      "On the shore of Aman, Eärendil and Elwing bade farewell to the companions of their voyage, and the companions were taken from them for ever. Elwing would not be parted from her husband: when he forbade her to land, she leaped into the white foam and ran towards him, and Eärendil was sorrowful, for he feared the anger of the Lords of the West upon any of Middle-earth that should dare to pass the leaguer of Aman. Then Eärendil went up alone into the land and came to the empty streets of Tirion, and never again set foot upon the lands of Men; and the three mariners remained by the ship, awaiting tidings. When the Valar had heard Eärendil's errand for the Two Kindreds and granted his prayer, [[eonwe|Eönwë]], herald of Manwë, came to the shore and took a boat, and the three mariners were set therein, and the Valar drove them away into the East with a great wind. Vingilot was taken and hallowed, and borne away through Valinor to the uttermost rim of the world, and there it passed through the Door of Night and was lifted up even into the oceans of heaven. Of Aerandir, Falathar and Erellont nothing more is told; their last sight in the tale is the small boat driven east over the sea by the wind of the Valar. (*The Silmarillion*, \"Of the Voyage of Eärendil and the War of Wrath\")\n\nOlder versions: In the earlier Quenta accounts the mariners are not named at all: the Quenta Noldorinwa says only that Eärendil had a small company, and a revision to it has him bid farewell to all whom he loved upon the last shore, and be taken from them for ever (*The History of Middle-earth*, The Shaping of Middle-earth). The three are first named in the rewritten conclusion of the Quenta Noldorinwa of 1937, as Falathar, Airandir and Erellont — the name spelled Airandir, and set second in the list — where the words on the shore run: 'Here shall none but myself set foot, lest you fall under the wrath of the Gods and the doom of death; for it is forbidden', and Eärendil deems that he and Elwing will both die for the landing (*The History of Middle-earth*, The Lost Road and Other Writings). In later corrections to that text the spelling was changed from Airandir to Aerandir (*The History of Middle-earth*, Morgoth's Ring)."
+    ],
+  },
+};
+
+export { pack };

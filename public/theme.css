@@ -3386,3 +3386,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
     background: var(--bg);
   }
 }
+
+/* A paragraph or blockquote that opens with a quotation mark, an opening
+   bracket or a dash hangs that mark clear of the measure's edge instead of
+   pulling the line's first letter back behind it, so quoted speech and
+   parenthetical openings set flush with the surrounding prose. Browsers
+   without support set the marks exactly as they always have; the wrapping,
+   the leading and the layout are untouched either way. */
+p,
+blockquote {
+  hanging-punctuation: first;
+}
