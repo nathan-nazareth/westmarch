@@ -3367,3 +3367,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   background: color-mix(in srgb, var(--gold) 6%, transparent);
   transition: box-shadow 0.18s var(--ease, ease-out), background 0.18s var(--ease, ease-out);
 }
+
+/* A footnote mark in running text rides above or below its line, so it keeps the
+   line's own height instead of pushing the leading apart around it; its face,
+   size and colour stay as they are. :where() keeps the specificity at zero, so a
+   page that gives its own marks a measure still wins. */
+:where(sup, sub) {
+  line-height: 0;
+}
