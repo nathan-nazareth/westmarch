@@ -77,6 +77,7 @@ for (const [slug, info] of folkBySlug) {
   const [name, aliases, species, faction, books, blurb, desc, deep] = info.row;
   entities.push({
     slug, kind: "folk", name, aliases: String(aliases ?? "").split(",").map((a) => a.trim()).filter(Boolean),
+    aliasesRaw: String(aliases ?? ""),
     species, faction, books: books ?? "", blurb: blurb ?? "", desc: desc ?? "", deep: deep ?? "",
     file: info.file,
   });
@@ -89,7 +90,8 @@ for (const [slug, p] of placeBySlug) {
   });
 }
 // Deterministic order: characters, folk, places — each alphabetical.
-entities.sort((a, b) => (a.kind !== b.kind ? (a.kind === "character" ? -1 : a.kind === "folk" ? -1 : 1) : a.slug.localeCompare(b.slug)));
+const RANK = { character: 0, folk: 1, place: 2 };
+entities.sort((a, b) => RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug));
 
 // ── Brief text ──────────────────────────────────────────────────────────────
 const SOURCES = `
@@ -211,7 +213,7 @@ ${kindText[e.kind](e)}
 
 ## 7. Validate — do this before finishing
 Run from the repo root:
-  bun scripts/deep-read/validate-entry.mjs ${e.slug} ${e.kind}
+  bun scripts/deep-read/validate-entry.ts ${e.slug} ${e.kind}
 Fix everything it reports and re-run until it prints OK.
 
 ## 8. The shared tree (you are one of ~1300 parallel workers)
@@ -225,10 +227,40 @@ const baseline = {};
 let n = 0;
 for (const e of entities) {
   writeFileSync(join(BRIEFS, `${e.slug}.md`), brief(e));
-  baseline[e.slug] = { kind: e.kind, books: e.books, blurb: e.blurb ?? "", desc: e.desc, deep: e.deep };
+  baseline[e.slug] = {
+    kind: e.kind, books: e.books, blurb: e.blurb ?? "", desc: e.desc, deep: e.deep,
+    name: e.name, aliases: e.aliases, aliasesRaw: e.aliasesRaw ?? String(e.aliases.join(",")),
+    species: e.species ?? "", faction: e.faction ?? "", type: e.type ?? "",
+  };
   manifest.push({ slug: e.slug, kind: e.kind, name: e.name, file: e.file ?? null });
   n++;
 }
+
+// ── The link snapshot for validate-entry.mjs ───────────────────────────────
+// Built from the seeded DB exactly as src/tools/guide-qa.ts builds its
+// entities: every character (name + aliases ≥3 chars) and every place (name +
+// link aliases), plus the article slugs. The validator imports NO pack files,
+// so one broken file can never fail another worker's validation.
+const { Database } = await import("bun:sqlite");
+const db = new Database(join(ROOT, "db", "duels.db"));
+db.exec("PRAGMA busy_timeout = 30000;");
+const linkEntities = [];
+for (const c of db.query("SELECT slug, name, aliases FROM characters").all()) {
+  linkEntities.push({ slug: c.slug, kind: "character", phrase: c.name });
+  for (const a of String(c.aliases || "").split(",")) {
+    const t = a.trim();
+    if (t.length >= 3) linkEntities.push({ slug: c.slug, kind: "character", phrase: t });
+  }
+}
+for (const p of db.query("SELECT slug, name FROM places").all()) {
+  linkEntities.push({ slug: p.slug, kind: "place", phrase: p.name });
+  for (const t of PLACE_LINK_ALIASES[p.slug] || []) linkEntities.push({ slug: p.slug, kind: "place", phrase: t });
+}
+const articleSlugs = db.query("SELECT slug FROM articles").all().map((a) => a.slug);
+const placeMap = {};
+for (const p of db.query("SELECT slug, name, type FROM places").all()) placeMap[p.slug] = { name: p.name, type: p.type };
+writeFileSync(join(OUT, "entities.json"), JSON.stringify({ entities: linkEntities, articleSlugs, places: placeMap }));
+
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1));
 writeFileSync(join(OUT, "baseline.json"), JSON.stringify(baseline));
 writeFileSync(join(OUT, "queue.json"), JSON.stringify(manifest.map((m) => `${m.kind} ${m.slug}`)));
