@@ -71,6 +71,10 @@ tmp-*
 .tmp-books/
 .tmpwork/
 
+# The downloaded Tolkien texts, kept for the AI to reference while writing.
+# Full copyrighted novels — they live in downloads/ and never get committed.
+downloads/
+
 # The raw corpus may also sit beside the chapter companions for reference
 # while writing. Chapter companions are .ts only — never commit the raw texts.
 src/content/reading/chapters/*.txt
