@@ -1,0 +1,13 @@
+// Deep-read: Amári — rewritten from the books.
+import type { Pack } from "../types.js";
+
+const pack: Pack = {
+  id: "deep/amari",
+  title: "Deep-read: Amári",
+  scope: "Rewritten from the books: everything the sources say about Amári.",
+  characters: {
+    "amari": ["s,m", "Amári, a Vanyarin Elf, appears once only in The Silmarillion. When [[nargothrond|Nargothrond]] was full-wrought, [[galadriel]] came from Doriath to dwell there a while, and asked her brother [[finrod-felagund|Finrod Felagund]], who had no wife, why this should be; and it is said that not until that hour had such cold thoughts ruled him, for she whom he had loved was Amarié of the Vanyar, and she went not with him into exile (*The Silmarillion\", \"Of the Noldor in Beleriand\"). The book's index adds that she was beloved of Finrod Felagund, and remained in [[valinor|Valinor]].", "She went not with Finrod into exile, but remained in Valinor, and The Silmarillion records nothing more of her: no tale tells what became of her in the Blessed Realm (*The Silmarillion\", \"Of the Noldor in Beleriand\").\n\nOlder versions: The Grey Annals (*The History of Middle-earth, The Grey Annals), an earlier chronicle of the Elder Days, tell the same scene in the annal for the year 102, with the name unaccented and the wording firmer: she was Amarie of the Vanyar, 'and she was not permitted to go with him into exile'. The annals also give the story an ending that the published book withholds: both their retellings of the tale of [[beren|Beren]] and Lúthien say that Felagund, after his end in Tol-in-Gaurhoth, 'dwells now in Valinor with Amarie', and the longer of the two that he was 'released soon from Mandos' and went to Valinor and there dwells with her ($$180, 199). In the earliest Quenta Silmarillion she has no part at all: there Felagund, still called Inglor, walks after his end 'with Finrod his father among his kinsfolk in the light of the Blessed Realm', Finrod being then the name of the father whom the published book calls Finarfin (*The History of Middle-earth, The War of the Jewels). The commentary of that book adds that hasty notes on the Quenta manuscript had once given Felagund a wife, Meril, and a son, Gil-galad — a rejected idea, which the Grey Annals passage shows to have been set aside; and in The Peoples of Middle-earth the Amarie story itself is said to have been 'abandoned, or forgotten', though the late genealogies recall it, and a note of 1965 says only that Finrod 'left his wife in Valinor and had no children in exile' (*The History of Middle-earth, The Peoples of Middle-earth)."],
+  },
+};
+
+export { pack };

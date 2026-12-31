@@ -75,9 +75,18 @@ const SLUG_TRIM_RE = /^-|-$/g;
 // slugs are overwhelmingly lower-case ASCII - and for a pure-ASCII string
 // carrying no A–Z, toLowerCase() is the identity, so every output stays
 // byte-identical to the old form.
+// Hoist the length read once per call — the same shape isSlugShaped below
+// already uses: strings are immutable, so s.length is invariant across the
+// walk, and the loop's per-iteration property load becomes a local compare.
+// normalize()'s cache-miss path (every distinct query or name the arena has
+// not yet normalized — the matcher, portrait and /api/search entry points)
+// walks the whole string through here, so the miss pays one load instead of
+// one per code unit. The lane result is unchanged for every input, including
+// the empty string (len 0, loop skipped, lane 0).
 function scanAsciiLane(s: string): number {
+  const len = s.length;
   let upper = false;
-  for (let i = 0; i < s.length; i++) {
+  for (let i = 0; i < len; i++) {
     const c = s.charCodeAt(i);
     if (c & 0x80) return 2;
     if (c >= 0x41 && c <= 0x5a) upper = true;
