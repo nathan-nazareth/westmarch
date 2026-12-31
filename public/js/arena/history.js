@@ -1190,7 +1190,15 @@ document.addEventListener("click", (e) => {
   if (e.defaultPrevented) return;
   const link = e.target instanceof Element ? e.target.closest('.quiet a[href="#input-a"]') : null;
   if (!link) return;
-  const input = document.getElementById("input-a");
+  // The link says "choose two warriors", but a reader who has already picked
+  // one can click it with side A standing full: landing them back on the
+  // filled box would .select() the name they chose, and the next keystroke
+  // would silently overwrite it. Land on the OPEN slot instead — side B when
+  // only A is picked, side A in every other state — so the jump starts the
+  // second pick instead of putting the first under threat. Same truthiness
+  // read the Enter hand-off in fight.js uses, one shared state object.
+  const openSide = !state.a && !state.b ? "a" : !state.b ? "b" : "a";
+  const input = document.getElementById(`input-${openSide}`);
   if (!input) return;
   e.preventDefault();
   input.scrollIntoView({ block: "center", behavior: scrollBehavior() });
