@@ -1,0 +1,8 @@
+$ bun src/db/seed.ts
+$ bun src/tools/test.ts
+$ bun src/tools/guide-qa.ts
+$ tsc --noEmit
+fatal: unable to get credential storage lock in 1000 ms: No such file or directory
+fatal: unable to get credential storage lock in 1000 ms: No such file or directory
+To https://github.com/nathan-nazareth/westmarch.git
+   ba4734a7..18a28209  main -> main

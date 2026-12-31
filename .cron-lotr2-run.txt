@@ -1,0 +1,422 @@
+lock acquired
+--- bun run seed
+$ bun src/db/seed.ts
+ÔÜö´©Å  Seeded 947 warriors into db/duels.db
+
+Top 12 by effective power:
+   1. Melkor (Prime)               97.4
+   2. Tulkas                       96.6
+   3. Varda                        96.2
+   4. Manw├½                        95.7
+   5. Ulmo                         95.2
+   6. Aul├½                         94.5
+   7. Nienna                       94.3
+   8. V├ína                         94.3
+   9. Yavanna                      94.2
+  10. Orom├½                        93.8
+  11. Nessa                        93.5
+  12. Mandos                       93.4
+
+Done. Start the server with: bun start
+--- bun run test
+$ bun src/tools/test.ts
+ÔöÇÔöÇ Unit tests ÔöÇÔöÇ
+
+Ô£ô matcher: exact name scores 100
+Ô£ô matcher: exact alias scores 100
+Ô£ô matcher: prefix scores 85
+Ô£ô matcher: typo tolerated
+Ô£ô matcher: unrelated query scores 0
+Ô£ô matcher: empty query scores 0
+Ô£ô weights sum to 1.0
+Ô£ô immortal starts at 0.55
+Ô£ô immortal peaks at full life
+Ô£ô immortal only grows
+Ô£ô mortal peaks at 30% of life
+Ô£ô mortal declines after peak
+Ô£ô tough peaks at 55% of life
+Ô£ô tough barely fades past the plateau
+Ô£ô each curve has its own fixed age-0 floor
+Ô£ô mortal clamps past max age
+Ô£ô immortal keeps growing past max age
+Ô£ô tough-bred plateau starts at 55%
+Ô£ô tough-bred fades only at the very end
+Ô£ô powerScore = rawScore ├ù ageEffect, one decimal
+Ô£ô resolveFight deterministic
+Ô£ô higher strength wins
+Ô£ô identical fighters: tiebreak, no crash
+Ô£ô linker links names
+Ô£ô linker poisons generic epithets
+Ô£ô linker never links a page to itself
+Ô£ô linker prefers the longest phrase
+Ô£ô linker matches apostrophe names
+Ô£ô linker escapes html
+Ô£ô linker turns a wiki slug into a link with the page's name
+Ô£ô linker keeps a wiki name as written
+Ô£ô a wiki link reaches places too
+Ô£ô an unknown wiki target leaves plain words, no brackets
+Ô£ô a wiki link with a pipe shows the words the author wrote
+Ô£ô an unknown piped target keeps the words, drops the brackets
+Ô£ô a wiki link never links a page to itself
+Ô£ô plain names still link without the brackets
+Ô£ô aliases: no alias is another fighter's name or slug (0 faults)
+Ô£ô engine: every pairing gives the same verdict in both orders (447931 pairings)
+Ô£ô portraits: no image file matches two fighters (0 faults)
+Ô£ô aliases: no title two men held links to one of them (0 faults)
+Ô£ô place aliases: every phrase names one place (0 faults)
+Ô£ô place-join: every homeland is a real place
+Ô£ô place-join: notables filed consistently with their homeland
+Ô£ô place-join: notables capped at 12
+Ô£ô place-join: ├ëowyn rides with Rohan
+Ô£ô relations: every entry names a known character
+Ô£ô relations: unknown names are dropped, not rendered blank
+Ô£ô relations: a declared child sees the parent (childÔåÆparent)
+Ô£ô relations: mother rows reverse to parent too
+Ô£ô relations: the viewer never lists themselves
+Ô£ô relations: forward edges keep their own note (first wins)
+Ô£ô relations: spouse is its own reverse
+Ô£ô relations: a shared father derives sibling
+Ô£ô relations: the first relation wins over the derived sibling
+Ô£ô relations: unknown relations reverse to themselves
+Ô£ô glossary: indexes every entry (1398)
+Ô£ô glossary: holds people, places, words and articles
+Ô£ô glossary: every entry has a name, a link and search text
+Ô£ô glossary: never indexes spoiler text
+Ô£ô glossary: sorted AÔÇôZ
+Ô£ô glossary: finds a person by alias
+Ô£ô glossary: finds a place by its other name
+Ô£ô glossary: tolerates a typo
+Ô£ô glossary: finds a word of the books
+Ô£ô glossary: empty query finds nothing
+Ô£ô glossary: nonsense query finds nothing
+Ô£ô glossary: firstLine takes the first sentence
+Ô£ô glossary: firstLine of nothing is nothing
+Ô£ô gender: ├ëowyn reads Woman
+Ô£ô gender: Haleth reads Woman
+Ô£ô gender: Morwen reads Woman
+Ô£ô gender: Nienor reads Woman
+Ô£ô gender: ├ëomer still reads Man
+Ô£ô gender: T├║rin still reads Man
+Ô£ô gender: a N├║men├│rean woman keeps her people-name
+Ô£ô gender: an Elf is unmarked
+Ô£ô gender: a Dwarf is unmarked
+Ô£ô gender: the swap needs species Man, not just a name
+Ô£ô gender: the female list is populated
+Ô£ô gender: every listed woman is human and in the roster
+Ô£ô aragorn: every book title scores an exact match (35 titles, 0 missed)
+Ô£ô aragorn: every book title ranks him first in search (0 missed)
+Ô£ô aragorn: a portrait named after any title resolves to him (0 missed)
+Ô£ô aragorn: the linker reaches him by his names (all)
+Ô£ô chronicle: the fights table stays bounded (8 rows, cap 8 + 284 overshoot)
+Ô£ô chronicle: the duel counter is monotonic (max id 149242 ÔëÑ 8 rows)
+Ô£ô chronicle: the production fights table keeps no AUTOINCREMENT sequence
+Ô£ô chronicle: an empty table judges no duels
+Ô£ô chronicle: the counter counts every duel ever judged
+Ô£ô chronicle: the trim drops the 500 oldest rows (dropped 500)
+Ô£ô chronicle: the newest rows are kept
+Ô£ô chronicle: the counter survives the trim
+Ô£ô chronicle: the trim is idempotent
+Ô£ô chronicle: the stress run found 284 duellable fighters
+Ô£ô chronicle: 284 bouts judged through the router all answer 200
+Ô£ô chronicle: every verdict names a winner
+Ô£ô chronicle: no flushed row carries a NULL fighter id
+Ô£ô chronicle: the stress run recorded the bouts (8 ÔåÆ 8) ÔÇö table was at cap
+Ô£ô chronicle: the duel counter advanced with the stress run
+Ô£ô chronicle: every winner_id resolves to a character row
+Ô£ô commit-style: good subject passes ÔÇö lore: Glorfindel vs Witch-king ÔÇö books settle it a...
+Ô£ô commit-style: good subject passes ÔÇö roster: Azog ÔÇö drop the film epithets 'the Pale Or...
+Ô£ô commit-style: good subject passes ÔÇö seed: carry the rewritten Ilmar├½ guide text into d...
+Ô£ô commit-style: good subject passes ÔÇö guide: Ilmar├½ ÔÇö name the Silmarillion's 'Of the Ma...
+Ô£ô commit-style: good subject passes ÔÇö aliases: Nazg├╗l & undead ÔÇö one spelling per name, ...
+Ô£ô commit-style: good subject passes ÔÇö dictionary: expand Eru Il├║vatar with fully verifie...
+Ô£ô commit-style: good subject passes ÔÇö sync: restore Duel of the Hour 23:01 UTC data file...
+Ô£ô commit-style: good subject passes ÔÇö expand: Entwives entry with final chapter of searc...
+Ô£ô commit-style: good subject passes ÔÇö council_log: add Scribe council hour entry (215ea6...
+Ô£ô commit-style: good subject passes ÔÇö council: the hour of 14:00 IST...
+Ô£ô commit-style: good subject passes ÔÇö place: Stock ÔÇö deepen description, deep ending, an...
+Ô£ô commit-style: good subject passes ÔÇö cartographer: deepen Mount Gundabad ÔÇö add Durin's ...
+Ô£ô commit-style: good subject passes ÔÇö dep-track: trace Fingolfin/Morgoth duel to Silmari...
+Ô£ô commit-style: good subject passes ÔÇö arbiter: Gandalf the Grey vs Durin's Bane ÔÇö the ch...
+Ô£ô commit-style: good subject passes ÔÇö mordor: Tower of Cirith Ungol ÔÇö the orc-hold above...
+Ô£ô commit-style: bad subject fails ÔÇö asdf...
+Ô£ô commit-style: bad subject fails ÔÇö Add Gandalf the Grey as second form (Melkor/Ungoli...
+Ô£ô commit-style: bad subject fails ÔÇö Fix arena routing: URL params now land on arena...
+Ô£ô commit-style: bad subject fails ÔÇö lore: Glorfindel vs Witch-king; books settle it at...
+Ô£ô commit-style: bad subject fails ÔÇö lore: ...
+Ô£ô commit-style: bad subject fails ÔÇö lore: asdf...
+Ô£ô commit-style: bad subject fails ÔÇö lore: Glorfindel vs Witch-king ÔÇö books settle it. ...
+Ô£ô commit-style: bad subject fails ÔÇö lore: Glorfindel vs Witch-king at Fornost TA 1974....
+Ô£ô commit-style: bad subject fails ÔÇö Council Log: add the Scribe council hour entry...
+Ô£ô commit-style: exempt subject passes ÔÇö Merge branch 'main'
+Ô£ô commit-style: exempt subject passes ÔÇö Revert "lore: test"
+Ô£ô commit-style: exempt subject passes ÔÇö fixup! roster: Azog
+Ô£ô commit-style: exempt subject passes ÔÇö squash! guide: Ilmar├½
+Ô£ô commit-style: a scope the council uses is not flagged as unknown
+Ô£ô commit-style: a scope nobody uses is still flagged
+Ô£ô commit-style: a misspelled scope is flagged
+Ô£ô commit-style: the log line yields the sha
+Ô£ô commit-style: a subject holding a pipe keeps the whole subject
+Ô£ô commit-style: a pipe in the subject does not hide a trailing period
+Ô£ô commit-style: a duel-key subject survives the log parse whole
+Ô£ô commit-style: the scope is read from the head of the subject, not the tail
+┬À push-guard assertions skipped (no sh on PATH)
+Ô£ô portraits: every file's bytes match its extension (all match)
+Ô£ô portraits: every manifest entry names a file on disk (0 missing)
+Ô£ô portraits: the manifest agrees with the live lookup (all agree)
+Ô£ô portraits: every picture decodes (0 faults)
+Ô£ô portraits: every monogram renders (0 faults)
+Ô£ô portraits: a monogram with & and < in its name still draws
+Ô£ô portraits: every picture belongs to a fighter (0 orphans)
+Ô£ô portraits: every fighter's name fits the card (0 overflow)
+Ô£ô portraits: every fighter's faction line fits the card (0 overflow)
+Ô£ô portraits: the width table is never shorter than the text (0 short)
+Ô£ô names: a fighter's own name beats another fighter's alias
+Ô£ô names: an alias names its fighter
+Ô£ô names: an alias answers in any case
+Ô£ô names: case and brackets do not matter
+Ô£ô names: a hyphen and a space are the same
+Ô£ô names: an alias two fighters claim goes to the stronger
+Ô£ô names: an unknown name names nobody
+Ô£ô names: an empty name names nobody
+Ô£ô names: accents do not matter
+Ô£ô names: words keep their space
+Ô£ô names: the browser and the API resolve every name alike
+Ô£ô compress: gzip is accepted
+Ô£ô compress: gzip among several encodings is accepted
+Ô£ô compress: a weighted gzip is accepted
+Ô£ô compress: gzip;q=0 is a refusal
+Ô£ô compress: brotli alone leaves nothing to give it
+Ô£ô compress: identity is not gzip
+Ô£ô compress: an empty header is not an offer
+Ô£ô compress: no header is not an offer
+Ô£ô compress: only bodies worth it are compressed
+Ô£ô frontend: every browser module parses
+Ô£ô frontend: every html asset link resolves
+Ô£ô frontend: every browser module import resolves
+Ô£ô requests: a well-formed letter is accepted
+Ô£ô requests: the answer says the letter was taken
+Ô£ô requests: with no provider configured nothing is delivered
+Ô£ô requests: a nameless letter is refused
+Ô£ô requests: a letter with no meaning is refused
+Ô£ô requests: an overlong meaning is refused
+Ô£ô requests: an overlong book title is refused
+Ô£ô requests: an overlong reply address is refused
+Ô£ô requests: a reply address that is not one is refused
+Ô£ô requests: a well-formed reply address is accepted
+Ô£ô duels: an object is not a fighter's name
+Ô£ô duels: an array is not a fighter's name
+Ô£ô duels: a number is not a fighter's name
+Ô£ô duels: a boolean is not a fighter's name
+Ô£ô duels: an empty name names nobody
+Ô£ô duels: no name at all names nobody
+Ô£ô duels: two real names still fight
+Ô£ô requests: the fallback letter is addressed to the keeper
+Ô£ô requests: the fallback letter names the entry
+Ô£ô requests: the fallback letter carries the meaning
+Ô£ô requests: the fallback letter carries the reply address
+Ô£ô requests: the fallback letter names the entry in its subject too
+Ô£ô requests: with no keeper the letter is left unaddressed
+Ô£ô requests: a letter with no reply address says so
+Ô£ô limits: the first hit is let through
+Ô£ô limits: a hit under the cap is let through
+Ô£ô limits: the hit past the cap is refused
+Ô£ô limits: another reader has a window of their own
+Ô£ô limits: the window closes and the reader may write again
+Ô£ô limits: an address nobody vouches for is unknown
+Ô£ô limits: Cloudflare names the reader
+Ô£ô limits: a proxy names the first reader
+Ô£ô limits: a plain proxy names the reader
+Ô£ô limits: a reader may write a few letters
+Ô£ô limits: a reader past the window is told to wait
+Ô£ô mail: with no provider configured nobody is called
+Ô£ô mail: a live Formspree answers as formspree
+Ô£ô mail: Formspree receives exactly one call
+Ô£ô mail: a failing Formspree is final ÔÇö no Resend fallback
+Ô£ô mail: Resend is not called while Formspree is configured
+Ô£ô mail: with Formspree unset, Resend answers
+Ô£ô mail: Resend is called with the bearer key
+Ô£ô mail: Formspree wins when both providers are set
+Ô£ô limits: a reader may try a few words an hour
+Ô£ô limits: a reader past the window is told to wait at the dictionary too
+Ô£ô origin: a cross-site post is refused
+Ô£ô origin: the book's own page passes
+Ô£ô origin: a direct tool naming no origin passes
+Ô£ô origin: an origin that parses to nothing is refused
+Ô£ô shift: a shift that never started has no sessions
+Ô£ô shift: a shift that never started has an empty board
+Ô£ô shift: every session file is on the board
+Ô£ô shift: the sessions come back in order
+Ô£ô shift: one session is working
+Ô£ô shift: one session is done
+Ô£ô shift: an unreadable file and an unknown state are idle
+Ô£ô shift: a session that just wrote is not stale
+Ô£ô shift: a session report keeps its notes, checks and commits
+Ô£ô shift: a file that will not parse is reported, not thrown
+Ô£ô shift: a state nobody knows is idle
+Ô£ô shift: the board carries the window it was given
+Ô£ô shift: a session that has gone quiet is stale
+Ô£ô shift: no window file means no window
+Ô£ô shift: the window file names the hours
+Ô£ô verse: the riddles are numbered with three hashes
+Ô£ô verse: every other document is numbered with two
+Ô£ô verse: an empty document holds no entries
+Ô£ô verse: a document with no headings holds no entries
+Ô£ô verse: the tabs are listed even with no files
+Ô£ô verse: a missing document counts nothing
+Ô£ô verse: an unknown document is nothing
+Ô£ô verse: a document is read with its line endings normalised
+Ô£ô verse: the entries are counted from the document's own body
+Ô£ô slugs: every characters slug matches the guide's route shape
+Ô£ô slugs: every places slug matches the guide's route shape
+Ô£ô slugs: every articles slug matches the guide's route shape
+Ô£ô reading: The Hobbit lists its chapters
+Ô£ô reading: every chapter of The Hobbit has 3ÔÇô4 paragraphs
+Ô£ô reading: no stub paragraphs in The Hobbit
+Ô£ô reading: the hard chapters of The Hobbit carry help
+Ô£ô reading: help boxes in The Hobbit say something real
+Ô£ô reading: The Lord of the Rings lists its chapters
+Ô£ô reading: every chapter of The Lord of the Rings has 3ÔÇô4 paragraphs
+Ô£ô reading: no stub paragraphs in The Lord of the Rings
+Ô£ô reading: the hard chapters of The Lord of the Rings carry help
+Ô£ô reading: help boxes in The Lord of the Rings say something real
+Ô£ô reading: The Silmarillion lists its chapters
+Ô£ô reading: every chapter of The Silmarillion has 3ÔÇô4 paragraphs
+Ô£ô reading: no stub paragraphs in The Silmarillion
+Ô£ô reading: the hard chapters of The Silmarillion carry help
+Ô£ô reading: help boxes in The Silmarillion say something real
+Ô£ô reading: the Hobbit chapter companions are ready
+Ô£ô reading: the Hobbit lists its 19 chapters
+Ô£ô reading: an unknown slug serves nothing
+Ô£ô reading: the shelf holds three books
+Ô£ô reading: every book card counts its chapters
+
+All unit tests pass
+--- bun run guide:qa
+$ bun src/tools/guide-qa.ts
+ÔöÇÔöÇ Guide QA ÔöÇÔöÇ
+
+947 characters ┬À 331 places ┬À 17 articles scanned
+
+ÔöÇÔöÇ For review (not failures) ÔöÇÔöÇ
+  ÔÇó gender: review Beren ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review T├║rin ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Tuor ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Brandir ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Th├®odred ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Freca ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Valacar ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Gorlim ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Hallacar ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Belemir ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Bethos ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Bregor ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Brodda ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Buldar ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Edwin Lowdham ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Haldan ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Halog ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Hendor ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Larnach ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Lorgan ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Magor ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Manthor ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Orlin ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Vidugavia ÔÇö text mentions a woman but they read "Man"
+  ÔÇó spoiler: review L├║thien ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Aegnor ÔÇö the safe summary says "Slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Angrod ÔÇö the safe summary says "Slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Tuor ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Morwen ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Nienor ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Baragund ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ar-Pharaz├┤n ÔÇö the safe summary says "drowned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Th├®odred ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Gollum ÔÇö the safe summary says "murdered"; endings belong in the gated deep text
+  ÔÇó spoiler: review Balin ÔÇö the safe summary says "perished"; endings belong in the gated deep text
+  ÔÇó spoiler: review F├¡li ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Azog ÔÇö the safe summary says "beheaded"; endings belong in the gated deep text
+  ÔÇó spoiler: review Thengel ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Elfhild ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ceorl ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Freca ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Walda ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ciryandil ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Telemnar ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Minardil ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review F├¡riel ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Valandil ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ciryon ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Arveleg I ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Eilinel ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Baran ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Elur├¡n ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Khim ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review D├íin I ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Muzgash ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Fimbrethil ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Aragorn I ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Aranarth ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Avranc ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ecthelion I ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Evranin ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ferumbras ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Flui ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Fortinbras II ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Gereth ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Gorgol ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Harathor ÔÇö the safe summary says "perished"; endings belong in the gated deep text
+  ÔÇó spoiler: review Harding ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Herefara ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Hildigard ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Hundad ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Kalimmakil ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Manthor ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Mat Heathertoes ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Minastan ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review N├ír ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ornendil ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Othrod ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Rowlie Appledore ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Thorondir ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Tom Pickthorn ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Willie Banks ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review the place Formenos ÔÇö the safe summary says "killed"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Beleriand ÔÇö the safe summary says "drowned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Gondolin ÔÇö the safe summary says "died"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Dorthonion ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Anfauglith ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place The Blue Mountains ÔÇö the safe summary says "drowned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Dale ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Forodwaith ÔÇö the safe summary says "perished"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Drengist ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Gorgoroth ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Ud├╗n ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Carach Angren (Isenmouthe) ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Losgar ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+All guide checks pass
+--- bun run typecheck
+$ tsc --noEmit
+warning: in the working copy of 'public/arena.html', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'public/theme.css', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/content/roster.ts', CRLF will be replaced by LF the next time Git touches it
+[main 902aa466] docs: guide fidelity pass (lotr-2)
+ Committer: root <root@liszt.localdomain>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+rebasing onto origin/main
+Current branch main is up to date.
+fatal: unable to get credential storage lock in 1000 ms: No such file or directory
+fatal: unable to get credential storage lock in 1000 ms: No such file or directory
+To https://github.com/nathan-nazareth/westmarch.git
+   9ee552a5..902aa466  main -> main
+PUSHED: 902aa466 docs: guide fidelity pass (lotr-2)

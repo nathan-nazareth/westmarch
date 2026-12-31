@@ -1,0 +1,15 @@
+COMMIT 0f61490c style: refine interface
+
+db/duels.db
+
+  touch-action: manipulation;
+touch-action: manipulation;
+touch-action: manipulation;
+touch-action: manipulation;
+touch-action: manipulation;
+touch-action: manipulation;
+details summary { cursor: pointer; touch-action: manipulation; }
+touch-action: manipulation;
+touch-action: manipulation;
+touch-action: manipulation;
+

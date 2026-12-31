@@ -1,0 +1,10 @@
+const fs=require('fs');
+const t=fs.readFileSync('src/content/roster.ts','utf8');
+console.log('=== head ===');
+console.log(t.slice(1200, 2600));
+console.log('=== roster data head ===');
+const i=t.indexOf('ROSTER');
+console.log(t.slice(i, i+800));
+console.log('=== how roster exported ===');
+const ex=t.indexOf('export const');
+console.log(t.slice(ex, ex+300));

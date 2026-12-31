@@ -1,0 +1,948 @@
+{
+  "timestamp": "2026-12-23T23:40:42.203Z",
+  "totalEntries": 103,
+  "passed": 92,
+  "failed": 11,
+  "results": [
+    {
+      "word": "Ainur",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, silmarillion, skipped, _ainu, _c21_verify, _c23_main, _chk03begin, _chk04aule, _ch_04, _ch_06, _cron_c4, _f6_check, _s4_verify, _s4_verify2, _sila_ch14_v, _slot3, _slot6a, _sm_c13"
+      ],
+      "sourceCount": 18
+    },
+    {
+      "word": "Ainulindalë",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, skipped, _ainu, _c23_main, _f6_check, _sil_c10, _s_a10"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "word": "Akallabêth",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, skipped, _chk26, _cron_sb27, _f6_check, _sb27, _sb_c26, _sb_c27_head"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "word": "Arda",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in batch-log, ch13, ch17, children-of-hurin, gh, loTR_full, queue, silmarillion, skipped, tolkien-names-removed-in-app, tolkien-names.final, tolkien-names, _ainu, _b6c9_havens, _c11_verify, _c12_verify, _c13_ch15check, _c13_verify, _c15s15_extract, _c15v, _c15_s13, _c15_s15, _c15_v, _c17_v, _c21_cron, _c23_main, _ch62_now, _chk03begin, _chk04aule, _chk12sindar, _chk19, _chk26, _ch_04, _ch_05, _cron_c5, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _l2ch21_ref, _rotk, _s4_verify, _s4_verify2, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot3, _slot5a, _slot5b, _slot5c, _slot7, _slot8, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a09, _s_a10, _s_a11, _v15, _v15_ch13, _v15_ch15, _v21_now, _v6_ch9, _v_c21, _v_l2c8, _v_sm_c07, _v_sm_c09, _work_ch62"
+      ],
+      "sourceCount": 79
+    },
+    {
+      "word": "Eä",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch4, .tmp_hob_ch5, .tmp_hob_ch6, batch-log, ch13, ch16, ch17, ch32, ch33, ch34, children-of-hurin, fot, gh, hb, hobbit, likely-real, loTR_full, mp, qa-b91, queue, silmarillion, skipped, sos, test-b10, test-b106, test-b11, test-b12, test-b13, test-b14, test-b15, test-b16, test-b17, test-b18, test-b18b, test-b20, test-b20b, test-b21, test-b22, test-b23, test-b24, test-b25, test-b26, test-b27, test-b28, test-b29, test-b31, test-b32, test-b46, test-b47, test-b48, test-b49, test-b5, test-b50, test-b51, test-b53, test-b54, test-b55, test-b56, test-b57, test-b58, test-b59, test-b6, test-b60, test-b61, test-b62, test-b63, test-b64, test-b65, test-b68, test-b69, test-b7, test-b71, test-b73, test-b74, test-b75, test-b76, test-b78, test-b8, test-b80, test-b83, test-b83b, test-b85, test-b86, test-b87, test-b88, test-b89, test-b90, test-b91, test-latest, test-out, test-out2, test-wave1, test-wave2, tolkien-names-removed-in-app, tolkien-names.final, tolkien-names, v2_ch14, v2_ch15, v2_ch16, v3_ch14, v_lotr2_ch14, v_lotr2_ch15, v_lotr2_ch16, _5b_full, _ainu, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c8_scouring, _b6c9_havens, _b6ch1, _b6ch3, _b6ch8, _c01a, _c01b, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c03, _c04b, _c04full, _c04now, _c05b, _c05full, _c06b, _c10_cron, _c10_fid, _c10_pony, _c11_cron, _c11_knife, _c11_verify, _c12_cron, _c12_ford, _c12_verify, _c13flight, _c13_ch15check, _c13_verify, _c14mm_now, _c14mm_verify2, _c15, _c15s15_extract, _c15v, _c15_s13, _c15_s14, _c15_s15, _c15_v, _c15_verify, _c16_v, _c17_now, _c17_v, _c18_cron, _c18_now, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c22_main, _c23_head, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25b, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c25_sm, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c29, _c2_extract, _c32_fid, _c33_fid, _c34_fid, _c35text, _c35text2, _c35text3, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c37_v, _c3_extract, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c4_extract, _c50_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _c55_v1, _c55_v2, _c56_now, _c57end, _c57_now, _c5_extract, _c9_fid, _c9_pony, _ce_text, _ch02_now, _ch14check, _ch24_towers, _ch2_shadow, _ch30_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch37_now, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch56_now, _ch56_txt, _ch57_txt, _ch62_now, _ch8_barrows, _ch8_extract, _check_ch04, _chk03, _chk03begin, _chk03_mid, _chk04aule, _chk12sindar, _chk19, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk26_full, _chk29, _chk35a, _chk3a, _chk3b, _chk45, _chk58a, _chk58b, _chk58c, _chk59a, _chk59b, _chk59c, _chk61, _chk62, _chk_barrow, _chk_bombadil, _chk_c14_mm, _chk_c24, _chk_ch01, _chk_ch02, _chk_oldforest, _ch_04, _ch_05, _ch_06, _ch_maeglin, _council, _cron35, _cron_b4c41, _cron_b4c42, _cron_b4c43, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch56, _cron_b6_ch57, _cron_b6_ch57_head, _cron_c24, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_c35_ch, _cron_c36_ch, _cron_c37_ch, _cron_c4, _cron_c5, _cron_c6, _cron_c6end, _cron_ch36, _cron_ch37, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_hob_ch1, _cron_hob_ch3, _cron_hob_ch4, _cron_hob_ch6, _cron_hob_ch7, _cron_l1c02, _cron_l1c03, _cron_l1c10, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_l1_c03, _cron_l3_c29a, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c01b, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_lotr1_c03_full, _cron_lotr1_c04, _cron_lotr1_c05, _cron_lotr1_c06, _cron_lotr1_c07, _cron_lotr1_c08, _cron_lotr1_c5, _cron_lotr1_c6, _cron_lotr1_c7, _cron_lotr2_ch14, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g26, _g27, _h15_v, _h16_v, _h18_v, _hist_lotr3, _hob_ch10, _hob_ch2, _hob_ch3, _hob_ch8, _hob_ch9, _l1c06, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch26, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _l5_ch49, _l5_ch50, _l6_c58, _l6_c59, _l6_c60a, _l6_c60b, _l6_ch54, _l6_ch55, _l6_ch56, _lotr1_c02_verify, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _lotr_ch1, _mm, _mm_extract, _mm_text, _now_ch13, _now_ch14, _now_ch15, _p2a, _p2b, _p2c, _pro1, _probe01, _probe01b, _probe01c, _probe02, _prolo, _prologue, _r6c55, _r6c56, _r6c57, _rotk, _rotk_c55, _rotk_c56, _rotk_c57, _s4_verify, _s4_verify2, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch18, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot0_ch10, _slot0_ch11, _slot0_ch12, _slot2_ch26, _slot2_ch33, _slot2_ch34, _slot3, _slot5a, _slot5b, _slot5c, _slot6a, _slot7, _slot8, _slot_ch24, _slot_ch25, _slot_ch26, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a08, _s_a09, _s_a10, _s_a11, _taming, _tmp_ch36, _tmp_ch37, _tt_c33, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch55, _turn_ch56, _turn_l1_ch10, _turn_l1_ch12, _turn_l1_ch12b, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l3_ch33, _turn_l3_tail, _turn_l4_ch36, _turn_l4_ch37, _turn_l4_ch38, _uruk_verify, _v04, _v08, _v13f, _v14_ch1, _v14_ch14, _v15, _v15_ch13, _v15_ch15, _v15_ch2, _v15_return, _v16, _v16_ch3, _v18, _v20_now, _v21_now, _v23_now, _v32, _v33, _v33a, _v33b, _v33c, _v34, _v34a, _v35, _v35b, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v37, _v37f, _v37_verify, _v38, _v48, _v49, _v55, _v55f, _v56, _v57, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch3, _v6_ch4, _v6_ch9, _verify_c02, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c57, _verify_c57b, _verify_c58, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _vos_verify, _v_c04_company, _v_c04_now, _v_c05_mushrooms, _v_c06_conspiracy, _v_c14_dec23, _v_c15_dec23, _v_c21, _v_c55, _v_c56_now, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch26_now, _v_ch33_turn, _v_ch34a, _v_ch7_full, _v_hob_ch11, _v_hob_ch12, _v_l1c04, _v_l1c05, _v_l1c06, _v_l1c07, _v_l1c08, _v_l1c09head, _v_l1c10, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now, _v_lap, _v_sm_c07, _v_sm_c08, _v_sm_c09, _wk_ch14, _work_ch59, _work_ch61, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 599
+    },
+    {
+      "word": "Eru Ilúvatar",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in batch-log, queue, silmarillion, skipped, tolkien-names.final, tolkien-names, _cron_sb27, _f6_check, _sb27, _sb_c26"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "word": "Gift of Men",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Gift of Men\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "Years of the Trees",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _c23_main, _f6_check, _sila_ch14_v, _sm_c13"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "word": "Two Trees, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, loTR_full, silmarillion, skipped, _c04b, _c04full, _c04now, _c17_now, _c23_main, _c25_sm, _c3_extract, _chk03begin, _chk04aule, _ch_04, _cron_lotr1_c04, _cron_sb25, _f6_check, _fot_all, _l6_ch56, _s4_verify2, _sb25, _sil_c09, _slot3, _s_a09, _v04, _verify_c17, _verify_lotr1_prologue, _v_c04_company, _v_c04_now, _v_l1c04, _v_sm_c09"
+      ],
+      "sourceCount": 31
+    },
+    {
+      "word": "Watchful Peace, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _c12_verify, _c23_main, _chk12sindar, _chk20, _f6_check, _sila_ch12_v, _sm_c10"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "word": "Dúnedain",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, skipped, _cron_sb27, _f6_check, _sb27, _sb_c26"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "word": "Drúedain",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Drúedain\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "Eldar",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in batch-log, ch13, ch16, ch17, children-of-hurin, loTR_full, queue, silmarillion, skipped, tolkien-names.final, tolkien-names, v2_ch14, v3_ch14, v_lotr2_ch14, _5b_full, _ainu, _c11_verify, _c12_verify, _c13_ch15check, _c13_verify, _c14mm_now, _c14mm_verify2, _c15s15_extract, _c15v, _c15_s13, _c15_s14, _c15_s15, _c15_v, _c16_v, _c17_v, _c21_verify, _c23_main, _c25_sm, _ch14check, _chk12sindar, _chk19, _chk20, _chk26, _chk_c14_mm, _ch_05, _ch_06, _ch_maeglin, _cron_c4, _cron_c5, _cron_c6, _cron_c6end, _cron_lotr2_ch14, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _l6_ch56, _mm, _mm_extract, _mm_text, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch18, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot5a, _slot5b, _slot5c, _slot6a, _slot7, _slot8, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a08, _s_a09, _s_a10, _s_a11, _v13f, _v14_ch1, _v14_ch14, _v15, _v15_ch13, _v15_ch15, _v16, _v_c14_dec23, _v_sm_c07, _v_sm_c08, _v_sm_c09, _wk_ch14"
+      ],
+      "sourceCount": 97
+    },
+    {
+      "word": "Edain",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, ch34, children-of-hurin, gh, loTR_full, silmarillion, skipped, v2_ch15, v_lotr2_ch15, _b4ch38_turn, _b5ch46, _b5ch50, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c9_havens, _c01a, _c01b, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c15, _c15_verify, _c23_main, _c28chk, _c28text, _c34_fid, _c37, _c47_turn, _c50_turn, _c54_turn, _ce_text, _ch30_now, _ch38, _ch39, _ch62_now, _chk19, _chk20, _chk3a, _chk3b, _chk58a, _chk58b, _chk59b, _council, _cron_c30, _cron_ch38, _cron_l1_c01_prologue, _cron_l6_ch59, _cron_l6_ch59_only, _cron_lotr1_c01b, _cron_lotr2_ch15, _cron_pro01, _cron_sb27, _f6_check, _fot_all, _l5_ch50, _l6_c58, _l6_c59, _l6_ch54, _l6_ch56, _lotr5_ch46, _lotr5_ch47, _pro1, _probe01b, _prolo, _prologue, _rotk, _sb27, _sb_c26, _sil_b_ch19, _slot2_ch34, _tt_c34, _tt_ch11_palantir, _turn_ch28, _turn_l3_ch28, _turn_l4_ch38, _v15_ch2, _v34, _v38, _v5c52, _v5c53, _v5c54, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch4, _v6_ch9, _verify_c58, _verify_c59b, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _v_c15_dec23, _work_ch59, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 99
+    },
+    {
+      "word": "Entwives",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch33, loTR_full, mp, silmarillion, skipped, test-b10, test-b106, test-b11, test-b12, test-b13, test-b14, test-b15, test-b16, test-b17, test-b18, test-b18b, test-b20, test-b20b, test-b21, test-b22, test-b23, test-b24, test-b25, test-b26, test-b27, test-b28, test-b29, test-b31, test-b32, test-b46, test-b47, test-b48, test-b49, test-b5, test-b50, test-b51, test-b53, test-b54, test-b55, test-b56, test-b57, test-b58, test-b59, test-b6, test-b60, test-b61, test-b62, test-b63, test-b64, test-b65, test-b68, test-b69, test-b7, test-b71, test-b73, test-b74, test-b75, test-b76, test-b78, test-b8, test-b80, test-b83, test-b83b, test-b85, test-b86, test-b87, test-b88, test-b89, test-b90, test-b91, test-latest, test-out2, test-wave1, test-wave2, _c27chk, _c27text, _c33_fid, _cron_l6_ch59, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _f6_check, _g27, _l3ch27, _l6_c60a, _rotk, _slot2_ch33, _tt_c33, _turn_ch27, _turn_l3_ch33, _v33, _v33b, _vos_verify, _v_ch33_turn"
+      ],
+      "sourceCount": 93
+    },
+    {
+      "word": "Fallohides",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _c01a, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _chk3a, _cron_l1_c01_prologue, _cron_lotr1_c01b, _cron_pro01, _fot_all, _l6_ch56, _pro1, _probe01b, _prolo, _prologue, _verify_lotr1_prologue, _verify_prologue"
+      ],
+      "sourceCount": 19
+    },
+    {
+      "word": "Harfoots",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _c01a, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _chk3a, _cron_l1_c01_prologue, _cron_lotr1_c01b, _cron_pro01, _fot_all, _l6_ch56, _pro1, _probe01b, _prolo, _prologue, _verify_lotr1_prologue, _verify_prologue"
+      ],
+      "sourceCount": 19
+    },
+    {
+      "word": "Stoors",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _c01a, _c01b, _c01_now, _c01_prologue, _c01_prologue_check, _c03, _c04full, _c04now, _c2_extract, _ch2_shadow, _chk03, _chk03_mid, _chk3a, _chk3b, _cron_l1c03, _cron_l1_c01_prologue, _cron_lotr1_c01b, _cron_lotr1_c03_full, _cron_pro01, _fot_all, _l6_ch56, _pro1, _probe01b, _prolo, _prologue, _verify_lotr1_prologue, _verify_prologue"
+      ],
+      "sourceCount": 28
+    },
+    {
+      "word": "Istari",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, skipped, _f6_check"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "word": "Nazgûl",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _f6_check, _sb_c27_head"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "word": "Olog-hai",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, fot, hobbit, loTR_full, silmarillion, skipped, _c01_now, _c01_prologue, _c01_prologue_check, _c04b, _c04full, _c04now, _c3_extract, _chk3a, _chk_ch01, _cron_hob_ch1, _cron_l1_c01_prologue, _cron_lotr1_c04, _f6_check, _fot_all, _l6_ch56, _probe01, _prologue, _v04, _v18, _verify_lotr1_c01, _verify_lotr1_prologue, _v_c04_company, _v_c04_now, _v_l1c04"
+      ],
+      "sourceCount": 30
+    },
+    {
+      "word": "Peredhel",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _f6_check"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "word": "Periannath",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, silmarillion, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _chk3b, _cron_l1_c01_prologue, _cron_pro01, _f6_check, _fot_all, _l6_ch56, _pro1, _prolo, _prologue, _verify_lotr1_prologue, _verify_prologue2"
+      ],
+      "sourceCount": 18
+    },
+    {
+      "word": "Rohirrim",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, loTR_full, silmarillion, skipped, v2_ch15, v_lotr2_ch15, _b4ch25, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6ch1, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c15, _c15_verify, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c29, _c37, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c50_turn, _c51_now, _c54_turn, _c55_now, _ce_text, _ch30_now, _ch39, _ch55_now, _ch55_txt, _chk25, _chk25_loTR, _chk29, _chk3a, _chk3b, _chk45, _chk61, _council, _cron_b6_ch55, _cron_b6_ch55a, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_ch39b, _cron_l1_c01_prologue, _cron_l3_c29a, _cron_lotr2_ch15, _cron_lotr6_ch55, _cron_pro01, _f6_check, _fot_all, _l2ch22_turn, _l3ch25, _l5_ch49, _l5_ch50, _l6_ch54, _l6_ch55, _l6_ch56, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _pro1, _probe01, _prolo, _prologue, _r6c55, _rotk, _rotk_c55, _slot_ch25, _turn_ch55, _turn_l3_ch25, _v15_ch2, _v18, _v48, _v49, _v55, _v55f, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _verify_c55, _verify_c55_turn, _verify_lotr1_prologue, _verify_prologue2, _v_c15_dec23, _v_c55, _v_ch25_now, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now"
+      ],
+      "sourceCount": 110
+    },
+    {
+      "word": "Uruk-hai",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, skipped, _b4ch25, _c04full, _c04now, _c25chk, _c25text, _c25_now, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c48_turn, _c56_now, _ch30_now, _ch55_now, _ch56_txt, _chk26_full, _chk3a, _chk62, _cron_b6_ch56, _cron_c30, _fot_all, _g26, _hist_lotr3, _l3ch26, _l6_ch54, _probe01, _prologue, _r6c56, _rotk, _rotk_c56, _slot2_ch26, _slot_ch26, _turn_ch26, _turn_ch56, _turn_l3_ch25, _uruk_verify, _v18, _v48, _v57, _verify_c56, _v_c56_now, _v_ch26_now"
+      ],
+      "sourceCount": 45
+    },
+    {
+      "word": "were-worms",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in hobbit, loTR_full, _chk_ch01, _cron_hob_ch1, _fot_all"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "word": "Andúril",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _f6_check"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "word": "Anglachel",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, silmarillion, _c21_verify, _c23_main, _f6_check"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "word": "Angainor",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in batch-log, queue, silmarillion, skipped, tolkien-names.final, tolkien-names, _c23_main, _chk26, _ch_05, _cron_sb26, _f6_check, _sb26, _sb_c25, _slot5b"
+      ],
+      "sourceCount": 14
+    },
+    {
+      "word": "Anguirel",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, silmarillion, _c21_verify, _c23_main, _f6_check"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "word": "Arkenstone, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in hobbit, loTR_full, _fot_all, _h15_v, _h16_v, _h18_v, _now_ch13, _now_ch15, _v_hob_ch12"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "word": "athelas",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _b5ch52, _c12_ford, _c13flight, _c19_cron, _c19_now, _fot_all, _l6_ch54, _l6_ch56, _turn_l1_ch12b, _v13f, _v5c52, _verify_lotr1_prologue, _v_l1c13"
+      ],
+      "sourceCount": 14
+    },
+    {
+      "word": "cram",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp_hob_ch4, .tmp_hob_ch5, .tmp_hob_ch6, hobbit, loTR_full, _b4ch1, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _b6ch1, _c05b, _c05full, _c12_ford, _c13flight, _c17_now, _c21_cron, _c25chk, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25_now, _c27chk, _c27text, _c35text, _c35text2, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c4_extract, _c55_now, _c55_v2, _c56_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch38, _ch55_now, _ch55_txt, _ch56_now, _ch56_txt, _chk25, _chk25_loTR, _chk61, _chk62, _chk_ch02, _chk_oldforest, _cron35, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch56, _cron_c25, _cron_c35_ch, _cron_c36_ch, _cron_ch36, _cron_ch38, _cron_ch44, _cron_hob_ch4, _cron_hob_ch6, _cron_hob_ch7, _cron_l4_ch44, _cron_lotr1_c05, _cron_lotr1_c07, _cron_lotr1_c5, _cron_lotr6_ch55, _fot_all, _g27, _h15_v, _h16_v, _hob_ch10, _hob_ch2, _hob_ch8, _hob_ch9, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch25, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _l6_ch55, _l6_ch56, _now_ch13, _now_ch15, _r6c55, _r6c56, _rotk, _rotk_c55, _rotk_c56, _slot_ch25, _taming, _tmp_ch36, _turn_ch27, _turn_ch55, _turn_ch56, _turn_l3_ch25, _turn_l4_ch36, _turn_l4_ch38, _v13f, _v16_ch3, _v21_now, _v23_now, _v35, _v35b, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v38, _v55, _v55f, _v56, _verify_c17, _verify_c55, _verify_c55_turn, _verify_c56, _verify_ch35, _verify_lotr1_prologue, _v_c05_mushrooms, _v_c21, _v_c55, _v_c56_now, _v_ch25_now, _v_hob_ch11, _v_l1c05, _v_l1c07, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now"
+      ],
+      "sourceCount": 144
+    },
+    {
+      "word": "Dragon-helm of Dor-lómin, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _c21_verify, _c23_main, _f6_check"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "word": "Durin's Day",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp_hob_ch4, hobbit, loTR_full, _c17_now, _c19_cron, _c19_now, _cron_hob_ch3, _cron_hob_ch4, _fot_all, _hob_ch3, _verify_c17"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "word": "Elessar",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c54, loTR_full, mp, skipped, tolkien-names-removed-in-app, tolkien-names, _b4ch25, _b5ch46, _b5ch50, _b5ch52, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c21_cron, _c25chk, _c25full, _c25now, _c25text, _c25verify3, _c25_now, _c28chk, _c28text, _c50_turn, _c54_turn, _chk25, _chk25_loTR, _chk3b, _chk59b, _chk59c, _cron_c25, _cron_l1_c01_prologue, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_pro01, _fot_all, _l2ch21_ref, _l2ch22_turn, _l3ch25, _l5_ch50, _l6_c59, _l6_c60a, _l6_ch54, _l6_ch56, _lotr5_ch46, _pro1, _prolo, _prologue, _rotk, _slot_ch25, _turn_ch28, _turn_l3_ch25, _turn_l3_ch28, _v21_now, _v5c52, _v5c54, _v5_c46_pgc, _verify_c59b, _verify_lotr1_prologue, _verify_prologue2, _v_c21, _v_ch25_now, _v_l2c8, _v_l2c9, _v_l3_c25_now, _work_ch59, _wr_verify"
+      ],
+      "sourceCount": 69
+    },
+    {
+      "word": "Fëanorian lamps",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin"
+      ],
+      "sourceCount": 1
+    },
+    {
+      "word": "Glamdring",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp_hob_ch4, .tmp_hob_ch6, hb, hobbit, loTR_full, v2_ch16, v_lotr2_ch16, _c17_now, _c18_cron, _c18_now, _c29, _chk29, _cron_c29, _cron_hob_ch3, _cron_hob_ch4, _cron_hob_ch6, _cron_l3_c29a, _cron_l6_ch60_real, _cron_lotr2_ch16, _fot_all, _hob_ch3, _l6_c60b, _l6_ch56, _rotk, _v16_ch3, _verify_c17, _verify_c18, _v_l3_c29_now"
+      ],
+      "sourceCount": 28
+    },
+    {
+      "word": "Grond",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, loTR_full, silmarillion, _c23_main, _c48_turn, _chk20, _f6_check, _l6_ch54, _v48"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "word": "ithildin",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, silmarillion, _c17_now, _f6_check, _fot_all, _verify_c17"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "word": "lembas",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch32, children-of-hurin, loTR_full, silmarillion, _b4ch1, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _c21_cron, _c21_verify, _c23_main, _c25chk, _c25full, _c25now, _c25text, _c25verify2, _c25_now, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c32_fid, _c35text, _c35text3, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c56_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch38, _ch55_now, _ch56_now, _ch56_txt, _chk25, _chk25_loTR, _chk26_full, _chk35a, _chk62, _cron35, _cron_b6_ch56, _cron_c25, _cron_c35_ch, _cron_c36_ch, _cron_ch36, _cron_ch38, _f6_check, _fot_all, _g26, _g27, _l2ch21_ref, _l3ch25, _l3ch26, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _r6c56, _rotk, _rotk_c56, _slot2_ch26, _slot_ch25, _slot_ch26, _taming, _tmp_ch36, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch56, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l4_ch36, _turn_l4_ch38, _uruk_verify, _v21_now, _v32, _v35, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v38, _v56, _verify_c56, _verify_ch35, _v_c21, _v_c56_now, _v_ch25_now, _v_ch26_now, _v_l2c8, _v_l3_c25_now, _wr_verify"
+      ],
+      "sourceCount": 110
+    },
+    {
+      "word": "mathom",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _c01a, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c04full, _c04now, _c17_now, _chk3b, _cron_l1c02, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_pro01, _fot_all, _l6_ch56, _lotr1_c02_verify, _lotr_ch1, _p2c, _pro1, _probe01b, _prolo, _prologue, _verify_c02, _verify_c17, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _v_lap"
+      ],
+      "sourceCount": 32
+    },
+    {
+      "word": "miruvor",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, v2_ch16, v_lotr2_ch16, _c17_now, _cron_lotr2_ch16, _fot_all, _v16_ch3, _verify_c17"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "word": "mithril",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c54, gh, hobbit, loTR_full, mp, silmarillion, v2_ch14, v3_ch14, v_lotr2_ch14, _b5ch50, _b6c4_cormallen, _b6c9_havens, _b6ch1, _c14mm_now, _c14mm_verify2, _c17_now, _c18_cron, _c18_now, _c19_cron, _c19_now, _c45_turn, _c50_turn, _c54_turn, _c55_now, _c56_now, _ch55_now, _ch55_txt, _ch56_now, _ch56_txt, _ch62_now, _chk45, _chk58b, _chk59c, _chk61, _chk62, _chk_c14_mm, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch56, _cron_ch44, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr2_ch14, _cron_lotr6_ch55, _f6_check, _fot_all, _l5_ch50, _l6_c58, _l6_c59, _l6_c60a, _l6_ch54, _l6_ch55, _l6_ch56, _lotr5ch45, _lotr5_ch45, _mm, _mm_extract, _mm_text, _now_ch13, _r6c55, _r6c56, _rotk, _rotk_c55, _rotk_c56, _turn_ch55, _turn_ch56, _v13f, _v14_ch1, _v55, _v55f, _v56, _v5c54, _v5_c45_mt, _v6_ch4, _v6_ch9, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c58, _verify_c59b, _v_c14_dec23, _v_c55, _v_c56_now, _wk_ch14, _work_ch59, _work_ch62"
+      ],
+      "sourceCount": 91
+    },
+    {
+      "word": "Morgul-knife",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, v2_ch14, v3_ch14, v_lotr2_ch14, _c14mm_now, _c14mm_verify2, _chk_c14_mm, _cron_lotr2_ch14, _fot_all, _l6_ch56, _mm, _mm_extract, _mm_text, _v13f, _v14_ch1, _v_c14_dec23, _wk_ch14"
+      ],
+      "sourceCount": 17
+    },
+    {
+      "word": "Nauglamír",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch13, silmarillion, _c13_ch15check, _c15s15_extract, _c15v, _c15_s13, _c15_v, _c23_main, _f6_check, _sm_c14, _v15, _v15_ch13"
+      ],
+      "sourceCount": 12
+    },
+    {
+      "word": "One Ring, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, silmarillion, v2_ch15, v_lotr2_ch15, _b4ch1, _b4ch35, _c03, _c04full, _c04now, _c15, _c15_verify, _c23_main, _c2_extract, _c35text2, _c35text3, _c35_body, _c35_turn, _c35_v, _c35_verify, _c37, _ce_text, _ch2_shadow, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch39, _chk03, _chk03_mid, _chk_bombadil, _council, _cron35, _cron_c35_ch, _cron_l1c03, _cron_lotr1_c03_full, _cron_lotr1_c08, _cron_lotr2_ch15, _f6_check, _fot_all, _l4c35, _l4c35_body, _l4c35_now, _l6_ch56, _sb_c27_head, _taming, _v08, _v15_ch2, _v20_now, _v35full, _v35h, _v35_verify, _verify_ch35, _verify_lotr1_prologue, _v_c15_dec23, _v_ch20, _v_ch7_full, _v_l1c08"
+      ],
+      "sourceCount": 57
+    },
+    {
+      "word": "Orcrist",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp_hob_ch4, .tmp_hob_ch6, hobbit, loTR_full, silmarillion, v2_ch16, v_lotr2_ch16, _cron_hob_ch3, _cron_hob_ch4, _cron_hob_ch6, _cron_lotr2_ch16, _f6_check, _fot_all, _h18_v, _hob_ch10, _hob_ch3, _l6_ch56, _v16_ch3"
+      ],
+      "sourceCount": 18
+    },
+    {
+      "word": "palantír",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, skipped, _cron_sb27, _f6_check, _sb27, _sb_c26"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "word": "Phial of Galadriel, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _b6ch1, _b6ch3, _c55_now, _c57end, _c57_now, _ch55_now, _ch55_txt, _ch57_txt, _chk61, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch57, _cron_ch44, _cron_l4_ch44, _cron_lotr6_ch55, _l6_ch55, _r6c55, _r6c57, _rotk, _rotk_c55, _rotk_c57, _turn_ch55, _v55, _v55f, _v57, _v6_ch3, _verify_c55, _verify_c55_turn, _verify_c57, _verify_c57b, _v_c55"
+      ],
+      "sourceCount": 32
+    },
+    {
+      "word": "pipe-weed",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch32, hb, loTR_full, skipped, sos, v2_ch16, v_lotr2_ch16, _b6c8_scouring, _b6ch8, _c01b, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c32_fid, _chk3b, _cron_c31, _cron_l1_c01_prologue, _cron_l6_ch60_real, _cron_lotr2_ch16, _cron_pro01, _fot_all, _l6_c60b, _l6_ch56, _pro1, _probe01, _probe01b, _prolo, _prologue, _rotk, _tt_ch9_flotsam, _turn_l3_ch32, _v16_ch3, _v32, _verify_lotr1_c01, _verify_lotr1_prologue, _verify_prologue2, _v_l3_c31_now, _work_ch61"
+      ],
+      "sourceCount": 40
+    },
+    {
+      "word": "Red Book of Westmarch, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _c01b, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _chk3b, _cron_l1_c01_prologue, _cron_pro01, _fot_all, _l6_ch56, _pro1, _probe01b, _prolo, _prologue, _verify_lotr1_prologue, _verify_prologue2"
+      ],
+      "sourceCount": 18
+    },
+    {
+      "word": "Ring of Barahir, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _f6_check"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "word": "Rings of Power, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, silmarillion, v2_ch15, v_lotr2_ch15, _c03, _c04full, _c04now, _c15, _c15_verify, _c23_main, _c2_extract, _c37, _ce_text, _ch2_shadow, _ch40, _chk03, _chk03_mid, _council, _cron_ch40, _cron_l1c03, _cron_l4_ch40, _cron_lotr1_c03_full, _cron_lotr2_ch15, _f6_check, _fot_all, _l6_ch56, _sb_c27_head, _v15_ch2, _verify_lotr1_prologue, _v_c15_dec23"
+      ],
+      "sourceCount": 30
+    },
+    {
+      "word": "Silmarils, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch13, ch17, children-of-hurin, loTR_full, silmarillion, _c11_knife, _c11_verify, _c12_cron, _c13_ch15check, _c13_verify, _c15s15_extract, _c15v, _c15_s13, _c15_s15, _c15_v, _c17_v, _c21_verify, _c23_main, _c25_sm, _chk03begin, _chk26, _cron_sb25, _cron_sb26, _f6_check, _fot_all, _l6_ch56, _sb25, _sb26, _sb_c25, _sila_ch13_v, _sila_ch14_v, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot0_ch12, _slot3, _slot8, _sm_c12, _sm_c13, _sm_c14, _s_a09, _s_a10, _s_a11, _turn_l1_ch12, _v15, _v15_ch13, _v15_ch15, _verify_lotr1_prologue, _v_sm_c09"
+      ],
+      "sourceCount": 50
+    },
+    {
+      "word": "Sting",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch4, .tmp_hob_ch5, .tmp_hob_ch6, ch16, ch32, ch33, ch34, children-of-hurin, fot, hb, hobbit, likely-real, loTR_full, mp, silmarillion, skipped, sos, tolkien-names.final, tolkien-names, v2_ch14, v2_ch15, v2_ch16, v3_ch14, v_lotr2_ch14, v_lotr2_ch15, v_lotr2_ch16, _ainu, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch51, _b5ch53, _b6c4_cormallen, _b6c8_scouring, _b6ch1, _b6ch3, _b6ch8, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c03, _c04full, _c04now, _c10_fid, _c10_pony, _c11_cron, _c11_verify, _c12_ford, _c13flight, _c13_verify, _c14mm_now, _c14mm_verify2, _c15, _c15_s14, _c15_verify, _c16_v, _c17_now, _c18_cron, _c18_now, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25chk, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25_now, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c29, _c2_extract, _c32_fid, _c33_fid, _c34_fid, _c35text, _c35text2, _c35text3, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _c55_v1, _c55_v2, _c56_now, _c57end, _c57_now, _c9_pony, _ce_text, _ch14check, _ch24_towers, _ch2_shadow, _ch30_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch56_txt, _ch57_txt, _ch8_barrows, _ch8_extract, _check_ch04, _chk03, _chk03begin, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk26_full, _chk29, _chk3b, _chk45, _chk58a, _chk58b, _chk61, _chk62, _chk_barrow, _chk_bombadil, _chk_c14_mm, _chk_c24, _chk_ch02, _chk_oldforest, _ch_maeglin, _council, _cron35, _cron_b4c41, _cron_b4c42, _cron_b4c43, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch57, _cron_c24, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_c35_ch, _cron_c36_ch, _cron_ch36, _cron_ch38, _cron_ch40, _cron_ch44, _cron_hob_ch3, _cron_hob_ch4, _cron_hob_ch6, _cron_hob_ch7, _cron_l1c02, _cron_l1c03, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_l1_c03, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_lotr1_c03_full, _cron_lotr1_c07, _cron_lotr1_c08, _cron_lotr2_ch14, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g26, _g27, _h15_v, _h18_v, _hob_ch10, _hob_ch2, _hob_ch3, _hob_ch8, _hob_ch9, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch26, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _l5_ch49, _l6_c58, _l6_c60a, _l6_c60b, _l6_ch54, _l6_ch55, _l6_ch56, _lotr1_c02_verify, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _lotr_ch1, _mm, _mm_extract, _mm_text, _now_ch13, _now_ch15, _p2c, _pro1, _probe01c, _prolo, _prologue, _r6c55, _r6c56, _r6c57, _rotk, _rotk_c55, _rotk_c56, _rotk_c57, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch13_v, _sil_b_ch18, _sil_c09, _sil_c11_rest, _slot0_ch11, _slot2_ch26, _slot2_ch33, _slot2_ch34, _slot3, _slot_ch24, _slot_ch25, _slot_ch26, _sm_c12, _s_a09, _s_a11, _taming, _tmp_ch36, _tt_c33, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch55, _turn_ch56, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l3_ch33, _turn_l3_tail, _turn_l4_ch36, _turn_l4_ch38, _uruk_verify, _v08, _v13f, _v14_ch1, _v14_ch14, _v15_ch2, _v16, _v16_ch3, _v20_now, _v21_now, _v23_now, _v32, _v33, _v33a, _v34, _v34a, _v35, _v35b, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v38, _v48, _v49, _v55, _v55f, _v57, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch3, _v6_ch4, _verify_c02, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c57, _verify_c57b, _verify_c58, _verify_ch35, _verify_lotr1_prologue, _verify_prologue2, _vos_verify, _v_c14_dec23, _v_c15_dec23, _v_c21, _v_c55, _v_c56_now, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch26_now, _v_ch33_turn, _v_ch34a, _v_ch7_full, _v_hob_ch11, _v_hob_ch12, _v_l1c07, _v_l1c08, _v_l1c09head, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now, _v_lap, _v_sm_c09, _wk_ch14, _work_ch61, _wr_verify"
+      ],
+      "sourceCount": 385
+    },
+    {
+      "word": "Three Rings, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, mp, silmarillion, v2_ch15, v_lotr2_ch15, _c03, _c04full, _c04now, _c15, _c15_verify, _c23_main, _c2_extract, _ce_text, _ch2_shadow, _chk03, _chk03_mid, _chk59c, _council, _cron_l1c03, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c03_full, _cron_lotr2_ch15, _f6_check, _fot_all, _l6_c59, _l6_c60a, _l6_ch56, _rotk, _v15_ch2, _verify_c59b, _verify_lotr1_prologue, _v_c15_dec23, _work_ch59"
+      ],
+      "sourceCount": 36
+    },
+    {
+      "word": "elanor",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in gh, loTR_full, skipped, tolkien-names-removed-in-app, tolkien-names, _b6c9_havens, _c19_cron, _c19_now, _c21_cron, _ch62_now, _fot_all, _l2ch21_ref, _rotk, _v21_now, _v6_ch9, _v_c21, _v_l2c8, _work_ch62"
+      ],
+      "sourceCount": 18
+    },
+    {
+      "word": "mûmak",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"mûmak\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "niphredil",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, silmarillion, _c12_verify, _c19_cron, _c19_now, _c23_main, _chk12sindar, _f6_check, _fot_all, _sila_ch12_v, _sm_c10"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "word": "Simbelmynë",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Simbelmynë\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "warg",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp_hob_ch6, hobbit, loTR_full, v2_ch14, v3_ch14, v_lotr2_ch14, _c14mm_now, _c14mm_verify2, _c17_now, _chk_c14_mm, _cron_hob_ch6, _cron_hob_ch7, _cron_lotr2_ch14, _fot_all, _h18_v, _l6_ch56, _mm, _mm_extract, _mm_text, _v13f, _v14_ch1, _v16_ch3, _verify_c17, _v_c14_dec23, _wk_ch14"
+      ],
+      "sourceCount": 25
+    },
+    {
+      "word": "Black Speech, the",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Black Speech, the\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "Cirth, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _c12_verify, _c23_main, _chk12sindar, _f6_check, _sila_ch12_v, _sm_c10"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "word": "Cotton",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in batch-log, gh, likely-real, loTR_full, queue, skipped, sos, tolkien-names-removed-in-app, tolkien-names.final, tolkien-names, _b6c8_scouring, _b6c9_havens, _b6ch3, _b6ch8, _c57_now, _ch55_now, _ch57_txt, _ch62_now, _chk62, _cron_b6_ch57, _r6c57, _rotk, _rotk_c57, _v57, _v6_ch3, _v6_ch9, _verify_c57, _verify_c57b, _work_ch61, _work_ch62"
+      ],
+      "sourceCount": 30
+    },
+    {
+      "word": "Khuzdul",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, skipped, _f6_check"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "word": "Quenya",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, silmarillion, skipped, _f6_check"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "word": "Sindarin",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch16, ch17, children-of-hurin, silmarillion, skipped, _c15_s14, _c15_s15, _c16_v, _c17_v, _c21_verify, _c23_main, _ch14check, _chk03begin, _chk19, _chk20, _cron_c5, _cron_sb27, _f6_check, _sb27, _sb_c26, _sil_b_ch19, _slot3, _slot7, _v14_ch14, _v15_ch15, _v16, _v_sm_c07"
+      ],
+      "sourceCount": 27
+    },
+    {
+      "word": "Tengwar, the",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Tengwar, the\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "Westron, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, skipped, _c01a, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c19_cron, _c19_now, _chk3a, _cron_l1_c01_prologue, _cron_lotr1_c01b, _cron_pro01, _fot_all, _l6_ch56, _pro1, _probe01b, _prolo, _prologue, _v20_now, _verify_lotr1_prologue, _verify_prologue, _v_ch20"
+      ],
+      "sourceCount": 24
+    },
+    {
+      "word": "amon",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch4, .tmp_hob_ch5, .tmp_hob_ch6, batch-log, ch13, ch16, ch17, ch32, ch33, ch34, children-of-hurin, fot, gh, hb, hobbit, loTR_full, mp, queue, silmarillion, skipped, sos, test-b10, test-b106, test-b11, test-b12, test-b13, test-b14, test-b15, test-b16, test-b17, test-b18, test-b18b, test-b20, test-b20b, test-b21, test-b22, test-b23, test-b24, test-b25, test-b26, test-b27, test-b28, test-b29, test-b31, test-b32, test-b46, test-b47, test-b48, test-b49, test-b5, test-b50, test-b51, test-b53, test-b54, test-b55, test-b56, test-b57, test-b58, test-b59, test-b6, test-b60, test-b61, test-b62, test-b63, test-b64, test-b65, test-b68, test-b69, test-b7, test-b71, test-b73, test-b74, test-b75, test-b76, test-b78, test-b8, test-b80, test-b83, test-b83b, test-b85, test-b86, test-b87, test-b88, test-b89, test-b90, test-b91, test-latest, test-out2, test-wave1, test-wave2, tolkien-names.final, tolkien-names, v2_ch14, v2_ch15, v2_ch16, v3_ch14, v_lotr2_ch14, v_lotr2_ch15, v_lotr2_ch16, _ainu, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6c8_scouring, _b6c9_havens, _b6ch1, _b6ch3, _b6ch8, _c01a, _c01b, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c03, _c04b, _c04full, _c04now, _c05b, _c05full, _c06b, _c10_cron, _c10_fid, _c10_pony, _c11_cron, _c11_knife, _c11_verify, _c12_cron, _c12_ford, _c12_verify, _c13flight, _c13_ch15check, _c13_verify, _c14mm_now, _c14mm_verify2, _c15, _c15s15_extract, _c15v, _c15_s13, _c15_s14, _c15_s15, _c15_v, _c15_verify, _c16_v, _c17_now, _c17_v, _c18_cron, _c18_now, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c22_main, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25b, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c25_sm, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c29, _c2_extract, _c32_fid, _c33_fid, _c34_fid, _c35text, _c35text2, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c37_v, _c3_extract, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c4_extract, _c50_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _c56_now, _c57end, _c57_now, _c5_extract, _c9_fid, _c9_pony, _ce_text, _ch02_now, _ch14check, _ch24_towers, _ch2_shadow, _ch30_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch37_now, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch56_now, _ch56_txt, _ch57_txt, _ch62_now, _check_ch04, _chk03, _chk03begin, _chk03_mid, _chk04aule, _chk12sindar, _chk19, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk26_full, _chk29, _chk35a, _chk3a, _chk3b, _chk45, _chk58c, _chk59a, _chk59b, _chk59c, _chk61, _chk62, _chk_bombadil, _chk_c14_mm, _chk_c24, _chk_ch01, _chk_ch02, _chk_oldforest, _ch_04, _ch_05, _ch_06, _ch_maeglin, _council, _cron35, _cron_b4c41, _cron_b4c42, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch56, _cron_b6_ch57, _cron_c24, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_c35_ch, _cron_c36_ch, _cron_c37_ch, _cron_c4, _cron_c5, _cron_c6, _cron_ch36, _cron_ch37, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_hob_ch1, _cron_hob_ch3, _cron_hob_ch4, _cron_hob_ch6, _cron_hob_ch7, _cron_l1c02, _cron_l1c03, _cron_l1c10, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_l1_c03, _cron_l3_c29a, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c01b, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_lotr1_c03_full, _cron_lotr1_c04, _cron_lotr1_c05, _cron_lotr1_c06, _cron_lotr1_c07, _cron_lotr1_c08, _cron_lotr1_c5, _cron_lotr1_c6, _cron_lotr1_c7, _cron_lotr2_ch14, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g26, _g27, _h15_v, _h18_v, _hob_ch2, _hob_ch3, _hob_ch8, _hob_ch9, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch26, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _l5_ch49, _l5_ch50, _l6_c59, _l6_c60a, _l6_c60b, _l6_ch54, _l6_ch55, _l6_ch56, _lotr1_c02_verify, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _lotr_ch1, _mm, _mm_extract, _mm_text, _now_ch13, _now_ch14, _now_ch15, _p2a, _p2b, _p2c, _pro1, _probe01, _probe01b, _probe02, _prolo, _prologue, _r6c55, _r6c56, _r6c57, _rotk, _rotk_c55, _rotk_c56, _rotk_c57, _s4_verify, _s4_verify2, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch18, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot0_ch10, _slot0_ch11, _slot0_ch12, _slot2_ch26, _slot2_ch33, _slot2_ch34, _slot3, _slot5a, _slot5b, _slot5c, _slot6a, _slot7, _slot8, _slot_ch24, _slot_ch25, _slot_ch26, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a08, _s_a09, _s_a10, _s_a11, _taming, _tmp_ch36, _tmp_ch37, _tt_c33, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch55, _turn_ch56, _turn_l1_ch10, _turn_l1_ch12, _turn_l1_ch12b, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l3_ch33, _turn_l3_tail, _turn_l4_ch36, _turn_l4_ch37, _turn_l4_ch38, _uruk_verify, _v04, _v08, _v13f, _v14_ch1, _v14_ch14, _v15, _v15_ch13, _v15_ch15, _v15_ch2, _v16, _v16_ch3, _v20_now, _v21_now, _v23_now, _v32, _v33, _v33a, _v33b, _v34, _v34a, _v35, _v35b, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v37, _v37f, _v37_verify, _v38, _v48, _v49, _v55, _v55f, _v56, _v57, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch3, _v6_ch9, _verify_c02, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c57, _verify_c57b, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _vos_verify, _v_c04_company, _v_c04_now, _v_c05_mushrooms, _v_c06_conspiracy, _v_c14_dec23, _v_c15_dec23, _v_c21, _v_c55, _v_c56_now, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch26_now, _v_ch33_turn, _v_ch34a, _v_ch7_full, _v_hob_ch11, _v_hob_ch12, _v_l1c04, _v_l1c05, _v_l1c06, _v_l1c07, _v_l1c08, _v_l1c10, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now, _v_lap, _v_sm_c07, _v_sm_c08, _v_sm_c09, _wk_ch14, _work_ch59, _work_ch61, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 567
+    },
+    {
+      "word": "barad",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, ch16, ch32, ch33, ch34, children-of-hurin, loTR_full, silmarillion, skipped, tolkien-names-removed-in-app, tolkien-names, _b4ch1, _b4ch24, _b4ch36, _b5ch46, _b5ch50, _b5ch53, _b6ch1, _b6ch3, _c04full, _c04now, _c15_s14, _c16_v, _c17_now, _c22_main, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25verify, _c32_fid, _c33_fid, _c34_fid, _c36_v, _c36_verify, _c37, _c37_v, _c48_turn, _c50_turn, _c54_turn, _c55_now, _c56_now, _c57end, _c57_now, _ch14check, _ch24_towers, _ch36_extract, _ch37_now, _ch55_now, _ch55_txt, _ch56_txt, _ch57_txt, _chk24, _chk24_loTR, _chk3a, _chk61, _chk62, _chk_c24, _cron_b4c43, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch56, _cron_c24, _cron_c31, _cron_c36_ch, _cron_c37_ch, _cron_ch36, _cron_ch37, _cron_lotr6_ch55, _cron_sb27, _f6_check, _fot_all, _g24, _l2ch23_turn, _l3ch24, _l4c36_body, _l5_ch50, _l6_ch54, _l6_ch55, _l6_ch56, _lotr5_ch46, _probe01, _prologue, _r6c55, _r6c56, _r6c57, _rotk, _rotk_c55, _rotk_c56, _rotk_c57, _sb27, _sb_c26, _slot2_ch33, _slot2_ch34, _slot_ch24, _tmp_ch36, _tmp_ch37, _tt_c33, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch55, _turn_ch56, _turn_l3_ch32, _turn_l3_ch33, _turn_l3_tail, _turn_l4_ch36, _turn_l4_ch37, _v14_ch14, _v16, _v16_ch3, _v23_now, _v32, _v33, _v33a, _v33c, _v34, _v34a, _v36, _v36f, _v36_verify, _v37, _v37f, _v37_verify, _v48, _v55, _v55f, _v57, _v5c53, _v5c54, _v5_c46_pgc, _v6_ch3, _verify_c17, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c57, _verify_c57b, _vos_verify, _v_c55, _v_c56_now, _v_ch24_26, _v_ch24_turn, _v_ch33_turn, _v_ch34a, _v_l3_c31_now"
+      ],
+      "sourceCount": 150
+    },
+    {
+      "word": "dor",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch4, .tmp_hob_ch6, batch-log, ch13, ch15, ch16, ch17, ch32, ch33, ch34, children-of-hurin, fot, gh, hb, hobbit, likely-real, loTR_full, mp, prescan-dups, qa-b91, queue, silmarillion, skipped, sos, test-b10, test-b106, test-b11, test-b12, test-b13, test-b14, test-b15, test-b16, test-b17, test-b18, test-b18b, test-b20, test-b20b, test-b21, test-b22, test-b23, test-b24, test-b25, test-b26, test-b27, test-b28, test-b29, test-b31, test-b32, test-b46, test-b47, test-b48, test-b49, test-b5, test-b50, test-b51, test-b53, test-b54, test-b55, test-b56, test-b57, test-b58, test-b59, test-b6, test-b60, test-b61, test-b62, test-b63, test-b64, test-b65, test-b68, test-b69, test-b7, test-b71, test-b73, test-b74, test-b75, test-b76, test-b78, test-b8, test-b80, test-b83, test-b83b, test-b85, test-b86, test-b87, test-b88, test-b89, test-b90, test-b91, test-latest, test-out2, test-wave1, test-wave2, tolkien-names-possible-dups, tolkien-names-removed-in-app, tolkien-names.final, tolkien-names, v2_ch14, v2_ch15, v2_ch16, v3_ch14, v_lotr2_ch14, v_lotr2_ch15, v_lotr2_ch16, _5b_full, _ainu, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c8_scouring, _b6c9_havens, _b6ch1, _b6ch3, _b6ch8, _c01a, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c03, _c04b, _c04full, _c04now, _c05b, _c05full, _c06b, _c10_cron, _c10_fid, _c10_pony, _c11_cron, _c11_knife, _c11_verify, _c12_cron, _c12_ford, _c12_verify, _c13flight, _c13_ch15check, _c13_verify, _c14mm_now, _c14mm_verify2, _c15, _c15ch_start, _c15s15_extract, _c15v, _c15_s13, _c15_s14, _c15_s15, _c15_v, _c15_verify, _c16_v, _c17_now, _c17_v, _c18_cron, _c18_now, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c22_main, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c25_sm, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c29, _c2_extract, _c32_fid, _c33_fid, _c34_fid, _c35text, _c35text2, _c35text3, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c37_v, _c3_extract, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c4_extract, _c50_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _c55_v1, _c56_now, _c57end, _c57_now, _c5_extract, _c9_fid, _c9_pony, _ce_text, _ch14check, _ch24_towers, _ch2_shadow, _ch30_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch37_now, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch56_now, _ch56_txt, _ch57_txt, _ch62_now, _check_ch04, _chk03, _chk03begin, _chk03_mid, _chk12sindar, _chk15, _chk19, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk26_full, _chk29, _chk35a, _chk3a, _chk3b, _chk45, _chk58a, _chk58b, _chk58c, _chk59a, _chk59b, _chk59c, _chk61, _chk62, _chk_bombadil, _chk_c14_mm, _chk_c24, _chk_ch01, _chk_ch02, _ch_05, _ch_06, _ch_15, _ch_maeglin, _council, _cron35, _cron_b4c41, _cron_b4c42, _cron_b4c43, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch56, _cron_b6_ch57, _cron_c24, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_c35_ch, _cron_c36_ch, _cron_c37_ch, _cron_c4, _cron_c5, _cron_c6, _cron_c6end, _cron_ch36, _cron_ch37, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_hob_ch1, _cron_hob_ch4, _cron_hob_ch6, _cron_hob_ch7, _cron_l1c02, _cron_l1c03, _cron_l1c10, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_l1_c03, _cron_l3_c29a, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c01b, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_lotr1_c03_full, _cron_lotr1_c04, _cron_lotr1_c05, _cron_lotr1_c06, _cron_lotr1_c08, _cron_lotr1_c5, _cron_lotr1_c7, _cron_lotr2_ch14, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g26, _g27, _h18_v, _hob_ch10, _hob_ch2, _hob_ch8, _hob_ch9, _l1c06, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch26, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _l5_ch49, _l5_ch50, _l6_c58, _l6_c59, _l6_c60a, _l6_c60b, _l6_ch54, _l6_ch55, _l6_ch56, _lotr1_c02_verify, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _lotr_ch1, _mm, _mm_extract, _mm_text, _now_ch13, _p2c, _pro1, _probe01, _probe01b, _prolo, _prologue, _r6c55, _r6c56, _r6c57, _rotk, _rotk_c55, _rotk_c56, _rotk_c57, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch18, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot0_ch10, _slot0_ch11, _slot0_ch12, _slot2_ch26, _slot2_ch33, _slot2_ch34, _slot3, _slot5b, _slot5c, _slot6a, _slot7, _slot8, _slot_ch24, _slot_ch25, _slot_ch26, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a08, _s_a09, _s_a10, _s_a11, _taming, _tmp_ch36, _tmp_ch37, _tt_c33, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch55, _turn_ch56, _turn_l1_ch10, _turn_l1_ch12, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l3_ch33, _turn_l3_tail, _turn_l4_ch36, _turn_l4_ch37, _turn_l4_ch38, _uruk_verify, _v04, _v08, _v13f, _v14_ch1, _v14_ch14, _v15, _v15_ch13, _v15_ch15, _v15_ch2, _v15_return, _v16, _v16_ch3, _v18, _v21_now, _v23_now, _v32, _v33, _v33a, _v33b, _v33c, _v34, _v34a, _v35, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v37, _v37f, _v37_verify, _v38, _v48, _v49, _v55, _v55f, _v56, _v57, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch3, _v6_ch4, _v6_ch9, _verify_c02, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c57, _verify_c57b, _verify_c58, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _vos_verify, _v_c04_company, _v_c04_now, _v_c05_mushrooms, _v_c06_conspiracy, _v_c14_dec23, _v_c15_dec23, _v_c21, _v_c55, _v_c56_now, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch26_now, _v_ch33_turn, _v_ch34a, _v_ch7_full, _v_hob_ch12, _v_l1c04, _v_l1c05, _v_l1c06, _v_l1c08, _v_l1c10, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now, _v_lap, _v_sm_c07, _v_sm_c08, _v_sm_c09, _wk_ch14, _work_ch59, _work_ch61, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 568
+    },
+    {
+      "word": "ered",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch4, .tmp_hob_ch5, .tmp_hob_ch6, batch-log, ch13, ch16, ch17, ch32, ch33, ch34, children-of-hurin, fot, gh, hb, hobbit, loTR_full, mp, qa-b91, queue, silmarillion, skipped, sos, test-b10, test-b106, test-b11, test-b12, test-b13, test-b14, test-b15, test-b16, test-b17, test-b18, test-b18b, test-b20, test-b20b, test-b21, test-b22, test-b23, test-b24, test-b25, test-b26, test-b27, test-b28, test-b29, test-b31, test-b32, test-b46, test-b47, test-b48, test-b49, test-b5, test-b50, test-b51, test-b53, test-b54, test-b55, test-b56, test-b57, test-b58, test-b59, test-b6, test-b60, test-b61, test-b62, test-b63, test-b64, test-b65, test-b68, test-b69, test-b7, test-b71, test-b73, test-b74, test-b75, test-b76, test-b78, test-b8, test-b80, test-b83, test-b83b, test-b85, test-b86, test-b87, test-b88, test-b89, test-b90, test-b91, test-latest, test-out, test-out2, test-wave1, test-wave2, tolkien-names.final, tolkien-names, v2_ch14, v2_ch15, v2_ch16, v3_ch14, v_lotr2_ch14, v_lotr2_ch15, v_lotr2_ch16, _ainu, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c8_scouring, _b6c9_havens, _b6ch1, _b6ch3, _b6ch8, _c01a, _c01b, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c03, _c04b, _c04full, _c04now, _c05b, _c05full, _c06b, _c10_cron, _c10_fid, _c10_pony, _c11_cron, _c11_knife, _c11_verify, _c12_cron, _c12_ford, _c12_verify, _c13flight, _c13_ch15check, _c13_verify, _c14mm_now, _c14mm_verify2, _c15, _c15s15_extract, _c15v, _c15_s13, _c15_s14, _c15_s15, _c15_v, _c15_verify, _c16_v, _c17_now, _c17_v, _c18_cron, _c18_now, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c22_main, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25b, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c25_sm, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c29, _c2_extract, _c32_fid, _c33_fid, _c34_fid, _c35text, _c35text2, _c35text3, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c37_v, _c3_extract, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c4_extract, _c50_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _c55_v1, _c55_v2, _c56_now, _c57end, _c57_now, _c5_extract, _c9_fid, _c9_pony, _ce_text, _ch02_now, _ch14check, _ch24_towers, _ch2_shadow, _ch30_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch37_now, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch56_now, _ch56_txt, _ch57_txt, _ch62_now, _ch8_barrows, _ch8_extract, _check_ch04, _chk03, _chk03begin, _chk03_mid, _chk04aule, _chk12sindar, _chk19, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk26_full, _chk29, _chk35a, _chk3a, _chk3b, _chk45, _chk58a, _chk58b, _chk58c, _chk59a, _chk59b, _chk59c, _chk61, _chk62, _chk_barrow, _chk_bombadil, _chk_c14_mm, _chk_c24, _chk_ch01, _chk_ch02, _chk_oldforest, _ch_04, _ch_05, _ch_maeglin, _council, _cron35, _cron_b4c41, _cron_b4c42, _cron_b4c43, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch56, _cron_b6_ch57, _cron_b6_ch57_head, _cron_c24, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_c35_ch, _cron_c36_ch, _cron_c37_ch, _cron_c5, _cron_c6, _cron_c6end, _cron_ch36, _cron_ch37, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_hob_ch1, _cron_hob_ch3, _cron_hob_ch4, _cron_hob_ch6, _cron_hob_ch7, _cron_l1c02, _cron_l1c03, _cron_l1c10, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_l1_c03, _cron_l3_c29a, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c01b, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_lotr1_c03_full, _cron_lotr1_c04, _cron_lotr1_c05, _cron_lotr1_c06, _cron_lotr1_c07, _cron_lotr1_c08, _cron_lotr1_c5, _cron_lotr1_c6, _cron_lotr1_c7, _cron_lotr2_ch14, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g26, _g27, _h15_v, _h16_v, _h18_v, _hob_ch10, _hob_ch2, _hob_ch3, _hob_ch8, _hob_ch9, _l1c06, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch26, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _l5_ch49, _l5_ch50, _l6_c58, _l6_c59, _l6_c60a, _l6_c60b, _l6_ch54, _l6_ch55, _l6_ch56, _lotr1_c02_verify, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _lotr_ch1, _mm, _mm_extract, _mm_text, _now_ch13, _now_ch14, _now_ch15, _p2a, _p2b, _p2c, _pro1, _probe01, _probe01b, _probe01c, _probe02, _prolo, _prologue, _r6c55, _r6c56, _r6c57, _rotk, _rotk_c55, _rotk_c56, _rotk_c57, _s4_verify, _s4_verify2, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch18, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot0_ch10, _slot0_ch11, _slot0_ch12, _slot2_ch26, _slot2_ch33, _slot2_ch34, _slot3, _slot5a, _slot5b, _slot5c, _slot7, _slot8, _slot_ch24, _slot_ch25, _slot_ch26, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a08, _s_a09, _s_a10, _s_a11, _taming, _tmp_ch36, _tmp_ch37, _tt_c33, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch55, _turn_ch56, _turn_l1_ch10, _turn_l1_ch12, _turn_l1_ch12b, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l3_ch33, _turn_l4_ch36, _turn_l4_ch37, _turn_l4_ch38, _uruk_verify, _v04, _v08, _v13f, _v14_ch1, _v14_ch14, _v15, _v15_ch13, _v15_ch15, _v15_ch2, _v16, _v16_ch3, _v20_now, _v21_now, _v23_now, _v32, _v33, _v33a, _v33b, _v33c, _v34, _v34a, _v35, _v35b, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v37, _v37f, _v37_verify, _v38, _v48, _v49, _v55, _v55f, _v56, _v57, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch3, _v6_ch4, _v6_ch9, _verify_c02, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c57, _verify_c57b, _verify_c58, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _vos_verify, _v_c04_company, _v_c04_now, _v_c05_mushrooms, _v_c06_conspiracy, _v_c14_dec23, _v_c15_dec23, _v_c21, _v_c55, _v_c56_now, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch26_now, _v_ch33_turn, _v_ch34a, _v_ch7_full, _v_hob_ch11, _v_hob_ch12, _v_l1c04, _v_l1c05, _v_l1c06, _v_l1c07, _v_l1c08, _v_l1c09head, _v_l1c10, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now, _v_lap, _v_sm_c07, _v_sm_c08, _v_sm_c09, _wk_ch14, _work_ch59, _work_ch61, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 588
+    },
+    {
+      "word": "gond",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch4, .tmp_hob_ch5, batch-log, ch13, ch17, ch32, ch34, children-of-hurin, gh, hb, hobbit, loTR_full, mp, qa-b91, queue, silmarillion, skipped, sos, tolkien-names-removed-in-app, tolkien-names.final, tolkien-names, v2_ch15, v2_ch16, v_lotr2_ch15, v_lotr2_ch16, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c8_scouring, _b6c9_havens, _b6ch1, _b6ch8, _c01a, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c13_ch15check, _c15, _c15s15_extract, _c15v, _c15_s13, _c15_s15, _c15_v, _c15_verify, _c17_now, _c17_v, _c18_cron, _c18_now, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c22_main, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25b, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c25_sm, _c27chk, _c27text, _c29, _c32_fid, _c34_fid, _c35text, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c37, _c37_v, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c50_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _ce_text, _ch24_towers, _ch30_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch37_now, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch62_now, _chk19, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk29, _chk35a, _chk3a, _chk3b, _chk45, _chk58a, _chk58b, _chk58c, _chk59a, _chk59b, _chk59c, _chk61, _chk_c24, _ch_maeglin, _council, _cron35, _cron_b4c41, _cron_b4c42, _cron_b4c44, _cron_b6_ch55, _cron_c24, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_c35_ch, _cron_c37_ch, _cron_c5, _cron_ch37, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_hob_ch3, _cron_hob_ch4, _cron_l1_c01_prologue, _cron_l3_c29a, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c01b, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g27, _hob_ch3, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l5_ch49, _l5_ch50, _l6_c58, _l6_c59, _l6_c60a, _l6_c60b, _l6_ch54, _l6_ch55, _l6_ch56, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _pro1, _probe01, _probe01b, _prolo, _prologue, _r6c55, _rotk, _rotk_c55, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch14_v, _sil_b_ch18, _slot2_ch34, _slot7, _slot_ch24, _slot_ch25, _sm_c14, _taming, _tmp_ch37, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch27, _turn_ch55, _turn_l3_ch25, _turn_l3_ch32, _turn_l4_ch37, _turn_l4_ch38, _v15, _v15_ch13, _v15_ch15, _v15_ch2, _v15_return, _v16_ch3, _v18, _v20_now, _v21_now, _v23_now, _v32, _v34, _v34a, _v35, _v35full, _v35h, _v35_verify, _v37, _v37f, _v37_verify, _v38, _v48, _v49, _v55, _v55f, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch4, _v6_ch9, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c58, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _v_c15_dec23, _v_c21, _v_c55, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch34a, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now, _v_sm_c07, _work_ch59, _work_ch61, _work_ch62"
+      ],
+      "sourceCount": 298
+    },
+    {
+      "word": "minas",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, batch-log, ch16, ch34, children-of-hurin, gh, loTR_full, mp, queue, silmarillion, skipped, tolkien-names-removed-in-app, tolkien-names.final, tolkien-names, v2_ch15, v2_ch16, v_lotr2_ch15, v_lotr2_ch16, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c9_havens, _b6ch1, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c15, _c15_s14, _c15_verify, _c16_v, _c21_cron, _c21_verify, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25chk, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c28chk, _c28text, _c34_fid, _c35text, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c37, _c37_v, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c51_now, _c54_turn, _c55_now, _ce_text, _ch14check, _ch24_towers, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch37_now, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch62_now, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk3a, _chk3b, _chk45, _chk58b, _chk58c, _chk59b, _chk59c, _chk61, _chk_c24, _council, _cron35, _cron_b4c42, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_c24, _cron_c25, _cron_c31, _cron_c35_ch, _cron_c37_ch, _cron_ch37, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_l1_c01_prologue, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb27, _f6_check, _fot_all, _g24, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l4c35, _l4c35_body, _l4c35_now, _l5_ch49, _l6_c58, _l6_c59, _l6_c60a, _l6_ch54, _l6_ch55, _l6_ch56, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _pro1, _probe01, _prolo, _prologue, _r6c55, _rotk, _rotk_c55, _sb27, _sb_c26, _sb_c27_head, _slot2_ch34, _slot_ch24, _slot_ch25, _taming, _tmp_ch37, _tt_c34, _tt_ch1, _tt_ch11_palantir, _turn_ch28, _turn_ch55, _turn_l3_ch25, _turn_l3_ch28, _turn_l4_ch37, _turn_l4_ch38, _v14_ch14, _v15_ch2, _v16, _v16_ch3, _v18, _v20_now, _v21_now, _v23_now, _v34, _v35, _v35full, _v35h, _v35_verify, _v37, _v37f, _v37_verify, _v38, _v48, _v49, _v55, _v55f, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch4, _v6_ch9, _verify_c55, _verify_c55_turn, _verify_c58, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue2, _v_c15_dec23, _v_c21, _v_c55, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c31_now, _work_ch59, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 227
+    },
+    {
+      "word": "mor",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch4, .tmp_hob_ch5, .tmp_hob_ch6, batch-log, ch13, ch16, ch17, ch32, ch33, ch34, children-of-hurin, fot, gh, hb, hobbit, likely-real, loTR_full, mp, qa-b91, queue, silmarillion, skipped, sos, test-b10, test-b106, test-b11, test-b12, test-b13, test-b14, test-b15, test-b16, test-b17, test-b18, test-b18b, test-b20, test-b20b, test-b21, test-b22, test-b23, test-b24, test-b25, test-b26, test-b27, test-b28, test-b29, test-b31, test-b32, test-b46, test-b47, test-b48, test-b49, test-b5, test-b50, test-b51, test-b53, test-b54, test-b55, test-b56, test-b57, test-b58, test-b59, test-b6, test-b60, test-b61, test-b62, test-b63, test-b64, test-b65, test-b68, test-b69, test-b7, test-b71, test-b73, test-b74, test-b75, test-b76, test-b78, test-b8, test-b80, test-b83, test-b83b, test-b85, test-b86, test-b87, test-b88, test-b89, test-b90, test-b91, test-latest, test-out, test-out2, test-wave1, test-wave2, tolkien-names-removed-in-app, tolkien-names.final, tolkien-names, v2_ch14, v2_ch15, v2_ch16, v3_ch14, v_lotr2_ch14, v_lotr2_ch15, v_lotr2_ch16, _5b_full, _ainu, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch36, _b4ch38_turn, _b4ch42_turn, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c8_scouring, _b6c9_havens, _b6ch1, _b6ch3, _b6ch8, _c01a, _c01b, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c03, _c04b, _c04full, _c04now, _c05b, _c05full, _c06b, _c10_cron, _c10_fid, _c10_pony, _c11_cron, _c11_knife, _c11_verify, _c12_cron, _c12_ford, _c12_verify, _c13flight, _c13_ch15check, _c13_verify, _c14mm_now, _c14mm_verify2, _c15, _c15s15_extract, _c15v, _c15_s13, _c15_s14, _c15_s15, _c15_v, _c15_verify, _c16_v, _c17_now, _c17_v, _c18_cron, _c18_now, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c22_main, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25b, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c25_sm, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c29, _c2_extract, _c32_fid, _c33_fid, _c34_fid, _c35text, _c35text2, _c35text3, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c36_v, _c36_verify, _c37, _c37_v, _c3_extract, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c4_extract, _c50_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _c55_v1, _c55_v2, _c56_now, _c57end, _c57_now, _c5_extract, _c9_fid, _c9_pony, _ce_text, _ch02_now, _ch14check, _ch24_towers, _ch2_shadow, _ch30_now, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch36_extract, _ch37_now, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch56_now, _ch56_txt, _ch57_txt, _ch62_now, _ch8_barrows, _ch8_extract, _check_ch04, _chk03, _chk03begin, _chk03_mid, _chk04aule, _chk12sindar, _chk19, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk26_full, _chk29, _chk35a, _chk3a, _chk3b, _chk45, _chk58a, _chk58b, _chk58c, _chk59a, _chk59b, _chk59c, _chk61, _chk62, _chk_barrow, _chk_bombadil, _chk_c14_mm, _chk_c24, _chk_ch01, _chk_ch02, _chk_oldforest, _ch_04, _ch_05, _ch_06, _ch_maeglin, _council, _cron35, _cron_b4c41, _cron_b4c42, _cron_b4c43, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch55a, _cron_b6_ch56, _cron_b6_ch57, _cron_b6_ch57_head, _cron_c24, _cron_c25, _cron_c29, _cron_c30, _cron_c31, _cron_c35_ch, _cron_c36_ch, _cron_c37_ch, _cron_c4, _cron_c5, _cron_c6, _cron_c6end, _cron_ch36, _cron_ch37, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_hob_ch1, _cron_hob_ch3, _cron_hob_ch4, _cron_hob_ch6, _cron_hob_ch7, _cron_l1c02, _cron_l1c03, _cron_l1c10, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_l1_c03, _cron_l3_c29a, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c01b, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_lotr1_c03_full, _cron_lotr1_c04, _cron_lotr1_c05, _cron_lotr1_c06, _cron_lotr1_c07, _cron_lotr1_c08, _cron_lotr1_c5, _cron_lotr1_c6, _cron_lotr1_c7, _cron_lotr2_ch14, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g26, _g27, _h15_v, _h16_v, _h18_v, _hob_ch10, _hob_ch2, _hob_ch3, _hob_ch8, _hob_ch9, _l1c06, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch26, _l3ch27, _l4c35, _l4c35_body, _l4c35_now, _l4c36_body, _l5_ch49, _l5_ch50, _l6_c58, _l6_c59, _l6_c60a, _l6_c60b, _l6_ch54, _l6_ch55, _l6_ch56, _lotr1_c02_verify, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _lotr_ch1, _mm, _mm_extract, _mm_text, _now_ch13, _now_ch14, _now_ch15, _p2a, _p2b, _p2c, _pro1, _probe01, _probe01b, _probe01c, _probe02, _prolo, _prologue, _r6c55, _r6c56, _r6c57, _rotk, _rotk_c55, _rotk_c56, _rotk_c57, _s4_verify, _s4_verify2, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch18, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot0_ch10, _slot0_ch11, _slot0_ch12, _slot2_ch26, _slot2_ch33, _slot2_ch34, _slot3, _slot5a, _slot5b, _slot5c, _slot6a, _slot7, _slot8, _slot_ch24, _slot_ch25, _slot_ch26, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a08, _s_a09, _s_a10, _s_a11, _taming, _tmp_ch36, _tmp_ch37, _tt_c33, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch55, _turn_ch56, _turn_l1_ch10, _turn_l1_ch12, _turn_l1_ch12b, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l3_ch33, _turn_l3_tail, _turn_l4_ch36, _turn_l4_ch37, _turn_l4_ch38, _uruk_verify, _v04, _v08, _v13f, _v14_ch1, _v14_ch14, _v15, _v15_ch13, _v15_ch15, _v15_ch2, _v16, _v16_ch3, _v18, _v20_now, _v21_now, _v23_now, _v32, _v33, _v33a, _v33b, _v33c, _v34, _v34a, _v35, _v35b, _v35full, _v35h, _v35_verify, _v36, _v36f, _v36_verify, _v37, _v37f, _v37_verify, _v38, _v48, _v49, _v55, _v55f, _v56, _v57, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch3, _v6_ch4, _v6_ch9, _verify_c02, _verify_c17, _verify_c18, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c57, _verify_c57b, _verify_c58, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _vos_verify, _v_c04_company, _v_c04_now, _v_c05_mushrooms, _v_c06_conspiracy, _v_c14_dec23, _v_c15_dec23, _v_c21, _v_c55, _v_c56_now, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch26_now, _v_ch33_turn, _v_ch34a, _v_ch7_full, _v_hob_ch11, _v_hob_ch12, _v_l1c04, _v_l1c05, _v_l1c06, _v_l1c07, _v_l1c08, _v_l1c09head, _v_l1c10, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c29_now, _v_l3_c31_now, _v_lap, _v_sm_c07, _v_sm_c08, _v_sm_c09, _wk_ch14, _work_ch59, _work_ch61, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 596
+    },
+    {
+      "word": "tol",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, .tmp_hob_ch5, .tmp_hob_ch6, batch-log, ch13, ch16, ch17, ch32, ch34, children-of-hurin, fot, gh, hobbit, likely-real, loTR_full, mp, queue, silmarillion, skipped, sos, test-b10, test-b106, test-b11, test-b12, test-b13, test-b14, test-b15, test-b16, test-b17, test-b18, test-b18b, test-b20, test-b20b, test-b21, test-b22, test-b23, test-b24, test-b25, test-b26, test-b27, test-b28, test-b29, test-b31, test-b32, test-b46, test-b47, test-b48, test-b49, test-b5, test-b50, test-b51, test-b53, test-b54, test-b55, test-b56, test-b57, test-b58, test-b59, test-b6, test-b60, test-b61, test-b62, test-b63, test-b64, test-b65, test-b68, test-b69, test-b7, test-b71, test-b73, test-b74, test-b75, test-b76, test-b78, test-b8, test-b80, test-b83, test-b83b, test-b85, test-b86, test-b87, test-b88, test-b89, test-b90, test-b91, test-latest, test-out, test-out2, test-wave1, test-wave2, tolkien-names.final, tolkien-names, v2_ch14, v2_ch15, v2_ch16, v3_ch14, v_lotr2_ch14, v_lotr2_ch15, v_lotr2_ch16, _5b_full, _ainu, _b4ch1, _b4ch24, _b4ch25, _b4ch36, _b4ch42_turn, _b5ch46, _b5ch50, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c8_scouring, _b6c9_havens, _b6ch1, _b6ch8, _c01a, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c02, _c02_party, _c03, _c04b, _c04full, _c04now, _c05b, _c05full, _c06b, _c10_cron, _c10_fid, _c10_pony, _c11_cron, _c11_knife, _c11_verify, _c12_cron, _c12_ford, _c12_verify, _c13flight, _c13_ch15check, _c13_verify, _c14mm_now, _c14mm_verify2, _c15, _c15s15_extract, _c15v, _c15_s13, _c15_s14, _c15_s15, _c15_v, _c15_verify, _c16_v, _c17_now, _c17_v, _c19_cron, _c19_now, _c21_cron, _c21_verify, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25b, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c25_sm, _c26chk, _c26text, _c26_full, _c26_now, _c26_verify_now, _c27chk, _c27text, _c28chk, _c28text, _c2_extract, _c32_fid, _c34_fid, _c36_v, _c36_verify, _c37, _c37_v, _c3_extract, _c45_turn, _c47_turn, _c48_turn, _c4_extract, _c50_turn, _c51_mid, _c51_now, _c54_turn, _c55_now, _c55_v1, _c56_now, _c5_extract, _c9_fid, _c9_pony, _ce_text, _ch14check, _ch24_towers, _ch2_shadow, _ch36_extract, _ch37_now, _ch39, _ch40, _ch55_now, _ch55_txt, _ch56_txt, _ch62_now, _ch8_barrows, _ch8_extract, _check_ch04, _chk03, _chk03begin, _chk03_mid, _chk04aule, _chk12sindar, _chk19, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk26, _chk26_full, _chk3a, _chk3b, _chk45, _chk58a, _chk58c, _chk59a, _chk59c, _chk61, _chk62, _chk_barrow, _chk_bombadil, _chk_c14_mm, _chk_c24, _chk_ch01, _chk_ch02, _chk_oldforest, _ch_04, _ch_05, _ch_06, _ch_maeglin, _council, _cron_b4c41, _cron_b4c42, _cron_b4c44, _cron_b6_ch55, _cron_b6_ch56, _cron_c24, _cron_c25, _cron_c31, _cron_c36_ch, _cron_c37_ch, _cron_c4, _cron_c5, _cron_ch36, _cron_ch37, _cron_ch39b, _cron_ch40, _cron_ch44, _cron_hob_ch1, _cron_hob_ch3, _cron_hob_ch6, _cron_hob_ch7, _cron_l1c02, _cron_l1c03, _cron_l1c10, _cron_l1_c01_prologue, _cron_l1_c02_party, _cron_l1_c03, _cron_l4_ch40, _cron_l4_ch44, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr1_c01b, _cron_lotr1_c02, _cron_lotr1_c02_full, _cron_lotr1_c03_full, _cron_lotr1_c04, _cron_lotr1_c05, _cron_lotr1_c06, _cron_lotr1_c07, _cron_lotr1_c08, _cron_lotr1_c5, _cron_lotr1_c7, _cron_lotr2_ch14, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _cron_sb25, _cron_sb26, _cron_sb27, _f6_check, _fot_all, _g24, _g26, _g27, _h15_v, _hob_ch10, _hob_ch2, _hob_ch3, _hob_ch8, _hob_ch9, _l1c06, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l3ch26, _l3ch27, _l4c36_body, _l5_ch50, _l6_c58, _l6_c59, _l6_c60a, _l6_ch54, _l6_ch55, _l6_ch56, _lotr1_c02_verify, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _lotr_ch1, _mm, _mm_extract, _mm_text, _now_ch13, _now_ch14, _now_ch15, _p2b, _p2c, _pro1, _probe01, _probe01b, _probe01c, _prolo, _prologue, _r6c55, _r6c56, _rotk, _rotk_c55, _rotk_c56, _s4_verify, _sb25, _sb26, _sb27, _sb_c25, _sb_c26, _sb_c27_head, _sila_ch12_v, _sila_ch13_v, _sila_ch14_v, _sil_b_ch18, _sil_b_ch19, _sil_c09, _sil_c10, _sil_c11_open, _sil_c11_rest, _slot0_ch10, _slot0_ch11, _slot0_ch12, _slot2_ch26, _slot2_ch34, _slot3, _slot5a, _slot5c, _slot6a, _slot7, _slot8, _slot_ch24, _slot_ch25, _slot_ch26, _sm_c10, _sm_c12, _sm_c13, _sm_c14, _s_a09, _s_a10, _s_a11, _tmp_ch36, _tmp_ch37, _tt_c34, _tt_ch1, _tt_ch11_palantir, _tt_ch9_flotsam, _turn_ch26, _turn_ch27, _turn_ch28, _turn_ch55, _turn_ch56, _turn_l1_ch10, _turn_l1_ch12, _turn_l3_ch25, _turn_l3_ch28, _turn_l3_ch32, _turn_l3_tail, _turn_l4_ch36, _turn_l4_ch37, _uruk_verify, _v04, _v08, _v13f, _v14_ch1, _v14_ch14, _v15, _v15_ch13, _v15_ch15, _v15_ch2, _v16, _v16_ch3, _v18, _v20_now, _v21_now, _v23_now, _v32, _v34, _v34a, _v36, _v36f, _v36_verify, _v37, _v37f, _v37_verify, _v48, _v55, _v55f, _v57, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch4, _v6_ch9, _verify_c02, _verify_c17, _verify_c55, _verify_c55_turn, _verify_c56, _verify_c58, _verify_c59b, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _v_c04_company, _v_c04_now, _v_c05_mushrooms, _v_c06_conspiracy, _v_c14_dec23, _v_c15_dec23, _v_c21, _v_c55, _v_c56_now, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_ch26_now, _v_ch34a, _v_ch7_full, _v_hob_ch11, _v_hob_ch12, _v_l1c04, _v_l1c05, _v_l1c06, _v_l1c07, _v_l1c08, _v_l1c10, _v_l1c13, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c31_now, _v_lap, _v_sm_c07, _v_sm_c09, _wk_ch14, _work_ch59, _work_ch61, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 501
+    },
+    {
+      "word": "tirith",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in .tmp-c53, .tmp-c54, ch16, ch34, children-of-hurin, gh, loTR_full, mp, silmarillion, skipped, v2_ch15, v2_ch16, v_lotr2_ch15, v_lotr2_ch16, _b4ch1, _b4ch24, _b4ch25, _b4ch35, _b4ch38_turn, _b5ch46, _b5ch51, _b5ch52, _b5ch53, _b6c4_cormallen, _b6c9_havens, _b6ch1, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c15, _c15_s14, _c15_verify, _c16_v, _c21_cron, _c21_verify, _c23_main, _c24chk, _c24now, _c24verify, _c24_full, _c24_now, _c25chk, _c25full, _c25now, _c25text, _c25verify, _c25verify2, _c25verify3, _c25_now, _c28chk, _c28text, _c34_fid, _c35text, _c35_270_470, _c35_body, _c35_turn, _c35_v, _c35_verify, _c37, _c45_turn, _c47_turn, _c48_turn, _c49_turn, _c51_now, _c54_turn, _c55_now, _ce_text, _ch14check, _ch24_towers, _ch35_cron, _ch35_extract, _ch35_text, _ch35_verify2, _ch38, _ch39, _ch40, _ch55_now, _ch55_txt, _ch62_now, _chk20, _chk24, _chk24_loTR, _chk25, _chk25_loTR, _chk3a, _chk3b, _chk45, _chk58b, _chk58c, _chk59b, _chk59c, _chk61, _chk_c24, _council, _cron35, _cron_b6_ch55, _cron_b6_ch55a, _cron_c24, _cron_c25, _cron_c31, _cron_c35_ch, _cron_ch38, _cron_ch39b, _cron_ch40, _cron_l1_c01_prologue, _cron_l4_ch40, _cron_l6_ch59, _cron_l6_ch59_only, _cron_l6_ch60_manypartings, _cron_l6_ch60_real, _cron_lotr2_ch15, _cron_lotr2_ch16, _cron_lotr6_ch55, _cron_pro01, _f6_check, _fot_all, _g24, _l2ch21_ref, _l2ch22_turn, _l2ch23_turn, _l3ch24, _l3ch25, _l4c35, _l4c35_body, _l4c35_now, _l5_ch49, _l6_c58, _l6_c59, _l6_c60a, _l6_ch54, _l6_ch55, _l6_ch56, _lotr5ch45, _lotr5_ch45, _lotr5_ch46, _lotr5_ch47, _pro1, _probe01, _prolo, _prologue, _r6c55, _rotk, _rotk_c55, _slot2_ch34, _slot_ch24, _slot_ch25, _taming, _tt_c34, _tt_ch1, _tt_ch11_palantir, _turn_ch28, _turn_ch55, _turn_l3_ch25, _turn_l3_ch28, _turn_l4_ch38, _v14_ch14, _v15_ch2, _v16, _v16_ch3, _v18, _v20_now, _v21_now, _v23_now, _v34, _v35, _v35full, _v35h, _v35_verify, _v38, _v48, _v49, _v55, _v55f, _v5c52, _v5c53, _v5c54, _v5_c45_mt, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch4, _v6_ch9, _verify_c55, _verify_c55_turn, _verify_c58, _verify_c59b, _verify_ch35, _verify_lotr1_prologue, _verify_prologue2, _v_c15_dec23, _v_c21, _v_c55, _v_ch20, _v_ch24_26, _v_ch24_turn, _v_ch25_now, _v_l2c8, _v_l2c9, _v_l3_c25_now, _v_l3_c31_now, _work_ch59, _work_ch62, _wr_verify"
+      ],
+      "sourceCount": 204
+    },
+    {
+      "word": "A Elbereth Gilthoniel",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, skipped, v2_ch14, v3_ch14, v_lotr2_ch14, _c14mm_now, _c14mm_verify2, _chk_c14_mm, _cron_b4c44, _cron_ch44, _cron_l4_ch44, _cron_lotr2_ch14, _fot_all, _l6_ch56, _mm, _mm_extract, _mm_text, _v13f, _v14_ch1, _v_c14_dec23, _wk_ch14"
+      ],
+      "sourceCount": 21
+    },
+    {
+      "word": "Baruk Khazâd",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Baruk Khazâd\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "éored",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"éored\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "Elen síla lúmenn' omentielvo",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Elen síla lúmenn' omentielvo\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "Entmoot",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch32, loTR_full, skipped, _c27chk, _c27text, _c32_fid, _g27, _l3ch27, _tt_ch9_flotsam, _turn_ch27, _turn_l3_ch32, _v32"
+      ],
+      "sourceCount": 12
+    },
+    {
+      "word": "gurthang",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, silmarillion, _c21_verify, _c23_main, _f6_check"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "word": "Grey Company, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _b5ch46, _c04full, _c04now, _c28chk, _c28text, _chk3a, _chk45, _fot_all, _lotr5_ch46, _probe01, _prologue, _turn_ch28, _turn_l3_ch28, _v18, _v5_c46_pgc, _wr_verify"
+      ],
+      "sourceCount": 17
+    },
+    {
+      "word": "Kinslaying, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch13, ch17, silmarillion, _c11_verify, _c13_ch15check, _c15s15_extract, _c15v, _c15_s13, _c15_s15, _c15_v, _c17_v, _c23_main, _chk19, _chk20, _ch_maeglin, _f6_check, _sil_b_ch18, _sil_b_ch19, _sil_c11_rest, _sm_c14, _s_a11, _v15, _v15_ch13, _v15_ch15"
+      ],
+      "sourceCount": 24
+    },
+    {
+      "word": "Lay of Leithian, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, silmarillion, skipped, _c23_main, _f6_check"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "word": "Long Defeat, the",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Long Defeat, the\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "mellon",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, silmarillion, _c17_now, _f6_check, _fot_all, _verify_c17"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "word": "Namárië",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in skipped"
+      ],
+      "sourceCount": 1
+    },
+    {
+      "word": "Narn i Chîn Húrin, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, skipped"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "word": "Oath of Fëanor, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in ch13, silmarillion, _c13_ch15check, _c15v, _c15_s13, _c15_v, _c23_main, _c25_sm, _cron_sb25, _f6_check, _sb25, _sila_ch14_v, _sm_c13, _sm_c14, _v15, _v15_ch13"
+      ],
+      "sourceCount": 16
+    },
+    {
+      "word": "Quenta Silmarillion, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, silmarillion, skipped, _c23_main, _f6_check"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "word": "Ring-inscription, the",
+      "status": "FAIL",
+      "issues": [
+        "No source occurrence found for \"Ring-inscription, the\""
+      ],
+      "evidence": [],
+      "sourceCount": 0
+    },
+    {
+      "word": "Udûn",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in silmarillion, _f6_check"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "word": "Bounders",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c03, _c04full, _c04now, _c2_extract, _ch2_shadow, _chk03, _chk3b, _cron_l1c03, _cron_l1_c01_prologue, _cron_lotr1_c03_full, _cron_pro01, _fot_all, _l6_ch56, _pro1, _prolo, _prologue, _verify_lotr1_prologue, _verify_prologue2"
+      ],
+      "sourceCount": 23
+    },
+    {
+      "word": "Shire Reckoning, the",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, _b6c4_cormallen, _chk58a, _l6_c58, _rotk, _v6_ch4, _verify_c58"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "word": "shirriff",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in gh, loTR_full, sos, _b6c8_scouring, _b6c9_havens, _b6ch8, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _ch62_now, _chk3b, _cron_l1_c01_prologue, _cron_pro01, _fot_all, _l6_ch56, _pro1, _prolo, _prologue, _rotk, _v6_ch9, _verify_lotr1_prologue, _verify_prologue2, _work_ch61, _work_ch62"
+      ],
+      "sourceCount": 27
+    },
+    {
+      "word": "smial",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in gh, loTR_full, sos, _b6c8_scouring, _b6c9_havens, _b6ch8, _c01a, _c01b, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c27chk, _c27text, _ch62_now, _chk3b, _cron_l1_c01_prologue, _cron_pro01, _fot_all, _g27, _l3ch27, _l6_ch56, _pro1, _probe01b, _prolo, _prologue, _rotk, _turn_ch27, _v6_ch9, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _work_ch61, _work_ch62"
+      ],
+      "sourceCount": 35
+    },
+    {
+      "word": "Thain",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in batch-log, gh, loTR_full, queue, skipped, sos, tolkien-names.final, tolkien-names, _b4ch25, _b5ch46, _b6c8_scouring, _b6c9_havens, _b6ch8, _c01a, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _c25chk, _c25end, _c25full, _c25now, _c25text, _c25verify3, _c25_now, _c47_turn, _ch62_now, _chk25, _chk25_loTR, _chk3a, _chk3b, _cron_c25, _cron_l1_c01_prologue, _cron_lotr1_c01b, _cron_pro01, _fot_all, _l3ch25, _l6_ch56, _lotr5_ch46, _lotr5_ch47, _pro1, _probe01b, _prolo, _prologue, _rotk, _slot_ch25, _turn_l3_ch25, _v5_c46_pgc, _v5_c47_mrohan, _v6_ch9, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2, _v_ch25_now, _v_l3_c25_now, _work_ch61, _work_ch62"
+      ],
+      "sourceCount": 59
+    },
+    {
+      "word": "Westmarch",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in loTR_full, skipped, test-out, _c01a, _c01b, _c01c, _c01_now, _c01_prologue, _c01_prologue_check, _c04full, _c04now, _chk3a, _chk3b, _cron_l1_c01_prologue, _cron_lotr1_c01b, _cron_pro01, _fot_all, _l6_ch56, _pro1, _probe01, _probe01b, _prolo, _prologue, _verify_lotr1_prologue, _verify_prologue, _verify_prologue2"
+      ],
+      "sourceCount": 26
+    },
+    {
+      "word": "Yule",
+      "status": "PASS",
+      "issues": [],
+      "evidence": [
+        "Found in children-of-hurin, gh, hobbit, loTR_full, _b6c9_havens, _ch62_now, _fot_all, _h18_v, _rotk, _v6_ch9, _work_ch62"
+      ],
+      "sourceCount": 11
+    }
+  ],
+  "issues": [
+    "Gift of Men: No source occurrence found",
+    "Drúedain: No source occurrence found",
+    "mûmak: No source occurrence found",
+    "Simbelmynë: No source occurrence found",
+    "Black Speech, the: No source occurrence found",
+    "Tengwar, the: No source occurrence found",
+    "Baruk Khazâd: No source occurrence found",
+    "éored: No source occurrence found",
+    "Elen síla lúmenn' omentielvo: No source occurrence found",
+    "Long Defeat, the: No source occurrence found",
+    "Ring-inscription, the: No source occurrence found"
+  ]
+}

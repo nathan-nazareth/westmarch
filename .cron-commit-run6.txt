@@ -1,0 +1,396 @@
+lock acquired
+--- bun run seed
+⚔️  Seeded 949 warriors into db/duels.db
+
+Top 12 by effective power:
+   1. Melkor (Prime)               97.4
+   2. Tulkas                       96.6
+   3. Varda                        96.2
+   4. Manwë                        95.7
+   5. Ulmo                         95.2
+   6. Aulë                         94.5
+   7. Nienna                       94.3
+   8. Vána                         94.3
+   9. Yavanna                      94.2
+  10. Oromë                        93.8
+  11. Nessa                        93.5
+  12. Mandos                       93.4
+
+Done. Start the server with: bun start
+--- bun run test
+── Unit tests ──
+
+✓ matcher: exact name scores 100
+✓ matcher: exact alias scores 100
+✓ matcher: prefix scores 85
+✓ matcher: typo tolerated
+✓ matcher: unrelated query scores 0
+✓ matcher: empty query scores 0
+✓ weights sum to 1.0
+✓ immortal starts at 0.55
+✓ immortal peaks at full life
+✓ immortal only grows
+✓ mortal peaks at 30% of life
+✓ mortal declines after peak
+✓ tough peaks at 55% of life
+✓ tough barely fades past the plateau
+✓ each curve has its own fixed age-0 floor
+✓ mortal clamps past max age
+✓ immortal keeps growing past max age
+✓ tough-bred plateau starts at 55%
+✓ tough-bred fades only at the very end
+✓ powerScore = rawScore × ageEffect, one decimal
+✓ resolveFight deterministic
+✓ higher strength wins
+✓ identical fighters: tiebreak, no crash
+✓ linker links names
+✓ linker poisons generic epithets
+✓ linker never links a page to itself
+✓ linker prefers the longest phrase
+✓ linker matches apostrophe names
+✓ linker escapes html
+✓ linker turns a wiki slug into a link with the page's name
+✓ linker keeps a wiki name as written
+✓ a wiki link reaches places too
+✓ an unknown wiki target leaves plain words, no brackets
+✓ a wiki link with a pipe shows the words the author wrote
+✓ an unknown piped target keeps the words, drops the brackets
+✓ a wiki link never links a page to itself
+✓ plain names still link without the brackets
+✓ aliases: no alias is another fighter's name or slug (0 faults)
+✓ engine: every pairing gives the same verdict in both orders (449826 pairings)
+✓ portraits: no image file matches two fighters (0 faults)
+✓ aliases: no title two men held links to one of them (0 faults)
+✓ place aliases: every phrase names one place (0 faults)
+✓ place-join: every homeland is a real place
+✓ place-join: notables filed consistently with their homeland
+✓ place-join: notables capped at 12
+✓ place-join: Éowyn rides with Rohan
+✓ relations: every entry names a known character
+✓ relations: unknown names are dropped, not rendered blank
+✓ relations: a declared child sees the parent (child→parent)
+✓ relations: mother rows reverse to parent too
+✓ relations: the viewer never lists themselves
+✓ relations: forward edges keep their own note (first wins)
+✓ relations: spouse is its own reverse
+✓ relations: a shared father derives sibling
+✓ relations: the first relation wins over the derived sibling
+✓ relations: unknown relations reverse to themselves
+✓ glossary: indexes every entry (1400)
+✓ glossary: holds people, places, words and articles
+✓ glossary: every entry has a name, a link and search text
+✓ glossary: never indexes spoiler text
+✓ glossary: sorted A–Z
+✓ glossary: finds a person by alias
+✓ glossary: finds a place by its other name
+✓ glossary: tolerates a typo
+✓ glossary: finds a word of the books
+✓ glossary: empty query finds nothing
+✓ glossary: nonsense query finds nothing
+✓ glossary: firstLine takes the first sentence
+✓ glossary: firstLine of nothing is nothing
+✓ gender: Éowyn reads Woman
+✓ gender: Haleth reads Woman
+✓ gender: Morwen reads Woman
+✓ gender: Nienor reads Woman
+✓ gender: Éomer still reads Man
+✓ gender: Túrin still reads Man
+✓ gender: a Númenórean woman keeps her people-name
+✓ gender: an Elf is unmarked
+✓ gender: a Dwarf is unmarked
+✓ gender: the swap needs species Man, not just a name
+✓ gender: the female list is populated
+✓ gender: every listed woman is human and in the roster
+✓ aragorn: every book title scores an exact match (35 titles, 0 missed)
+✓ aragorn: every book title ranks him first in search (0 missed)
+✓ aragorn: a portrait named after any title resolves to him (0 missed)
+✓ aragorn: the linker reaches him by his names (all)
+✓ chronicle: the fights table stays bounded (8 rows, cap 8 + 284 overshoot)
+✓ chronicle: the duel counter is monotonic (max id 149242 ≥ 8 rows)
+✓ chronicle: the production fights table keeps no AUTOINCREMENT sequence
+✓ chronicle: an empty table judges no duels
+✓ chronicle: the counter counts every duel ever judged
+✓ chronicle: the trim drops the 500 oldest rows (dropped 500)
+✓ chronicle: the newest rows are kept
+✓ chronicle: the counter survives the trim
+✓ chronicle: the trim is idempotent
+✓ chronicle: the stress run found 284 duellable fighters
+✓ chronicle: 284 bouts judged through the router all answer 200
+✓ chronicle: every verdict names a winner
+✓ chronicle: no flushed row carries a NULL fighter id
+✓ chronicle: the stress run recorded the bouts (8 → 8) — table was at cap
+✓ chronicle: the duel counter advanced with the stress run
+✓ chronicle: every winner_id resolves to a character row
+✓ commit-style: good subject passes — lore: Glorfindel vs Witch-king — books settle it a...
+✓ commit-style: good subject passes — roster: Azog — drop the film epithets 'the Pale Or...
+✓ commit-style: good subject passes — seed: carry the rewritten Ilmarë guide text into d...
+✓ commit-style: good subject passes — guide: Ilmarë — name the Silmarillion's 'Of the Ma...
+✓ commit-style: good subject passes — aliases: Nazgûl & undead — one spelling per name, ...
+✓ commit-style: good subject passes — dictionary: expand Eru Ilúvatar with fully verifie...
+✓ commit-style: good subject passes — sync: restore Duel of the Hour 23:01 UTC data file...
+✓ commit-style: good subject passes — expand: Entwives entry with final chapter of searc...
+✓ commit-style: good subject passes — council_log: add Scribe council hour entry (215ea6...
+✓ commit-style: good subject passes — council: the hour of 14:00 IST...
+✓ commit-style: good subject passes — place: Stock — deepen description, deep ending, an...
+✓ commit-style: good subject passes — cartographer: deepen Mount Gundabad — add Durin's ...
+✓ commit-style: good subject passes — dep-track: trace Fingolfin/Morgoth duel to Silmari...
+✓ commit-style: good subject passes — arbiter: Gandalf the Grey vs Durin's Bane — the ch...
+✓ commit-style: good subject passes — mordor: Tower of Cirith Ungol — the orc-hold above...
+✓ commit-style: bad subject fails — asdf...
+✓ commit-style: bad subject fails — Add Gandalf the Grey as second form (Melkor/Ungoli...
+✓ commit-style: bad subject fails — Fix arena routing: URL params now land on arena...
+✓ commit-style: bad subject fails — lore: Glorfindel vs Witch-king; books settle it at...
+✓ commit-style: bad subject fails — lore: ...
+✓ commit-style: bad subject fails — lore: asdf...
+✓ commit-style: bad subject fails — lore: Glorfindel vs Witch-king — books settle it. ...
+✓ commit-style: bad subject fails — lore: Glorfindel vs Witch-king at Fornost TA 1974....
+✓ commit-style: bad subject fails — Council Log: add the Scribe council hour entry...
+✓ commit-style: exempt subject passes — Merge branch 'main'
+✓ commit-style: exempt subject passes — Revert "lore: test"
+✓ commit-style: exempt subject passes — fixup! roster: Azog
+✓ commit-style: exempt subject passes — squash! guide: Ilmarë
+✓ commit-style: a scope the council uses is not flagged as unknown
+✓ commit-style: a scope nobody uses is still flagged
+✓ commit-style: a misspelled scope is flagged
+✓ commit-style: the log line yields the sha
+✓ commit-style: a subject holding a pipe keeps the whole subject
+✓ commit-style: a pipe in the subject does not hide a trailing period
+✓ commit-style: a duel-key subject survives the log parse whole
+✓ commit-style: the scope is read from the head of the subject, not the tail
+· push-guard assertions skipped (no sh on PATH)
+✓ portraits: every file's bytes match its extension (all match)
+✓ portraits: every manifest entry names a file on disk (0 missing)
+✓ portraits: the manifest agrees with the live lookup (all agree)
+✓ portraits: every picture decodes (0 faults)
+✓ portraits: every monogram renders (0 faults)
+✓ portraits: a monogram with & and < in its name still draws
+✓ portraits: every picture belongs to a fighter (0 orphans)
+✓ portraits: every fighter's name fits the card (0 overflow)
+✓ portraits: every fighter's faction line fits the card (0 overflow)
+✓ portraits: the width table is never shorter than the text (0 short)
+✓ names: a fighter's own name beats another fighter's alias
+✓ names: an alias names its fighter
+✓ names: an alias answers in any case
+✓ names: case and brackets do not matter
+✓ names: a hyphen and a space are the same
+✓ names: an alias two fighters claim goes to the stronger
+✓ names: an unknown name names nobody
+✓ names: an empty name names nobody
+✓ names: accents do not matter
+✓ names: words keep their space
+✓ names: the browser and the API resolve every name alike
+✓ compress: gzip is accepted
+✓ compress: gzip among several encodings is accepted
+✓ compress: a weighted gzip is accepted
+✓ compress: gzip;q=0 is a refusal
+✓ compress: brotli alone leaves nothing to give it
+✓ compress: identity is not gzip
+✓ compress: an empty header is not an offer
+✓ compress: no header is not an offer
+✓ compress: only bodies worth it are compressed
+✓ frontend: every browser module parses
+✓ frontend: every html asset link resolves
+✓ frontend: every browser module import resolves
+✓ requests: a well-formed letter is accepted
+✓ requests: the answer says the letter was taken
+✓ requests: with no provider configured nothing is delivered
+✓ requests: a nameless letter is refused
+✓ requests: a letter with no meaning is refused
+✓ requests: an overlong meaning is refused
+✓ requests: an overlong book title is refused
+✓ requests: an overlong reply address is refused
+✓ requests: a reply address that is not one is refused
+✓ requests: a well-formed reply address is accepted
+✓ duels: an object is not a fighter's name
+✓ duels: an array is not a fighter's name
+✓ duels: a number is not a fighter's name
+✓ duels: a boolean is not a fighter's name
+✓ duels: an empty name names nobody
+✓ duels: no name at all names nobody
+✓ duels: two real names still fight
+✓ requests: the fallback letter is addressed to the keeper
+✓ requests: the fallback letter names the entry
+✓ requests: the fallback letter carries the meaning
+✓ requests: the fallback letter carries the reply address
+✓ requests: the fallback letter names the entry in its subject too
+✓ requests: with no keeper the letter is left unaddressed
+✓ requests: a letter with no reply address says so
+✓ limits: the first hit is let through
+✓ limits: a hit under the cap is let through
+✓ limits: the hit past the cap is refused
+✓ limits: another reader has a window of their own
+✓ limits: the window closes and the reader may write again
+✓ limits: an address nobody vouches for is unknown
+✓ limits: Cloudflare names the reader
+✓ limits: a proxy names the first reader
+✓ limits: a plain proxy names the reader
+✓ limits: a reader may write a few letters
+✓ limits: a reader past the window is told to wait
+✓ mail: with no provider configured nobody is called
+✓ mail: a live Formspree answers as formspree
+✓ mail: Formspree receives exactly one call
+✓ mail: a failing Formspree is final — no Resend fallback
+✓ mail: Resend is not called while Formspree is configured
+✓ mail: with Formspree unset, Resend answers
+✓ mail: Resend is called with the bearer key
+✓ mail: Formspree wins when both providers are set
+✓ limits: a reader may try a few words an hour
+✓ limits: a reader past the window is told to wait at the dictionary too
+✓ origin: a cross-site post is refused
+✓ origin: the book's own page passes
+✓ origin: a direct tool naming no origin passes
+✓ origin: an origin that parses to nothing is refused
+✓ shift: a shift that never started has no sessions
+✓ shift: a shift that never started has an empty board
+✓ shift: every session file is on the board
+✓ shift: the sessions come back in order
+✓ shift: one session is working
+✓ shift: one session is done
+✓ shift: an unreadable file and an unknown state are idle
+✓ shift: a session that just wrote is not stale
+✓ shift: a session report keeps its notes, checks and commits
+✓ shift: a file that will not parse is reported, not thrown
+✓ shift: a state nobody knows is idle
+✓ shift: the board carries the window it was given
+✓ shift: a session that has gone quiet is stale
+✓ shift: no window file means no window
+✓ shift: the window file names the hours
+✓ verse: the riddles are numbered with three hashes
+✓ verse: every other document is numbered with two
+✓ verse: an empty document holds no entries
+✓ verse: a document with no headings holds no entries
+✓ verse: the tabs are listed even with no files
+✓ verse: a missing document counts nothing
+✓ verse: an unknown document is nothing
+✓ verse: a document is read with its line endings normalised
+✓ verse: the entries are counted from the document's own body
+✓ slugs: every characters slug matches the guide's route shape
+✓ slugs: every places slug matches the guide's route shape
+✓ slugs: every articles slug matches the guide's route shape
+✓ reading: The Hobbit lists its chapters
+✓ reading: every chapter of The Hobbit has 3–4 paragraphs
+✓ reading: no stub paragraphs in The Hobbit
+✓ reading: the hard chapters of The Hobbit carry help
+✓ reading: help boxes in The Hobbit say something real
+✓ reading: The Lord of the Rings lists its chapters
+✓ reading: every chapter of The Lord of the Rings has 3–4 paragraphs
+✓ reading: no stub paragraphs in The Lord of the Rings
+✓ reading: the hard chapters of The Lord of the Rings carry help
+✓ reading: help boxes in The Lord of the Rings say something real
+✓ reading: The Silmarillion lists its chapters
+✓ reading: every chapter of The Silmarillion has 3–4 paragraphs
+✓ reading: no stub paragraphs in The Silmarillion
+✓ reading: the hard chapters of The Silmarillion carry help
+✓ reading: help boxes in The Silmarillion say something real
+✓ reading: the Hobbit chapter companions are ready
+✓ reading: the Hobbit lists its 19 chapters
+✓ reading: an unknown slug serves nothing
+✓ reading: the shelf holds three books
+✓ reading: every book card counts its chapters
+
+All unit tests pass
+--- bun run guide:qa
+── Guide QA ──
+
+949 characters · 331 places · 17 articles scanned
+
+── For review (not failures) ──
+  • gender: review Beren — text mentions a woman but they read "Man"
+  • gender: review Túrin — text mentions a woman but they read "Man"
+  • gender: review Tuor — text mentions a woman but they read "Man"
+  • gender: review Brandir — text mentions a woman but they read "Man"
+  • gender: review Théodred — text mentions a woman but they read "Man"
+  • gender: review Freca — text mentions a woman but they read "Man"
+  • gender: review Valacar — text mentions a woman but they read "Man"
+  • gender: review Gorlim — text mentions a woman but they read "Man"
+  • gender: review Hallacar — text mentions a woman but they read "Man"
+  • gender: review Belemir — text mentions a woman but they read "Man"
+  • gender: review Bethos — text mentions a woman but they read "Man"
+  • gender: review Bregor — text mentions a woman but they read "Man"
+  • gender: review Brodda — text mentions a woman but they read "Man"
+  • gender: review Buldar — text mentions a woman but they read "Man"
+  • gender: review Edwin Lowdham — text mentions a woman but they read "Man"
+  • gender: review Haldan — text mentions a woman but they read "Man"
+  • gender: review Halog — text mentions a woman but they read "Man"
+  • gender: review Hendor — text mentions a woman but they read "Man"
+  • gender: review Larnach — text mentions a woman but they read "Man"
+  • gender: review Lorgan — text mentions a woman but they read "Man"
+  • gender: review Magor — text mentions a woman but they read "Man"
+  • gender: review Manthor — text mentions a woman but they read "Man"
+  • gender: review Orlin — text mentions a woman but they read "Man"
+  • gender: review Vidugavia — text mentions a woman but they read "Man"
+  • spoiler: review Lúthien — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Aegnor — the safe summary says "Slain"; endings belong in the gated deep text
+  • spoiler: review Angrod — the safe summary says "Slain"; endings belong in the gated deep text
+  • spoiler: review Tuor — the safe summary says "burned"; endings belong in the gated deep text
+  • spoiler: review Morwen — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Nienor — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Baragund — the safe summary says "burned"; endings belong in the gated deep text
+  • spoiler: review Ar-Pharazôn — the safe summary says "drowned"; endings belong in the gated deep text
+  • spoiler: review Théodred — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Gollum — the safe summary says "murdered"; endings belong in the gated deep text
+  • spoiler: review Balin — the safe summary says "perished"; endings belong in the gated deep text
+  • spoiler: review Fíli — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Azog — the safe summary says "beheaded"; endings belong in the gated deep text
+  • spoiler: review Thengel — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Elfhild — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Ceorl — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Freca — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Walda — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Ciryandil — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Telemnar — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Minardil — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Fíriel — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Valandil — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Ciryon — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Arveleg I — the safe summary says "burned"; endings belong in the gated deep text
+  • spoiler: review Eilinel — the safe summary says "burned"; endings belong in the gated deep text
+  • spoiler: review Baran — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Elurín — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Khim — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Dáin I — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Muzgash — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Fimbrethil — the safe summary says "burned"; endings belong in the gated deep text
+  • spoiler: review Aragorn I — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Aranarth — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Avranc — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Ecthelion I — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Evranin — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Ferumbras — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Flui — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Fortinbras II — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Gereth — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Gorgol — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Harathor — the safe summary says "perished"; endings belong in the gated deep text
+  • spoiler: review Harding — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Herefara — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Hildigard — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Hundad — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Kalimmakil — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Manthor — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Mat Heathertoes — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Minastan — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Nár — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Ornendil — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Othrod — the safe summary says "slain"; endings belong in the gated deep text
+  • spoiler: review Rowlie Appledore — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Thorondir — the safe summary says "died"; endings belong in the gated deep text
+  • spoiler: review Tom Pickthorn — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review Willie Banks — the safe summary says "killed"; endings belong in the gated deep text
+  • spoiler: review the place Formenos — the safe summary says "killed"; what became of it belongs in the gated deep text
+  • spoiler: review the place Beleriand — the safe summary says "drowned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Gondolin — the safe summary says "died"; what became of it belongs in the gated deep text
+  • spoiler: review the place Dorthonion — the safe summary says "burned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Anfauglith — the safe summary says "burned"; what became of it belongs in the gated deep text
+  • spoiler: review the place The Blue Mountains — the safe summary says "drowned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Dale — the safe summary says "burned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Forodwaith — the safe summary says "perished"; what became of it belongs in the gated deep text
+  • spoiler: review the place Drengist — the safe summary says "burned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Gorgoroth — the safe summary says "burned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Udûn — the safe summary says "burned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Carach Angren (Isenmouthe) — the safe summary says "burned"; what became of it belongs in the gated deep text
+  • spoiler: review the place Losgar — the safe summary says "burned"; what became of it belongs in the gated deep text
+All guide checks pass
+--- bun run typecheck
+nothing to commit - worktree already clean
+rebasing onto origin/main

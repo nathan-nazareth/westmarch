@@ -1,0 +1,22 @@
+import { readFileSync, existsSync } from 'node:fs';
+import * as combat from './src/domain/combat.js';
+import { ROSTER } from './src/content/roster.js';
+const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const rowToFighter = (r: any) => {
+  const [name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb, tail] = r;
+  const [maxAge, vigor] = tail ?? [0, 'M'];
+  return { slug: slugify(name), name, aliases, species, faction, strength: STR, mental: MENT, weapon: WEAPON, agility: AGI, experience: EXP, age, maxAge, vigor, blurb } as any;
+};
+const fighters = (ROSTER as any[]).map(rowToFighter);
+const i = Math.floor(Math.random() * fighters.length);
+let j = Math.floor(Math.random() * fighters.length);
+while (j === i) j = Math.floor(Math.random() * fighters.length);
+const a = fighters[i], b = fighters[j];
+const rawA = combat.rawScore(a), rawB = combat.rawScore(b);
+const effA = combat.ageEffect(a.age, a.maxAge, a.vigor), effB = combat.ageEffect(b.age, b.maxAge, b.vigor);
+const ps: any = (combat as any).powerScore;
+const pa = ps ? ps(a) : rawA * effA, pb = ps ? ps(b) : rawB * effB;
+const r1 = combat.resolveFight(a, b), r2 = combat.resolveFight(b, a);
+const txt = existsSync('data/expected-duels.json') ? readFileSync('data/expected-duels.json', 'utf8') : '';
+const side = (f: any, raw: number, eff: number, p: number) => ({ slug: f.slug, name: f.name, species: f.species, raw, eff, power: p, age: f.age, maxAge: f.maxAge, vigor: f.vigor, stats: [f.strength, f.mental, f.weapon, f.agility, f.experience], blurb: String(f.blurb).slice(0, 200) });
+console.log(JSON.stringify({ rosterSize: fighters.length, a: side(a, rawA, effA, pa), b: side(b, rawB, effB, pb), winner: r1.winner, loser: r1.loser, why: r1.why, canon: r1.canon, reverseWinner: r2.winner.slug, symmetric: r1.winner.slug === r2.winner.slug, expectedFileMentionsBoth: txt.includes(a.slug) && txt.includes(b.slug), expectedFileSize: txt.length }, null, 1));

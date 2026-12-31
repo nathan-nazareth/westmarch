@@ -1,0 +1,8 @@
+$lines = [IO.File]::ReadAllLines('src/content/guide/creatures.ts')
+$desc = "    `"The fat king of Goblin-town under the Misty Mountains, who ruled the goblin-halls below the East-gate, and it was before his council that [[thorin-oakenshield]]`'s company and [[bilbo]] were brought in the dark when the goblins caught them on the mountain (*The Hobbit*, ch. 8, `'Flies on the Mountain`')."
+$deep = "    `"He was a king with a long memory and a long grudge. When the torches were lit and he saw the swords of Gondolin — [[glamdring]] and [[orcrist]] — his fury rose: swords of the hidden city that had cut goblins on the mountains in the elder wars. He gave the company three days to starve, and on the last day the fire went out. It was then that [[gandalf]] returned alone in the dark, let the torches be lit, and answered the great goblin and his captains each in their own voices until the quarrel over the prisoners ran past every plan of killing them that night; and when it was done the king was dead, cut down before his own hall, and the goblins, maddened by their king`'s death, drove the company out through the East-gate to the high-road — where the goblins of Mirkwood were already waiting, and the chase of the flying goblins ran the company down the road to [[beorn]]`'s door (*The Hobbit*, ch. 8, `'Flies on the Mountain`'; ch. 9, `'The Last Home on the Left Hand`')."
+$lines[8] = "  `"great-goblin`": [\""h\","
+$lines[10] = $desc
+$lines[11] = $deep
+[IO.File]::WriteAllLines('src/content/guide/creatures.ts', $lines, (New-Object System.Text.UTF8Encoding($false)))
+(Get-Content 'src/content/guide/creatures.ts')[8..11]

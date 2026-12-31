@@ -1,0 +1,10 @@
+// [cron 2026-12-21 07:26] Arena duel validated: Faelandir vs Durin II
+// Deterministic engine arithmetic (5 weighted stats -> raw -> age effect -> effective power):
+//   Faelandir (Immortal, vigour 30/33): raw 63.04 x 0.9167 = 57.79 effective power
+//   Durin II (Mortal, vigour 46/66):    raw 62.17 x 0.6977 = 43.38 effective power
+//   Verdict: Faelandir wins; identical verdict in both fight orders (deterministic).
+// Lore check: Faelandir (eldest son of Felagund, slain by the Trolls of Sereith in the War
+// of the Daughters of Durin) and Durin II (who led the Dwarves' flight from the Misty Mountains
+// to Aglarond) never met in single combat in the books; neither src/content/book-outcomes.ts
+// nor src/content/canon-duels.ts records a duel or override between the two. No contradiction,
+// so no stat tweak is required in this run.

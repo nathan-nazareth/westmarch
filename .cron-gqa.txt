@@ -1,0 +1,63 @@
+$ bun src/tools/guide-qa.ts
+ÔöÇÔöÇ Guide QA ÔöÇÔöÇ
+
+560 characters ┬À 331 places ┬À 17 articles scanned
+
+ÔöÇÔöÇ For review (not failures) ÔöÇÔöÇ
+  ÔÇó gender: review Beren ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review T├║rin ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Tuor ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Brandir ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Belegund ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Baragund ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Th├®odred ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Freca ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Valacar ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Gorlim ÔÇö text mentions a woman but they read "Man"
+  ÔÇó gender: review Hallacar ÔÇö text mentions a woman but they read "Man"
+  ÔÇó spoiler: review L├║thien ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Aegnor ÔÇö the safe summary says "Slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Angrod ÔÇö the safe summary says "Slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Tuor ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Morwen ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Nienor ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ar-Pharaz├┤n ÔÇö the safe summary says "drowned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Th├®odred ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Gollum ÔÇö the safe summary says "murdered"; endings belong in the gated deep text
+  ÔÇó spoiler: review Balin ÔÇö the safe summary says "perished"; endings belong in the gated deep text
+  ÔÇó spoiler: review F├¡li ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Azog ÔÇö the safe summary says "beheaded"; endings belong in the gated deep text
+  ÔÇó spoiler: review Thengel ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Elfhild ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ceorl ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Freca ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Walda ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ciryandil ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Telemnar ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Minardil ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review F├¡riel ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Valandil ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Ciryon ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Arveleg I ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Eilinel ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Baran ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Elur├¡n ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Khim ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review D├íin I ÔÇö the safe summary says "killed"; endings belong in the gated deep text
+  ÔÇó spoiler: review Muzgash ÔÇö the safe summary says "died"; endings belong in the gated deep text
+  ÔÇó spoiler: review Fimbrethil ÔÇö the safe summary says "burned"; endings belong in the gated deep text
+  ÔÇó spoiler: review Aragorn I ÔÇö the safe summary says "slain"; endings belong in the gated deep text
+  ÔÇó spoiler: review the place Formenos ÔÇö the safe summary says "killed"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Beleriand ÔÇö the safe summary says "drowned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Gondolin ÔÇö the safe summary says "died"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Dorthonion ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Anfauglith ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place The Blue Mountains ÔÇö the safe summary says "drowned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Dale ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Forodwaith ÔÇö the safe summary says "perished"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Drengist ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Gorgoroth ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Ud├╗n ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Carach Angren (Isenmouthe) ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+  ÔÇó spoiler: review the place Losgar ÔÇö the safe summary says "burned"; what became of it belongs in the gated deep text
+All guide checks pass

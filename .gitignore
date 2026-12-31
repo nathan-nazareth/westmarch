@@ -104,12 +104,23 @@ src/content/reading/chapters/*.pdf
 # or broken into chapters.
 ch[0-9]*.txt
 chapter[0-9]*.txt
+# Stray verbatim extractions left by companion sessions — LotR Book I chapter
+# drops (.cron-l1_ch*.txt) and the Silmarillion / Book II pulls in tools_tmp/.
+# Same rule: never commit book text, whole or broken into chapters.
+.cron-l*_ch[0-9]*.txt
+**/_sl*.txt
+**/mm_full.txt
+**/sil_clean.txt
 _after/
 _baseline/
 Python/
 
 # Root-level scratch drops (book extracts, epub pulls, chapter splits).
 .tmp-*
+# A stray file literally named NUL (the Windows device name) sits at the root;
+# Git on Windows cannot index it ("unable to index file 'NUL'") and git add -A
+# aborts on it. Ignored so a full sweep can run.
+/NUL
 
 # Data backups - timestamped snapshots in data/backups/ are tracked.
 # Only commit recent backups; cleanup old ones manually if needed.

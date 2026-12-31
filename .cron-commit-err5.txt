@@ -1,0 +1,7 @@
+warning: in the working copy of 'public/arena.html', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'public/theme.css', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/content/guide/alqualonde.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/content/roster.ts', CRLF will be replaced by LF the next time Git touches it
+fatal: unable to get credential storage lock in 1000 ms: No such file or directory
+fatal: unable to get credential storage lock in 1000 ms: No such file or directory
+Everything up-to-date
