@@ -205,14 +205,21 @@ function wireHistoryList(ul) {
   // four-second disarm timer or click through to actually wipe the chronicle.
   // Escape now cancels a pending "Clear all?" the same way the timer does,
   // so a stray keyboard confirmation is undone with one well-known key.
+  const disarmClear = (clearBtn) => {
+    clearTimeout(clearConfirmTimer);
+    delete clearBtn.dataset.armed;
+    clearBtn.textContent = "Clear";
+    clearBtn.removeAttribute("aria-label");
+    clearBtn.removeAttribute("aria-describedby");
+    document.getElementById("clear-esc-tip")?.remove();
+  };
   (ul.closest("section") ?? ul).addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     const clearBtn = document.querySelector("[data-history-clear]");
     if (clearBtn?.dataset.armed) {
-      clearTimeout(clearConfirmTimer);
-      delete clearBtn.dataset.armed;
-      clearBtn.textContent = "Clear";
-      clearBtn.removeAttribute("aria-label");
+      e.preventDefault();
+      e.stopPropagation();
+      disarmClear(clearBtn);
       // Keep the hands on the control they just escaped from so the next
       // keystroke re-arms or moves on deliberately, not by accident.
       clearBtn.focus({ preventScroll: true });
@@ -265,10 +272,7 @@ function wireHistoryList(ul) {
       // Two-step guard: the first tap asks, the second confirms; the
       // button disarms itself after four quiet seconds.
       if (clearBtn.dataset.armed) {
-        clearTimeout(clearConfirmTimer);
-        delete clearBtn.dataset.armed;
-        clearBtn.textContent = "Clear";
-        clearBtn.removeAttribute("aria-label");
+        disarmClear(clearBtn);
         forget();
         // The chronicle just emptied: start the next read back at the top of
         // the list, not wherever the reader had paged to before.
@@ -316,11 +320,7 @@ function wireHistoryList(ul) {
         }
         clearTimeout(clearConfirmTimer);
         clearConfirmTimer = setTimeout(() => {
-          delete clearBtn.dataset.armed;
-          clearBtn.textContent = "Clear";
-          clearBtn.removeAttribute("aria-label");
-          clearBtn.removeAttribute("aria-describedby");
-          document.getElementById("clear-esc-tip")?.remove();
+          disarmClear(clearBtn);
         }, 4000);
       }
       return;
